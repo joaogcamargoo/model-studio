@@ -29,9 +29,9 @@ The library includes 61 reusable financial blocks across 13 models and three exa
 | Credit analysis | Review borrower liquidity, leverage, debt service and downside headroom. | 15 | 55 | [READ.md](../Examples/Credit%20analysis/READ.md) · [Template](../Templates/Credit%20analysis.modelstudio.json) |
 | M&A | Combine buyer and target and check EPS accretion or dilution. | 11 | 31 | [READ.md](../Examples/M%26A/READ.md) · [Template](../Templates/M%26A.modelstudio.json) |
 
-## Templates → CFI examples
+## Optional template files
 
-Open **Templates** to use or download these three worked examples. Each starts a fresh project. You can then adjust the blocks and settings.
+**Your templates** lists only designs you save or import. To use one of the examples below, download its JSON file and choose **Templates → Import template**. Select **Use template** to start a new project.
 
 | Model | Purpose | Blocks | Triggered checks | Files |
 |---|---|---:|---:|---|
