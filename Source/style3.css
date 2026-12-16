@@ -56,6 +56,7 @@
 .start-options summary{margin-bottom:16px}
 .template-actions,.template-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .template-actions{margin-bottom:14px}
+.template-heading{margin:20px 0 8px;font-size:13px;color:var(--sub);font-weight:620}
 .template-row{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
 .template-row strong{font-weight:600;font-size:14px}
 .template-row small{display:block;margin-top:5px}

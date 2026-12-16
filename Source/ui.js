@@ -384,7 +384,7 @@ async function action(code){
   }
   break
  }
- case 'templates':case 'saveTemplate':case 'confirmTemplate':case 'downloadCurrent':case 'useTemplate':case 'importTemplate':case 'exportTemplate':case 'deleteTemplate':await templateAction(a,k);break;
+ case 'templates':case 'saveTemplate':case 'confirmTemplate':case 'downloadCurrent':case 'useTemplate':case 'useExample':case 'exportExample':case 'importTemplate':case 'exportTemplate':case 'deleteTemplate':await templateAction(a,k);break;
  case 'new':if(await flush())newProject();break;
  case 'duplicate':newProject({name:P.name+' copy',wf:P.wf,existing:copy(P)});break;
  case 'start':newProject({...newInfo,start:k,draft:readDesign(),name:val('name')},val('wf'));break;

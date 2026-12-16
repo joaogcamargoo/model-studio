@@ -7,20 +7,20 @@ const pickerLabels={
   title:'Choose models & blocks',statements:'Statements',schedules:'Schedules',setup:'Setup & dashboard',analysis:'Analysis',selected:'Selected',
   focus:'Quick blocks',val:'Valuation',fpa:'FP&A',extras:'Other schedules',more:'More',section:'Block categories',
   search:'Search all blocks, models and checks',scope:'Selected scope',custom:'Custom block',cancel:'Cancel',apply:'Apply selection',
-  presets:'Models',examples:'Examples',previous:'Previous models',next:'Next models',done:'Selected',of:'of',block:'block',blocks:'blocks',task:'task',tasks:'tasks',
+  presets:'Models',previous:'Previous models',next:'Next models',done:'Selected',of:'of',block:'block',blocks:'blocks',task:'task',tasks:'tasks',
   view:'View checks',ref:'Reference',empty:'No matching blocks.',none:'Select a block to see what your agent will receive.',
   deselect:'Deselect',manual:'Custom',checks:'Additional checks',noChecks:'Checks appear here when a combination matches.',
   tip:'Try Discounted cash flow and Peer multiples together.',remove:'Deselected blocks and their notes will leave this project. You can undo the change.',
   confirm:n=>'Remove '+n+' checks with progress or notes? They will also leave READ.md.',removeChecks:'Remove checks',
   shortcut:'Three-statement model',shortcutNote:'Review the income statement, cash flow statement and balance sheet.',
   first:'Choose your first block',intro:'will include only the blocks you select and the extra checks they trigger.',add:'Models & blocks',notes:'Project notes',
-  preview:'Preview READ.md',single:'Choose individual blocks or add a model.',packs:{}
+  preview:'Preview READ.md',single:'Choose individual blocks or add a model.',packs:{trend:'Trend Analysis'}
  },
  pt:{
   title:'Escolher modelos e blocos',statements:'Demonstrações',schedules:'Quadros',setup:'Configuração e painel',analysis:'Análises',selected:'Seleção',
   focus:'Blocos rápidos',val:'Valuation',fpa:'FP&A',extras:'Outros quadros',more:'Mais',section:'Categorias de blocos',
   search:'Buscar blocos, modelos e verificações',scope:'Escopo selecionado',custom:'Bloco personalizado',cancel:'Cancelar',apply:'Aplicar seleção',
-  presets:'Modelos',examples:'Exemplos',previous:'Modelos anteriores',next:'Próximos modelos',done:'Selecionado',of:'de',block:'bloco',blocks:'blocos',task:'tarefa',tasks:'tarefas',
+  presets:'Modelos',previous:'Modelos anteriores',next:'Próximos modelos',done:'Selecionado',of:'de',block:'bloco',blocks:'blocos',task:'tarefa',tasks:'tarefas',
   view:'Ver verificações',ref:'Referência',empty:'Nenhum bloco encontrado.',none:'Selecione um bloco para ver o que o agente receberá.',
   deselect:'Desmarcar',manual:'Personalizado',checks:'Verificações adicionais',noChecks:'As verificações aparecem aqui quando a combinação se aplica.',
   tip:'Experimente combinar fluxo de caixa descontado e múltiplos de empresas comparáveis.',remove:'Os blocos desmarcados e as anotações deles sairão do projeto. Você pode desfazer a alteração.',
@@ -28,20 +28,21 @@ const pickerLabels={
   shortcut:'Modelo de três demonstrações',shortcutNote:'Revise a DRE, o fluxo de caixa e o balanço patrimonial.',
   first:'Escolha o primeiro bloco',intro:'incluirá apenas os blocos que você selecionar e as verificações adicionais geradas pela seleção.',add:'Modelos e blocos',notes:'Notas do projeto',
   preview:'Visualizar READ.md',single:'Escolha blocos individuais ou adicione um modelo.',
-  packs:{three:'Modelo de três demonstrações',intro:'Planilha introdutória',trend:'Análise de tendências',retail:'Modelo de varejo',cash:'Fluxo de caixa e DCF'}
+  packs:{three:'Modelo de três demonstrações',trend:'Análise de tendências'}
  }
 };
 const pickerText=()=>pickerLabels[document.documentElement.lang.split('-')[0]]||pickerLabels.en;
 const presetIcons={
  three:'layers',budget:'target',forecast:'trend',drivers:'sliders',liquidity:'clock',scenarios:'fork',variance:'compare',capital:'bars',
- dcf:'money',lbo:'balance',credit:'percent',intro:'book',cash:'money',trend:'trend',retail:'bars',merger:'fork'
+ dcf:'money',lbo:'balance',credit:'percent',trend:'trend',merger:'fork'
 };
-const presetGroups=['fpa','val','examples'];
-const packsFor=group=>modelPacks.filter(p=>p.group===group);
-// Narrow windows page within a category. The desktop rail shows all three groups.
+const presetGroups=['fpa','val'];
+const pickerPacks=modelPacks.filter(p=>presetGroups.includes(p.group));
+const packsFor=group=>pickerPacks.filter(p=>p.group===group);
+// Narrow windows page within a category. The desktop rail shows both groups.
 const modelsPerPage=4;
 function addPreset(id){
- const pack=modelPacks.find(p=>p.id===id);
+ const pack=pickerPacks.find(p=>p.id===id);
  if(!pack)return;
  if(modelMaps[id])pickedMaps.add(id);
  for(const key of pack.keys)picked.add(key);
@@ -63,7 +64,7 @@ function renderPresetGroup(group){
 function refreshPresets(){
  const t=pickerText();
  $('pickPresets').querySelectorAll('.pick-preset').forEach(button=>{
-  const {keys,description}=modelPacks.find(p=>p.id===button.dataset.pack);
+  const {keys,description}=pickerPacks.find(p=>p.id===button.dataset.pack);
   const n=keys.length,total=keys.filter(k=>picked.has(k)).length,complete=total===n;
   button.classList.toggle('complete',complete);
   const note=(complete?t.done+' · ':total?total+' '+t.of+' ':'')+n+' '+(n===1?t.block:t.blocks);
@@ -87,7 +88,7 @@ function openPicker(packID=''){
  modal('blocks',t.title,P.name,
  `<div class="pick-layout">
  <div class="preset-panel" role="group" aria-label="${t.presets}">
- <div class="split preset-title"><strong>${t.presets} <small>${modelPacks.length}</small></strong>
+ <div class="split preset-title"><strong>${t.presets} <small>${pickerPacks.length}</small></strong>
  <small class="preset-unit">${t.blocks}</small>
  <div class="preset-groups">${presetGroups.map(g=>`<button type="button" data-model-group="${g}">${esc(t[g])}</button>`).join('')}</div>
  <div class="preset-nav">
@@ -111,7 +112,8 @@ function openPicker(packID=''){
  btn('customBlock',t.custom,'edit','light')+'<div class="stretch"></div>'+btn('close',t.cancel)+btn('applyBlocks',t.apply,'check','btn prime'),'picker');
  const brief=$('scopeLive').querySelector('.pick-brief');
  brief.open=window.matchMedia('(min-width: 1050px) and (min-height: 720px)').matches;
- let group=modelPacks.find(p=>p.id===packID)?.group||exactModel(P.stages)?.group||P.wf||'fpa',page=0;
+ const initial=pickerPacks.find(p=>p.id===packID)||exactModel(P.stages);
+ let group=presetGroups.includes(initial?.group)?initial.group:initial?.wf||P.wf||'fpa',page=0;
  const rail=$('pickPresets'),tabs=$('dialogbody').querySelectorAll('[data-model-group]');
  function showModelPage(nextGroup,nextPage=0){
   group=nextGroup;page=nextPage;
@@ -125,13 +127,13 @@ function openPicker(packID=''){
   $('prevModels').disabled=page===0;
   $('nextModels').disabled=page>=pages-1;
  }
- showModelPage(group);
+ showModelPage(group,Math.floor(Math.max(0,packsFor(group).indexOf(initial))/modelsPerPage));
  for(const tab of tabs)tab.onclick=()=>showModelPage(tab.dataset.modelGroup);
  $('prevModels').onclick=()=>showModelPage(group,page-1);
  $('nextModels').onclick=()=>showModelPage(group,page+1);
  $('findBlock').addEventListener('input',()=>{
   const q=searchable(val('findBlock'));
-  const match=modelPacks.find(p=>searchable([p.id,p.title,t.packs[p.id]].join(' ')).includes(q));
+  const match=pickerPacks.find(p=>searchable([p.id,p.title,t.packs[p.id]].join(' ')).includes(q));
   if(match){
    showModelPage(match.group,Math.floor(packsFor(match.group).indexOf(match)/modelsPerPage));
    if(rail.scrollHeight>rail.clientHeight)rail.querySelector('[data-pack="'+match.id+'"]').scrollIntoView({block:'nearest'});
@@ -180,7 +182,7 @@ function listBlocks(){
  const rows=pickerEntries.filter(row=>{
   if(!q)return pickerGroup==='selected'?picked.has(row.key):row.group===pickerGroup;
   const s=row.block;
-  const packs=modelPacks.filter(p=>p.keys.includes(row.key)).flatMap(p=>[p.id,p.title,t.packs[p.id]]);
+  const packs=pickerPacks.filter(p=>p.keys.includes(row.key)).flatMap(p=>[p.id,p.title,t.packs[p.id]]);
   const fields=[s.id,s.title,s.output,row.aliases,row.ref,...packs,...pickerChecks(row).flatMap(x=>[x.title,x.detail])];
   return searchable(fields.join(' ')).includes(q);
  });

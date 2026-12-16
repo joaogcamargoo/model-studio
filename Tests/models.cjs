@@ -6,12 +6,17 @@ const count=xs=>new Set(xs).size;
 const stageFor=new Map(library.map(row=>[row.key,row.block.id]));
 const packIds=modelPacks.map(p=>p.id);
 const groups={
- fpa:['three','budget','forecast','drivers','liquidity','scenarios','variance','capital'],
- val:['dcf','lbo','credit'],
- examples:['intro','cash','trend','retail','merger']
+ fpa:['three','budget','forecast','drivers','liquidity','scenarios','variance','capital','trend'],
+ val:['dcf','lbo','credit','merger'],
+ examples:['intro','cash','retail']
 };
 assert.equal(packIds.length,count(packIds));
-assert.deepEqual(modelPacks.map(p=>[p.group,p.id]),Object.entries(groups).flatMap(([group,ids])=>ids.map(id=>[group,id])),'Ordered model groups');
+assert.deepEqual([...packIds].sort(),Object.values(groups).flat().sort(),'All models and examples accounted for');
+for(const [group,ids] of Object.entries(groups)){
+ assert.deepEqual(modelPacks.filter(p=>p.group===group).map(p=>p.id),ids,'Ordered '+group+' group');
+}
+assert.equal(presetProject('trend').wf,'fpa');
+assert.equal(presetProject('merger').wf,'val');
 assert.equal(library.length,count(library.map(x=>x.key)));
 assert.equal(library.length,count(library.map(x=>x.block.id)));
 assert.equal(count(modelRules.map(r=>r.id)),modelRules.length);

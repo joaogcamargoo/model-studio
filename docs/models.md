@@ -4,7 +4,7 @@
 
 Each block serves a specific purpose. Decide what the user needs to see, then work back to supporting outputs, calculations and inputs. A preset selects editable blocks. A task describes work within a block. A check can span blocks.
 
-The model library includes 61 reusable financial blocks across 16 presets. Counts below use the default settings. Each brief contains the selected work, its output and the checks triggered by the selection. Combining **Budgeting** and **Rolling forecast** adds a comparison against the approved plan. Removing the budget block removes that comparison.
+The library includes 61 reusable financial blocks across 13 models and three example templates. Counts below use the default settings. Each brief contains the selected work, its output and the checks triggered by the selection. Combining **Budgeting** and **Rolling forecast** adds a comparison against the approved plan. Removing the budget block removes that comparison.
 
 ## FP&A
 
@@ -18,6 +18,7 @@ The model library includes 61 reusable financial blocks across 16 presets. Count
 | Scenario & sensitivity | Compare base, upside and downside cases and isolate individual assumptions. | 6 | 14 | [READ.md](../Examples/Scenario%20%26%20sensitivity/READ.md) · [Template](../Templates/Scenario%20%26%20sensitivity.modelstudio.json) |
 | Variance analysis | Explain actual performance against a locked budget or earlier forecast. | 5 | 7 | [READ.md](../Examples/Variance%20analysis/READ.md) · [Template](../Templates/Variance%20analysis.modelstudio.json) |
 | Capital budgeting / DCF | Evaluate a project with payback, NPV, IRR and ROI. | 7 | 16 | [READ.md](../Examples/Capital%20budgeting%20and%20DCF/READ.md) · [Template](../Templates/Capital%20budgeting%20and%20DCF.modelstudio.json) |
+| Trend Analysis | Five ratio families, period averages and trend charts. | 6 | 7 | [READ.md](../Examples/Trend%20Analysis/READ.md) · [Template](../Templates/Trend%20Analysis.modelstudio.json) |
 
 ## Valuation
 
@@ -26,16 +27,17 @@ The model library includes 61 reusable financial blocks across 16 presets. Count
 | DCF | Value a business using discounted cash flows and a bridge to equity. | 17 | 69 | [READ.md](../Examples/DCF/READ.md) · [Template](../Templates/DCF.modelstudio.json) |
 | LBO | Model buyout funding, debt repayment, exit and sponsor returns. | 17 | 69 | [READ.md](../Examples/LBO/READ.md) · [Template](../Templates/LBO.modelstudio.json) |
 | Credit analysis | Review borrower liquidity, leverage, debt service and downside headroom. | 15 | 55 | [READ.md](../Examples/Credit%20analysis/READ.md) · [Template](../Templates/Credit%20analysis.modelstudio.json) |
+| M&A | Combine buyer and target and check EPS accretion or dilution. | 11 | 31 | [READ.md](../Examples/M%26A/READ.md) · [Template](../Templates/M%26A.modelstudio.json) |
 
-## Examples
+## Templates → CFI examples
+
+Open **Templates** to use or download these three worked examples. Each starts a fresh project. You can then adjust the blocks and settings.
 
 | Model | Purpose | Blocks | Triggered checks | Files |
 |---|---|---:|---:|---|
 | Intro workbook | The three statements with drivers, operating and financing schedules, and charts. | 16 | 70 | [READ.md](../Examples/Intro%20to%203-Statement%20Modeling/READ.md) · [Template](../Templates/Intro%20to%203-Statement%20Modeling.modelstudio.json) |
 | Cash flow & DCF | The 13 building blocks in Figure 06 of the CFI guide. | 13 | 42 | [READ.md](../Examples/CFI%20Figure%2006%20-%20Cash%20flow%20and%20DCF/READ.md) · [Template](../Templates/CFI%20Figure%2006%20-%20Cash%20flow%20and%20DCF.modelstudio.json) |
-| Trend analysis | Five ratio families, period averages and trend charts. | 6 | 7 | [READ.md](../Examples/Trend%20Analysis/READ.md) · [Template](../Templates/Trend%20Analysis.modelstudio.json) |
 | Small retailer | Linked statements, capital returns, operating ratios and two DuPont views. | 12 | 29 | [READ.md](../Examples/Small%20Retailer%20Financial%20Analysis/READ.md) · [Template](../Templates/Small%20Retailer%20Financial%20Analysis.modelstudio.json) |
-| M&A | Combine buyer and target and check EPS accretion or dilution. | 11 | 31 | [READ.md](../Examples/M%26A/READ.md) · [Template](../Templates/M%26A.modelstudio.json) |
 
 Each statement has three tasks. Selecting a pair adds its link check for net income, retained earnings or cash. Selecting all three also adds a test of the entire flow. Deselecting a block removes the checks that require it. These checks translate the guide and workbook examples into project instructions. The task counts are Model Studio design choices.
 

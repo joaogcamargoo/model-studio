@@ -43,16 +43,27 @@ function designGraphic(p){
  });
  return `<svg class="template-preview" viewBox="0 0 65 41" aria-hidden="true">${rects.join('')}</svg>`;
 }
+const examplePacks=modelPacks.filter(p=>p.group==='examples');
+function templateRow(id,p,example=false){
+ const kind=example?'Example':'Template';
+ const label=example?modeName(p.wf):modelLabel(p);
+ const note=[label,p.stages.length+modelText(' blocks',' blocos'),allTasks(p).length+modelText(' tasks',' tarefas')].join(' · ');
+ return `<div class="template-row"${example?' data-example="'+esc(id)+'"':''}>${designGraphic(p)}
+  <div class="stretch"><strong>${esc(p.name)}</strong><small>${esc(note)}</small></div>
+  ${btn('use'+kind+':'+id,modelText('Use template','Usar modelo'),'copy')+ico('export'+kind+':'+id,'import',modelText('Download template','Baixar modelo'))}
+  ${example?'':ico('deleteTemplate:'+id,'trash',modelText('Delete template','Excluir modelo'))}
+ </div>`;
+}
 function templates(){
  const entries=templateItems();
- modal('templates','Templates',ephemeral?'Temporary session':'Saved in this browser',
- `<div class="template-actions">${btn('saveTemplate','Save as template','plus','btn prime')+btn('importTemplate','Import template','folder')}</div>
- <p class="hint">Reuse your canvas and rules with a clean checklist. Download a template to keep a copy outside this browser.</p>
- ${entries.map(({id,design:p})=>`<div class="template-row">${designGraphic(p)}
-  <div class="stretch"><strong>${esc(p.name)}</strong><small>${modelLabel(p)} · ${p.stages.length} blocks · ${allTasks(p).length} tasks</small></div>
-  ${btn('useTemplate:'+id,'Use template','copy')+ico('exportTemplate:'+id,'import','Download template')+ico('deleteTemplate:'+id,'trash','Delete template')}
- </div>`).join('')||'<div class="empty">Your saved designs will appear here.</div>'}`,
- btn('close','Done'),'wide');
+ const saved=entries.map(({id,design})=>templateRow(id,design)).join('');
+ const examples=examplePacks.map(pack=>templateRow(pack.id,presetProject(pack.id),true)).join('');
+ modal('templates',modelText('Templates','Modelos'),ephemeral?modelText('Temporary session','Sessão temporária'):'Model Studio',
+ `<div class="template-actions">${btn('saveTemplate',modelText('Save as template','Salvar como modelo'),'plus','btn prime')+btn('importTemplate',modelText('Import template','Importar modelo'),'folder')}</div>
+ <p class="hint">${modelText('Each template starts a new project with a clean checklist.','Cada modelo inicia um novo projeto com uma lista de tarefas em branco.')}</p>
+ ${saved?'<h3 class="template-heading">'+modelText('Your templates','Seus modelos')+'</h3>'+saved:''}
+ <h3 class="template-heading">${modelText('CFI examples','Exemplos do CFI')}</h3>${examples}`,
+ btn('close',modelText('Done','Concluir')),'wide');
 }
 function saveTemplate(){
  modal('saveTemplate','Save as template','Reusable design',
@@ -79,9 +90,12 @@ async function templateAction(a,key){
   if(a==='confirmTemplate')storeTemplate(text);else await downloadTemplate(text);
   break;
  }
- case 'useTemplate':{
-  const design=unpackDesign(local(k));
-  newProject({wf:design.wf,name:design.name+' copy',existing:design,template:true});break
+ case 'useTemplate':case 'useExample':case 'exportExample':{
+  const example=a!=='useTemplate';
+  if(example&&!examplePacks.some(pack=>pack.id===key))return;
+  const design=example?presetProject(key):unpackDesign(local(k));
+  if(a==='exportExample'){await downloadTemplate(packDesign(design,design.name));break}
+  newProject({wf:design.wf,name:design.name+modelText(' copy',' · cópia'),existing:design,template:true});break
  }
  case 'exportTemplate':await downloadTemplate(local(k));break;
  case 'importTemplate':$('templateFile').value='';$('templateFile').click();break;
