@@ -1,0 +1,108 @@
+{
+  "type": "ModelStudio.template",
+  "version": 1,
+  "design": "# Trend Analysis\n\n<!-- Model Studio 1 -->\n<!-- ProjectRules %5B%7B%22id%22%3A%22R.CFITRENDPROF%22%2C%22blocks%22%3A%5B%22MProfit%22%2C%22MTrend%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MTrend%22%5D%2C%22title%22%3A%22Tie%20the%20profitability%20trend%22%2C%22detail%22%3A%22Reconcile%20the%20series%20for%20ROE%20and%20gross%2C%20EBITDA%2C%20EBIT%20and%20net%20margins%20to%20the%20chart%20inputs.%20Test%20the%20first%20comparable%20period%2C%20last%20observation%20and%20average%20reference%20line.%22%7D%2C%7B%22id%22%3A%22R.CFITRENDUTIL%22%2C%22blocks%22%3A%5B%22MUtil%22%2C%22MTrend%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MTrend%22%5D%2C%22title%22%3A%22Tie%20the%20utilization%20trend%22%2C%22detail%22%3A%22Reconcile%20the%20series%20for%20turnover%2C%20days%20and%20the%20cash%20conversion%20cycle%20to%20the%20chart%20inputs.%20Test%20the%20first%20comparable%20period%2C%20last%20observation%20and%20average%20reference%20line.%22%7D%2C%7B%22id%22%3A%22R.CFITRENDLEV%22%2C%22blocks%22%3A%5B%22MLeverage%22%2C%22MTrend%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MTrend%22%5D%2C%22title%22%3A%22Tie%20the%20leverage%20trend%22%2C%22detail%22%3A%22Reconcile%20the%20series%20for%20debt%20to%20equity%20and%20debt%20to%20EBITDA%20to%20the%20chart%20inputs.%20Test%20the%20first%20comparable%20period%2C%20last%20observation%20and%20average%20reference%20line.%22%7D%2C%7B%22id%22%3A%22R.CFITRENDLIQ%22%2C%22blocks%22%3A%5B%22MLiquidity%22%2C%22MTrend%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MTrend%22%5D%2C%22title%22%3A%22Tie%20the%20liquidity%20trend%22%2C%22detail%22%3A%22Reconcile%20the%20series%20for%20current%20and%20quick%20ratios%20to%20the%20chart%20inputs.%20Test%20the%20first%20comparable%20period%2C%20last%20observation%20and%20average%20reference%20line.%22%7D%2C%7B%22id%22%3A%22R.CFITRENDGROW%22%2C%22blocks%22%3A%5B%22MGrowth%22%2C%22MTrend%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MTrend%22%5D%2C%22title%22%3A%22Tie%20the%20growth%20trend%22%2C%22detail%22%3A%22Reconcile%20the%20series%20for%20revenue%2C%20EBITDA%2C%20earnings%20and%20total%20asset%20growth%20to%20the%20chart%20inputs.%20Test%20the%20first%20comparable%20period%2C%20last%20observation%20and%20average%20reference%20line.%22%7D%2C%7B%22id%22%3A%22R.CFIDUPONTTREND%22%2C%22blocks%22%3A%5B%22MProfit%22%2C%22MUtil%22%2C%22MLeverage%22%2C%22MTrend%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MTrend%22%5D%2C%22title%22%3A%22Check%20the%20implied%20return%20trend%22%2C%22detail%22%3A%22For%20comparable%20dates%2C%20multiply%20net%20margin%20by%20asset%20turnover%20and%20the%20equity%20multiplier%20where%20available.%20Compare%20the%20period%20products%20with%20reported%20ROE.%20Reconcile%20the%20mean%20of%20the%20products%20separately%20from%20the%20product%20of%20the%20means.%22%7D%2C%7B%22id%22%3A%22R.CFIGROWTHMARGINS%22%2C%22blocks%22%3A%5B%22MGrowth%22%2C%22MProfit%22%2C%22MTrend%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MTrend%22%5D%2C%22title%22%3A%22Explain%20divergent%20sales%20and%20earnings%20trends%22%2C%22detail%22%3A%22For%20periods%20with%20comparable%20nonzero%20bases%2C%20compound%20sales%20growth%20with%20the%20relative%20change%20in%20net%20margin.%20Match%20the%20implied%20earnings%20growth%20to%20the%20trend.%20Use%20an%20absolute%20bridge%20where%20margins%20change%20sign%20or%20the%20base%20is%20zero.%22%7D%5D -->\n<!-- Selected blocks -->\nWorkflow: FP&A\nAgent calculations: Planning only\n\n## Agent instructions\n\n- Do not calculate, recompute or fill numeric results. Prepare the structure, input requests and test plan. Leave numerical checks open.\n\n## MProfit · Profitability & returns\n\nInputs: None\nOutput: Return measures and margins on a consistent earnings, capital and period basis.\n\n- [ ] **MProfit.1** ★ [Build] Define each return and margin\n  - Check: Link the matching earnings and revenue series for gross, EBITDA, EBIT and net margins. Divide net income by the stated equity base for ROE. Use return on assets, net assets or invested capital only when supported by the brief.\n  - Note: \n\n- [ ] **MProfit.2** ★ [Validate] Check denominators and margin movement\n  - Check: Label average versus closing balances and keep the same convention across periods. Reconcile the expense ratios to the margin bridge. Flag an unavailable or zero denominator instead of returning an artificial zero.\n  - Note: \n\n- [ ] **MProfit.trend** [Adapt] Preserve the workbook layout\n  - Check: Trend Analysis · Profitability rows 8–21. Separate ROE, gross, EBITDA, EBIT and net margins.\n  - Note: \n\n## MUtil · Asset utilization\n\nInputs: None\nOutput: Turnover, days measures and the cash conversion cycle.\n\n- [ ] **MUtil.1** ★ [Build] Match activity to balance exposure\n  - Check: Relate sales to assets, cash and receivables. Use the positive cost of goods sold for inventory and payables in these templates. Document period days and whether the denominator uses closing or average balances.\n  - Note: \n\n- [ ] **MUtil.2** ★ [Validate] Reconcile the conversion cycle\n  - Check: Check receivable days plus inventory days less payable days. Rebuild one days ratio from its turnover using the same time basis. Report the movement in days.\n  - Note: \n\n- [ ] **MUtil.trend** [Adapt] Preserve the workbook layout\n  - Check: Trend Analysis · Utilization rows 8–24. Include cash days and the conversion cycle on row 23.\n  - Note: \n\n## MLeverage · Leverage\n\nInputs: None\nOutput: Capital structure and debt coverage measures with explicit definitions.\n\n- [ ] **MLeverage.1** ★ [Build] Define interest-bearing debt\n  - Check: Separate interest-bearing principal from total liabilities. Divide debt by equity and by matched-period EBITDA. For net leverage, identify the available cash deducted.\n  - Note: \n\n- [ ] **MLeverage.2** ★ [Validate] Explain unusual multiples\n  - Check: Tie the debt perimeter to the source. Flag nil or negative earnings and nonpositive equity where multiples lose meaning. Keep book and market measures separate.\n  - Note: \n\n- [ ] **MLeverage.trend** [Adapt] Preserve the workbook layout\n  - Check: Trend Analysis · Leverage rows 8–12. Link the debt-to-equity and debt-to-EBITDA series.\n  - Note: \n\n## MLiquidity · Liquidity\n\nInputs: None\nOutput: Current and quick ratios with a clear definition of short-term resources.\n\n- [ ] **MLiquidity.1** ★ [Build] Measure current coverage\n  - Check: Compare current assets with current liabilities. Under the simple quick ratio definition, remove inventory from the numerator for the quick ratio. Document other restrictions or exclusions before changing that definition.\n  - Note: \n\n- [ ] **MLiquidity.2** ★ [Validate] Test the numerator and timing\n  - Check: Check that the difference between current and quick ratios agrees to excluded assets divided by current liabilities. Flag a zero denominator and inconsistent measurement dates.\n  - Note: \n\n- [ ] **MLiquidity.trend** [Adapt] Preserve the workbook layout\n  - Check: Trend Analysis · Liquidity is on Leverage rows 33–42. Use rows 38 and 41 for the two coverage series.\n  - Note: \n\n## MGrowth · Growth\n\nInputs: None\nOutput: Comparable period growth in revenue, EBITDA, earnings and assets.\n\n- [ ] **MGrowth.1** ★ [Build] Use like-for-like periods\n  - Check: For each supplied measure divide the change by the prior comparable period. Leave the first observation without a prior base open. Identify any change in reporting scope, period length or currency.\n  - Note: \n\n- [ ] **MGrowth.2** ★ [Validate] Review exceptional bases\n  - Check: Flag a zero, missing or sign-changing base. Show the absolute movement when percentage growth misleads. Check that each comparison references the intended prior period.\n  - Note: \n\n- [ ] **MGrowth.trend** [Adapt] Preserve the workbook layout\n  - Check: Trend Analysis · Growth rows 8–18. Keep the initial year blank and the seven comparable changes in D:J.\n  - Note: \n\n## MTrend · Trend charts\n\nInputs: MProfit, MUtil, MLeverage, MLiquidity, MGrowth\nOutput: Period series and average reference lines with comparable chart scales.\n\n- [ ] **MTrend.1** ★ [Build] Build the trend and its benchmark\n  - Check: For each chosen series show the observations in chronological order and a labeled arithmetic average of valid periods. Link the repeated benchmark to one cell.\n  - Note: \n\n- [ ] **MTrend.2** ★ [Validate] Audit the chart range\n  - Check: Check that the first and last available period are plotted. Keep totals and average columns outside the time series. Exclude missing observations from the average, retain true zeroes and label the units.\n  - Note: \n\n- [ ] **MTrend.trend** [Adapt] Preserve the workbook layout\n  - Check: Trend Analysis · Use C:J as the period range and K for the valid-observation average. Tie each repeated line to that average.\n  - Note: \n\n- [ ] **R.CFITRENDPROF** [Validate] Tie the profitability trend\n  - Trigger: Profitability & returns + Trend charts\n  - Check: Reconcile the series for ROE and gross, EBITDA, EBIT and net margins to the chart inputs. Test the first comparable period, last observation and average reference line.\n  - Note: \n\n- [ ] **R.CFITRENDUTIL** [Validate] Tie the utilization trend\n  - Trigger: Asset utilization + Trend charts\n  - Check: Reconcile the series for turnover, days and the cash conversion cycle to the chart inputs. Test the first comparable period, last observation and average reference line.\n  - Note: \n\n- [ ] **R.CFITRENDLEV** [Validate] Tie the leverage trend\n  - Trigger: Leverage + Trend charts\n  - Check: Reconcile the series for debt to equity and debt to EBITDA to the chart inputs. Test the first comparable period, last observation and average reference line.\n  - Note: \n\n- [ ] **R.CFITRENDLIQ** [Validate] Tie the liquidity trend\n  - Trigger: Liquidity + Trend charts\n  - Check: Reconcile the series for current and quick ratios to the chart inputs. Test the first comparable period, last observation and average reference line.\n  - Note: \n\n- [ ] **R.CFITRENDGROW** [Validate] Tie the growth trend\n  - Trigger: Growth + Trend charts\n  - Check: Reconcile the series for revenue, EBITDA, earnings and total asset growth to the chart inputs. Test the first comparable period, last observation and average reference line.\n  - Note: \n\n- [ ] **R.CFIDUPONTTREND** [Validate] Check the implied return trend\n  - Trigger: Profitability & returns + Asset utilization + Leverage + Trend charts\n  - Check: For comparable dates, multiply net margin by asset turnover and the equity multiplier where available. Compare the period products with reported ROE. Reconcile the mean of the products separately from the product of the means.\n  - Note: \n\n- [ ] **R.CFIGROWTHMARGINS** [Validate] Explain divergent sales and earnings trends\n  - Trigger: Growth + Profitability & returns + Trend charts\n  - Check: For periods with comparable nonzero bases, compound sales growth with the relative change in net margin. Match the implied earnings growth to the trend. Use an absolute bridge where margins change sign or the base is zero.\n  - Note: \n",
+  "rules": [
+    {
+      "id": "R.CFITRENDPROF",
+      "blocks": [
+        "MProfit",
+        "MTrend"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MTrend"
+      ],
+      "title": "Tie the profitability trend",
+      "detail": "Reconcile the series for ROE and gross, EBITDA, EBIT and net margins to the chart inputs. Test the first comparable period, last observation and average reference line."
+    },
+    {
+      "id": "R.CFITRENDUTIL",
+      "blocks": [
+        "MUtil",
+        "MTrend"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MTrend"
+      ],
+      "title": "Tie the utilization trend",
+      "detail": "Reconcile the series for turnover, days and the cash conversion cycle to the chart inputs. Test the first comparable period, last observation and average reference line."
+    },
+    {
+      "id": "R.CFITRENDLEV",
+      "blocks": [
+        "MLeverage",
+        "MTrend"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MTrend"
+      ],
+      "title": "Tie the leverage trend",
+      "detail": "Reconcile the series for debt to equity and debt to EBITDA to the chart inputs. Test the first comparable period, last observation and average reference line."
+    },
+    {
+      "id": "R.CFITRENDLIQ",
+      "blocks": [
+        "MLiquidity",
+        "MTrend"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MTrend"
+      ],
+      "title": "Tie the liquidity trend",
+      "detail": "Reconcile the series for current and quick ratios to the chart inputs. Test the first comparable period, last observation and average reference line."
+    },
+    {
+      "id": "R.CFITRENDGROW",
+      "blocks": [
+        "MGrowth",
+        "MTrend"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MTrend"
+      ],
+      "title": "Tie the growth trend",
+      "detail": "Reconcile the series for revenue, EBITDA, earnings and total asset growth to the chart inputs. Test the first comparable period, last observation and average reference line."
+    },
+    {
+      "id": "R.CFIDUPONTTREND",
+      "blocks": [
+        "MProfit",
+        "MUtil",
+        "MLeverage",
+        "MTrend"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MTrend"
+      ],
+      "title": "Check the implied return trend",
+      "detail": "For comparable dates, multiply net margin by asset turnover and the equity multiplier where available. Compare the period products with reported ROE. Reconcile the mean of the products separately from the product of the means."
+    },
+    {
+      "id": "R.CFIGROWTHMARGINS",
+      "blocks": [
+        "MGrowth",
+        "MProfit",
+        "MTrend"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MTrend"
+      ],
+      "title": "Explain divergent sales and earnings trends",
+      "detail": "For periods with comparable nonzero bases, compound sales growth with the relative change in net margin. Match the implied earnings growth to the trend. Use an absolute bridge where margins change sign or the base is zero."
+    }
+  ]
+}

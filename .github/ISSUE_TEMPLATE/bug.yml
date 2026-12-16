@@ -1,0 +1,30 @@
+name: Report a bug
+description: Tell us what went wrong and how to reproduce it.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping us improve Model Studio. Issues are public. Use fictional examples only. Leave out private data, file paths, credentials and licensed course materials.
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce the problem?
+      description: Start with a blank canvas or name the preset. Include the blocks and settings involved.
+      placeholder: |
+        1. Choose Three-statement model.
+        2. Deselect Balance Sheet.
+        3. Open Preview READ.md.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: If a check looks wrong, include its ID or title.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, operating system and Model Studio version
+      description: Include whatever you know.

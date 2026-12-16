@@ -1,0 +1,46 @@
+/* A workspace accessory, separate from the model's numbered blocks. */
+.canvas-folder{position:absolute;width:242px;height:148px;padding:9px 14px 0;display:flex;flex-direction:column;pointer-events:auto;cursor:grab;text-align:left;background:var(--panel);box-shadow:var(--lift);border:1px solid color-mix(in srgb,var(--teal) 32%,var(--line));border-radius:15px}
+.canvas-folder:focus-within,.canvas-folder:hover{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 12%,transparent),var(--lift);z-index:3}
+.canvas-start .canvas-folder{position:relative;flex:none;max-width:100%;margin:0 0 22px;cursor:default}
+.canvas-folder .handle{display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.2;font-weight:550;color:var(--sub);height:26px}
+.canvas-folder .handle>svg{margin-left:-4px;color:var(--muted);stroke-width:3.6}
+.canvas-start .canvas-folder .handle>svg{display:none}
+.canvas-folder .handle span,.folder-top>span,.folder-foot span{min-width:0;flex:1}
+.canvas-folder .ico{width:26px;height:26px;color:var(--muted);margin-right:-4px}
+.canvas-folder .ico svg{width:15px;height:15px}
+.folder-open{display:flex;flex-direction:column;flex:1;align-items:stretch;text-align:left;min-height:0;border-radius:8px}
+.folder-top,.folder-foot{display:flex;align-items:center;gap:10px}
+.folder-top{flex:1;padding-bottom:3px}
+.canvas-folder .folder-art{display:block;width:42px;height:36px;flex:none;stroke:none;fill:none;filter:drop-shadow(0 2px 2px #1452b01a)}
+.folder-open strong,.folder-path{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folder-open strong{font-size:16px;font-weight:620;letter-spacing:-.025em;color:var(--ink)}
+.folder-path{font-weight:420;font-size:12px;color:var(--muted);margin-top:3px}
+.folder-foot{font-size:12px;height:39px;color:var(--teal);border-top:1px solid var(--line);gap:6px}
+.folder-foot svg{width:15px;height:15px}
+#minimap .folder-dot{fill:#559afb}
+.folder-location,.folder-index{display:flex;align-items:center;gap:10px}
+.folder-location{width:100%;padding:12px;text-align:left;line-height:1.4;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:9px;margin-bottom:8px}
+.folder-location:hover{background:var(--tint);border-color:var(--teal)}
+.folder-location>span{min-width:0;flex:1;display:grid;gap:3px}
+.folder-location span span,.folder-note,.folder-extra{font-size:12.5px;color:var(--muted);font-weight:425}
+.folder-location svg,.folder-tree svg{width:17px;height:17px;flex:none;color:var(--teal)}
+.folder-location svg:last-child{width:15px;color:var(--muted)}
+.folder-index{justify-content:space-between;margin-top:18px}
+.folder-note{margin:3px 0 10px;line-height:1.5}
+.folder-tree{background:var(--field);padding:8px 11px;border-radius:10px;border:1px solid var(--line);font-size:13px;overflow:auto}
+.folder-tree ul{list-style:none;margin:0;padding:0}
+.folder-tree li>details>ul{margin-left:21px;padding-left:9px;border-left:1px solid var(--line)}
+.folder-tree summary,.folder-leaf{display:flex;align-items:center;gap:7px;padding:6px 3px;overflow-wrap:anywhere}
+.folder-tree summary{font-weight:550;cursor:pointer}
+.folder-tree summary::-webkit-details-marker{display:none}
+.folder-tree summary:before{content:'';width:5px;height:5px;transform:rotate(-45deg);border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;flex:none;margin:0 3px;color:var(--muted)}
+.folder-tree details[open]>summary:before{transform:rotate(45deg) translateY(-2px)}
+.folder-tree summary:hover{color:var(--teal)}
+.folder-leaf{font-weight:430}
+.folder-leaf [data-ext]{min-width:35px;display:inline-block;padding:3px 4px;border-radius:4px;font-size:9px;text-align:center;font-weight:660;background:var(--tint);color:var(--teal)}
+.folder-leaf :is([data-ext=xlsx],[data-ext=xls],[data-ext=csv],[data-ext=xlsm]){background:#dff2ea;color:#166449}
+.folder-leaf [data-ext=pdf]{background:#ffebe7;color:#9b3b35}
+.folder-extra{margin-top:12px;overflow-wrap:anywhere}
+.folder-extra summary{cursor:pointer;font-weight:550;color:var(--sub)}
+.folder-extra div{padding-top:6px}
+@media(max-width:480px){.folder-tree li>details>ul{margin-left:8px;padding-left:6px}}

@@ -1,0 +1,265 @@
+'use strict';
+// Exercise the shipped offline artifact. Browser storage and downloads are temporary.
+const {chromium}=require('playwright');
+const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
+const {modelPacks,blockLibrary,modelRules}=require('../Source/build.cjs')();
+const url=pathToFileURL(path.join(__dirname,'../ModelStudio.html')).href;
+const three=['MIs','MCf','MBs'];
+const stageFor=new Map(blockLibrary().map(row=>[row.key,row.block.id]));
+const packs=Object.fromEntries(modelPacks.map(p=>[p.id,p.keys]));
+const removals={budget:'MBudget',forecast:'MForecast',variance:'MVariance',lbo:'MReturns',dcf:'MTerminal',credit:'MCovenant',merger:'MPurchase'};
+const extended=Object.keys(removals);
+const known={
+ three,
+ intro:'MCover MTime MDrivers MInputs MRevenue MCosts MWC MDep MAssets MDebt MTax MIs MEquity MCf MBs MDash'.split(' '),
+ trend:'MProfit MUtil MLeverage MLiquidity MGrowth MTrend'.split(' ')
+};
+const triggers={
+ 'R.CFIPROFIT':['MIs','MCf'],'R.CFIEARNINGS':['MIs','MBs'],
+ 'R.CFICASH':['MCf','MBs'],'R.CFILINK':three
+};
+const custom='Review the signed approval log',evidence='Private reconciliation 0174';
+const template='Statement links',project='Reopened statement model';
+const sorted=items=>[...items].sort();
+const matching=ids=>Object.keys(triggers).filter(id=>triggers[id].every(k=>ids.includes(k)));
+const stageIds=keys=>sorted(keys.map(k=>stageFor.get(k)));
+function checkDraft(raw,keys){
+ const ids=stageIds(keys);
+ assert.deepEqual(sorted([...raw.matchAll(/^## ([\w-]+) · /gm)].map(m=>m[1])),ids,'Live preview headings');
+ const expected=modelRules.filter(r=>r.blocks.every(id=>ids.includes(id))).map(r=>r.id);
+ assert.deepEqual(sorted([...raw.matchAll(/^- \[[ x-]\] \*\*(R\.CFI\w+)\*\*/gm)].map(m=>m[1])),sorted(expected),'Live preview checks');
+}
+
+async function run(){
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
+ try{
+  const page=await browser.newPage({viewport:{width:1366,height:860},acceptDownloads:true,offline:true});
+  const errors=[],base={};
+  let pendingPreview=null;
+  page.setDefaultTimeout(5000);
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,240))});
+  const el=s=>page.locator(s);
+  const click=(key,scope='#overlay')=>el(scope+' [data-a="'+key+'"]:visible').first().click();
+  const pick=id=>el('#blockList [data-block="'+id+'"]');
+  const selected=()=>el('#scopeLive [data-a^="unpick:"]').evaluateAll(nodes=>nodes.map(n=>n.dataset.a.slice(7)).sort());
+  const pack=key=>el('#overlay [data-pack="'+key+'"]').click();
+  const settled=()=>el('#overlay .dialog').waitFor({state:'detached'});
+  const open=()=>click('blocks','#page');
+  const statements=async()=>{await open();await click('blockGroup:statements')};
+  const close=async()=>{await click('close');await settled()};
+  async function reload(){
+   await page.waitForFunction(()=>document.querySelector('#sync')?.textContent.includes('Saved in browser'));
+   await page.reload();await el('#page h1').waitFor();
+  }
+  async function apply(ids,confirm=false){
+   assert.deepEqual(await selected(),sorted(ids),'Picker draft');
+   const preview=await el('#scopeLive').innerText();
+   pendingPreview=ids.length?await el('#scopeLive .pick-brief pre').textContent():null;
+   await click('applyBlocks');
+   if(confirm)await el('[role="alertdialog"] [data-c="1"]').click();
+   await settled();
+   assert.deepEqual(await el('#page .module').evaluateAll(ns=>ns.map(n=>n.dataset.id).sort()),stageIds(ids),'Canvas');
+   return preview;
+  }
+  async function downloadBrief(){
+   await click('brief','#top');
+   const raw=await el('#raw').textContent();
+   if(pendingPreview!==null)assert.equal(pendingPreview,raw,'The draft should match the applied brief');
+   pendingPreview=null;
+   const [file]=await Promise.all([page.waitForEvent('download'),click('download')]);
+   const parts=[];
+   for await(const chunk of await file.createReadStream())parts.push(chunk);
+   assert.equal(file.suggestedFilename(),'READ.md');
+   assert.equal(Buffer.concat(parts).toString('utf8'),raw,'Downloaded READ.md differs from preview');
+   await close();
+   return raw;
+  }
+  async function brief(ids,preview='',withCustom=false){
+   const raw=await downloadBrief();
+   const stages=[...raw.matchAll(/^## ([\w-]+) · /gm)].map(m=>m[1]);
+   assert.deepEqual(sorted(stages),sorted(ids),'Only selected headings in READ.md');
+   const tasks=[...raw.matchAll(/^- \[[ x-]\] \*\*([\w.-]+)\*\* (?:★ )?\[[^\]]+\] (.+)$/gm)];
+   assert.equal(tasks.length,(raw.match(/^- \[[ x-]\] /gm)||[]).length,'All task lines parsed');
+   const expected=ids.flatMap(k=>base[k]).concat(matching(ids));
+   const projectRules=tasks.filter(m=>m[2]===custom);
+   assert.equal(projectRules.length,withCustom?1:0,'User rule matches its block conditions');
+   if(withCustom)expected.push(projectRules[0][1]);
+   else assert(!raw.includes(custom)&&!raw.includes('ProjectRules'),'No dormant rule in Markdown');
+   assert.deepEqual(sorted(tasks.map(m=>m[1])),sorted(expected),'Exactly the selected tasks and matching rules');
+   assert.equal((raw.match(/^  - Trigger: /gm)||[]).length,matching(ids).length+projectRules.length);
+   if(preview){
+    assert(preview.includes(expected.length+' tasks'),'Picker count matches the export');
+    for(const [,id,title] of tasks)if(id.startsWith('R.'))assert(preview.includes(title),'Missing from picker preview: '+id);
+   }
+   for(const k of three)if(!ids.includes(k))assert(!raw.includes(k),'Unselected statement remains in Markdown: '+k);
+   for(const k of Object.keys(triggers))if(!matching(ids).includes(k))assert(!raw.includes(k),'Inactive check remains in Markdown: '+k);
+   return raw;
+  }
+  await page.goto(url);
+  await el('#page [data-a="three"]').waitFor();
+  await brief([]);
+  await click('three','#page');
+  assert.deepEqual(await selected(),sorted(three),'The shortcut preselects exactly three statements');
+  const sections=el('#pickPresets .preset-group');
+  assert.deepEqual(await sections.evaluateAll(ns=>ns.map(n=>n.dataset.collection)),['fpa','val','examples'],'Model picker sections');
+  for(const group of ['fpa','val','examples']){
+   const section=el('#pickPresets [data-collection="'+group+'"]');
+   assert(await section.locator('.preset-group-title').isVisible());
+   const buttons=await section.locator('[data-pack]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.pack));
+   assert.deepEqual(buttons,modelPacks.filter(p=>p.group===group).map(p=>p.id),group+' model buttons');
+  }
+  await pack('dcf');await pack('merger');
+  assert.deepEqual(await selected(),sorted(new Set([...three,...packs.dcf,...packs.merger])),'Selections persist across desktop groups');
+  await close();
+  await page.setViewportSize({width:960,height:800});
+  await open();
+  await el('#nextModels').click();await pack('capital');
+  await el('[data-model-group="val"]').click();await pack('credit');
+  await el('[data-model-group="examples"]').click();await el('#nextModels').click();await pack('merger');
+  const mixedKeys=sorted(new Set([...packs.capital,...packs.credit,...packs.merger]));
+  assert.deepEqual(await selected(),mixedKeys,'Selections persist across model groups and pages');
+  checkDraft(await el('#scopeLive .pick-brief pre').textContent(),mixedKeys);
+  await close();await page.setViewportSize({width:1366,height:860});
+  for(const id of extended)assert(packs[id],'Missing '+id+' preset');
+  for(const [key,keys] of Object.entries(packs)){
+   await open();
+   assert.deepEqual(await selected(),[],'Cancelled draft leaked into '+key);
+   await pack(key);
+   const first=await selected();
+   assert(first.length>0&&new Set(first).size===first.length,key+' has distinct selected blocks');
+   assert.deepEqual(first,sorted(keys),key+' pack membership');
+   if(known[key])assert.deepEqual(first,sorted(known[key]),key+' core blocks');
+   const preview=el('#scopeLive .pick-brief pre');
+   if(!await preview.isVisible())await el('#scopeLive .pick-brief summary').click();
+   await preview.waitFor();
+   const complete=await preview.textContent();
+   checkDraft(complete,keys);
+   if(extended.includes(key)){
+    const drop=removals[key];
+    assert(keys.includes(drop),key+' has its own selectable block');
+    await click('unpick:'+drop);
+    assert(await preview.isVisible(),'Preview remains open after removal');
+    const reduced=await preview.textContent();
+    checkDraft(reduced,keys.filter(k=>k!==drop));
+    assert(!reduced.includes('**'+stageFor.get(drop)+'.'),'Removed block tasks left the preview');
+    await pack(key);
+    assert.equal(await preview.textContent(),complete,'Reapplying '+key+' restores the same draft');
+   }
+   if(!three.every(id=>first.includes(id))){
+    await pack('three');
+    assert.deepEqual(await selected(),sorted(new Set([...first,...three])),key+' plus three is additive without duplicates');
+    checkDraft(await preview.textContent(),await selected());
+   }
+   await close();
+  }
+
+  // Read the literal checklist lengths before any generated checks can appear.
+  await statements();
+  for(const id of three){
+   const n=await el('#blockList .pick-row').filter({has:el('[data-block="'+id+'"]')}).locator('details li').count();
+   assert(n>=3,id+' has its own checklist');
+   base[id]=Array.from({length:n},(_,i)=>id+'.'+(i+1));
+  }
+  await el('#findBlock').fill('MIs');
+  await pick('MIs').check();
+  await el('#findBlock').fill('');
+  assert(await pick('MIs').isChecked(),'Search preserves the pending selection');
+  const single=['MIs'];
+  await brief(single,await apply(single));
+  // Each step toggles one checkbox. Cover every nonempty subset of the trio.
+  for(const [key,on,ids] of [
+   ['MCf',true,['MIs','MCf']],['MIs',false,['MCf']],
+   ['MBs',true,['MCf','MBs']],['MCf',false,['MBs']],
+   ['MIs',true,['MIs','MBs']],['MCf',true,three]
+  ]){
+   await statements();
+   await pick(key).setChecked(on);
+   await brief(ids,await apply(ids));
+  }
+  await reload();
+  await brief(three);
+  await click('profile','#top');
+  await el('.custom-editor summary').click();
+  for(const id of three)await el('#if-topic-'+id).check();
+  await el('#ruleStage').selectOption('MIs');
+  await el('#ruleName').fill(custom);
+  await el('#ruleDetail').fill('Verify the three sign-offs in the project log.');
+  await click('addRule');await click('saveProfile');await settled();
+  await click('tab:tasks','#top');
+  await el('[data-check="R.CFILINK"]').check();
+  await click('note:R.CFILINK','#page');
+  await el('[data-note="R.CFILINK"]').fill(evidence);
+  await click('tab:map','#top');
+  const original=await brief(three,'',true);
+  assert(original.includes('[x] **R.CFILINK**')&&original.includes(evidence));
+
+  await click('templates','#sidebar');await click('saveTemplate');
+  await el('#templateName').fill(template);await click('confirmTemplate');
+  await el('#overlay [data-a^="useTemplate:"]').waitFor();
+  await close();await reload();
+  assert.equal(await brief(three,'',true),original,'Saved project retained its own evidence');
+
+  await page.setViewportSize({width:1180,height:540});
+  await click('theme:night','#sidebar');
+  await reload();
+  assert.equal(await el('html').getAttribute('data-theme'),'night');
+  assert.equal(await el('[data-a="theme:night"]').getAttribute('aria-pressed'),'true');
+  await statements();
+  await pick('MBs').uncheck();
+  const pair=['MIs','MCf'];
+  const preview=await apply(pair,true);
+  assert(!preview.includes(custom),'The inactive rule leaves the picker immediately');
+  await reload();
+  const reduced=await brief(pair,preview);
+  assert(!reduced.includes(evidence)&&!reduced.includes('Previously active checks'),'No orphaned evidence after reload');
+  await click('theme:day','#sidebar');
+  assert.equal(await el('html').getAttribute('data-theme'),'day');
+  await page.setViewportSize({width:1366,height:860});
+
+  await click('templates','#sidebar');
+  assert((await el('#overlay').innerText()).includes(template));
+  await el('#overlay [data-a^="useTemplate:"]').click();
+  await el('#name').fill(project);await click('create');await settled();
+  const fresh=await brief(three,'',true);
+  assert(fresh.startsWith('# '+project+'\n')&&!fresh.includes(evidence)&&!/^-\s\[[x-]\]/m.test(fresh),'Template starts a fresh checklist');
+  await statements();await pick('MBs').uncheck();
+  await brief(pair,await apply(pair));
+  await reload();
+  await open();await pack('three');
+  await brief(three,await apply(three),true);
+  await statements();
+  for(const id of three)await pick(id).uncheck();
+  await apply([]);await reload();await brief([]);
+
+  // Save a mixed design and verify that deleting its template leaves the project intact.
+  await click('new','#sidebar');await el('#name').fill('Combined project');await click('create');await settled();
+  await open();
+  for(const id of extended)await pack(id);
+  const combined=[...new Set(extended.flatMap(id=>packs[id]))];
+  await apply(combined);
+  const originalMix=await downloadBrief();
+  checkDraft(originalMix,combined);
+  for(const id of ['MARGINPROOF','BUDGETPROFIT','FULLYEAR','MERGERATTR','RETURNATTR','DCFREPORT']){
+   assert(originalMix.includes('**R.CFI'+id+'**'),'Missing combined check '+id+' in READ.md');
+  }
+  const mixName='Combined models',row=el('#overlay .template-row').filter({hasText:mixName});
+  await click('templates','#sidebar');await click('saveTemplate');
+  await el('#templateName').fill(mixName);await click('confirmTemplate');
+  await row.waitFor();await close();await reload();
+  await click('templates','#sidebar');await row.locator('[data-a^="useTemplate:"]').click();
+  await el('#name').fill('Combined copy');await click('create');await settled();
+  const copied=await downloadBrief();
+  assert.equal(copied,originalMix.replace(/^# Combined project/,'# Combined copy'));
+  await click('templates','#sidebar');await row.locator('[data-a^="deleteTemplate:"]').click();
+  await el('[role="alertdialog"] [data-c="1"]').click();await row.waitFor({state:'detached'});
+  await close();await reload();await click('templates','#sidebar');
+  assert.equal(await row.count(),0);
+  assert((await el('#overlay').innerText()).includes(template),'Other templates were preserved');
+  await close();
+  assert.equal(await downloadBrief(),copied,'Deleting the template preserved its project');
+  assert.deepEqual(errors,[]);
+  console.log('Passed statement combinations,',modelPacks.length,'packs, live READ.md previews, downloads, template reuse and deletion, removals and short-viewport theme checks.');
+ }finally{await browser.close()}
+}
+run().catch(error=>{console.error(error);process.exitCode=1});

@@ -1,0 +1,107 @@
+// The picker records a location for the agent. It never changes the Projects sync directory.
+const sourceLabel=pair=>modelText(...pair);
+const actionChoices=()=>[
+ ['Unspecified',modelText('Unspecified · separate output','Não definido · saída separada')],
+ ['Create new model',modelText('Create new model','Criar novo modelo')],
+ ['Update existing model',modelText('Update existing model','Atualizar modelo existente')]
+];
+function actionHelp(p){
+ if(!hasAction(p))return modelText('By default, authorized builds use a separate copy.','Por padrão, a criação autorizada usa uma cópia separada.');
+ if(p.calculations!=='Calculate and build')return modelText('This records the intended action. Only Calculate and build allows changes to a model.','A escolha registra a intenção. Só o modo de cálculo e construção permite alterar o modelo.');
+ if(isUpdate(p)){
+  if(p.model==='No model yet')return modelText('Select an existing starting model before updating. The brief blocks changes until then.','Escolha um modelo inicial existente. As instruções impedem alterações até a escolha.');
+  return canTarget(p)?modelText('The agent will back up and update only the named workbook.','O agente deve criar uma cópia de segurança e atualizar apenas a planilha indicada.'):modelText('Enter the starting workbook. Without a target, READ.md blocks changes.','Indique a planilha inicial. Sem esse destino, o READ.md impede alterações.');
+ }
+ if(flat(p.destination)&&flat(p.destination)===flat(p.modelFile))return modelText('Choose an output path different from the starting workbook.','Selecione um destino diferente da planilha inicial.');
+ return modelText('The agent will create a separate model and leave the original unchanged.','O agente deve criar outro modelo e preservar o original.');
+}
+function referenceInput(key,title,value,hint,files){
+ const list=files.length?'<datalist id="'+key+'-files">'+files.map(name=>'<option value="'+esc(name)+'"></option>').join('')+'</datalist>':'';
+ return '<label class="field">'+esc(title)+'<input type="text" id="'+key+'" value="'+esc(value)+'" placeholder="'+esc(hint)+'"'+(list?' list="'+key+'-files"':'')+'></label>'+list;
+}
+function deliveryLabel(p){
+ return isUpdate(p)?modelText('Update scope or delivery instructions','Escopo da atualização ou instruções de entrega'):modelText('Output location or delivery instructions','Destino ou instruções de entrega');
+}
+function sourceFields(p,editor){
+ const files=[...new Set((p.inventory||[]).filter(x=>x.startsWith('File · ')).map(x=>x.slice(7)))];
+ const sources=activeData(p);
+ const rows=dataKinds.map(k=>{
+  const selected=sources.includes(k),label=sourceLabel(k.label),ref=k.key+'Ref';
+  const input=referenceInput(ref,label+' · '+modelText('reference','referência'),p[ref],sourceLabel(k.hint),files.filter(f=>k.files.test(f)));
+  return '<div class="data-kind">'+box('use-'+k.key,label,selected)+'<div id="ref-'+k.key+'"'+(selected?'':' hidden')+'>'+input+'</div></div>';
+ }).join('');
+ const output='<div class="source-panel"><strong>'+modelText('Model output','Destino do modelo')+'</strong>'+
+  '<div class="specgrid"><label class="field">'+modelText('Output action','Ação de saída')+'<select id="outputAction" data-spec="outputAction">'+options(actionChoices(),p.outputAction||'Unspecified')+'</select></label>'+
+  referenceInput('modelFile',modelText('Starting workbook','Planilha inicial'),p.modelFile,modelText('Workbook path or URL','Caminho ou link da planilha'),files.filter(f=>dataKinds.find(k=>k.key==='sheet').files.test(f)))+'</div>'+
+  '<div class="delivery" data-purpose="'+(isUpdate(p)?'update':'create')+'">'+field('destination',deliveryLabel(p),p.destination,isUpdate(p)?modelText('Target tabs, ranges and changes','Abas, intervalos e alterações'):modelText('Folder, filename or sheet URL','Pasta, nome do arquivo ou link'))+'</div>'+
+  '<p class="source-note" id="explain-outputAction" aria-live="polite">'+esc(actionHelp(p))+'</p></div>';
+ const linkPath=linkedDirectory?.path&&id&&editor?linkedDirectory.path+'/'+id:'';
+ const workspace='<div class="source-panel"><strong>'+modelText('Financial data sources','Fontes de dados financeiros')+'</strong>'+
+  '<p class="source-note">'+modelText('Select one or more sources for READ.md. Add the Financial data sources block for a mapping and reconciliation checklist.','Escolha as fontes para o READ.md. Para mapear e conciliar os dados, adicione o bloco Fontes de dados financeiros.')+'</p>'+
+  '<div class="workspace-path">'+field('workspace',modelText('Workspace folder','Pasta no espaço de trabalho'),p.workspace,modelText('./Finance or an absolute path','./Financeiro ou caminho absoluto'))+
+  btn('chooseSourceFolder',modelText('Choose folder','Escolher pasta'),'folder')+'</div>'+
+  '<div class="workspace-choices">'+btn('workspaceRoot',modelText('Use workspace root','Usar pasta raiz'),'','light')+
+  (linkPath?btn('workspaceProject',modelText('Use linked project folder','Usar pasta do projeto vinculado'),'link','light'):'')+'</div>'+
+  '<p class="source-note" id="workspaceNote">'+modelText('Relative paths start in the agent’s workspace. The folder picker supplies a name. Edit it to include parent folders if needed.','Caminhos relativos começam no espaço do agente. O seletor informa o nome da pasta. Inclua as pastas superiores se necessário.')+'</p>'+
+  '<div class="source-choices">'+rows+'</div>'+
+  '<p class="source-note">'+modelText('Use connection names only. Keep passwords and keys out of READ.md. Files and folders are references for the agent.','Use apenas nomes de conexão. Não inclua senhas ou chaves no READ.md. Os arquivos e as pastas são referências para o agente.')+'</p>'+
+  field('source',modelText('Additional source folder or link','Pasta ou link adicional'),p.source,modelText('Optional shared location','Local compartilhado opcional'))+
+  '<div class="tools">'+btn('attachFiles',modelText('Add files','Adicionar arquivos'),'import')+btn('attachFolder',modelText('Index folder','Indexar pasta'),'folder')+'</div>'+
+  '<div id="inventory">'+inventoryView(p.inventory||[])+'</div>'+
+  '<details class="source-preview"><summary>'+modelText('Preview source and output instructions','Prévia das instruções de fontes e destino')+'</summary><pre id="sourcePreview"></pre></details></div>';
+ return output+workspace;
+}
+function readSources(){
+ const dataSources=dataKinds.filter(k=>$('use-'+k.key)?.checked).map(k=>k.name).join(', ');
+ return selectedDataFields({dataSources,...Object.fromEntries(Object.keys(dataHeaders).filter(k=>k!=='dataSources').map(k=>[k,val(k)]))});
+}
+function updateSourceView(){
+ if(!$('sourcePreview'))return;
+ const dest=$('destination'),delivery=dest.closest('.delivery');
+ const purpose=isUpdate({outputAction:val('outputAction')})?'update':'create';
+ if(purpose!==delivery.dataset.purpose){
+  delivery.dataset[delivery.dataset.purpose]=dest.value;
+  dest.value=delivery.dataset[purpose]||'';
+  delivery.dataset.purpose=purpose;
+ }
+ const p=readDesign();
+ refreshRulePreview(p);
+ for(const k of dataKinds)$('ref-'+k.key).hidden=!$('use-'+k.key).checked;
+ $('explain-outputAction').textContent=actionHelp(p);
+ dest.parentElement.firstChild.nodeValue=deliveryLabel(p);
+ dest.placeholder=isUpdate(p)?modelText('Target tabs, ranges and changes','Abas, intervalos e alterações'):modelText('Folder, filename or sheet URL','Pasta, nome do arquivo ou link');
+ const keys=['calculations','outputAction','modelFile','destination','source',...Object.keys(dataHeaders)];
+ const lines=keys.filter(k=>p[k]&&p[k]!=='Unspecified').map(k=>headerLabel(p,k)+': '+p[k]);
+ const directions=instructionsFor(p);
+ $('explain-calculations').textContent=directions[1];
+ $('explain-model').textContent=directions[0]||actionHelp(p);
+ $('sourcePreview').textContent=lines.concat('',[directions[1],directions.at(-1),...dataInstructions(p)].filter(Boolean).map(x=>'- '+x)).join('\n');
+}
+function useWorkspaceFolder(value,picked=false){
+ if(!$('workspace'))return;
+ $('workspace').value=value;
+ $('workspaceNote').textContent=picked?modelText('Only the folder name is available. Check its path relative to the agent’s workspace or enter the full path.','Apenas o nome da pasta está disponível. Confira o caminho relativo ao espaço do agente ou informe o caminho completo.'):modelText('The agent will resolve relative file paths from this folder. The Projects sync location stays unchanged.','O agente usará esta pasta para caminhos relativos. A pasta de sincronização dos projetos não muda.');
+ $('workspace').focus();updateSourceView();
+}
+async function chooseSourceFolder(){
+ if(window.showDirectoryPicker&&!window.claude){
+  const input=$('workspace');
+  try{
+   const folder=await window.showDirectoryPicker({mode:'read',id:'model-studio-source'});
+   if(input===$('workspace'))useWorkspaceFolder(folder.name,true);
+   return;
+  }catch(e){if(e.name==='AbortError')return;if(!['NotAllowedError','SecurityError','TypeError'].includes(e.name))throw e}
+ }
+ const input=$('workspacePicker');input.value='';input.click();
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='workspacePicker'){
+  const folder=e.target.files[0]?.webkitRelativePath?.split('/')[0];
+  if(folder)useWorkspaceFolder(folder,true);
+  e.target.value='';
+ }
+ if(e.target.closest('.source-panel')||e.target.dataset.spec)updateSourceView();
+});
+document.addEventListener('input',e=>{
+ if(e.target.closest('.source-panel')&&e.target.type==='text')updateSourceView();
+});

@@ -1,0 +1,88 @@
+# Three-statement model
+
+<!-- Model Studio 1 -->
+<!-- Selected blocks -->
+<!-- Library fpa v3 -->
+Model: Three-statement model
+Purpose: Link the statements to project profitability, liquidity and solvency.
+Agent calculations: Planning only
+
+## Agent instructions
+
+- Do not calculate, recompute or fill numeric results. Prepare the structure, input requests and test plan. Leave numerical checks open.
+- For each selected block, specify source cells, formula logic and acceptance criteria. Treat Build and Validate items as a plan.
+- Define the decision and sketch the requested results first. Work backward from each output through the supporting calculations to the required inputs. Request missing evidence without adding unselected blocks. CFI Financial Modeling Guidelines, pp. 9–10.
+- Link reported lines to their sources. Keep only transparent subtotals and checks on the statements. Align actuals and forecasts across periods and show units and scale.
+- For a new workbook, stack related schedules vertically on the same sheet with dates across contiguous columns. Use one period frequency per section. Preserve the layout of a supplied template.
+- Use one authoritative source per input. Distinguish missing data from zero. Record the source, period and evidence for each completed check in its Note line.
+
+## MIs · Income Statement
+
+Inputs: None
+Output: Revenue through gross profit, operating profit, pretax income, tax and net income.
+
+- [ ] **MIs.1** ★ [Build] Link revenues and operating expenses
+  - Check: Link each reported line directly to its source. Subtract cost of sales from revenue for gross profit. Follow the reporting signs and deduct each applicable operating cost, including depreciation, once to reach EBIT. Keep complex calculations in their source schedules. If a source is outside scope, request its total and evidence.
+  - Note: 
+
+- [ ] **MIs.2** ★ [Build] Bridge EBIT to net income
+  - Check: Show interest and other nonoperating items separately, subtotal earnings before taxes and deduct the tax expense. If common dividends are shown, keep them below net income.
+  - Note: 
+
+- [ ] **MIs.3** ★ [Validate] Reconcile earnings by period
+  - Check: Tie the reported base period to its source. Check gross profit, EBIT, pretax profit and net income independently. Record unresolved differences by period.
+  - Note: 
+
+## MCf · Cash Flow Statement
+
+Inputs: MIs
+Output: Cash from operations, investing and financing, with a beginning-to-ending cash bridge.
+
+- [ ] **MCf.1** ★ [Build] Reconcile earnings to operating cash
+  - Check: Start the indirect method with net income. Reverse noncash charges once. Deduct increases in operating assets and add increases in operating liabilities. Explain any differences caused by reclassifications or noncash movements.
+  - Note: 
+
+- [ ] **MCf.2** ★ [Build] Classify investing and financing cash
+  - Check: Separate asset purchases and disposal proceeds from borrowings, principal payments, share transactions and dividends paid. Show a subtotal for each activity. Exclude noncash transactions.
+  - Note: 
+
+- [ ] **MCf.3** ★ [Validate] Roll opening cash to closing cash
+  - Check: Opening cash plus operating, investing and financing flows plus any separately evidenced exchange effect must equal closing cash. Carry the close forward.
+  - Note: 
+
+- [ ] **R.CFIPROFIT** [Validate] Tie net income to operating cash flow
+  - Trigger: Income Statement + Cash Flow Statement
+  - Check: Carry the same period’s net income into the first line of the indirect cash flow. Require a zero difference before noncash adjustments.
+  - Note: 
+
+## MBs · Balance Sheet
+
+Inputs: MCf, MIs
+Output: Assets, liabilities and equity, with an independent balance check for every period.
+
+- [ ] **MBs.1** ★ [Build] Link period-end assets
+  - Check: Use the same reporting date and units for cash, receivables, inventories, net PP&E and any other supported assets. Show current and total assets separately. Use end-of-period balances.
+  - Note: 
+
+- [ ] **MBs.2** ★ [Build] Link liabilities and equity
+  - Check: Separate operating payables, taxes payable, interest-bearing debt and other obligations. Link contributed capital and retained earnings to their closing amounts. Show total liabilities, total equity and their combined total.
+  - Note: 
+
+- [ ] **MBs.3** ★ [Validate] Prove the balance sheet balances
+  - Check: For every historical and forecast period, compute total assets minus total liabilities minus equity. Require zero within stated precision. Flag the first break and trace its source. Never plug cash, debt or equity.
+  - Note: 
+
+- [ ] **R.CFIEARNINGS** [Validate] Reconcile retained earnings
+  - Trigger: Income Statement + Balance Sheet
+  - Check: Opening retained earnings plus net income less declared dividends plus documented direct adjustments must equal closing retained earnings. Trace any residual.
+  - Note: 
+
+- [ ] **R.CFICASH** [Validate] Tie closing cash to the balance sheet
+  - Trigger: Cash Flow Statement + Balance Sheet
+  - Check: Link closing cash and equivalents to the same-date balance sheet and the next period’s opening cash. Require both differences to be zero on the same cash perimeter.
+  - Note: 
+
+- [ ] **R.CFILINK** [Validate] Prove the integrated three-statement model
+  - Trigger: Income Statement + Cash Flow Statement + Balance Sheet
+  - Check: Design from the requested outputs back to inputs. For a new build stack Income Statement → Cash Flow Statement → Balance Sheet in aligned period columns. Preserve existing sheet order in a template. Trace one cash sale through net income, operating cash and retained earnings. Identify the timing and any tax or cost effects. Trace changes in projected profitability to liquidity and solvency. Require all three reconciliations and the accounting equation to hold in every period. Report the first failing period, source cells and residual. Restore the base case after authorized testing. CFI pp. 69–71, fig. 59.
+  - Note: 

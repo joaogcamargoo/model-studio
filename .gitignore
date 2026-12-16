@@ -1,0 +1,40 @@
+# Local application shortcut and macOS metadata
+.DS_Store
+*.app
+._*
+
+# Private projects, financial inputs and working files
+/Projects/
+/workspace/
+/private/
+/data/
+/READ.md
+/AGENTS.md
+/WORKFLOWS.md
+*.xlsx
+*.xlsm
+*.xls
+*.numbers
+*.csv
+*.tsv
+*.pdf
+*.sqlite*
+*.db
+*.modelstudio.json
+!/Templates/*.modelstudio.json
+.env
+.env.*
+*.pem
+*.key
+
+# Local release drafts, personal notes and test output
+/.launch/
+/.auto-memory/
+/.codex/
+/.claude/
+/.agents/
+node_modules/
+test-results/
+playwright-report/
+*.zip
+*.log

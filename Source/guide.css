@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#f6f8fc;--face:white;--text:#20283c;--sub:#55637c;--line:#dbe1eb;--tint:#edf3ff;--blue:#2958c6}
+@media(prefers-color-scheme:dark){:root{--bg:#181a21;--face:#222530;--text:#eff3ff;--sub:#b0bdd7;--line:#383f51;--tint:#2d3752;--blue:#a2bfff}}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1560px;margin:auto;padding:38px clamp(16px,4vw,60px)}
+header{max-width:90ch}header>b,a,button{color:var(--blue);font-weight:600}
+h1{font-size:clamp(26px,3vw,38px);margin:6px 0 10px;letter-spacing:-.04em;line-height:1.2}
+p{margin:6px 0;color:var(--sub)}
+.tools{display:grid;grid-template-columns:1.22fr 1fr .84fr 1fr 1.08fr;gap:12px;margin-top:26px}
+label{font-size:12px;color:var(--sub);font-weight:600;min-width:0}
+select,input{display:block;margin-top:4px;width:100%;height:40px;background:var(--face);border:1px solid var(--line);border-radius:7px;padding:0 9px;color:var(--text);font-size:14px}
+.count{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+output{font-weight:600;font-variant-numeric:tabular-nums}
+button{background:none;border:none;font-size:14px;cursor:pointer;padding:6px}
+table{width:100%;border-spacing:0;table-layout:fixed;background:var(--face);border:1px solid var(--line);border-radius:10px}
+th,td{text-align:left;padding:15px;vertical-align:top;overflow-wrap:anywhere}
+th{position:sticky;top:0;background:var(--tint);font-size:13px}th:nth-child(1){width:20%}th:nth-child(2){width:21%}th:nth-child(3){width:20%}
+tr{scroll-margin-top:84px}
+tr:target td,tr:hover td{background:var(--tint)}
+td{border-top:1px solid var(--line)}
+td div+div{margin-top:5px}
+td a{font:600 12px/1.5 ui-monospace,monospace;text-decoration:none}
+a:hover{text-decoration:underline}
+td small,.muted{color:var(--sub)}td small{font-weight:600;font-size:12px}
+td a,td strong,td small{display:block;margin-bottom:5px}
+td:last-child{color:var(--sub)}td strong{color:var(--text)}
+@media(max-width:970px){.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}th,td{padding:10px}}
+@media(max-width:720px){main{padding-top:22px}table,tbody,td,tr:not([hidden]){display:block}thead{display:none}td{border:none;padding:7px 14px}tr{border-top:1px solid var(--line);padding:10px 0}td:last-child{padding-bottom:12px}td:nth-child(2)::before,td:nth-child(3)::before{display:block;color:var(--sub);font-size:12px;font-weight:600}td:nth-child(2)::before{content:'Additional conditions'}td:nth-child(3)::before{content:'Blocks'}select,input{font-size:16px}}
+@media print{.tools,.count{display:none}main{padding:0}tr{break-inside:avoid}th{position:static}}

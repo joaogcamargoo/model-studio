@@ -1,0 +1,65 @@
+.dialog.picker{width:950px;max-height:min(92dvh,820px)}
+.picker .dialog-body{padding:0;overflow:hidden;flex:auto}
+.pick-layout{display:grid;height:min(62dvh,618px);grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.pick-main,.pick-side{padding:18px 22px;min-height:0;min-width:0}
+.pick-main{display:flex;flex-direction:column}
+.pick-tabs{display:flex;gap:2px;flex-wrap:wrap;margin:10px 0}
+.pick-tabs .sub{font-size:12px;padding:7px 10px}
+#blockList{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:5px;margin-right:-6px}
+.pick-row{border-top:1px solid var(--line);padding:11px 9px}
+.pick-row:has(:checked){background:color-mix(in srgb,var(--tint) 62%,transparent);border-radius:9px}
+.pick-row label,.pick-row .split{display:flex;align-items:center;gap:10px;cursor:pointer}
+.pick-row label{align-items:flex-start}
+.pick-row input{margin-top:6px}
+.pick-row .split{min-height:24px}
+.pick-row .split small{flex:none}
+.pick-row strong{font-size:13px;font-weight:580}
+.pick-row .pick-out{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-top:2px}
+.pick-row details{margin:4px 0 0 66px;font-size:11.5px}
+.pick-row details ul{padding:6px 0 0 15px;color:var(--sub);line-height:1.6}
+.pick-side{background:var(--field);border-left:1px solid var(--line);overflow:auto}
+.pick-side .hint{margin-top:12px}
+.pick-row,.pick-side{overflow-wrap:anywhere}
+.scope-total{color:var(--teal);font-variant-numeric:tabular-nums}
+.picked-list{padding:12px 0}
+.picked-item{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--sub);min-height:33px}
+.pick-rules{border-top:1px solid var(--line);padding:16px 0 6px}
+.pick-rules p,.pair-tip{font-size:12px;margin-top:12px}
+.pick-rules small{display:block;color:var(--teal);font-size:11px;margin-bottom:3px}
+.pair-tip{padding:12px;background:var(--tint);border-radius:9px;color:var(--teal)}
+.pick-side .row{font-weight:600}
+#sidebar .blank-hint{padding:8px;color:var(--muted);font-size:12px}
+.mode-select{display:flex;gap:5px;padding:4px;border-radius:10px;background:var(--field);margin:0 0 14px}
+.mode-select button{flex:1}
+.mode-select .on{background:var(--chrome);color:var(--ink);box-shadow:0 1px 2px #1419231f}
+@media(max-width:780px){
+ .pick-layout{grid-template-columns:1fr;height:65dvh;grid-template-rows:minmax(0,1fr) minmax(0,27%)}
+ .pick-main,.pick-side{padding:11px 13px}
+ .pick-side{border-left:0;border-top:1px solid var(--line)}
+ .pick-tabs{flex-wrap:nowrap;overflow-x:auto;flex-shrink:0;margin:6px 0}
+ .pick-tabs .sub{padding:7px 6px;white-space:nowrap;font-size:11px}
+ .pick-row .module-logo{display:none}
+ .pick-row details{margin-left:27px}
+ .pick-row .split{flex-wrap:wrap;gap:4px}
+ .pick-row .split small{font-size:10px}
+ .pick-row{padding:9px 6px}
+ .picker .dialog-foot{padding:9px;gap:4px}
+ .picker .dialog-foot button{font-size:11px}
+ .picker .dialog-foot button svg{display:none}
+ .picker .dialog-header{padding:12px 14px}
+ .picker .dialog-header h2{font-size:17px}
+ .picker .dialog-body{overflow:auto}
+ .picked-list{padding:4px 0}
+ .pick-rules{padding-top:6px}
+}
+@media(max-height:550px){.pick-layout{height:55dvh}.picker .dialog-body{overflow:auto}}
+.start-options summary{margin-bottom:16px}
+.template-actions,.template-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.template-actions{margin-bottom:14px}
+.template-row{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
+.template-row strong{font-weight:600;font-size:14px}
+.template-row small{display:block;margin-top:5px}
+.template-preview{stroke:none;width:70px;height:45px;border-radius:8px;background:var(--field);border:1px solid var(--line)}
+.template-preview rect{fill:var(--tone)}
+@media(max-width:620px){.template-row .stretch{min-width:calc(100% - 90px)}.mode-select .sub{font-size:12px;padding-inline:4px}.mode-select .sub svg{display:none}.template-actions .btn{font-size:12px}}
+@media(max-height:680px){#sidebar .sidebar-btn{padding-block:6px}.progress-card{margin-block:7px;padding-block:8px}.brand{height:48px}.rail-head{padding:0 5px}}

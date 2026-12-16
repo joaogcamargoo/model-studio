@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+/ModelStudio.html linguist-generated=true
+"Design reference checks.html" linguist-generated=true
+Examples/** linguist-generated=true
+Templates/** linguist-generated=true

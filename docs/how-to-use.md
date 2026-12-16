@@ -1,0 +1,70 @@
+# Your first financial model brief
+
+[Home](../README.md) · [Install](install.md) · [Models and checks](models.md) · [Português](pt-BR.md)
+
+In five minutes you can create a three-statement plan, test which checks belong in it and download the result. No financial files are needed for this walkthrough.
+
+## 1. Start with a blank canvas
+
+Open `ModelStudio.html`. If you already have a project open, choose **New project → Blank canvas**, select **FP&A**, enter a name such as **FY27 operating plan** and select **Create project**. On a fresh install you can use the existing blank canvas and rename it in **Model setup**.
+
+Choose **Three-statement model**. This shortcut selects three blocks in the picker. You can also choose **Models & blocks** and select blocks individually. Presets add their blocks to the current selection. Start a new project when you want to try another preset on its own.
+
+## 2. Watch the checks change
+
+Open **Preview READ.md** in the selection pane. Look at **Additional checks** to see what triggered each one. With the default setup you should see nine tasks for the statements plus four additional checks.
+
+![The picker with the selected statements, extra checks and live Markdown preview](images/picker.png)
+
+| With these blocks selected | The brief asks the reviewer to… |
+| --- | --- |
+| Income Statement + Cash Flow Statement | Trace the same period’s net income into the indirect cash flow statement. |
+| Income Statement + Balance Sheet | Reconcile the change in retained earnings. |
+| Cash Flow Statement + Balance Sheet | Match closing cash to the balance sheet and the next period’s opening cash. |
+| All three | Test the integrated model as a whole, in addition to the three pair checks. |
+
+Deselect **Balance Sheet**. The preview should now show six statement tasks and one extra check. The net income link still applies. Select **Balance Sheet** again to restore the other three checks, then choose **Apply selection**. Closing the picker without applying leaves your previous plan intact.
+
+Open a block on the canvas to inspect its tasks, or switch to **Checklist** to review the work in order. Use the notes to record evidence when you complete a step.
+
+## 3. Describe the workbook
+
+Open **Model setup**. These choices change the instructions in the brief. They can also trigger extra checks, so your totals may change after this step.
+
+| Setting | Example | Meaning |
+| --- | --- | --- |
+| Starting model | Blank template | Preserve the template and map the missing inputs and formulas. |
+| Build in | Excel | Use an Excel-compatible workbook. |
+| Period axis | Horizontal | Put dates across columns. Vertical puts dates down rows. |
+| Forecast method | Bottom-up | Start with operating drivers such as units and price. Top-down starts with market totals. |
+| Build sequence | Top to bottom | Put the summary before supporting schedules. Bottom to top starts with the detail. |
+| Agent calculations | Planning only | Describe the work and leave numerical checks open. |
+
+**Verify only** asks a reviewer to recalculate checks and report differences. **Calculate and build** allows a separately authorized agent to populate supported results. These options are instructions in a text file. You control access and permissions in the tool doing the work.
+
+Under **Output action**, select **Create new model** and specify a destination for a new workbook. To request changes to an existing one, choose **Update existing model**, identify the starting workbook, specify the permitted changes and keep a recoverable copy.
+
+## 4. Point to evidence and design examples
+
+Open **Data sources**. For a fictional project, enter `./Finance/FY27` as the workspace folder. Select the source types you need and give each a precise reference. A PDF could use `annual-report.pdf, pages 34–36`. A spreadsheet could use `actuals.xlsx, P&L!B5:M24`. For SQL, Python or CSV, identify the approved view, saved output or file. Keep credentials out of the brief.
+
+Choose **Index folder** and save if you want a snapshot of filenames. Open the folder card on the canvas to inspect the inventory. A typed path alone does not read files or grant access. **Link Projects folder** separately controls where project briefs are saved.
+
+![Canvas showing the workspace folder alongside the three statements](images/canvas.png)
+
+To request source checks, open **Add blocks** and select **Setup & dashboard → Financial data sources**. Review the new checks, then apply the selection. The agent will need access to the actual inputs. Model Studio does not run queries, extract figures from reports or populate the workbook.
+
+To borrow another project’s layout, open **Model setup → Design reference**. Choose a saved project, file or location and select which aspects to follow. Save, then review the checks. Use **Refresh snapshot** after the example changes. **Clear reference** removes the reference-specific checks.
+
+## 5. Export and reuse the plan
+
+- **Agent brief → Download READ.md** saves the current project and its instructions. [Compare a complete three-statement example](../Examples/Three-statement%20model/READ.md).
+- **Copy Markdown** copies the text. **Copy agent prompt** gives you a starting message for a separate agent. Review it and the project brief before sharing. The optional `WORKFLOWS.md` and `AGENTS.md` downloads provide broader guidance.
+- **Import project → Choose financial files** reopens a saved Model Studio `READ.md`. Review **Carry over progress, evidence and project notes** and choose **Create project**. Check the calculation scope before handing off a copy.
+- **Templates → Save as template** keeps a reusable design. To try a [supplied template](../Templates), download its JSON file, choose **Templates → Import template**, then **Use template**. Set new paths, design references and agent permissions for each project.
+
+[Storage and recovery](install.md#storage-and-backups) explains where the app saves your work. [The model catalog](models.md) covers all 16 presets and project deletion.
+
+## Suggest a missing check
+
+If you spot a gap, [suggest a check on GitHub](https://github.com/joaogcamargoo/model-studio/issues/new?template=model-check.yml). Name the blocks and settings, what someone should verify and one change that should remove the check. A fictional example is enough.

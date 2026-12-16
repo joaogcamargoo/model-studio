@@ -1,0 +1,36 @@
+# Model Studio em português
+
+[Início](../README.md) · [Guia completo em inglês](how-to-use.md) · [Modelos disponíveis](models.md)
+
+O Model Studio ajuda a planejar um modelo financeiro antes de abrir a planilha. Você escolhe os blocos, define como quer construir o modelo e baixa um arquivo `READ.md` com as tarefas e verificações que se aplicam àquela combinação. Uma pessoa ou um agente com acesso autorizado executa o plano.
+
+## Como instalar
+
+1. Baixe o [ModelStudio.html](https://github.com/joaogcamargoo/model-studio/releases/latest/download/ModelStudio.html) e guarde o arquivo em uma pasta permanente.
+2. Abra o arquivo em um navegador no computador. Ele funciona offline e dispensa cadastro.
+3. Para baixar também os exemplos e modelos reutilizáveis, abra o [repositório](https://github.com/joaogcamargoo/model-studio), clique em **Code → Download ZIP** e descompacte o arquivo.
+
+## Primeiro projeto
+
+Os nomes dos botões abaixo seguem a interface em inglês.
+
+1. Na tela inicial, escolha **Three-statement model**. Se já houver um projeto aberto, use **New project → Blank canvas** para começar outro.
+2. Em **Preview READ.md**, veja as nove tarefas da DRE, da demonstração dos fluxos de caixa e do balanço patrimonial. Com a configuração padrão, a combinação gera mais quatro verificações.
+3. Desmarque **Balance Sheet**. Resta uma verificação adicional, que confere se o lucro líquido da DRE foi levado corretamente para o fluxo de caixa pelo método indireto.
+4. Marque **Balance Sheet** novamente e clique em **Apply selection**. Abra **Model setup** para definir a planilha de partida, a disposição dos períodos, o método de projeção e a ordem de construção.
+5. Em **Agent calculations**, escolha **Planning only** para planejar, **Verify only** para conferir os números ou **Calculate and build** para autorizar o cálculo e a construção no ambiente do agente. O HTML gera instruções. Você decide quais arquivos e permissões disponibilizar ao agente.
+6. Use **Agent brief → Download READ.md** para salvar o projeto. [Veja um exemplo](../Examples/Three-statement%20model/READ.md).
+
+![Três demonstrações conectadas na tela do Model Studio](images/three-statements.png)
+
+## Dados, referências e cópias de segurança
+
+Em **Data sources**, indique a pasta de trabalho e as fontes. Para incluir conferências de origem, adicione o bloco **Financial data sources** em **Setup & dashboard**. Um caminho digitado serve de referência. **Index folder** registra uma lista de arquivos. **Link Projects folder** permite salvar os projetos em disco em ambientes compatíveis.
+
+Em **Design reference**, indique um projeto para orientar a estrutura ou a apresentação. Em **Output action**, escolha entre criar um modelo e atualizar um arquivo existente. Para atualizações, guarde uma cópia do original e delimite as alterações permitidas.
+
+Antes de trocar de navegador ou atualizar o HTML, baixe o `READ.md` de cada projeto. Para reabrir, use **Import project → Choose financial files**. Para reaproveitar a estrutura, use **Templates → Save as template**. Revise nomes, caminhos e anotações antes de compartilhar qualquer arquivo.
+
+## Como contribuir
+
+Você pode [sugerir uma verificação](https://github.com/joaogcamargoo/model-studio/issues/new?template=model-check.yml), [relatar um erro](https://github.com/joaogcamargoo/model-studio/issues/new?template=bug.yml) ou [propor uma melhoria](https://github.com/joaogcamargoo/model-studio/issues/new?template=feature.yml) em português. Para sugerir uma regra, explique quando ela deve aparecer, o que conferir e em qual situação ela deve desaparecer. Use exemplos fictícios. Para enviar código ou corrigir a documentação, consulte o [guia de contribuição](../CONTRIBUTING.md).

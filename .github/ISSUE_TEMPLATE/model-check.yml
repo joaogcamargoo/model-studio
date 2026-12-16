@@ -1,0 +1,28 @@
+name: Suggest a financial modeling check
+description: Propose a new READ.md check or explain when an existing one should change.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A plain-language example is enough. Issues are public. Use fictional examples only. Leave out private data, file paths, credentials and licensed course materials.
+  - type: textarea
+    id: trigger
+    attributes:
+      label: When should the check appear?
+      description: Name the blocks, model settings and design reference choices that matter.
+      placeholder: Select Cash Flow Statement and Balance Sheet with periods across columns.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: What should the reviewer verify, and why?
+      description: Suggest wording for READ.md. If you are changing an existing check, include its ID or title if known.
+      placeholder: Compare closing cash on both statements for the same date to catch a link shifted by one column.
+    validations:
+      required: true
+  - type: textarea
+    id: exclusion
+    attributes:
+      label: When should the check disappear?
+      description: Give one example of a removed block or a changed setting that makes the check unnecessary.

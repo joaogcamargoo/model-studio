@@ -1,0 +1,208 @@
+{
+  "type": "ModelStudio.template",
+  "version": 1,
+  "design": "# Scenario & sensitivity\n\n<!-- Model Studio 1 -->\n<!-- ProjectRules %5B%7B%22id%22%3A%22R.CFISOURCE%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MInputs%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MInputs%22%5D%2C%22title%22%3A%22Keep%20one%20assumption%20owner%22%2C%22detail%22%3A%22Reconcile%20overlapping%20assumptions%20to%20a%20single%20editable%20cell.%20A%20driver%20switch%20must%20feed%20every%20dependent%20use%20from%20its%20active%20value.%20Other%20inputs%20stay%20fixed%20during%20a%20case%20change.%22%7D%2C%7B%22id%22%3A%22R.CFIPERIOD%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MDrivers%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDrivers%22%5D%2C%22title%22%3A%22Align%20actuals%20and%20assumptions%22%2C%22detail%22%3A%22Use%20historical%20values%20to%20calibrate%20assumptions.%20Check%20days%20per%20period%20and%20formulas%20at%20the%20forecast%20boundary.%20Preserve%20the%20source%20units.%22%7D%2C%7B%22id%22%3A%22R.CFISTRESSGRID%22%2C%22blocks%22%3A%5B%22MScenario%22%2C%22MSensitivity%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSensitivity%22%5D%2C%22title%22%3A%22Separate%20one%2Dinput%20tests%20from%20cases%22%2C%22detail%22%3A%22Match%20the%20base%20values%20in%20both%20views.%20Explain%20how%20a%20single%2Dinput%20movement%20differs%20from%20the%20combined%20effect%20of%20the%20scenario%20assumptions.%22%7D%2C%7B%22id%22%3A%22R.CFICASEVIEW%22%2C%22blocks%22%3A%5B%22MScenario%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Tie%20all%20exhibits%20to%20the%20selected%20case%22%2C%22detail%22%3A%22Switch%20cases%20and%20confirm%20labels%2C%20assumptions%20and%20reported%20outputs%20change%20together.%20Verify%20the%20displayed%20baseline%20after%20restoring%20the%20original%20selection.%22%7D%2C%7B%22id%22%3A%22R.CFITIMECASE%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MScenario%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MScenario%22%5D%2C%22title%22%3A%22Align%20shock%20dates%22%2C%22detail%22%3A%22Trace%20the%20start%2C%20duration%20and%20recovery%20of%20each%20shock%20across%20the%20same%20dated%20intervals.%20Verify%20that%20periods%20before%20the%20shock%20remain%20unchanged.%22%7D%2C%7B%22id%22%3A%22R.CFIINGRID%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MSensitivity%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSensitivity%22%5D%2C%22title%22%3A%22Validate%20the%20tested%20range%22%2C%22detail%22%3A%22Trace%20the%20baseline%20and%20bounds%20to%20the%20source%20evidence.%20Check%20percentage%20points%20versus%20relative%20changes%20and%20flag%20unsupported%20extrapolation%20outside%20observed%20ranges.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVCASE%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MScenario%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MScenario%22%5D%2C%22title%22%3A%22Verify%20the%20active%20case%20selector%22%2C%22detail%22%3A%22Map%20each%20case%20to%20a%20complete%20set%20of%20driver%20values.%20Check%20one%20changed%20and%20one%20unchanged%20assumption%20after%20switching%2C%20then%20confirm%20that%20restoring%20the%20base%20case%20restores%20the%20original%20values.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVGRID%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MSensitivity%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSensitivity%22%5D%2C%22title%22%3A%22Check%20the%20sensitivity%20input%20links%22%2C%22detail%22%3A%22Match%20each%20grid%20axis%20to%20the%20editable%20driver%20in%20its%20native%20units.%20Vary%20one%20input%20at%20a%20time%2C%20confirm%20that%20other%20drivers%20stay%20fixed%20and%20restore%20the%20active%20assumptions.%22%7D%2C%7B%22id%22%3A%22R.CFICASEIN%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MScenario%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MScenario%22%5D%2C%22title%22%3A%22Reconcile%20the%20reference%20case%22%2C%22detail%22%3A%22Tie%20base%20values%20to%20the%20dated%20input%20sources.%20Identify%20authorized%20scenario%20overrides%20and%20verify%20that%20a%20case%20change%20leaves%20source%20values%20intact.%22%7D%2C%7B%22id%22%3A%22R.CFIVIEWGRID%22%2C%22blocks%22%3A%5B%22MSensitivity%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20the%20range%20and%20key%20drivers%22%2C%22detail%22%3A%22Trace%20the%20displayed%20low%2C%20base%20and%20high%20outcomes%20to%20valid%20grid%20cells.%20Tie%20each%20endpoint%20to%20its%20actual%20input%20assumptions%20and%20retain%20the%20correct%20units.%22%7D%2C%7B%22id%22%3A%22R.CFICASEINTERACTION%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MScenario%22%2C%22MSensitivity%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSensitivity%22%5D%2C%22title%22%3A%22Measure%20the%20interaction%20between%20assumptions%22%2C%22detail%22%3A%22For%20the%20same%20output%20and%20baseline%2C%20compare%20the%20combined%20case%20change%20with%20the%20sum%20of%20isolated%20driver%20changes%20at%20the%20same%20input%20levels.%20Quantify%20the%20interaction%20and%20trace%20any%20remaining%20gap%20to%20changes%20in%20timing%20or%20other%20assumptions.%22%7D%2C%7B%22id%22%3A%22R.CFICASEGRIDVIEW%22%2C%22blocks%22%3A%5B%22MScenario%22%2C%22MSensitivity%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20the%20reported%20range%20of%20outcomes%22%2C%22detail%22%3A%22Trace%20the%20displayed%20range%20and%20selected%20case%20to%20their%20originating%20runs.%20Distinguish%20a%20single%2Dinput%20extreme%20from%20a%20joint%20case%20and%20explain%20any%20case%20outside%20the%20sensitivity%20range.%20Check%20the%20displayed%20result%20after%20restoring%20the%20base.%22%7D%2C%7B%22id%22%3A%22R.CFISCENARIODATES%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MInputs%22%2C%22MDrivers%22%2C%22MScenario%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MScenario%22%5D%2C%22title%22%3A%22Rebuild%20a%20dated%20scenario%20change%22%2C%22detail%22%3A%22Trace%20one%20source%20assumption%20into%20the%20active%20driver%20before%2C%20during%20and%20after%20a%20shock.%20Reconcile%20any%20partial%2Dperiod%20weighting%2C%20verify%20that%20the%20shock%20is%20applied%20once%20and%20confirm%20the%20stored%20baseline%20stays%20unchanged.%22%7D%2C%7B%22id%22%3A%22R.CFIDISPLAYUNIT%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MDrivers%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20timing%20and%20scale%20on%20a%20displayed%20driver%22%2C%22detail%22%3A%22Trace%20an%20active%20rate%20or%20unit%20assumption%20from%20its%20effective%20date%20to%20the%20first%20affected%20dashboard%20period.%20Check%20the%20conversion%20between%20period%20and%20annual%20measures%2C%20including%20the%20first%20partial%20period%2C%20and%20confirm%20the%20displayed%20units.%22%7D%5D -->\n<!-- Selected blocks -->\nWorkflow: FP&A\nAgent calculations: Planning only\n\n## Agent instructions\n\n- Do not calculate, recompute or fill numeric results. Prepare the structure, input requests and test plan. Leave numerical checks open.\n\n## MTime · Timeline & units\n\nInputs: None\nOutput: A common time axis, reporting scale and actual-to-forecast boundary.\n\n- [ ] **MTime.1** ★ [Adapt] Set the time axis once\n  - Check: Use the simplest frequency that answers the question. Separate historical and forecast periods and derive days from the agreed dates.\n  - Note: \n\n- [ ] **MTime.2** ★ [Build] Align stacked sections\n  - Check: Stack schedules vertically with the same period in the same column unless the specified layout requires a different axis. Keep dates contiguous. Freeze labels and headers. Mark currency and scale once per section and label any exceptions.\n  - Note: \n\n- [ ] **MTime.3** ★ [Validate] Test boundaries and aggregation\n  - Check: Check the last actual, first forecast and final period. Keep monthly or quarterly intervals contiguous. Use a separate annual summary when required, summing flows and taking ending balances for stocks. Check copied formulas for offset errors.\n  - Note: \n\n## MDrivers · Drivers\n\nInputs: None\nOutput: Material, uncertain assumptions with a visible active case.\n\n- [ ] **MDrivers.1** ★ [Ask] Identify what moves the decision\n  - Check: Trace the requested result back to the few variables that both materially affect it and plausibly vary. Record source, units, owner and basis for each range.\n  - Note: \n\n- [ ] **MDrivers.2** ★ [Build] Select a case in one place\n  - Check: Where scenarios are needed, store supported low, base and high values and feed a single selected row for each driver. If one switch controls several drivers, display the active case wherever results are shown.\n  - Note: \n\n- [ ] **MDrivers.3** ★ [Validate] Trace a driver change\n  - Check: Specify one controlled change, its expected direction and the output it should affect. With calculation permission, test the response, restore the baseline and record the comparison.\n  - Note: \n\n- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions\n  - Trigger: Timeline & units + Drivers\n  - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.\n  - Note: \n\n## MInputs · Inputs\n\nInputs: None\nOutput: Source-backed actuals, opening balances and other assumptions entered once.\n\n- [ ] **MInputs.1** ★ [Ask] Map source evidence\n  - Check: Record the source file, tab or page, date, unit, scale and sign for each required item. Separate reported history from estimates, confirmed zeroes and missing values. Request unresolved inputs.\n  - Note: \n\n- [ ] **MInputs.2** ★ [Build] Maintain one source per value\n  - Check: Group editable assumptions together. Enter each value once and link each use directly to the original or its local anchor. Use blue for typed values and black for formulas and links, respecting an existing workbook legend.\n  - Note: \n\n- [ ] **MInputs.3** ★ [Validate] Reconcile the starting point\n  - Check: Tie actuals and opening balances to the supplied evidence. Identify any reclassifications and currency conversions. Retain the original file and log every difference with its unit and period.\n  - Note: \n\n- [ ] **R.CFISOURCE** [Validate] Keep one assumption owner\n  - Trigger: Drivers + Inputs\n  - Check: Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change.\n  - Note: \n\n## MScenario · Scenario cases\n\nInputs: MTime, MDrivers, MInputs\nOutput: Coherent base, upside and downside cases on one reporting basis.\n\n- [ ] **MScenario.1** ★ [Build] Construct coherent cases\n  - Check: Define a base case and documented upside and downside assumptions. Specify correlated changes, timing, operational constraints and the rationale for each macroeconomic or operating shock.\n  - Note: \n\n- [ ] **MScenario.2** ★ [Validate] Compare cases on one basis\n  - Check: Use a single selector and the same formulas for all cases. Show each requested output and its change from base. Identify the first threshold breach and verify returning to base restores the original values.\n  - Note: \n\n- [ ] **R.CFITIMECASE** [Validate] Align shock dates\n  - Trigger: Timeline & units + Scenario cases\n  - Check: Trace the start, duration and recovery of each shock across the same dated intervals. Verify that periods before the shock remain unchanged.\n  - Note: \n\n- [ ] **R.CFIDRVCASE** [Validate] Verify the active case selector\n  - Trigger: Drivers + Scenario cases\n  - Check: Map each case to a complete set of driver values. Check one changed and one unchanged assumption after switching, then confirm that restoring the base case restores the original values.\n  - Note: \n\n- [ ] **R.CFICASEIN** [Validate] Reconcile the reference case\n  - Trigger: Inputs + Scenario cases\n  - Check: Tie base values to the dated input sources. Identify authorized scenario overrides and verify that a case change leaves source values intact.\n  - Note: \n\n- [ ] **R.CFISCENARIODATES** [Validate] Rebuild a dated scenario change\n  - Trigger: Timeline & units + Inputs + Drivers + Scenario cases\n  - Check: Trace one source assumption into the active driver before, during and after a shock. Reconcile any partial-period weighting, verify that the shock is applied once and confirm the stored baseline stays unchanged.\n  - Note: \n\n## MSensitivity · Sensitivity tables\n\nInputs: MDrivers, MInputs, MScenario\nOutput: Output ranges, break-even points and the assumptions with the greatest influence.\n\n- [ ] **MSensitivity.1** ★ [Build] Isolate the input effects\n  - Check: Choose one output and a supported range for each input. Vary one input at a time while holding the rest fixed. Add a two-input grid only for a decision-relevant interaction.\n  - Note: \n\n- [ ] **MSensitivity.2** ★ [Validate] Check the base cell and bounds\n  - Check: The baseline intersection must match the original result. Check direction, units, bounds and decision thresholds. Flag infeasible combinations and report the most influential variables.\n  - Note: \n\n- [ ] **R.CFISTRESSGRID** [Validate] Separate one-input tests from cases\n  - Trigger: Scenario cases + Sensitivity tables\n  - Check: Match the base values in both views. Explain how a single-input movement differs from the combined effect of the scenario assumptions.\n  - Note: \n\n- [ ] **R.CFIINGRID** [Validate] Validate the tested range\n  - Trigger: Inputs + Sensitivity tables\n  - Check: Trace the baseline and bounds to the source evidence. Check percentage points versus relative changes and flag unsupported extrapolation outside observed ranges.\n  - Note: \n\n- [ ] **R.CFIDRVGRID** [Validate] Check the sensitivity input links\n  - Trigger: Drivers + Sensitivity tables\n  - Check: Match each grid axis to the editable driver in its native units. Vary one input at a time, confirm that other drivers stay fixed and restore the active assumptions.\n  - Note: \n\n- [ ] **R.CFICASEINTERACTION** [Validate] Measure the interaction between assumptions\n  - Trigger: Drivers + Scenario cases + Sensitivity tables\n  - Check: For the same output and baseline, compare the combined case change with the sum of isolated driver changes at the same input levels. Quantify the interaction and trace any remaining gap to changes in timing or other assumptions.\n  - Note: \n\n## MDash · Dashboard\n\nInputs: MScenario, MSensitivity\nOutput: A decision page of linked results, active assumptions and exceptions.\n\n- [ ] **MDash.1** ★ [Ask] Sketch the decision page first\n  - Check: Define the question, key measures, time horizon and comparison before building. Work back from each requested exhibit to its output, calculation and inputs. Request missing evidence without adding unselected modules.\n  - Note: \n\n- [ ] **MDash.2** ★ [Build] Link the selected exhibits\n  - Check: Use direct references to final outputs. Show units, dates, the actual-to-forecast boundary and any active case. Keep detailed logic out of charts and make the decision page readable before the supporting detail.\n  - Note: \n\n- [ ] **MDash.3** ★ [Validate] Check the presentation\n  - Check: Tie one plotted point per series to its source and check axis units, ranges, scenario labels, warnings and print area. Show gaps where the source is unavailable.\n  - Note: \n\n- [ ] **R.CFICASEVIEW** [Validate] Tie all exhibits to the selected case\n  - Trigger: Scenario cases + Dashboard\n  - Check: Switch cases and confirm labels, assumptions and reported outputs change together. Verify the displayed baseline after restoring the original selection.\n  - Note: \n\n- [ ] **R.CFIVIEWGRID** [Validate] Verify the range and key drivers\n  - Trigger: Sensitivity tables + Dashboard\n  - Check: Trace the displayed low, base and high outcomes to valid grid cells. Tie each endpoint to its actual input assumptions and retain the correct units.\n  - Note: \n\n- [ ] **R.CFICASEGRIDVIEW** [Validate] Verify the reported range of outcomes\n  - Trigger: Scenario cases + Sensitivity tables + Dashboard\n  - Check: Trace the displayed range and selected case to their originating runs. Distinguish a single-input extreme from a joint case and explain any case outside the sensitivity range. Check the displayed result after restoring the base.\n  - Note: \n\n- [ ] **R.CFIDISPLAYUNIT** [Validate] Verify timing and scale on a displayed driver\n  - Trigger: Timeline & units + Drivers + Dashboard\n  - Check: Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units.\n  - Note: \n",
+  "rules": [
+    {
+      "id": "R.CFISOURCE",
+      "blocks": [
+        "MDrivers",
+        "MInputs"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MInputs"
+      ],
+      "title": "Keep one assumption owner",
+      "detail": "Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change."
+    },
+    {
+      "id": "R.CFIPERIOD",
+      "blocks": [
+        "MTime",
+        "MDrivers"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDrivers"
+      ],
+      "title": "Align actuals and assumptions",
+      "detail": "Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units."
+    },
+    {
+      "id": "R.CFISTRESSGRID",
+      "blocks": [
+        "MScenario",
+        "MSensitivity"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSensitivity"
+      ],
+      "title": "Separate one-input tests from cases",
+      "detail": "Match the base values in both views. Explain how a single-input movement differs from the combined effect of the scenario assumptions."
+    },
+    {
+      "id": "R.CFICASEVIEW",
+      "blocks": [
+        "MScenario",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Tie all exhibits to the selected case",
+      "detail": "Switch cases and confirm labels, assumptions and reported outputs change together. Verify the displayed baseline after restoring the original selection."
+    },
+    {
+      "id": "R.CFITIMECASE",
+      "blocks": [
+        "MTime",
+        "MScenario"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MScenario"
+      ],
+      "title": "Align shock dates",
+      "detail": "Trace the start, duration and recovery of each shock across the same dated intervals. Verify that periods before the shock remain unchanged."
+    },
+    {
+      "id": "R.CFIINGRID",
+      "blocks": [
+        "MInputs",
+        "MSensitivity"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSensitivity"
+      ],
+      "title": "Validate the tested range",
+      "detail": "Trace the baseline and bounds to the source evidence. Check percentage points versus relative changes and flag unsupported extrapolation outside observed ranges."
+    },
+    {
+      "id": "R.CFIDRVCASE",
+      "blocks": [
+        "MDrivers",
+        "MScenario"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MScenario"
+      ],
+      "title": "Verify the active case selector",
+      "detail": "Map each case to a complete set of driver values. Check one changed and one unchanged assumption after switching, then confirm that restoring the base case restores the original values."
+    },
+    {
+      "id": "R.CFIDRVGRID",
+      "blocks": [
+        "MDrivers",
+        "MSensitivity"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSensitivity"
+      ],
+      "title": "Check the sensitivity input links",
+      "detail": "Match each grid axis to the editable driver in its native units. Vary one input at a time, confirm that other drivers stay fixed and restore the active assumptions."
+    },
+    {
+      "id": "R.CFICASEIN",
+      "blocks": [
+        "MInputs",
+        "MScenario"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MScenario"
+      ],
+      "title": "Reconcile the reference case",
+      "detail": "Tie base values to the dated input sources. Identify authorized scenario overrides and verify that a case change leaves source values intact."
+    },
+    {
+      "id": "R.CFIVIEWGRID",
+      "blocks": [
+        "MSensitivity",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify the range and key drivers",
+      "detail": "Trace the displayed low, base and high outcomes to valid grid cells. Tie each endpoint to its actual input assumptions and retain the correct units."
+    },
+    {
+      "id": "R.CFICASEINTERACTION",
+      "blocks": [
+        "MDrivers",
+        "MScenario",
+        "MSensitivity"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSensitivity"
+      ],
+      "title": "Measure the interaction between assumptions",
+      "detail": "For the same output and baseline, compare the combined case change with the sum of isolated driver changes at the same input levels. Quantify the interaction and trace any remaining gap to changes in timing or other assumptions."
+    },
+    {
+      "id": "R.CFICASEGRIDVIEW",
+      "blocks": [
+        "MScenario",
+        "MSensitivity",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify the reported range of outcomes",
+      "detail": "Trace the displayed range and selected case to their originating runs. Distinguish a single-input extreme from a joint case and explain any case outside the sensitivity range. Check the displayed result after restoring the base."
+    },
+    {
+      "id": "R.CFISCENARIODATES",
+      "blocks": [
+        "MTime",
+        "MInputs",
+        "MDrivers",
+        "MScenario"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MScenario"
+      ],
+      "title": "Rebuild a dated scenario change",
+      "detail": "Trace one source assumption into the active driver before, during and after a shock. Reconcile any partial-period weighting, verify that the shock is applied once and confirm the stored baseline stays unchanged."
+    },
+    {
+      "id": "R.CFIDISPLAYUNIT",
+      "blocks": [
+        "MTime",
+        "MDrivers",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify timing and scale on a displayed driver",
+      "detail": "Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+name: Suggest an improvement
+description: Share an idea for a workflow, a template, the interface or the guides.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas and documentation feedback are welcome. No code is needed. Issues are public. Use fictional examples only. Leave out private data, file paths, credentials and licensed course materials.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Tell us where you got stuck or which step takes more effort than you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would make this easier?
+      description: A short example of your ideal workflow or a suggested wording change is helpful.
