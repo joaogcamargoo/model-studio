@@ -10,6 +10,18 @@ O Model Studio ajuda a planejar um modelo financeiro antes de abrir a planilha. 
 2. Abra o arquivo em um navegador no computador. Ele funciona offline e dispensa cadastro.
 3. Para baixar também os exemplos e modelos reutilizáveis, abra o [repositório](https://github.com/joaogcamargoo/model-studio), clique em **Code → Download ZIP** e descompacte o arquivo.
 
+### Instalar como artefato do Claude
+
+Você também pode usar o Model Studio dentro do Claude e instalá-lo como app no computador. O app instalado salva os projetos direto em uma pasta local. Para isso, você precisa de uma conta Claude e do app Claude para desktop.
+
+1. Baixe o [ModelStudio.html](https://github.com/joaogcamargoo/model-studio/releases/latest/download/ModelStudio.html).
+2. Em uma conversa com o Claude, anexe o arquivo e peça: *Publique este arquivo como artefato sem alterá-lo e declare as capacidades desktop e downloads.* O Claude responde com o link do artefato, que fica privado até você compartilhá-lo.
+3. Abra o artefato no app Claude para desktop. No menu do artefato, escolha **Install as app** e confirme. O Model Studio abre em uma janela própria.
+4. No app instalado, clique em **Link Projects folder**. O campo sugere `~/Documents/Model Studio`. Mantenha ou digite outro caminho e clique em **Link folder**.
+5. O Claude pergunta se o app pode ter acesso total. O Model Studio usa esse acesso para ler e gravar a pasta escolhida. Leia o aviso antes de permitir.
+
+Cada projeto fica em `Projects/<projeto>/READ.md` dentro da pasta. Conecte a pasta de novo sempre que reabrir o app. No navegador ou na conversa, o artefato salva os projetos dentro da própria página e não conecta pastas. Para atualizar, faça uma cópia de segurança e peça ao Claude que publique o novo HTML no mesmo artefato. O Claude pede o acesso total de novo a cada versão nova. [Veja mais detalhes e soluções em inglês](install.md#install-as-a-claude-artifact).
+
 ## Primeiro projeto
 
 Os nomes dos botões abaixo seguem a interface em inglês.
