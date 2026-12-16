@@ -16,18 +16,18 @@ const modelPacks=[
   keys:['MTime','MInputs','MActuals','MVariance','MDash']},
  {id:'capital',group:'fpa',title:modelText('Capital budgeting / DCF','Orçamento de capital / FCD'),description:modelText('Evaluate a project with payback, NPV, IRR and ROI.','Avalie projetos por payback, VPL, TIR e ROI.'),
   keys:['MTime','MInputs','MDrivers','MInvestment','MProjectReturn','MSensitivity','MDash']},
+ {id:'trend',group:'fpa',title:modelText('Trend analysis','Análise de tendências'),description:modelText('Five ratio families, period averages and trend charts.','Cinco grupos de indicadores, médias e gráficos de tendência.'),keys:['MProfit','MUtil','MLeverage','MLiquidity','MGrowth','MTrend']},
  {id:'dcf',group:'val',title:modelText('DCF','FCD'),description:modelText('Value a business using discounted cash flows and a bridge to equity.','Avalie uma empresa por fluxo de caixa descontado e reconcilie o valor do patrimônio.'),
   keys:['MTime','MDrivers','MInputs','MRevenue','MCosts','MDep','MAssets','MTax','MWC','MIs','MFcf','MDiscount','MTerminal','dcf','MValue','MSensitivity','MDash']},
  {id:'lbo',group:'val',title:modelText('LBO','LBO'),description:modelText('Model buyout funding, debt repayment, exit and sponsor returns.','Modele uma aquisição alavancada, amortização, saída e retorno do investidor.'),
   keys:['MTime','MInputs','MDrivers','MEntry','MFunding','MRevenue','MCosts','MDep','MAssets','MWC','MDebt','MTax','MIs','MSweep','MExit','MReturns','MDash']},
  {id:'credit',group:'val',title:modelText('Credit analysis','Análise de crédito'),description:modelText('Review borrower liquidity, leverage, debt service and downside headroom.','Avalie liquidez, alavancagem, serviço da dívida e folga em cenários adversos.'),
   keys:['MTime','MInputs','MDrivers','MIs','MCf','MBs','MDebt','MProfit','MLeverage','MLiquidity','MService','MScenario','MCovenant','MCredit','MDash']},
+ {id:'merger',group:'val',title:modelText('M&A','Fusões e aquisições'),description:modelText('Combine buyer and target and check EPS accretion or dilution.','Combine adquirente e alvo e avalie o efeito no lucro por ação.'),
+  keys:['MTime','MInputs','MDrivers','MEntry','MFunding','MStandalone','MPurchase','MSynergy','MCombined','MEps','MDash']},
  {id:'intro',group:'examples',title:modelText('Intro workbook','Modelo introdutório'),description:modelText('The three statements with drivers, operating and financing schedules, and charts.','Demonstrações, premissas, cálculos operacionais, financiamento e gráficos.'),keys:['MCover','MTime','MDrivers','MInputs','MRevenue','MCosts','MWC','MDep','MAssets','MDebt','MTax','MIs','MEquity','MCf','MBs','MDash']},
  {id:'cash',group:'examples',wf:'val',title:modelText('Cash flow & DCF','Fluxo de caixa e DCF'),description:modelText('The 13 building blocks in Figure 06 of the CFI guide.','Os 13 blocos da figura 06 do guia CFI.'),keys:['MCover','MDrivers','MInputs','MRevenue','MCosts','MIs','MWC','MDep','MAssets','MTax','MFcf','dcf','MDash']},
- {id:'trend',group:'examples',title:modelText('Trend analysis','Análise de tendências'),description:modelText('Five ratio families, period averages and trend charts.','Cinco grupos de indicadores, médias e gráficos de tendência.'),keys:['MProfit','MUtil','MLeverage','MLiquidity','MGrowth','MTrend']},
- {id:'retail',group:'examples',title:modelText('Small retailer','Pequeno varejista'),description:modelText('Linked statements, capital returns, operating ratios and two DuPont views.','Demonstrações integradas, retornos, indicadores e duas análises DuPont.'),keys:['MCover','MIs','MCf','MBs','MCapital','MProfit','MUtil','MLeverage','MLiquidity','MGrowth','MDupont3','MDupont5']},
- {id:'merger',group:'examples',wf:'val',title:modelText('M&A','Fusões e aquisições'),description:modelText('Combine buyer and target and check EPS accretion or dilution.','Combine adquirente e alvo e avalie o efeito no lucro por ação.'),
-  keys:['MTime','MInputs','MDrivers','MEntry','MFunding','MStandalone','MPurchase','MSynergy','MCombined','MEps','MDash']}
+ {id:'retail',group:'examples',title:modelText('Small retailer','Pequeno varejista'),description:modelText('Linked statements, capital returns, operating ratios and two DuPont views.','Demonstrações integradas, retornos, indicadores e duas análises DuPont.'),keys:['MCover','MIs','MCf','MBs','MCapital','MProfit','MUtil','MLeverage','MLiquidity','MGrowth','MDupont3','MDupont5']}
 ];
 
 // The English brief is the portable content shared with the installed artifact.
@@ -345,7 +345,7 @@ function modelReference(){
 function catalogBlocks(){
  const out=['## Financial modeling blocks','','Based on CFI, Financial Modeling Guidelines (Full Document). Page numbers refer to the supplied PDF. The glossary defines the schedule terms. The workbooks illustrate particular layouts.','','### Model presets',''];
  for(const group of ['fpa','val','examples']){
-  out.push('','#### '+(group==='examples'?modelText('Examples','Exemplos'):modeName(group)),'');
+  out.push('','#### '+(group==='examples'?modelText('Templates · CFI examples','Modelos · Exemplos do CFI'):modeName(group)),'');
   for(const p of modelPacks.filter(pack=>pack.group===group))out.push('- **'+p.title+'** — '+p.description,'  - '+p.keys.map(k=>modelIndex.get(k==='dcf'?'Bdcf':k).block.title).join(' · '));
  }
  for(const {block:s,ref} of modelingRows){

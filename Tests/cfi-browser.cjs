@@ -2,11 +2,12 @@
 // Exercise the shipped offline artifact. Browser storage and downloads are temporary.
 const {chromium}=require('playwright');
 const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
-const {modelPacks,blockLibrary,modelRules}=require('../Source/build.cjs')();
+const {modelPacks,blockLibrary,modelRules,markdown,presetProject,unpackDesign}=require('../Source/build.cjs')();
 const url=pathToFileURL(path.join(__dirname,'../ModelStudio.html')).href;
 const three=['MIs','MCf','MBs'];
 const stageFor=new Map(blockLibrary().map(row=>[row.key,row.block.id]));
 const packs=Object.fromEntries(modelPacks.map(p=>[p.id,p.keys]));
+const examples=['intro','cash','retail'];
 const removals={budget:'MBudget',forecast:'MForecast',variance:'MVariance',lbo:'MReturns',dcf:'MTerminal',credit:'MCovenant',merger:'MPurchase'};
 const extended=Object.keys(removals);
 const known={
@@ -102,27 +103,32 @@ async function run(){
   await click('three','#page');
   assert.deepEqual(await selected(),sorted(three),'The shortcut preselects exactly three statements');
   const sections=el('#pickPresets .preset-group');
-  assert.deepEqual(await sections.evaluateAll(ns=>ns.map(n=>n.dataset.collection)),['fpa','val','examples'],'Model picker sections');
-  for(const group of ['fpa','val','examples']){
+  assert.deepEqual(await sections.evaluateAll(ns=>ns.map(n=>n.dataset.collection)),['fpa','val'],'Model picker sections');
+  assert.equal(await el('#pickPresets [data-pack]').count(),13);
+  for(const group of ['fpa','val']){
    const section=el('#pickPresets [data-collection="'+group+'"]');
    assert(await section.locator('.preset-group-title').isVisible());
    const buttons=await section.locator('[data-pack]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.pack));
    assert.deepEqual(buttons,modelPacks.filter(p=>p.group===group).map(p=>p.id),group+' model buttons');
+   assert.equal(buttons.at(-1),group==='fpa'?'trend':'merger');
+   assert(!buttons.some(key=>examples.includes(key)));
   }
   await pack('dcf');await pack('merger');
   assert.deepEqual(await selected(),sorted(new Set([...three,...packs.dcf,...packs.merger])),'Selections persist across desktop groups');
   await close();
   await page.setViewportSize({width:960,height:800});
   await open();
+  assert.deepEqual(await el('[data-model-group]').evaluateAll(ns=>ns.map(n=>n.dataset.modelGroup)),['fpa','val']);
   await el('#nextModels').click();await pack('capital');
-  await el('[data-model-group="val"]').click();await pack('credit');
-  await el('[data-model-group="examples"]').click();await el('#nextModels').click();await pack('merger');
-  const mixedKeys=sorted(new Set([...packs.capital,...packs.credit,...packs.merger]));
+  await el('#nextModels').click();await pack('trend');
+  await el('[data-model-group="val"]').click();await pack('credit');await pack('merger');
+  const mixedKeys=sorted(new Set([...packs.capital,...packs.trend,...packs.credit,...packs.merger]));
   assert.deepEqual(await selected(),mixedKeys,'Selections persist across model groups and pages');
   checkDraft(await el('#scopeLive .pick-brief pre').textContent(),mixedKeys);
   await close();await page.setViewportSize({width:1366,height:860});
   for(const id of extended)assert(packs[id],'Missing '+id+' preset');
   for(const [key,keys] of Object.entries(packs)){
+   if(examples.includes(key))continue;
    await open();
    assert.deepEqual(await selected(),[],'Cancelled draft leaked into '+key);
    await pack(key);
@@ -258,6 +264,36 @@ async function run(){
   assert((await el('#overlay').innerText()).includes(template),'Other templates were preserved');
   await close();
   assert.equal(await downloadBrief(),copied,'Deleting the template preserved its project');
+
+  // The three CFI examples remain usable without importing or saving a user template.
+  for(const key of examples){
+   await click('templates','#sidebar');
+   const builtins=el('#overlay .template-row[data-example]');
+   assert.deepEqual(await builtins.evaluateAll(ns=>ns.map(n=>n.dataset.example)),examples);
+   assert.equal(await builtins.locator('[data-a^="deleteTemplate:"]').count(),0);
+   const expected=presetProject(key),keys=packs[key];
+   const [file]=await Promise.all([page.waitForEvent('download'),click('exportExample:'+key)]);
+   const chunks=[];
+   for await(const chunk of await file.createReadStream())chunks.push(chunk);
+   assert.match(file.suggestedFilename(),/\.modelstudio\.json$/);
+   const exported=unpackDesign(Buffer.concat(chunks).toString('utf8'));
+   assert.equal(markdown(exported),markdown({...expected,name:exported.name}),key+' download preserves its workbook mapping');
+   await click('useExample:'+key);
+   assert.equal(await el('#wf').inputValue(),expected.wf);
+   expected.name='Fresh example '+key;
+   await el('#name').fill(expected.name);await click('create');await settled();await reload();
+   assert.deepEqual(await el('#page .module').evaluateAll(ns=>ns.map(n=>n.dataset.id).sort()),stageIds(keys));
+   const raw=await downloadBrief();
+   checkDraft(raw,keys);
+   assert.equal(raw,markdown(expected),key+' example retains every block and check');
+   await page.setViewportSize({width:960,height:800});await open();
+   assert.deepEqual(await selected(),sorted(known[key]||keys));
+   assert.equal(await el('[data-model-group][aria-pressed="true"]').getAttribute('data-model-group'),expected.wf);
+   await el('#findBlock').fill(key);
+   assert(await el('#pickPresets [data-pack]:visible').count()>0,'Searching for '+key+' must leave the model picker usable');
+   assert.equal(await el('#pickPresets [data-pack="'+key+'"]').count(),0);
+   await close();await page.setViewportSize({width:1366,height:860});
+  }
   assert.deepEqual(errors,[]);
   console.log('Passed statement combinations,',modelPacks.length,'packs, live READ.md previews, downloads, template reuse and deletion, removals and short-viewport theme checks.');
  }finally{await browser.close()}
