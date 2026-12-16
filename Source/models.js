@@ -345,7 +345,7 @@ function modelReference(){
 function catalogBlocks(){
  const out=['## Financial modeling blocks','','Based on CFI, Financial Modeling Guidelines (Full Document). Page numbers refer to the supplied PDF. The glossary defines the schedule terms. The workbooks illustrate particular layouts.','','### Model presets',''];
  for(const group of ['fpa','val','examples']){
-  out.push('','#### '+(group==='examples'?modelText('Templates · CFI examples','Modelos · Exemplos do CFI'):modeName(group)),'');
+  out.push('','#### '+(group==='examples'?modelText('Optional template files','Arquivos de modelo opcionais'):modeName(group)),'');
   for(const p of modelPacks.filter(pack=>pack.group===group))out.push('- **'+p.title+'** — '+p.description,'  - '+p.keys.map(k=>modelIndex.get(k==='dcf'?'Bdcf':k).block.title).join(' · '));
  }
  for(const {block:s,ref} of modelingRows){

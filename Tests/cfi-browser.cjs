@@ -7,7 +7,8 @@ const url=pathToFileURL(path.join(__dirname,'../ModelStudio.html')).href;
 const three=['MIs','MCf','MBs'];
 const stageFor=new Map(blockLibrary().map(row=>[row.key,row.block.id]));
 const packs=Object.fromEntries(modelPacks.map(p=>[p.id,p.keys]));
-const examples=['intro','cash','retail'];
+const exampleFiles={intro:'Intro to 3-Statement Modeling',cash:'CFI Figure 06 - Cash flow and DCF',retail:'Small Retailer Financial Analysis'};
+const examples=Object.keys(exampleFiles);
 const removals={budget:'MBudget',forecast:'MForecast',variance:'MVariance',lbo:'MReturns',dcf:'MTerminal',credit:'MCovenant',merger:'MPurchase'};
 const extended=Object.keys(removals);
 const known={
@@ -44,11 +45,18 @@ async function run(){
   const click=(key,scope='#overlay')=>el(scope+' [data-a="'+key+'"]:visible').first().click();
   const pick=id=>el('#blockList [data-block="'+id+'"]');
   const selected=()=>el('#scopeLive [data-a^="unpick:"]').evaluateAll(nodes=>nodes.map(n=>n.dataset.a.slice(7)).sort());
-  const pack=key=>el('#overlay [data-pack="'+key+'"]').click();
+  const preset=key=>el('#overlay [data-pack="'+key+'"]');
+  const pack=key=>preset(key).click();
   const settled=()=>el('#overlay .dialog').waitFor({state:'detached'});
   const open=()=>click('blocks','#page');
   const statements=async()=>{await open();await click('blockGroup:statements')};
   const close=async()=>{await click('close');await settled()};
+  async function checkTemplates(names){
+   const dialog=el('#overlay');
+   assert.deepEqual(await dialog.locator('.template-heading').allTextContents(),['Your templates']);
+   assert.equal(await dialog.locator('.empty').isVisible(),names.length===0);
+   assert.deepEqual(sorted(await dialog.locator('.template-row strong').allTextContents()),sorted(names),'Only saved or imported templates');
+  }
   async function reload(){
    await page.waitForFunction(()=>document.querySelector('#sync')?.textContent.includes('Saved in browser'));
    await page.reload();await el('#page h1').waitFor();
@@ -115,6 +123,12 @@ async function run(){
   }
   await pack('dcf');await pack('merger');
   assert.deepEqual(await selected(),sorted(new Set([...three,...packs.dcf,...packs.merger])),'Selections persist across desktop groups');
+  await pack('dcf');
+  const remaining=sorted(new Set([...three,...packs.merger]));
+  assert.deepEqual(await selected(),remaining,'Removing DCF preserves blocks shared with the other two models');
+  assert.equal(await preset('dcf').getAttribute('aria-pressed'),'false');
+  assert.equal(await preset('merger').getAttribute('aria-pressed'),'true');
+  checkDraft(await el('#scopeLive .pick-brief pre').textContent(),remaining);
   await close();
   await page.setViewportSize({width:960,height:800});
   await open();
@@ -141,6 +155,7 @@ async function run(){
    await preview.waitFor();
    const complete=await preview.textContent();
    checkDraft(complete,keys);
+   assert.equal(await preset(key).getAttribute('aria-pressed'),'true');
    if(extended.includes(key)){
     const drop=removals[key];
     assert(keys.includes(drop),key+' has its own selectable block');
@@ -148,9 +163,24 @@ async function run(){
     assert(await preview.isVisible(),'Preview remains open after removal');
     const reduced=await preview.textContent();
     checkDraft(reduced,keys.filter(k=>k!==drop));
+    assert.equal(await preset(key).getAttribute('aria-pressed'),'false');
     assert(!reduced.includes('**'+stageFor.get(drop)+'.'),'Removed block tasks left the preview');
     await pack(key);
+    assert.equal(await preset(key).getAttribute('aria-pressed'),'true');
     assert.equal(await preview.textContent(),complete,'Reapplying '+key+' restores the same draft');
+   }
+   if(key==='credit'){
+    // The three statements are nested in Credit analysis. Either model can be removed.
+    await pack('three');
+    const rest=keys.filter(k=>!three.includes(k));
+    assert.deepEqual(await selected(),sorted(rest));
+    checkDraft(await preview.textContent(),rest);
+    await pack('credit');
+    assert.equal(await preview.textContent(),complete);
+    await pack('credit');
+    assert.deepEqual(await selected(),[],'Removing Credit analysis also removes its nested statements');
+    assert.equal(await preview.textContent(),'');
+    assert(await preview.isHidden());
    }
    if(!three.every(id=>first.includes(id))){
     await pack('three');
@@ -200,7 +230,10 @@ async function run(){
   const original=await brief(three,'',true);
   assert(original.includes('[x] **R.CFILINK**')&&original.includes(evidence));
 
-  await click('templates','#sidebar');await click('saveTemplate');
+  await click('templates','#sidebar');
+  await checkTemplates([]);
+  assert(await el('#overlay [data-a="importTemplate"]').isVisible());
+  await click('saveTemplate');
   await el('#templateName').fill(template);await click('confirmTemplate');
   await el('#overlay [data-a^="useTemplate:"]').waitFor();
   await close();await reload();
@@ -224,7 +257,7 @@ async function run(){
   await page.setViewportSize({width:1366,height:860});
 
   await click('templates','#sidebar');
-  assert((await el('#overlay').innerText()).includes(template));
+  await checkTemplates([template]);
   await el('#overlay [data-a^="useTemplate:"]').click();
   await el('#name').fill(project);await click('create');await settled();
   const fresh=await brief(three,'',true);
@@ -265,20 +298,22 @@ async function run(){
   await close();
   assert.equal(await downloadBrief(),copied,'Deleting the template preserved its project');
 
-  // The three CFI examples remain usable without importing or saving a user template.
+  // Repository examples appear only when imported, with the same controls as other user templates.
   for(const key of examples){
    await click('templates','#sidebar');
-   const builtins=el('#overlay .template-row[data-example]');
-   assert.deepEqual(await builtins.evaluateAll(ns=>ns.map(n=>n.dataset.example)),examples);
-   assert.equal(await builtins.locator('[data-a^="deleteTemplate:"]').count(),0);
-   const expected=presetProject(key),keys=packs[key];
-   const [file]=await Promise.all([page.waitForEvent('download'),click('exportExample:'+key)]);
+   const name=exampleFiles[key],expected=presetProject(key),keys=packs[key];
+   const [chooser]=await Promise.all([page.waitForEvent('filechooser'),click('importTemplate')]);
+   await chooser.setFiles(path.join(__dirname,'../Templates',name+'.modelstudio.json'));
+   const imported=el('#overlay .template-row').filter({hasText:name});
+   await imported.waitFor();
+   await checkTemplates([template,name]);
+   const [file]=await Promise.all([page.waitForEvent('download'),imported.locator('[data-a^="exportTemplate:"]').click()]);
    const chunks=[];
    for await(const chunk of await file.createReadStream())chunks.push(chunk);
    assert.match(file.suggestedFilename(),/\.modelstudio\.json$/);
    const exported=unpackDesign(Buffer.concat(chunks).toString('utf8'));
-   assert.equal(markdown(exported),markdown({...expected,name:exported.name}),key+' download preserves its workbook mapping');
-   await click('useExample:'+key);
+   assert.equal(markdown(exported),markdown({...expected,name}),key+' download preserves its name and workbook mapping');
+   await imported.locator('[data-a^="useTemplate:"]').click();
    assert.equal(await el('#wf').inputValue(),expected.wf);
    expected.name='Fresh example '+key;
    await el('#name').fill(expected.name);await click('create');await settled();await reload();
@@ -293,6 +328,9 @@ async function run(){
    assert(await el('#pickPresets [data-pack]:visible').count()>0,'Searching for '+key+' must leave the model picker usable');
    assert.equal(await el('#pickPresets [data-pack="'+key+'"]').count(),0);
    await close();await page.setViewportSize({width:1366,height:860});
+   await click('templates','#sidebar');await imported.locator('[data-a^="deleteTemplate:"]').click();
+   await el('[role="alertdialog"] [data-c="1"]').click();await imported.waitFor({state:'detached'});
+   await checkTemplates([template]);await close();
   }
   assert.deepEqual(errors,[]);
   console.log('Passed statement combinations,',modelPacks.length,'packs, live READ.md previews, downloads, template reuse and deletion, removals and short-viewport theme checks.');

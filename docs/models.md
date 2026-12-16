@@ -29,9 +29,9 @@ The library includes 61 reusable financial blocks across 13 models and three exa
 | Credit analysis | Review borrower liquidity, leverage, debt service and downside headroom. | 15 | 55 | [READ.md](../Examples/Credit%20analysis/READ.md) · [Template](../Templates/Credit%20analysis.modelstudio.json) |
 | M&A | Combine buyer and target and check EPS accretion or dilution. | 11 | 31 | [READ.md](../Examples/M%26A/READ.md) · [Template](../Templates/M%26A.modelstudio.json) |
 
-## Templates → CFI examples
+## Optional template files
 
-Open **Templates** to use or download these three worked examples. Each starts a fresh project. You can then adjust the blocks and settings.
+**Your templates** lists only designs you save or import. To use one of the examples below, download its JSON file and choose **Templates → Import template**. Select **Use template** to start a new project.
 
 | Model | Purpose | Blocks | Triggered checks | Files |
 |---|---|---:|---:|---|
@@ -44,6 +44,12 @@ Each statement has three tasks. Selecting a pair adds its link check for net inc
 ## Combining presets
 
 Choosing another preset adds its blocks to the selection. For example, adding **Budgeting** to the three statements keeps those statements and adds the budget schedules. Overlapping blocks appear once.
+
+Click a checked preset again to remove it. With **Budgeting** and **Rolling forecast** selected, removing **Budgeting** keeps the blocks shared with **Rolling forecast**. Clicking **Budgeting** again restores its missing blocks.
+
+A preset gets a checkmark whenever all its blocks are present, even if you added them separately. For example, **DCF** and **Credit analysis** together also select **Scenario & sensitivity**. Removing **DCF** keeps the sensitivity block for that preset. You can uncheck the individual block to remove it.
+
+When one preset is entirely inside another, you can remove either one. For example, **Credit analysis** includes the **Three-statement model**. Click the checked **Three-statement model** to remove just the statements, or click the checked **Credit analysis** to remove the whole preset.
 
 ![Budgeting combined with the three statements on the same canvas](images/budget.png)
 
