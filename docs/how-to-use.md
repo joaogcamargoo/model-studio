@@ -8,7 +8,7 @@ In five minutes you can create a three-statement plan, test which checks belong 
 
 Open `ModelStudio.html`. If you already have a project open, choose **New project → Blank canvas**, select **FP&A**, enter a name such as **FY27 operating plan** and select **Create project**. On a fresh install you can use the existing blank canvas and rename it in **Model setup**.
 
-Choose **Three-statement model**. This shortcut selects three blocks in the picker. You can also choose **Models & blocks** and select blocks individually. Presets add their blocks to the current selection. Start a new project when you want to try another preset on its own.
+Choose **Three-statement model**. This shortcut selects three blocks in the picker. You can also choose **Models & blocks** and select blocks individually. Click a checked model again to remove it. Clicking a partially selected model adds its missing blocks. Review the preview before choosing **Apply selection**.
 
 ## 2. Watch the checks change
 

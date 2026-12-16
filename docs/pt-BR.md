@@ -35,6 +35,8 @@ Os nomes dos botões abaixo seguem a interface em inglês.
 
 ![Três demonstrações conectadas na tela do Model Studio](images/three-statements.png)
 
+Em **Models & blocks**, clique novamente em um modelo marcado para removê-lo. Se o modelo estiver parcialmente selecionado, o clique adiciona os blocos que faltam. Confira o resultado em **Preview READ.md** antes de clicar em **Apply selection**.
+
 ## Dados, referências e cópias de segurança
 
 Em **Data sources**, indique a pasta de trabalho e as fontes. Para incluir conferências de origem, adicione o bloco **Financial data sources** em **Setup & dashboard**. Um caminho digitado serve de referência. **Index folder** registra uma lista de arquivos. **Link Projects folder** permite salvar os projetos em disco em ambientes compatíveis.

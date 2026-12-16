@@ -6852,7 +6852,7 @@ const pickerLabels={
   confirm:n=>'Remove '+n+' checks with progress or notes? They will also leave READ.md.',removeChecks:'Remove checks',
   shortcut:'Three-statement model',shortcutNote:'Review the income statement, cash flow statement and balance sheet.',
   first:'Choose your first block',intro:'will include only the blocks you select and the extra checks they trigger.',add:'Models & blocks',notes:'Project notes',
-  preview:'Preview READ.md',single:'Choose individual blocks or add a model.',packs:{trend:'Trend Analysis'}
+  preview:'Preview READ.md',single:'Choose individual blocks or add a model.',unselect:'Click again to remove it.',packs:{trend:'Trend Analysis'}
  },
  pt:{
   title:'Escolher modelos e blocos',statements:'Demonstrações',schedules:'Quadros',setup:'Configuração e painel',analysis:'Análises',selected:'Seleção',
@@ -6865,7 +6865,7 @@ const pickerLabels={
   confirm:n=>'Remover '+n+' verificações com progresso ou anotações? Elas também sairão do READ.md.',removeChecks:'Remover verificações',
   shortcut:'Modelo de três demonstrações',shortcutNote:'Revise a DRE, o fluxo de caixa e o balanço patrimonial.',
   first:'Escolha o primeiro bloco',intro:'incluirá apenas os blocos que você selecionar e as verificações adicionais geradas pela seleção.',add:'Modelos e blocos',notes:'Notas do projeto',
-  preview:'Visualizar READ.md',single:'Escolha blocos individuais ou adicione um modelo.',
+  preview:'Visualizar READ.md',single:'Escolha blocos individuais ou adicione um modelo.',unselect:'Clique novamente para remover.',
   packs:{three:'Modelo de três demonstrações',trend:'Análise de tendências'}
  }
 };
@@ -6885,6 +6885,17 @@ function addPreset(id){
  if(modelMaps[id])pickedMaps.add(id);
  for(const key of pack.keys)picked.add(key);
  pickerGroup=id==='three'?'statements':'selected';
+}
+// A second tap on a fully selected model removes it. Blocks shared with another
+// fully selected model stay, unless one model contains the other.
+function togglePreset(id){
+ const pack=pickerPacks.find(p=>p.id===id);
+ if(!pack)return;
+ if(!pack.keys.every(k=>picked.has(k))){addPreset(id);return}
+ const own=new Set(pack.keys),nested=o=>o.keys.every(k=>own.has(k))||pack.keys.every(k=>o.keys.includes(k));
+ const kept=new Set(pickerPacks.filter(o=>o.id!==id&&o.keys.every(k=>picked.has(k))&&!nested(o)).flatMap(o=>o.keys));
+ for(const key of pack.keys)if(!kept.has(key))picked.delete(key);
+ pickedMaps.delete(id);
 }
 function renderPresetGroup(group){
  const t=pickerText();
@@ -6908,7 +6919,8 @@ function refreshPresets(){
   const note=(complete?t.done+' · ':total?total+' '+t.of+' ':'')+n+' '+(n===1?t.block:t.blocks);
   button.querySelector('.preset-status').textContent=total&&!complete?total+'/'+n:n;
   button.querySelector('.preset-mark').innerHTML=icon(complete?'check':'plus');
-  button.title=note+'. '+description;
+  button.title=note+'. '+(complete?(t.unselect||'')+' ':'')+description;
+  button.setAttribute('aria-pressed',String(complete));
   button.setAttribute('aria-description',button.title);
  });
 }
@@ -6981,7 +6993,7 @@ function openPicker(packID=''){
  $('pickPresets').addEventListener('click',e=>{
   const button=e.target.closest('[data-pack]');
   if(!button)return;
-  addPreset(button.dataset.pack);
+  togglePreset(button.dataset.pack);
   $('findBlock').value='';listBlocks();previewSelection();
  });
  $('blockList').addEventListener('change',e=>{

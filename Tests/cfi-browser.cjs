@@ -45,7 +45,8 @@ async function run(){
   const click=(key,scope='#overlay')=>el(scope+' [data-a="'+key+'"]:visible').first().click();
   const pick=id=>el('#blockList [data-block="'+id+'"]');
   const selected=()=>el('#scopeLive [data-a^="unpick:"]').evaluateAll(nodes=>nodes.map(n=>n.dataset.a.slice(7)).sort());
-  const pack=key=>el('#overlay [data-pack="'+key+'"]').click();
+  const preset=key=>el('#overlay [data-pack="'+key+'"]');
+  const pack=key=>preset(key).click();
   const settled=()=>el('#overlay .dialog').waitFor({state:'detached'});
   const open=()=>click('blocks','#page');
   const statements=async()=>{await open();await click('blockGroup:statements')};
@@ -122,6 +123,12 @@ async function run(){
   }
   await pack('dcf');await pack('merger');
   assert.deepEqual(await selected(),sorted(new Set([...three,...packs.dcf,...packs.merger])),'Selections persist across desktop groups');
+  await pack('dcf');
+  const remaining=sorted(new Set([...three,...packs.merger]));
+  assert.deepEqual(await selected(),remaining,'Removing DCF preserves blocks shared with the other two models');
+  assert.equal(await preset('dcf').getAttribute('aria-pressed'),'false');
+  assert.equal(await preset('merger').getAttribute('aria-pressed'),'true');
+  checkDraft(await el('#scopeLive .pick-brief pre').textContent(),remaining);
   await close();
   await page.setViewportSize({width:960,height:800});
   await open();
@@ -148,6 +155,7 @@ async function run(){
    await preview.waitFor();
    const complete=await preview.textContent();
    checkDraft(complete,keys);
+   assert.equal(await preset(key).getAttribute('aria-pressed'),'true');
    if(extended.includes(key)){
     const drop=removals[key];
     assert(keys.includes(drop),key+' has its own selectable block');
@@ -155,9 +163,24 @@ async function run(){
     assert(await preview.isVisible(),'Preview remains open after removal');
     const reduced=await preview.textContent();
     checkDraft(reduced,keys.filter(k=>k!==drop));
+    assert.equal(await preset(key).getAttribute('aria-pressed'),'false');
     assert(!reduced.includes('**'+stageFor.get(drop)+'.'),'Removed block tasks left the preview');
     await pack(key);
+    assert.equal(await preset(key).getAttribute('aria-pressed'),'true');
     assert.equal(await preview.textContent(),complete,'Reapplying '+key+' restores the same draft');
+   }
+   if(key==='credit'){
+    // The three statements are nested in Credit analysis. Either model can be removed.
+    await pack('three');
+    const rest=keys.filter(k=>!three.includes(k));
+    assert.deepEqual(await selected(),sorted(rest));
+    checkDraft(await preview.textContent(),rest);
+    await pack('credit');
+    assert.equal(await preview.textContent(),complete);
+    await pack('credit');
+    assert.deepEqual(await selected(),[],'Removing Credit analysis also removes its nested statements');
+    assert.equal(await preview.textContent(),'');
+    assert(await preview.isHidden());
    }
    if(!three.every(id=>first.includes(id))){
     await pack('three');

@@ -45,6 +45,12 @@ Each statement has three tasks. Selecting a pair adds its link check for net inc
 
 Choosing another preset adds its blocks to the selection. For example, adding **Budgeting** to the three statements keeps those statements and adds the budget schedules. Overlapping blocks appear once.
 
+Click a checked preset again to remove it. With **Budgeting** and **Rolling forecast** selected, removing **Budgeting** keeps the blocks shared with **Rolling forecast**. Clicking **Budgeting** again restores its missing blocks.
+
+A preset gets a checkmark whenever all its blocks are present, even if you added them separately. For example, **DCF** and **Credit analysis** together also select **Scenario & sensitivity**. Removing **DCF** keeps the sensitivity block for that preset. You can uncheck the individual block to remove it.
+
+When one preset is entirely inside another, you can remove either one. For example, **Credit analysis** includes the **Three-statement model**. Click the checked **Three-statement model** to remove just the statements, or click the checked **Credit analysis** to remove the whole preset.
+
 ![Budgeting combined with the three statements on the same canvas](images/budget.png)
 
 ## Financial sources and delivery
