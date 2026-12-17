@@ -105,6 +105,36 @@ async function run(){
   await button.click();
   assert.equal(await destination.inputValue(),'Exports/Forecast.xlsx');
   assert(await el('#outputFolderNote').isVisible());
+
+  // A host with a directory handle can select an empty folder without listing files.
+  await page.evaluate(()=>{
+   window.claude={};
+   window.showDirectoryPicker=async()=>({name:'Empty reports',path:'/Volumes/Shared Drive/Empty reports'});
+  });
+  await destination.fill("'Previous folder/Forecast.xlsx'");
+  await button.click();
+  const absolute='/Volumes/Shared Drive/Empty reports/Forecast.xlsx';
+  await page.waitForFunction(value=>document.getElementById('destination').value===value,absolute);
+  assert(!await el('#outputFolderNote').isVisible());
+  assert((await el('#sourcePreview').textContent()).includes('Output location: '+absolute));
+
+  // Embedded frames can expose the API while disallowing it. Use the system
+  // directory input and keep the previous location if no folder is returned.
+  await page.evaluate(()=>{window.showDirectoryPicker=async()=>{throw new DOMException('Embedded','SecurityError')}});
+  const [fallback]=await Promise.all([page.waitForEvent('filechooser'),button.click()]);
+  assert.equal(await fallback.element().getAttribute('id'),'outputFolderPicker');
+  await fallback.element().dispatchEvent('change');
+  assert.equal(await destination.inputValue(),absolute);
+  assert.match(await el('#outputFolderNote').textContent(),/empty folder/);
+  await page.evaluate(()=>document.getElementById('outputFolderPicker').addEventListener('change',event=>{
+   const f=event.target.files[0];
+   Object.defineProperty(f,'path',{value:'/Volumes/Shared Drive/'+f.webkitRelativePath});
+  },{capture:true,once:true}));
+  await fallback.setFiles(path.resolve(__dirname,'../Examples'));
+  await page.waitForFunction(()=>document.getElementById('destination').value==='/Volumes/Shared Drive/Examples/Forecast.xlsx');
+  assert(!await el('#outputFolderNote').isVisible());
+  assert.doesNotMatch(await el('#sourcePreview').textContent(),/Budgeting|DCF|READ\.md/);
+  assert.equal(await el('#inventory').textContent(),'');
   assert.deepEqual(errors,[]);
   console.log('Passed browser output picker, filename retention, cancellation, update scope, directory fallback and READ.md persistence.');
  }finally{await browser.close()}

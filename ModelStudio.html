@@ -533,18 +533,6 @@ summary{cursor:pointer;color:var(--teal)}
 .workspace-path .field{flex:1 1 215px;margin-bottom:0}
 .workspace-path .btn{min-height:39px}
 .delivery #outputFolderNote{margin-top:8px;color:var(--teal)}
-#outputBrowser{margin-top:10px;border:1px solid var(--line);border-radius:9px;background:var(--field);overflow:hidden}
-.output-head,.output-actions{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--surface)}
-.output-head{border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
-.output-head .light{flex:none}
-.output-list{max-height:190px;overflow:auto;padding:6px;font-size:13px;color:var(--muted)}
-.output-list:not(:has(button)){padding:14px 16px}
-.output-row{display:flex;width:100%;justify-content:flex-start;align-items:center;gap:9px;padding:8px 10px;text-align:left;border-radius:6px;overflow-wrap:anywhere;color:var(--ink)}
-.output-row::after{content:"";flex:none;margin-left:auto;width:6px;height:6px;border:solid var(--muted);border-width:1px 1px 0 0;transform:rotate(45deg)}
-.output-row:hover,.output-row:focus-visible{background:var(--tint)}
-.output-row svg{flex:none;color:var(--teal)}
-.output-actions{border-top:1px solid var(--line);justify-content:flex-end;flex-wrap:wrap}
-.output-actions button:disabled{opacity:.5;cursor:default}
 .workspace-choices{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 4px -6px}
 .source-choices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .data-kind{min-width:0;max-width:100%}
@@ -7208,7 +7196,6 @@ function sourceFields(p,editor){
   field('destination',deliveryLabel(p),p.destination,isUpdate(p)?modelText('Target tabs, ranges and changes','Abas, intervalos e alterações'):modelText('Folder, filename or sheet URL','Pasta, nome do arquivo ou link'))+
   btn('chooseOutputFolder',modelText('Choose folder','Escolher pasta'),'folder','btn',modelText('Choose folder for output','Escolher pasta de destino'))+'</div>'+
   '<input type="file" id="outputFolderPicker" webkitdirectory multiple hidden>'+
-  '<div id="outputBrowser" role="group" aria-label="'+modelText('Output folder','Pasta de destino')+'" hidden></div>'+
   '<p class="source-note" id="outputFolderNote" role="status" hidden></p></div>'+
   '<p class="source-note" id="explain-outputAction" aria-live="polite">'+esc(actionHelp(p))+'</p></div>';
  const linkPath=linkedDirectory?.path&&id&&editor?linkedDirectory.path+'/'+id:'';
@@ -7238,7 +7225,6 @@ function updateSourceView(){
  const dest=$('destination'),delivery=dest.closest('.delivery');
  const purpose=isUpdate({outputAction:val('outputAction')})?'update':'create';
  if(purpose!==delivery.dataset.purpose){
-  closeOutputBrowser();
   delivery.dataset[delivery.dataset.purpose]=dest.value;
   dest.value=delivery.dataset[purpose]||'';
   delivery.dataset.purpose=purpose;
@@ -7269,16 +7255,26 @@ function useWorkspaceFolder(value,handle=null){
  $('workspaceNote').textContent=handle?modelText('Only the folder name is available. Check its path relative to the agent’s workspace or enter the full path.','Apenas o nome da pasta está disponível. Confira o caminho relativo ao espaço do agente ou informe o caminho completo.'):modelText('The agent will resolve relative file paths from this folder. The Projects sync location stays unchanged.','O agente usará esta pasta para caminhos relativos. A pasta de sincronização dos projetos não muda.');
  $('workspace').focus();updateSourceView();
 }
-async function chooseSourceFolder(){
- if(window.showDirectoryPicker&&!window.claude){
-  const input=$('workspace');
+// Open the system picker directly from the button click. A sandboxed host
+// may expose the directory API but allow only the native directory input.
+async function pickSetupFolder(id,picker){
+ if(typeof window.showDirectoryPicker==='function'){
   try{
-   const folder=await window.showDirectoryPicker({mode:'read',id:'model-studio-source'});
-   if(input===$('workspace'))useWorkspaceFolder(folder.name,folder);
-   return;
-  }catch(e){if(e.name==='AbortError')return;if(!['NotAllowedError','SecurityError','TypeError'].includes(e.name))throw e}
+   return await window.showDirectoryPicker({mode:'read',id});
+  }catch(e){
+   if(e.name==='AbortError')return;
+   if(!['NotAllowedError','SecurityError','NotSupportedError','TypeError'].includes(e.name))throw e;
+  }
  }
- const input=$('workspacePicker');input.value='';input.click();
+ if(!picker.isConnected)return;
+ if(!('webkitdirectory' in picker))throw Error(modelText('Folder selection is unavailable here. Enter a location or try a desktop browser.','O seletor de pastas não está disponível aqui. Informe o destino ou use um navegador de computador.'));
+ picker.value='';
+ picker.click();
+}
+async function chooseSourceFolder(){
+ const input=$('workspace');
+ const folder=await pickSetupFolder('model-studio-source',$('workspacePicker'));
+ if(folder&&input===$('workspace'))useWorkspaceFolder(folder.name,folder);
 }
 document.addEventListener('change',e=>{
  if(e.target.id==='workspacePicker'){
@@ -7307,128 +7303,52 @@ function setOutputFolder(path,nameOnly=false){
   outputNote(modelText('This folder has no usable name. Choose another folder.','Não foi possível usar o nome desta pasta. Escolha outra pasta.'));
   return;
  }
- const current=dest.value.trim();
+ const current=dest.value.trim().replace(/^(['"])(.*)\1$/,'$2');
  const file=!current.includes('://')&&/\.(xlsx?|xls[mb]|xlt[xm]|ods|numbers|csv|pdf|docx|pptx|md)$/i.test(current)?current.split(/[\\/]/).pop():'';
  dest.value=path.replace(/\/+$/,'')+'/'+file;
- outputNote(nameOnly?modelText('The browser shared only the folder name. Check that the agent can find it in the workspace.','O navegador informou apenas o nome da pasta. Confira se o agente consegue encontrá-la no espaço de trabalho.'):'');
- closeOutputBrowser();
+ outputNote(nameOnly?modelText('Only the folder name is available. Check that the agent can find it in the workspace.','Apenas o nome da pasta está disponível. Confira se o agente consegue encontrá-la no espaço de trabalho.'):'');
  dest.focus();
  updateSourceView();
+}
+// Some desktop hosts expose the full path on a selected file. Use it only
+// when the relative path confirms exactly which directory the user picked.
+function selectedOutputPath(file){
+ const relative=file?.webkitRelativePath||'';
+ const name=relative.split('/')[0];
+ const path=file?.path?.replace(/\\/g,'/');
+ if(name&&relative.includes('/')&&/^(?:\/|[a-z]:\/)/i.test(path)&&path.endsWith('/'+relative)){
+  return {path:path.slice(0,path.length-relative.length+name.length),nameOnly:false};
+ }
+ return {path:name,nameOnly:true};
 }
 async function chooseOutputFolder(){
  const dest=$('destination'),picker=$('outputFolderPicker');
  if(!dest||isUpdate({outputAction:val('outputAction')}))return;
- if(!$('outputBrowser').hidden){closeOutputBrowser(true);return}
- if(window.claude){
-  const desktop=desktopApi||await desktopReady;
-  if(!dest.isConnected||isUpdate({outputAction:val('outputAction')}))return;
-  if(desktop?.fs?.readdir){browseOutputFolders();return}
- }
- if(window.showDirectoryPicker&&!window.claude){
-  try{
-   const folder=await window.showDirectoryPicker({mode:'read',id:'model-studio-output'});
-   const root=workspaceHandles.get($('workspace')),previous=dest.value;
-   let parts=null;
-   if(root?.resolve){
-    try{parts=await root.resolve(folder)}catch{} // Access to the workspace may have expired.
-   }
-   if(!dest.isConnected||dest.value!==previous)return;
-   if(parts&&root===workspaceHandles.get($('workspace')))setOutputFolder(parts.join('/')||'.');
-   else setOutputFolder(folder.name,true);
-   return;
-  }catch(e){
-   if(e.name==='AbortError'||!dest.isConnected)return;
-   if(!['SecurityError','TypeError'].includes(e.name)){
-    outputNote(modelText('Unable to open the folder. Check folder access and try again.','Não foi possível abrir a pasta. Confira a permissão de acesso e tente novamente.'));
-    return;
-   }
-  }
- }
- // Unlike the source inventory, the fallback only needs the directory name.
- if(!('webkitdirectory' in picker)){
-  outputNote(modelText('Folder selection is unavailable here. Try a desktop browser or enter a location.','O seletor de pastas não está disponível aqui. Use um navegador de computador ou informe o destino.'));
+ const previous=dest.value,root=workspaceHandles.get($('workspace'));
+ const active=()=>dest.isConnected&&dest.value===previous&&!isUpdate({outputAction:val('outputAction')});
+ picker.onchange=()=>{
+  const {path,nameOnly}=selectedOutputPath(picker.files[0]);
+  picker.value='';
+  if(!active())return;
+  if(path)setOutputFolder(path,nameOnly);
+  else outputNote(modelText('The picker did not return a folder name. For an empty folder, enter its location here.','O seletor não informou o nome da pasta. Se estiver vazia, informe o caminho aqui.'));
+ };
+ let folder;
+ try{folder=await pickSetupFolder('model-studio-output',picker)}
+ catch(e){
+  if(active())outputNote(modelText('Unable to open the folder picker. Check folder access or enter a location.','Não foi possível abrir o seletor. Confira a permissão de acesso ou informe o destino.'));
   return;
  }
- picker.value='';
- picker.onchange=()=>{
-  const name=picker.files[0]?.webkitRelativePath?.split('/')[0];
-  picker.value='';
-  if(name&&dest.isConnected)setOutputFolder(name,true);
- };
- picker.click();
-}
-function closeOutputBrowser(focus=false){
- const panel=$('outputBrowser'),button=document.querySelector('[data-a="chooseOutputFolder"]');
- panel.hidden=true;
- panel.replaceChildren();
- button.setAttribute('aria-expanded','false');
- if(focus)button.focus();
-}
-// In an installed Claude app browse one directory at a time. Never open a file,
-// scan subtrees or create a project in the selected folder.
-function browseOutputFolders(){
- const panel=$('outputBrowser'),trigger=document.querySelector('[data-a="chooseOutputFolder"]');
- const places=[
-  [modelText('Documents','Documentos'),'~/Documents'],
-  [modelText('Downloads','Downloads'),'~/Downloads'],
-  [modelText('Desktop','Mesa'),'~/Desktop'],
-  [modelText('Home','Pasta pessoal'),'~'],
-  [modelText('Volumes','Volumes'),'/Volumes']
- ];
- if(linkedDirectory?.path)places.unshift([modelText('Linked projects','Projetos vinculados'),linkedDirectory.path]);
- const history=[];
- function control(text,css,action,symbol=''){
-  const button=document.createElement('button');
-  button.type='button';button.className=css;
-  button.innerHTML=icon(symbol)+'<span>'+esc(text)+'</span>';
-  button.onclick=action;
-  return button;
+ if(!folder||!active())return;
+ let parts=null;
+ if(root?.resolve){
+  try{parts=await root.resolve(folder)}catch{} // Workspace permission may have expired.
  }
- async function render(){
-  const path=history.at(-1);
-  const head=document.createElement('div'),list=document.createElement('div'),foot=document.createElement('div');
-  head.className='output-head';list.className='output-list';foot.className='output-actions';
-  if(path)head.append(control(modelText('Back','Voltar'),'light',()=>{history.pop();render()}));
-  const title=document.createElement('strong');
-  title.textContent=path||modelText('Choose a location','Escolha um local');
-  head.append(title);
-  foot.append(control(modelText('Cancel','Cancelar'),'btn',()=>closeOutputBrowser(true)));
-  panel.replaceChildren(head,list,foot);
-  const row=(name,next)=>control(name,'output-row',()=>{history.push(next);render()},'folder');
-  if(!path){
-   for(const [label,location] of places)list.append(row(label,location));
-   list.firstChild.focus({preventScroll:true});
-  }else{
-   const use=control(modelText('Use this folder','Usar esta pasta'),'btn prime',()=>setOutputFolder(path));
-   use.disabled=true;foot.append(use);
-   head.firstChild.focus({preventScroll:true});
-   list.textContent=modelText('Opening folder…','Abrindo pasta…');
-   try{
-    const folders=[];
-    for await(const item of deskDir(path).values()){
-     if(item.kind==='directory'&&!item.name.startsWith('.')&&!/[\/\r\n]/.test(item.name))folders.push(item.name);
-    }
-    if(!list.isConnected)return;
-    folders.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-    list.replaceChildren(...folders.map(name=>row(name,path+'/'+name)));
-    if(!folders.length){
-     list.setAttribute('role','status');
-     list.textContent=modelText('No subfolders','Nenhuma subpasta');
-    }
-    use.disabled=false;
-   }catch{
-    list.setAttribute('role','alert');
-    list.textContent=modelText('Cannot open this folder. Check file access in the app’s Permissions menu or choose another folder.','Não foi possível abrir a pasta. Confira o acesso aos arquivos no menu Permissões do app ou escolha outra pasta.');
-   }
-  }
-  if(panel.isConnected)panel.scrollIntoView({block:'nearest'});
- }
- panel.hidden=false;
- trigger.setAttribute('aria-expanded','true');
- trigger.setAttribute('aria-controls',panel.id);
- render();
+ if(!active())return;
+ if(parts&&root===workspaceHandles.get($('workspace')))setOutputFolder(parts.join('/')||'.');
+ else if(/^(?:\/|[a-z]:[\\/])/i.test(folder.path))setOutputFolder(folder.path.replace(/\\/g,'/'));
+ else setOutputFolder(folder.name,true);
 }
-
 
 // A design reference is a snapshot, never a second editable project.
 function referenceFields(value){
@@ -9199,7 +9119,6 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(deletingProject)return;
- if(e.key==='Escape'&&$('outputBrowser')&&!$('outputBrowser').hidden){e.preventDefault();closeOutputBrowser(true);return}
  if(e.key==='Escape'){if(popup){e.stopImmediatePropagation();closeDialog();}else $('layout').classList.remove('open');return}
  if(e.key==='Enter'&&e.target.classList.contains('node')&&e.target.tagName==='DIV')e.target.click();
  if(e.key==='Enter'&&e.target.id==='templateName')document.querySelector('[data-a="confirmTemplate"]')?.click();

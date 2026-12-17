@@ -580,7 +580,6 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(deletingProject)return;
- if(e.key==='Escape'&&$('outputBrowser')&&!$('outputBrowser').hidden){e.preventDefault();closeOutputBrowser(true);return}
  if(e.key==='Escape'){if(popup){e.stopImmediatePropagation();closeDialog();}else $('layout').classList.remove('open');return}
  if(e.key==='Enter'&&e.target.classList.contains('node')&&e.target.tagName==='DIV')e.target.click();
  if(e.key==='Enter'&&e.target.id==='templateName')document.querySelector('[data-a="confirmTemplate"]')?.click();
