@@ -42,9 +42,9 @@ Open **Model setup**. These choices change the instructions in the brief. They c
 
 **Verify only** asks a reviewer to recalculate checks and report differences. **Calculate and build** allows a separately authorized agent to populate supported results. These options are instructions in a text file. You control access and permissions in the tool doing the work.
 
-For a new workbook, select **Create new model** under **Model output**. Click **Choose folder** beside the output location. In the installed Claude app, open the destination and click **Use this folder**. You can add a filename or keep one you already entered. Click **Save** to include the location in `READ.md`. The agent uses this destination for the finished model. Project sync and downloads keep their own settings.
+For a new workbook, select **Create new model** under **Model output**. Click **Choose folder** and select the destination in your system’s folder dialog. Model Studio keeps any workbook filename you already entered. Click **Save** to include the destination in `READ.md`. Project sync and downloads keep their own settings.
 
-In a browser, select **Workspace folder** first, then choose a folder inside it during the same setup session. When the browser can resolve the path, the brief uses the path relative to that workspace. If you see a folder name only, check that the agent can find it there.
+To use a relative path, select **Workspace folder** first, then choose an output folder inside it during the same setup session. Model Studio uses the relative path when the picker supports it. If only a folder name appears, check that the agent can find it in the workspace. If the picker cannot identify an empty folder, enter its location in the field.
 
 To request changes to an existing workbook, choose **Update existing model**, identify the starting workbook, specify the permitted changes and keep a recoverable copy.
 

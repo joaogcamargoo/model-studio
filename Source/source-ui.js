@@ -52,7 +52,6 @@ function sourceFields(p,editor){
   field('destination',deliveryLabel(p),p.destination,isUpdate(p)?modelText('Target tabs, ranges and changes','Abas, intervalos e alterações'):modelText('Folder, filename or sheet URL','Pasta, nome do arquivo ou link'))+
   btn('chooseOutputFolder',modelText('Choose folder','Escolher pasta'),'folder','btn',modelText('Choose folder for output','Escolher pasta de destino'))+'</div>'+
   '<input type="file" id="outputFolderPicker" webkitdirectory multiple hidden>'+
-  '<div id="outputBrowser" role="group" aria-label="'+modelText('Output folder','Pasta de destino')+'" hidden></div>'+
   '<p class="source-note" id="outputFolderNote" role="status" hidden></p></div>'+
   '<p class="source-note" id="explain-outputAction" aria-live="polite">'+esc(actionHelp(p))+'</p></div>';
  const linkPath=linkedDirectory?.path&&id&&editor?linkedDirectory.path+'/'+id:'';
@@ -82,7 +81,6 @@ function updateSourceView(){
  const dest=$('destination'),delivery=dest.closest('.delivery');
  const purpose=isUpdate({outputAction:val('outputAction')})?'update':'create';
  if(purpose!==delivery.dataset.purpose){
-  closeOutputBrowser();
   delivery.dataset[delivery.dataset.purpose]=dest.value;
   dest.value=delivery.dataset[purpose]||'';
   delivery.dataset.purpose=purpose;
@@ -113,16 +111,26 @@ function useWorkspaceFolder(value,handle=null){
  $('workspaceNote').textContent=handle?modelText('Only the folder name is available. Check its path relative to the agent’s workspace or enter the full path.','Apenas o nome da pasta está disponível. Confira o caminho relativo ao espaço do agente ou informe o caminho completo.'):modelText('The agent will resolve relative file paths from this folder. The Projects sync location stays unchanged.','O agente usará esta pasta para caminhos relativos. A pasta de sincronização dos projetos não muda.');
  $('workspace').focus();updateSourceView();
 }
-async function chooseSourceFolder(){
- if(window.showDirectoryPicker&&!window.claude){
-  const input=$('workspace');
+// Open the system picker directly from the button click. A sandboxed host
+// may expose the directory API but allow only the native directory input.
+async function pickSetupFolder(id,picker){
+ if(typeof window.showDirectoryPicker==='function'){
   try{
-   const folder=await window.showDirectoryPicker({mode:'read',id:'model-studio-source'});
-   if(input===$('workspace'))useWorkspaceFolder(folder.name,folder);
-   return;
-  }catch(e){if(e.name==='AbortError')return;if(!['NotAllowedError','SecurityError','TypeError'].includes(e.name))throw e}
+   return await window.showDirectoryPicker({mode:'read',id});
+  }catch(e){
+   if(e.name==='AbortError')return;
+   if(!['NotAllowedError','SecurityError','NotSupportedError','TypeError'].includes(e.name))throw e;
+  }
  }
- const input=$('workspacePicker');input.value='';input.click();
+ if(!picker.isConnected)return;
+ if(!('webkitdirectory' in picker))throw Error(modelText('Folder selection is unavailable here. Enter a location or try a desktop browser.','O seletor de pastas não está disponível aqui. Informe o destino ou use um navegador de computador.'));
+ picker.value='';
+ picker.click();
+}
+async function chooseSourceFolder(){
+ const input=$('workspace');
+ const folder=await pickSetupFolder('model-studio-source',$('workspacePicker'));
+ if(folder&&input===$('workspace'))useWorkspaceFolder(folder.name,folder);
 }
 document.addEventListener('change',e=>{
  if(e.target.id==='workspacePicker'){

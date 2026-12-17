@@ -11,18 +11,13 @@ const {pathToFileURL}=require('node:url');
   page.on('pageerror',err=>failures.push(err.message));
   await page.exposeFunction('hostSave',file=>saves.push(file));
   await page.addInitScript(()=>{
+   window.showDirectoryPicker=undefined;
    window.visited=[];
-   const desktop={app:{dock:{async setIcon(){}}},fs:{
-    async readdir(path){
-     window.visited.push(path);
-     if(path==='~/Documents')return [
-      {name:'Exports & reports',isDirectory:true},{name:'.hidden',isDirectory:true},
-      {name:'Private.xlsx',isDirectory:false},{name:'Finance',isDirectory:true}
-     ];
-     if(path==='~/Documents/Exports & reports')return [];
-     throw Error('EPERM');
-    }
-   }};
+   const fs=new Proxy({},{get:(_,method)=>async path=>{
+    window.visited.push([method,path]);
+    throw Error('Unexpected desktop file access');
+   }});
+   const desktop={app:{dock:{async setIcon(){}}},fs};
    window.claude={use:name=>name==='desktop'?desktop:name==='downloads'?{save:window.hostSave}:null};
   });
   const el=s=>page.locator(s);
@@ -49,36 +44,32 @@ const {pathToFileURL}=require('node:url');
   await el('#top [data-a="profile"]').click();
   await el('#outputAction').selectOption('Create new model');
   await el('#destination').fill('Previous/Model.xlsx');
-  const choose=el('[data-a="chooseOutputFolder"]'),folders=el('#outputBrowser');
-  const pick=name=>folders.getByRole('button',{name,exact:true}).click();
-  await choose.click();
-  assert.deepEqual(await page.evaluate(()=>window.visited),[]);
-  await pick('Desktop');
-  await folders.getByText(/Cannot open/).waitFor();
-  assert(await folders.getByRole('button',{name:'Use this folder'}).isDisabled());
-  await pick('Back');
-  await pick('Documents');
-  await folders.getByText('Finance').waitFor();
-  assert.doesNotMatch(await folders.innerText(),/Private|hidden/);
-  await page.keyboard.press('Escape');
-  assert(!await folders.isVisible());
+  const choose=async()=>{
+   const [picker]=await Promise.all([page.waitForEvent('filechooser'),el('[data-a="chooseOutputFolder"]').click()]);
+   assert.equal(await picker.element().getAttribute('id'),'outputFolderPicker');
+   assert(await picker.element().evaluate(input=>input.webkitdirectory));
+   assert(!await el('#outputBrowser').isVisible());
+   return picker;
+  };
+  const cancelled=await choose();
+  await cancelled.element().dispatchEvent('cancel');
   assert.equal(await el('#destination').inputValue(),'Previous/Model.xlsx');
-  await choose.click();
-  await pick('Documents');
-  await pick('Exports & reports');
-  await folders.getByText('No subfolders').waitFor();
-  await pick('Use this folder');
-  const target='~/Documents/Exports & reports/Model.xlsx';
-  assert.equal(await el('#destination').inputValue(),target);
+  const picker=await choose(),target='Examples/Model.xlsx';
+  await picker.setFiles(path.resolve(__dirname,'../Examples'));
+  await page.waitForFunction(value=>document.getElementById('destination').value===value,target);
+  assert.equal(await picker.element().evaluate(input=>input.files.length),0);
   assert.equal(await el('#workspace').inputValue(),'');
-  assert.deepEqual(await page.evaluate(()=>window.visited),['~/Desktop','~/Documents','~/Documents','~/Documents/Exports & reports']);
+  assert.equal(await el('#inventory').textContent(),'');
+  assert.deepEqual(await page.evaluate(()=>window.visited),[]);
   await el('[data-a="saveProfile"]').click();
   await el('#top [data-a="brief"]').click();
-  assert((await el('#raw').textContent()).split('\n').includes('Output location: '+target));
+  const brief=await el('#raw').textContent();
+  assert(brief.split('\n').includes('Output location: '+target));
+  assert.doesNotMatch(brief,/Previous\/Model\.xlsx|Examples\/.+\/READ\.md/);
   await el('#overlay [data-a="close"]').first().click();
   await el('#sidebar').getByText('Link Projects folder').click();
   assert.equal(await el('#folderPath').inputValue(),'~/Documents/Model Studio');
   assert.deepEqual(failures,[]);
-  console.log('Offline desktop host simulation passed. Credit preview, export, output folder browsing and Projects dialog checked.');
+  console.log('Offline desktop host simulation passed. Credit preview, export, native output folder picker and Projects dialog checked.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

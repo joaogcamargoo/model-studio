@@ -54,9 +54,9 @@ Em **Evidence scope**, selecione **Public disclosures** para usar relatórios pu
 
 Em **Data sources**, indique a pasta de trabalho e as fontes. Para incluir conferências de origem, adicione o bloco **Financial data sources** em **Setup & dashboard**. Um caminho digitado serve de referência. **Index folder** registra uma lista de arquivos. **Link Projects folder** permite salvar os projetos em disco em ambientes compatíveis.
 
-Em **Design reference**, indique um projeto para orientar a estrutura ou a apresentação. Para criar um modelo, selecione **Create new model** em **Model output**. Clique em **Choose folder** ao lado do destino. No app instalado do Claude, abra a pasta e clique em **Use this folder**. Você pode acrescentar um nome de arquivo ou manter o que já digitou. Clique em **Save** para incluir o destino do modelo no `READ.md`. A sincronização dos projetos e os downloads mantêm suas próprias configurações.
+Em **Design reference**, indique um projeto para orientar a estrutura ou a apresentação. Para criar um modelo, selecione **Create new model** em **Model output**. Clique em **Choose folder** e selecione o destino na janela do sistema. O Model Studio mantém o nome da planilha que você já digitou. Clique em **Save** para incluir o destino no `READ.md`. A sincronização dos projetos e os downloads mantêm suas próprias configurações.
 
-No navegador, escolha primeiro a pasta em **Workspace folder**. Sem fechar a janela de configuração, escolha uma subpasta como destino. Quando possível, o Model Studio usa o caminho relativo à pasta de trabalho. Se aparecer apenas o nome da pasta, confira se o agente consegue encontrá-la ali.
+Para usar um caminho relativo, escolha primeiro a pasta em **Workspace folder**. Sem fechar a janela de configuração, escolha uma subpasta como destino. Quando possível, o Model Studio usa o caminho relativo à pasta de trabalho. Se aparecer apenas o nome da pasta, confira se o agente consegue encontrá-la ali. Se o seletor não identificar uma pasta vazia, informe o caminho no campo de destino.
 
 Para atualizar um arquivo existente, selecione **Update existing model**, indique a planilha inicial, guarde uma cópia do original e delimite as alterações permitidas.
 
