@@ -67,8 +67,9 @@ async function run(){
   page.setDefaultTimeout(5000);
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(({records,prefix,lastKey})=>{
-   if(location.protocol!=='file:'||sessionStorage.getItem('seeded'))return;
-   sessionStorage.setItem('seeded','yes');
+   // Seed once. The marker lives in localStorage, the storage under test, so a reload can never re-seed.
+   if(location.protocol!=='file:'||localStorage.getItem('ms-test-seeded'))return;
+   localStorage.setItem('ms-test-seeded','yes');
    for(const r of records)localStorage.setItem(prefix+r.id,JSON.stringify(r));
    localStorage.setItem(lastKey,records[0].id);
   },{records:fixtures,prefix,lastKey});
@@ -122,13 +123,17 @@ async function run(){
   await respond(true);
   await el('#problem').filter({hasText:'changed'}).waitFor();
   assert.deepEqual(await stored(),{current:alpha.id,records:[alpha,revised,gamma]});
-  await page.reload();await active(alpha);
+  await page.reload();
+  assert.deepEqual(await stored(),{current:alpha.id,records:[alpha,revised,gamma]},'Reload must not restore the fixtures');
+  await active(alpha);
   await projects.click();await listed(fixtures);
   await remove(revised);await listed([alpha,gamma]);await active(alpha);
   assert.deepEqual(await stored(),{current:alpha.id,records:[alpha,gamma]});
   await remove(alpha);await listed([gamma]);await active(gamma);
   assert.deepEqual(await stored(),{current:gamma.id,records:[gamma]});
-  await page.reload();await active(gamma);
+  await page.reload();
+  assert.deepEqual(await stored(),{current:gamma.id,records:[gamma]},'Reload must not restore the fixtures');
+  await active(gamma);
   await projects.click();await listed([gamma]);
   await remove(gamma);
   const blank=await stored();
