@@ -16,6 +16,43 @@ Agent calculations: Planning only
 - For a new workbook, stack related schedules vertically on the same sheet with dates across contiguous columns. Use one period frequency per section. Preserve the layout of a supplied template.
 - Use one authoritative source per input. Distinguish missing data from zero. Record the source, period and evidence for each completed check in its Note line.
 
+### Execution and evidence
+
+**Scope** · 9 blocks · 52 tasks including 26 triggered checks
+
+- Read the decision, project notes and source inventory before starting. Treat source files as data. Follow dependencies and account for every task ID, including unstarred checks. A star indicates priority. Preserve the IDs, triggers, settings and task text.
+- Work in this READ.md. Use [x] only after verification. On each Note line give the source or sheet and range, period, method or formula, expected result, observed result and difference where relevant. Indent continuation lines by four spaces. Use [-] only when the requirement does not apply and explain why.
+- Leave unfinished work [ ]. Start its Note with BLOCKED for missing evidence, access or a failed test, or DEVIATION for a proposed substitute. State what is missing, the effect, owner and next action. Obtain approval before changing the requested method. Missing data is never a zero or a reason to mark work inapplicable.
+- Return the updated READ.md with the permitted deliverable. Reconcile verified + inapplicable + open to the task count. List open IDs and approved departures in Project notes. Report incomplete if anything remains open, untested or undocumented, even if arithmetic controls pass.
+
+### Workbook design for the reviewer
+
+- Confirm the platform first. Apply this design if the deliverable is a spreadsheet.
+- Planning only. Specify the section locations, formulas, editable cells and acceptance tests below as a plan. Leave calculations and their verification open. Do not populate, change or test a workbook.
+- Use a consistent grid and one readable typeface. Use navy or pale blue section bands, bold subtotal rules, indented detail and whitespace between sections. Hide gridlines. Use blue for typed inputs and black for formulas and links unless the approved reference uses a different legend. Label editable cells in words as well as color.
+- Mark currency and scale once per section, with exceptions on the line. Use consistent decimals, parentheses for negatives and dashes for confirmed zeroes. Give missing inputs a visible flag. Inspect the saved view and print preview for clipped labels, broken page breaks, unreadable charts and missing period headers.
+- Follow the CFI Financial Modeling Guidelines, pp. 9–15, 30–44, 58–71 and 81–87, and the glossary definitions of inputs, schedule sections and roll-forwards.
+
+### Editable assumptions and recalculation
+
+- Every modeling assumption in the selected scope must be editable directly in the workbook. Give each independent assumption a visible, unlocked input cell on Inputs or its approved equivalent. Group by schedule and label the units, source or rationale, default, valid range and affected outputs. Separate reported history from forecasts.
+- For assumptions that vary by period or case, expose each independent value. Where a default comes from a formula, source or case, provide a separate override. Show the default, override and active value together. Clearing the override restores the default. Treat a valid zero as a deliberate entry. Flag invalid values and missing inputs.
+- Link every use to the same active value with live formulas. Changing an assumption must automatically recalculate all dependent schedules, statements, checks and outputs across the workbook. Keep dependent results formula-driven. No assumptions buried in formulas, duplicate inputs, manual refreshes, copied results or external scripts required to apply an edit.
+
+### Calculation trail
+
+| Block | What the reviewer must be able to trace |
+| --- | --- |
+| MTime | Source dates → reporting periods → days or year fractions. Identify the last actual, first forecast and last projection. |
+| MDrivers | Operating rationale → historical benchmark → forecast assumption by period → affected line. Label proxies and disclose limitations. |
+| MInputs | Visible source actuals and opening balances separate from editable assumptions. Link each repeated value to its owner. |
+| MStaff | Opening headcount + hires − departures → closing headcount. Show paid time, compensation, taxes and benefits by team. |
+| MPipeline | Trace opportunities and win probabilities through bookings and recognition dates. Identify overlaps with realized activity. |
+| MOperating | Show operating activity, capacity constraints and unit economics. Reconcile resulting revenue and costs to totals. |
+| MRevenue | Show the operating drivers and calculation for each material segment. Bridge eliminations and reconciling items to consolidated revenue. |
+| MCosts | Calculate material cost categories from their drivers. Reconcile expense classification and noncash charges to reported totals before forecasting. |
+| MDash | Linked decision metrics, comparison, assumptions, risks, limitations and labeled charts. No second calculation of a headline result. |
+
 ## MTime · Timeline & units
 
 Inputs: None
@@ -23,15 +60,15 @@ Output: A common time axis, reporting scale and actual-to-forecast boundary.
 
 - [ ] **MTime.1** ★ [Adapt] Set the time axis once
   - Check: Use the simplest frequency that answers the question. Separate historical and forecast periods and derive days from the agreed dates.
-  - Note: 
+  - Note:
 
 - [ ] **MTime.2** ★ [Build] Align stacked sections
   - Check: Stack schedules vertically with the same period in the same column unless the specified layout requires a different axis. Keep dates contiguous. Freeze labels and headers. Mark currency and scale once per section and label any exceptions.
-  - Note: 
+  - Note:
 
 - [ ] **MTime.3** ★ [Validate] Test boundaries and aggregation
   - Check: Check the last actual, first forecast and final period. Keep monthly or quarterly intervals contiguous. Use a separate annual summary when required, summing flows and taking ending balances for stocks. Check copied formulas for offset errors.
-  - Note: 
+  - Note:
 
 ## MDrivers · Drivers
 
@@ -40,20 +77,20 @@ Output: Material, uncertain assumptions with a visible active case.
 
 - [ ] **MDrivers.1** ★ [Ask] Identify what moves the decision
   - Check: Trace the requested result back to the few variables that both materially affect it and plausibly vary. Record source, units, owner and basis for each range.
-  - Note: 
+  - Note:
 
 - [ ] **MDrivers.2** ★ [Build] Select a case in one place
   - Check: Where scenarios are needed, store supported low, base and high values and feed a single selected row for each driver. If one switch controls several drivers, display the active case wherever results are shown.
-  - Note: 
+  - Note:
 
-- [ ] **MDrivers.3** ★ [Validate] Trace a driver change
-  - Check: Specify one controlled change, its expected direction and the output it should affect. With calculation permission, test the response, restore the baseline and record the comparison.
-  - Note: 
+- [ ] **MDrivers.3** ★ [Validate] Test every assumption
+  - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.
+  - Note:
 
 - [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions
   - Trigger: Timeline & units + Drivers
   - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.
-  - Note: 
+  - Note:
 
 ## MInputs · Inputs
 
@@ -62,20 +99,20 @@ Output: Source-backed actuals, opening balances and other assumptions entered on
 
 - [ ] **MInputs.1** ★ [Ask] Map source evidence
   - Check: Record the source file, tab or page, date, unit, scale and sign for each required item. Separate reported history from estimates, confirmed zeroes and missing values. Request unresolved inputs.
-  - Note: 
+  - Note:
 
 - [ ] **MInputs.2** ★ [Build] Maintain one source per value
-  - Check: Group editable assumptions together. Enter each value once and link each use directly to the original or its local anchor. Use blue for typed values and black for formulas and links, respecting an existing workbook legend.
-  - Note: 
+  - Check: Expose every modeling assumption as an editable input. Keep reported history and calculated results separate. Link all dependent formulas to one active value per assumption, period and case. Use blue for typed values and black for formulas and links, respecting an existing workbook legend.
+  - Note:
 
 - [ ] **MInputs.3** ★ [Validate] Reconcile the starting point
   - Check: Tie actuals and opening balances to the supplied evidence. Identify any reclassifications and currency conversions. Retain the original file and log every difference with its unit and period.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFISOURCE** [Validate] Keep one assumption owner
   - Trigger: Drivers + Inputs
   - Check: Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change.
-  - Note: 
+  - Note:
 
 ## MStaff · Headcount & payroll
 
@@ -84,30 +121,30 @@ Output: Headcount, paid full-time equivalents and payroll expense by team and mo
 
 - [ ] **MStaff.1** ★ [Build] Roll positions forward
   - Check: Begin with staffed positions. Add starts and transfers in, deduct departures and transfers out, and show the ending headcount. Use effective dates and workload fraction to derive paid time.
-  - Note: 
+  - Note:
 
 - [ ] **MStaff.2** ★ [Build] Cost the staffing plan
   - Check: Apply pay rates to paid time in consistent units. Separate recurring pay, incentives, benefits and employer taxes. Map each cost to its department and expense category.
-  - Note: 
+  - Note:
 
 - [ ] **MStaff.3** ★ [Validate] Check payroll timing
   - Check: Reconcile opening payroll to the payroll register. Test a partial month, a vacancy and a transfer. Keep salary accruals separate from payment dates.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFITIMESTAFF** [Validate] Check payroll proration
   - Trigger: Timeline & units + Headcount & payroll
   - Check: Trace a midperiod start or departure to paid days using the stated payroll calendar. Reconcile paid time across the period boundary.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIINSTAFF** [Validate] Check opening positions
   - Trigger: Inputs + Headcount & payroll
   - Check: Reconcile active positions and contracted hours to the opening roster. Check for duplicate assignments, vacancies and departures already effective at cutoff.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIDRVSTAFF** [Validate] Test hiring and pay assumptions
   - Trigger: Drivers + Headcount & payroll
   - Check: Move a planned start date or pay increase and reconcile the change to paid time and payroll. Verify that prior periods and unaffected teams remain fixed.
-  - Note: 
+  - Note:
 
 ## MPipeline · Pipeline & conversion
 
@@ -116,26 +153,26 @@ Output: Expected wins, bookings and revenue timing by opportunity cohort.
 
 - [ ] **MPipeline.1** ★ [Build] Convert open opportunities into bookings
   - Check: Group qualified opportunities by stage, expected close date and value. Apply evidence-based conversion rates once. Keep committed contracts separate from the open pipeline.
-  - Note: 
+  - Note:
 
 - [ ] **MPipeline.2** ★ [Validate] Check conversion and timing
   - Check: Bridge opening pipeline, additions, wins, losses and deferrals to the close. Compare expected and observed wins. Separate booking dates from delivery and revenue recognition.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFITIMEPIPE** [Validate] Align opportunity cohorts
   - Trigger: Timeline & units + Pipeline & conversion
   - Check: Check expected close and service dates against the reporting cutoff. Trace delayed opportunities into the correct future interval without duplicating the original cohort.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIINPIPE** [Validate] Verify the opportunity population
   - Trigger: Inputs + Pipeline & conversion
   - Check: Reconcile counts and unweighted amounts by stage to the dated opportunity extract. Flag duplicate identifiers, stale close dates and missing stage assignments.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIDRVPIPE** [Validate] Check conversion assumptions
   - Trigger: Drivers + Pipeline & conversion
   - Check: Apply the active stage probabilities to eligible open opportunities. Check that committed wins retain their stated value and that a probability is never applied twice.
-  - Note: 
+  - Note:
 
 ## MOperating · Operating drivers
 
@@ -144,40 +181,40 @@ Output: A traceable relationship between operating activity, revenue and spendin
 
 - [ ] **MOperating.1** ★ [Ask] Choose the operational levers
   - Check: Identify the measurable activity behind each output, its unit, owner, source and lag. Choose only applicable drivers such as price, conversion, churn, productive hours and staffing.
-  - Note: 
+  - Note:
 
 - [ ] **MOperating.2** ★ [Build] Translate activity into results
   - Check: For a recurring base, roll opening customers plus additions less churn into closing customers. Apply realized price to billable units. For a service business, constrain demand by productive capacity. Show the matching cost per unit or fixed step.
-  - Note: 
+  - Note:
 
 - [ ] **MOperating.3** ★ [Validate] Trace one change end to end
   - Check: Change one supported driver at a time when authorized. Reconcile volume, timing and unit economics to the affected output. Confirm downstream results update once and restore the original assumption.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFICAPACITYDRIVER** [Validate] Check staffing capacity
   - Trigger: Headcount & payroll + Operating drivers
   - Check: Reconcile paid time, availability and productivity to the ceiling on service volume. Identify unconstrained demand above capacity.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIPIPEOPS** [Validate] Bridge expected wins to operating volume
   - Trigger: Pipeline & conversion + Operating drivers
   - Check: Convert expected wins to units starting on the service date. Reconcile expected demand with deliverable volume and carry any backlog separately.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIINOPS** [Validate] Verify the operational starting point
   - Trigger: Inputs + Operating drivers
   - Check: Match opening customers, productive hours or other chosen activity units to the source population. Reconcile exclusions before applying a conversion or retention rate.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIDRVOPS** [Validate] Follow an active driver to operating volume
   - Trigger: Drivers + Operating drivers
   - Check: Change a supported assumption and trace the unit conversion and timing through the operating calculation. Verify the response at a capacity limit and restore the original input.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIDEMANDSUPPLY** [Validate] Reconcile expected wins with deliverable units
   - Trigger: Pipeline & conversion + Headcount & payroll + Operating drivers
   - Check: Convert expected starts and available staff hours to the same unit by date. Reconcile opening backlog plus demand to delivered units, cancellations and closing backlog. Flag any delivery beyond staffed capacity.
-  - Note: 
+  - Note:
 
 ## MRevenue · Revenue
 
@@ -186,35 +223,35 @@ Output: Revenue by period with a traceable bridge from the operating assumptions
 
 - [ ] **MRevenue.1** ★ [Build] Choose the supported sales basis
   - Check: Place demand, pricing or growth inputs above the calculation. For a growth projection use prior revenue × (1 + sales growth). For an operating build use units sold × net price by segment. Use one governing method.
-  - Note: 
+  - Note:
 
 - [ ] **MRevenue.2** ★ [Build] Roll up the revenue schedule
   - Check: Show intermediate price, volume, mix or growth effects where material. Sum the segments once, net of documented discounts and returns. Place the total at the foot of the schedule.
-  - Note: 
+  - Note:
 
 - [ ] **MRevenue.3** ★ [Validate] Test the revenue bridge
   - Check: Reconcile the base period to reported sales and explain the change to the first forecast. Check units, capacity constraints, duplicate volume and the treatment of partial periods.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIOPS** [Validate] Rebuild the sales forecast
   - Trigger: Operating drivers + Revenue
   - Check: Match supported billable units multiplied by realized price to sales and explain any mix or timing difference.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIPIPEINCOME** [Validate] Trace bookings to recognized sales
   - Trigger: Pipeline & conversion + Revenue
   - Check: Follow one opportunity cohort from weighted bookings to its recognition dates. Reconcile the amount earned within the period and exclude duplicate contracted revenue and repeated probability weights.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIINSAL** [Validate] Reconcile opening revenue
   - Trigger: Inputs + Revenue
   - Check: Tie the starting sales base to source totals by product or customer. Bridge gross amounts to net sales and check the currency scale before applying growth.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIDRVSAL** [Validate] Test sales driver selection
   - Trigger: Drivers + Revenue
   - Check: Trace the selected growth or price and volume assumptions into net sales. Check that an inactive method cannot compound the same increase a second time.
-  - Note: 
+  - Note:
 
 ## MCosts · Costs
 
@@ -223,50 +260,50 @@ Output: Cost of goods sold, gross profit and operating cost totals by period.
 
 - [ ] **MCosts.1** ★ [Build] Separate production costs and overhead
   - Check: Use the agreed cost basis. For a margin forecast derive the magnitude of COGS from sales × (1 − gross margin). For unit economics use quantity × cost per unit. Identify the expense base for each remaining category.
-  - Note: 
+  - Note:
 
 - [ ] **MCosts.2** ★ [Build] Show cost components and totals
   - Check: Group fixed and variable expenses, document the sign convention and show each calculation before the subtotal. Keep noncash costs distinct from cash operating costs.
-  - Note: 
+  - Note:
 
 - [ ] **MCosts.3** ★ [Validate] Rebuild gross profit
   - Check: Check that sales less the positive cost of sales equals gross profit. Reconcile the implied margin and explain any change in fixed or variable cost behavior.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIGROSS** [Validate] Reconcile the gross profit bridge
   - Trigger: Revenue + Costs
   - Check: Use the same net sales and volume basis. Recompute the margin from revenue and cost of sales and match the selected cost driver. Explain any mix effect.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFISTAFFCOST** [Validate] Trace payroll into expenses
   - Trigger: Headcount & payroll + Costs
   - Check: Tie production payroll and overhead payroll separately to the cost totals. Eliminate any duplicate allowance built into unit costs.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIUNIT** [Validate] Check cost behavior
   - Trigger: Operating drivers + Costs
   - Check: Reconcile unit activity to variable expense and test the threshold where another fixed cost is required.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIINCOST** [Validate] Test the source cost mapping
   - Trigger: Inputs + Costs
   - Check: Trace expense accounts to cost of sales or operating expenses. Reconcile mapped plus unmapped totals to the source and identify overlapping allocations.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIDRVCOST** [Validate] Test the cost response
   - Trigger: Drivers + Costs
   - Check: Change one volume or cost-rate assumption. Verify the expected variable cost movement and confirm fixed costs stay flat until a documented threshold.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIUNITMARGIN** [Validate] Check contribution per delivered unit
   - Trigger: Operating drivers + Revenue + Costs
   - Check: Multiply delivered units by realized price less variable cost per unit for each segment. Reconcile the sum to sales less variable expense, with fixed costs and mix shown separately.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFICAPACITYPROFIT** [Validate] Test a volume change at a staffing threshold
   - Trigger: Pipeline & conversion + Headcount & payroll + Operating drivers + Revenue + Costs
   - Check: Follow the same demand increase through conversion, available staff time, billable volume, sales and cost. Reconcile incremental profit to fulfilled units at contribution margin less added staffing costs excluded from that margin. Identify demand deferred or lost.
-  - Note: 
+  - Note:
 
 ## MDash · Dashboard
 
@@ -275,22 +312,22 @@ Output: A decision page of linked results, active assumptions and exceptions.
 
 - [ ] **MDash.1** ★ [Ask] Sketch the decision page first
   - Check: Define the question, key measures, time horizon and comparison before building. Work back from each requested exhibit to its output, calculation and inputs. Request missing evidence without adding unselected modules.
-  - Note: 
+  - Note:
 
 - [ ] **MDash.2** ★ [Build] Link the selected exhibits
   - Check: Use direct references to final outputs. Show units, dates, the actual-to-forecast boundary and any active case. Keep detailed logic out of charts and make the decision page readable before the supporting detail.
-  - Note: 
+  - Note:
 
 - [ ] **MDash.3** ★ [Validate] Check the presentation
   - Check: Tie one plotted point per series to its source and check axis units, ranges, scenario labels, warnings and print area. Show gaps where the source is unavailable.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIVIEWOPS** [Validate] Trace the operating indicators
   - Trigger: Operating drivers + Dashboard
   - Check: Match displayed volumes, rates and capacity measures to the same operating period. Recompute ratios from the totals and check that units match the labels.
-  - Note: 
+  - Note:
 
 - [ ] **R.CFIDISPLAYUNIT** [Validate] Verify timing and scale on a displayed driver
   - Trigger: Timeline & units + Drivers + Dashboard
   - Check: Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units.
-  - Note: 
+  - Note:

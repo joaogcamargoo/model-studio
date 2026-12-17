@@ -243,7 +243,7 @@ for(const pack of modelPacks){
  // Topic checks such as DCF's R.11 are independent of model setup.
  const actual=[...md.matchAll(/^- \[.\] \*\*(R\.(?:CFI|SET)[\w.-]+)\*\*/gm)].map(m=>m[1]).sort();
  assert.deepEqual(actual,expected,'Unexpected default checks on '+pack.id);
- assert.match(md,/<!-- Library (fpa|val) v3 -->/,pack.id);
+ assert(md.includes('<!-- Library '+p.wf+' v'+(ids.has('MData')?4:3)+' -->'),pack.id);
  assert(markdown(parseMarkdown(md))===md,pack.id+' changed on reload');
 }
 console.log(rules.length,'setup checks,',negatives,'condition removals, v3/v4/v5/v6 migrations and',modelPacks.length,'unchanged default presets passed.');

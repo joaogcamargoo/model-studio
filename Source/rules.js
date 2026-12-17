@@ -87,8 +87,12 @@ function applyRules(p){
  if(history.length&&!p.blank)p.context=[p.context,'### Previously active checks',...history.map(t=>'- '+t.id+' · '+t.title+' ('+({' ':'open','-':'N/A',x:'done'})[t.status]+') '+t.note)].filter(Boolean).join('\n\n');
  applyPeriodAxis(p);
 }
-function rulePreview(p){
- const rows=matchesFor(p);
+// Count only triggers that will actually be printed next to a task in READ.md.
+function activeChecks(p,matches=matchesFor(p)){
+ const ids=new Set(allTasks(p).map(t=>t.id));
+ return matches.filter(r=>ids.has(r.id));
+}
+function rulePreview(p,rows=matchesFor(p)){
  return rows.length?`<strong>${rows.length} extra ${rows.length===1?'check':'checks'} in READ.md</strong>`+rows.map(r=>`<div class="trigger"><small>${esc(r.reason)}</small><span>${esc(r.title)}</span></div>`).join(''):p.blank?'Choose blocks on the canvas or add a rule below.':'Choose a focus to add specific checks. The base workflow stays available.';
 }
 function ruleInputs(values,editor){

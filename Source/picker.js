@@ -216,7 +216,7 @@ function previewSelection(){
  const t=pickerText();
  const p=setBlocks(copy(P),[...picked],pickedMaps);proposed=p;
  refreshPresets();
- const extra=matchesFor(p).filter(r=>r.needs?.length!==1||r.id.startsWith('R.C'));
+ const extra=activeChecks(p);
  const rows=p.stages.map(s=>{
   const entry=pickerEntries.find(e=>e.block.id===s.id);
   return `<div class="picked-item"><span>${esc(s.title)}</span>${entry?ico('unpick:'+entry.key,'close',t.deselect+' '+s.title):'<small>'+t.manual+'</small>'}</div>`;

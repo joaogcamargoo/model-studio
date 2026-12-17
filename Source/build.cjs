@@ -7,7 +7,7 @@ const write=(name,value)=>{
  fs.mkdirSync(path.dirname(filename),{recursive:true});
  fs.writeFileSync(filename,value);
 };
-const core=['workflows','specs','sources','source-checks','setup-checks','setup-interactions','setup-combinations','rules','engine','design-reference','reference-checks','reference-interactions','planning','analysis','combinations','interactions','models','blocks'];
+const core=['workflows','specs','sources','source-checks','setup-checks','setup-interactions','setup-combinations','rules','engine','design-reference','reference-checks','reference-interactions','planning','analysis','combinations','interactions','models','blocks','delivery'];
 const files=[...core,'portable','templates','source-ui','project-ui','picker','folder','canvas','ui'];
 const js=files.map(name=>read(name+'.js')).join('\n');
 const css=['style0','style1','style2','style3','picker','sources','projects','folder'].map(name=>read(name+'.css')).join('\n');

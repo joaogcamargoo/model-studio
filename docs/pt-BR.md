@@ -37,6 +37,16 @@ Os nomes dos botões abaixo seguem a interface em inglês.
 
 Em **Models & blocks**, clique novamente em um modelo marcado para removê-lo. Se o modelo estiver parcialmente selecionado, o clique adiciona os blocos que faltam. Confira o resultado em **Preview READ.md** antes de clicar em **Apply selection**.
 
+## Como revisar um DCF
+
+O [DCF padrão](../Examples/DCF/READ.md) reúne 25 blocos e 231 tarefas, incluindo 162 verificações. O roteiro liga as três demonstrações aos cálculos de imobilizado, depreciação, dívida, juros, patrimônio líquido, impostos e fluxo de caixa livre. As fontes e configurações podem alterar a contagem.
+
+1. Ao abrir um projeto antigo, os blocos originais são mantidos. Em **Add blocks → Valuation**, clique em **DCF** se aparecer uma seleção parcial, como **17/25**. Confira **Preview READ.md** e clique em **Apply selection**. Se já houver uma marca de seleção, outro clique remove o modelo.
+2. Para autorizar a construção da planilha, escolha **Excel** e **Calculate and build**. O Model Studio gera as instruções. Peça ao agente a planilha com as fórmulas e o `READ.md` atualizado.
+3. Cada premissa deve ser editável em uma célula visível e desbloqueada na aba **Inputs**. Confira a unidade, o período, a fonte e o valor padrão. Quando houver ajuste manual, indique como aplicá-lo e restaurar o padrão. Ao alterar a premissa, o Excel deve recalcular automaticamente as fórmulas dependentes em **Model** e os resultados em **Outputs**.
+4. Em uma cópia, o agente deve testar uma premissa por vez até verificar todas. Para cada teste, registre o endereço da célula, os valores original e testado, as fórmulas afetadas e os resultados antes e depois da alteração. Explique resultados inesperados. Restaure o valor original e confira os resultados e o histórico antes do próximo teste.
+5. Importe o `READ.md` devolvido com **Carry over progress, evidence and project notes** marcado. Em **Agent brief**, confira as tarefas em aberto, concluídas e não aplicáveis. Em **Missing notes**, veja quais IDs precisam de evidência ou justificativa. Reabra as tarefas encerradas com **BLOCKED** ou **DEVIATION**. O resumo acompanha as anotações. Confira os cálculos nas células indicadas.
+
 ## Dados, referências e cópias de segurança
 
 Em **Data sources**, indique a pasta de trabalho e as fontes. Para incluir conferências de origem, adicione o bloco **Financial data sources** em **Setup & dashboard**. Um caminho digitado serve de referência. **Index folder** registra uma lista de arquivos. **Link Projects folder** permite salvar os projetos em disco em ambientes compatíveis.

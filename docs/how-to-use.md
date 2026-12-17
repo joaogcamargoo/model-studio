@@ -65,6 +65,14 @@ To borrow another project’s layout, open **Model setup → Design reference**.
 
 [Storage and recovery](install.md#storage-and-backups) explains where the app saves your work. [The model catalog](models.md) covers all 16 presets and project deletion.
 
+## Review a DCF workbook and its evidence
+
+For a new company valuation, choose **Models & blocks → Valuation → DCF**. To [expand an older DCF](models.md#corporate-dcf), click the partial preset in **Add blocks**. Review the selection and apply it. In **Model setup**, choose **Excel** and **Calculate and build** if the agent may create the workbook. Model Studio generates the instructions. Give the agent the brief, source files and any approved design reference.
+
+1. Ask for the saved workbook and the updated `READ.md`. Every assumption must be editable in a visible, unlocked cell on **Inputs**. Check its units, period, source and default value. Where an override applies, show how to enter it and restore the default. Changing an input must automatically recalculate the dependent formulas on **Model** and results on **Outputs**. Approved templates may use different tab names.
+2. The agent must test each assumption individually on a copy. For each test, record the cell address, original and trial values, affected formulas and results before and after the change. Explain any unexpected result. Restore the original value and confirm the baseline and historical figures before the next test.
+3. Import the returned `READ.md` with **Carry over progress, evidence and project notes** selected. In **Agent brief**, review **Open**, **Done**, **N/A** and the next open task. Expand **Missing notes** for task IDs that need evidence or an N/A reason. Reopen closed items flagged **BLOCKED** or **DEVIATION**. Model Studio checks the record. Verify the cited cells and results in the workbook yourself.
+
 ## Suggest a missing check
 
 If you spot a gap, [suggest a check on GitHub](https://github.com/joaogcamargoo/model-studio/issues/new?template=model-check.yml). Name the blocks and settings, what someone should verify and one change that should remove the check. A fictional example is enough.
