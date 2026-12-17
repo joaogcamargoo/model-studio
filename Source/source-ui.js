@@ -1,5 +1,20 @@
 // The picker records a location for the agent. It never changes the Projects sync directory.
 const sourceLabel=pair=>modelText(...pair);
+function evidenceField(p){
+ const choices=[
+  ['',modelText('Unspecified','Não definido')],
+  ['Public disclosures',modelText('Public disclosures','Divulgações públicas')],
+  ['Internal records',modelText('Internal records','Registros internos')]
+ ];
+ return '<label class="field">'+modelText('Evidence scope','Escopo das evidências')+
+  '<select id="evidenceScope" aria-describedby="evidenceHelp">'+options(choices,p.evidenceScope||'')+'</select>'+
+  '<small id="evidenceHelp"></small></label>';
+}
+function evidenceHelp(scope){
+ if(scope==='Public disclosures')return modelText('Check published statements, notes and filings. Flag gaps in public data.','Confira demonstrações, notas e relatórios publicados. Sinalize as lacunas nos dados públicos.');
+ if(scope==='Internal records')return modelText('Trace totals to authorized company records. Keep checks open when evidence is missing.','Confira os totais nos registros internos autorizados. Mantenha as verificações em aberto quando faltarem evidências.');
+ return modelText('Choose the evidence available for the checks in READ.md.','Escolha as evidências disponíveis para as verificações do READ.md.');
+}
 const actionChoices=()=>[
  ['Unspecified',modelText('Unspecified · separate output','Não definido · saída separada')],
  ['Create new model',modelText('Create new model','Criar novo modelo')],
@@ -33,10 +48,16 @@ function sourceFields(p,editor){
  const output='<div class="source-panel"><strong>'+modelText('Model output','Destino do modelo')+'</strong>'+
   '<div class="specgrid"><label class="field">'+modelText('Output action','Ação de saída')+'<select id="outputAction" data-spec="outputAction">'+options(actionChoices(),p.outputAction||'Unspecified')+'</select></label>'+
   referenceInput('modelFile',modelText('Starting workbook','Planilha inicial'),p.modelFile,modelText('Workbook path or URL','Caminho ou link da planilha'),files.filter(f=>dataKinds.find(k=>k.key==='sheet').files.test(f)))+'</div>'+
-  '<div class="delivery" data-purpose="'+(isUpdate(p)?'update':'create')+'">'+field('destination',deliveryLabel(p),p.destination,isUpdate(p)?modelText('Target tabs, ranges and changes','Abas, intervalos e alterações'):modelText('Folder, filename or sheet URL','Pasta, nome do arquivo ou link'))+'</div>'+
+  '<div class="delivery" data-purpose="'+(isUpdate(p)?'update':'create')+'"><div class="workspace-path">'+
+  field('destination',deliveryLabel(p),p.destination,isUpdate(p)?modelText('Target tabs, ranges and changes','Abas, intervalos e alterações'):modelText('Folder, filename or sheet URL','Pasta, nome do arquivo ou link'))+
+  btn('chooseOutputFolder',modelText('Choose folder','Escolher pasta'),'folder','btn',modelText('Choose folder for output','Escolher pasta de destino'))+'</div>'+
+  '<input type="file" id="outputFolderPicker" webkitdirectory multiple hidden>'+
+  '<div id="outputBrowser" role="group" aria-label="'+modelText('Output folder','Pasta de destino')+'" hidden></div>'+
+  '<p class="source-note" id="outputFolderNote" role="status" hidden></p></div>'+
   '<p class="source-note" id="explain-outputAction" aria-live="polite">'+esc(actionHelp(p))+'</p></div>';
  const linkPath=linkedDirectory?.path&&id&&editor?linkedDirectory.path+'/'+id:'';
  const workspace='<div class="source-panel"><strong>'+modelText('Financial data sources','Fontes de dados financeiros')+'</strong>'+
+  evidenceField(p)+
   '<p class="source-note">'+modelText('Select one or more sources for READ.md. Add the Financial data sources block for a mapping and reconciliation checklist.','Escolha as fontes para o READ.md. Para mapear e conciliar os dados, adicione o bloco Fontes de dados financeiros.')+'</p>'+
   '<div class="workspace-path">'+field('workspace',modelText('Workspace folder','Pasta no espaço de trabalho'),p.workspace,modelText('./Finance or an absolute path','./Financeiro ou caminho absoluto'))+
   btn('chooseSourceFolder',modelText('Choose folder','Escolher pasta'),'folder')+'</div>'+
@@ -53,34 +74,43 @@ function sourceFields(p,editor){
 }
 function readSources(){
  const dataSources=dataKinds.filter(k=>$('use-'+k.key)?.checked).map(k=>k.name).join(', ');
- return selectedDataFields({dataSources,...Object.fromEntries(Object.keys(dataHeaders).filter(k=>k!=='dataSources').map(k=>[k,val(k)]))});
+ const data=selectedDataFields({dataSources,...Object.fromEntries(Object.keys(dataHeaders).filter(k=>k!=='dataSources').map(k=>[k,val(k)]))});
+ return {...data,evidenceScope:val('evidenceScope')};
 }
 function updateSourceView(){
  if(!$('sourcePreview'))return;
  const dest=$('destination'),delivery=dest.closest('.delivery');
  const purpose=isUpdate({outputAction:val('outputAction')})?'update':'create';
  if(purpose!==delivery.dataset.purpose){
+  closeOutputBrowser();
   delivery.dataset[delivery.dataset.purpose]=dest.value;
   dest.value=delivery.dataset[purpose]||'';
   delivery.dataset.purpose=purpose;
  }
+ delivery.querySelector('[data-a="chooseOutputFolder"]').hidden=purpose==='update';
+ const note=$('outputFolderNote');
+ note.hidden=purpose==='update'||!note.textContent||dest.value!==note.dataset.forValue;
  const p=readDesign();
+ $('evidenceHelp').textContent=evidenceHelp(p.evidenceScope);
  refreshRulePreview(p);
  for(const k of dataKinds)$('ref-'+k.key).hidden=!$('use-'+k.key).checked;
  $('explain-outputAction').textContent=actionHelp(p);
  dest.parentElement.firstChild.nodeValue=deliveryLabel(p);
  dest.placeholder=isUpdate(p)?modelText('Target tabs, ranges and changes','Abas, intervalos e alterações'):modelText('Folder, filename or sheet URL','Pasta, nome do arquivo ou link');
- const keys=['calculations','outputAction','modelFile','destination','source',...Object.keys(dataHeaders)];
+ const keys=['calculations','outputAction','modelFile','destination','source','evidenceScope',...Object.keys(dataHeaders)];
  const lines=keys.filter(k=>p[k]&&p[k]!=='Unspecified').map(k=>headerLabel(p,k)+': '+p[k]);
  const directions=instructionsFor(p);
  $('explain-calculations').textContent=directions[1];
  $('explain-model').textContent=directions[0]||actionHelp(p);
- $('sourcePreview').textContent=lines.concat('',[directions[1],directions.at(-1),...dataInstructions(p)].filter(Boolean).map(x=>'- '+x)).join('\n');
+ $('sourcePreview').textContent=lines.concat('',[directions[1],directions.at(-1),...scopeDirections(p),...dataInstructions(p)].filter(Boolean).map(x=>'- '+x)).join('\n');
 }
-function useWorkspaceFolder(value,picked=false){
+const workspaceHandles=new WeakMap();
+function useWorkspaceFolder(value,handle=null){
  if(!$('workspace'))return;
+ if(handle)workspaceHandles.set($('workspace'),handle);
+ else workspaceHandles.delete($('workspace'));
  $('workspace').value=value;
- $('workspaceNote').textContent=picked?modelText('Only the folder name is available. Check its path relative to the agent’s workspace or enter the full path.','Apenas o nome da pasta está disponível. Confira o caminho relativo ao espaço do agente ou informe o caminho completo.'):modelText('The agent will resolve relative file paths from this folder. The Projects sync location stays unchanged.','O agente usará esta pasta para caminhos relativos. A pasta de sincronização dos projetos não muda.');
+ $('workspaceNote').textContent=handle?modelText('Only the folder name is available. Check its path relative to the agent’s workspace or enter the full path.','Apenas o nome da pasta está disponível. Confira o caminho relativo ao espaço do agente ou informe o caminho completo.'):modelText('The agent will resolve relative file paths from this folder. The Projects sync location stays unchanged.','O agente usará esta pasta para caminhos relativos. A pasta de sincronização dos projetos não muda.');
  $('workspace').focus();updateSourceView();
 }
 async function chooseSourceFolder(){
@@ -88,7 +118,7 @@ async function chooseSourceFolder(){
   const input=$('workspace');
   try{
    const folder=await window.showDirectoryPicker({mode:'read',id:'model-studio-source'});
-   if(input===$('workspace'))useWorkspaceFolder(folder.name,true);
+   if(input===$('workspace'))useWorkspaceFolder(folder.name,folder);
    return;
   }catch(e){if(e.name==='AbortError')return;if(!['NotAllowedError','SecurityError','TypeError'].includes(e.name))throw e}
  }
@@ -97,11 +127,12 @@ async function chooseSourceFolder(){
 document.addEventListener('change',e=>{
  if(e.target.id==='workspacePicker'){
   const folder=e.target.files[0]?.webkitRelativePath?.split('/')[0];
-  if(folder)useWorkspaceFolder(folder,true);
+  if(folder)useWorkspaceFolder(folder,{name:folder});
   e.target.value='';
  }
  if(e.target.closest('.source-panel')||e.target.dataset.spec)updateSourceView();
 });
 document.addEventListener('input',e=>{
+ if(e.target.id==='workspace')workspaceHandles.delete(e.target);
  if(e.target.closest('.source-panel')&&e.target.type==='text')updateSourceView();
 });

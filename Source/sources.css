@@ -8,6 +8,19 @@
 .workspace-path{display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap}
 .workspace-path .field{flex:1 1 215px;margin-bottom:0}
 .workspace-path .btn{min-height:39px}
+.delivery #outputFolderNote{margin-top:8px;color:var(--teal)}
+#outputBrowser{margin-top:10px;border:1px solid var(--line);border-radius:9px;background:var(--field);overflow:hidden}
+.output-head,.output-actions{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--surface)}
+.output-head{border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+.output-head .light{flex:none}
+.output-list{max-height:190px;overflow:auto;padding:6px;font-size:13px;color:var(--muted)}
+.output-list:not(:has(button)){padding:14px 16px}
+.output-row{display:flex;width:100%;justify-content:flex-start;align-items:center;gap:9px;padding:8px 10px;text-align:left;border-radius:6px;overflow-wrap:anywhere;color:var(--ink)}
+.output-row::after{content:"";flex:none;margin-left:auto;width:6px;height:6px;border:solid var(--muted);border-width:1px 1px 0 0;transform:rotate(45deg)}
+.output-row:hover,.output-row:focus-visible{background:var(--tint)}
+.output-row svg{flex:none;color:var(--teal)}
+.output-actions{border-top:1px solid var(--line);justify-content:flex-end;flex-wrap:wrap}
+.output-actions button:disabled{opacity:.5;cursor:default}
 .workspace-choices{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 4px -6px}
 .source-choices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .data-kind{min-width:0;max-width:100%}

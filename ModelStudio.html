@@ -532,6 +532,19 @@ summary{cursor:pointer;color:var(--teal)}
 .workspace-path{display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap}
 .workspace-path .field{flex:1 1 215px;margin-bottom:0}
 .workspace-path .btn{min-height:39px}
+.delivery #outputFolderNote{margin-top:8px;color:var(--teal)}
+#outputBrowser{margin-top:10px;border:1px solid var(--line);border-radius:9px;background:var(--field);overflow:hidden}
+.output-head,.output-actions{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--surface)}
+.output-head{border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+.output-head .light{flex:none}
+.output-list{max-height:190px;overflow:auto;padding:6px;font-size:13px;color:var(--muted)}
+.output-list:not(:has(button)){padding:14px 16px}
+.output-row{display:flex;width:100%;justify-content:flex-start;align-items:center;gap:9px;padding:8px 10px;text-align:left;border-radius:6px;overflow-wrap:anywhere;color:var(--ink)}
+.output-row::after{content:"";flex:none;margin-left:auto;width:6px;height:6px;border:solid var(--muted);border-width:1px 1px 0 0;transform:rotate(45deg)}
+.output-row:hover,.output-row:focus-visible{background:var(--tint)}
+.output-row svg{flex:none;color:var(--teal)}
+.output-actions{border-top:1px solid var(--line);justify-content:flex-end;flex-wrap:wrap}
+.output-actions button:disabled{opacity:.5;cursor:default}
 .workspace-choices{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 4px -6px}
 .source-choices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .data-kind{min-width:0;max-width:100%}
@@ -630,6 +643,32 @@ summary{cursor:pointer;color:var(--teal)}
 .folder-extra summary{cursor:pointer;font-weight:550;color:var(--sub)}
 .folder-extra div{padding-top:6px}
 @media(max-width:480px){.folder-tree li>details>ul{margin-left:8px;padding-left:6px}}
+
+.review-panel{margin:16px 0;padding:15px 16px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+.review-top,.review-tools,.review-count,.review-file{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.review-top,.review-count{justify-content:space-between}
+.review-top strong{font-size:15px}
+.review-top span,.review-count strong{background:var(--tint);color:var(--teal);padding:4px 8px;border-radius:6px;font-size:12px;font-weight:600}
+.review-panel p{margin:8px 0;font-size:12.5px;color:var(--muted);line-height:1.5;white-space:pre-wrap}
+.review-panel .review-id{margin:2px 0 12px;font:11px/1.6 ui-monospace,monospace}
+.review-panel code{color:var(--ink)}
+.review-tools{margin-bottom:12px}
+.review-count,.review-file,#returnReview{border-top:1px solid var(--line);padding-top:12px;margin:12px 0 8px}
+.review-count{font-weight:600}
+.review-file{color:var(--teal)}
+.review-file span{flex:1;min-width:0}
+.review-panel details{margin:7px 0 0;border-radius:8px;background:var(--surface)}
+.review-panel summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:13px}
+.review-panel details>p{padding:0 12px 10px}
+.review-panel ul{padding:0 12px 8px;list-style:none;margin:0;max-height:340px;overflow:auto}
+.review-panel li{padding:10px 0;border-top:1px solid var(--line);line-height:1.5;font-size:13px}
+.review-panel li p{margin:3px 0}
+.review-panel li small,.review-panel li del{display:block;color:var(--muted);font-size:12px}
+.review-panel li label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:12px;color:var(--teal);margin-top:8px}
+.review-panel li input{accent-color:var(--teal);width:15px;height:15px;flex:none}
+.review-group.supported summary{color:var(--teal)}
+.review-error,.review-group.failed summary,.review-panel .review-error{color:#aa3429}
+:root[data-theme=night] :is(.review-error,.review-group.failed summary){color:#ffafa4}
 </style></head><body>
 <div id="layout"><aside id="sidebar"></aside><main><header id="top"></header><div id="page"></div></main></div>
 <input type="file" id="templateFile" accept=".json" hidden><div id="overlay"></div><div id="notice" role="status" hidden></div><input id="workspacePicker" type="file" webkitdirectory multiple hidden><input id="folderUpload" type="file" webkitdirectory multiple hidden><input id="upload" multiple hidden type="file" accept=".md,.json,.csv,.tsv,.xlsx,.xlsm,.pdf,.docx,.numbers,.xls,.ods,.zip,.sql,.sqlite,.sqlite3,.db,.duckdb,.py,.ipynb">
@@ -3851,7 +3890,7 @@ function activeChecks(p,matches=matchesFor(p)){
  return matches.filter(r=>ids.has(r.id));
 }
 function rulePreview(p,rows=matchesFor(p)){
- return rows.length?`<strong>${rows.length} extra ${rows.length===1?'check':'checks'} in READ.md</strong>`+rows.map(r=>`<div class="trigger"><small>${esc(r.reason)}</small><span>${esc(r.title)}</span></div>`).join(''):p.blank?'Choose blocks on the canvas or add a rule below.':'Choose a focus to add specific checks. The base workflow stays available.';
+ return rows.length?`<strong>${rows.length} extra ${rows.length===1?'check':'checks'} in READ.md</strong>`+rows.map(r=>`<div class="trigger"><small>${esc(r.reason)}</small><span>${esc(scopedTask(p,r).title)}</span></div>`).join(''):p.blank?'Choose blocks on the canvas or add a rule below.':'Choose a focus to add specific checks. The base workflow stays available.';
 }
 function ruleInputs(values,editor){
  draftRules=copy(values.customRules||[]);
@@ -3954,14 +3993,14 @@ const copy=o=>JSON.parse(JSON.stringify(o));
 const unique=()=>('C'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).toUpperCase();
 const allTasks=p=>p.stages.flatMap(s=>s.tasks);
 function stats(tasks){
- const done=tasks.filter(t=>t.status==='x').length,skip=tasks.filter(t=>t.status==='-').length;
+ const done=tasks.filter(t=>t.status==='x'&&!evidenceIssue(t)).length,skip=tasks.filter(t=>t.status==='-'&&!evidenceIssue(t)).length;
  const total=tasks.length-skip,remaining=total-done;
  return {done,skip,total,remaining,pct:total?Math.round(100*done/total):0};
 }
 function fresh(wf,name){
  const letter=wf==='val'?'V':'F';
  const stages=copy(BOOK[wf].stages).map((s,i)=>({...s,id:letter+(i+1),inputs:sequence[wf][i].map(n=>letter+n),tasks:s.tasks.map(t=>({...t,note:'',status:' '}))}));
- return {...defaults(),...blankDataFields(),topics:[],customRules:[],destination:'',modelFile:'',name:name||modeName(wf)+' project',wf,date:'',decision:'',currency:'',owner:'',source:'',inventory:[],context:'',stages};
+ return {...defaults(),...blankDataFields(),evidenceScope:'',topics:[],customRules:[],destination:'',modelFile:'',name:name||modeName(wf)+' project',wf,date:'',decision:'',currency:'',owner:'',source:'',inventory:[],context:'',stages};
 }
 function ordered(p){
  const seen=new Set(),errors=[];
@@ -3982,6 +4021,7 @@ function topological(p){
 }
 function branch(p,name,reset=true){
  const q=copy(p);q.name=name;
+ delete q.projectId;delete q.revision;
  if(reset){
   delete q.designReference;
   if(q.layout){delete q.layout.folder;if(!Object.keys(q.layout).length)delete q.layout}
@@ -4001,6 +4041,7 @@ const targetAgents=agents.replace('Preserve the original model.','Follow the out
 const instructions='Use [ ] for open, [x] for done, and [-] for not applicable. ★ marks an essential task. Edit this file in place. Keep task IDs, field labels and stage IDs stable. For a multiline task note, indent continuation lines by four spaces.';
 const scopeRule='The calculation permission above governs every task, including extra checks. In planning mode, describe the test and leave its numerical result open.';
 function headerLabel(p,key){
+ if(key==='evidenceScope')return 'Evidence scope';
  return key==='destination'&&isUpdate(p)?'Update scope':fields[key];
 }
 function markdown(p,portable=false){
@@ -4028,6 +4069,14 @@ function markdown(p,portable=false){
     ...directions.map(x=>'- '+x),'');
   if(p.inventory.length)lines.push('## Source inventory','',...p.inventory.map(f=>'- '+flat(f)),'');
  }
+ if(p.evidenceScope){
+  lines.splice(lines.indexOf('## Agent instructions')-1,0,'Evidence scope: '+p.evidenceScope);
+  lines.splice(lines.indexOf('## Agent instructions')+2,0,...scopeDirections(p).map(x=>'- '+x));
+ }
+ if(!portable&&p.projectId){
+  lines.splice(3,0,'Project ID: '+p.projectId,'Export revision: '+p.revision);
+  if(p.stages.length)lines.splice(lines.indexOf('## Agent instructions')+2,0,handoffInstruction);
+ }
  if(!portable&&p.stages.length){
   const inventory=lines.indexOf('## Source inventory');
   lines.splice(inventory<0?lines.length:inventory,0,...deliveryLines(p,matches));
@@ -4041,7 +4090,8 @@ function markdown(p,portable=false){
  if(!portable&&p.designReference)lines.push(...referenceLines(p.designReference));
  for(const s of p.stages){
   lines.push('## '+s.id+' · '+flat(s.title),'','Inputs: '+(s.inputs.join(', ')||'None'),'Output: '+flat(s.output),'');
-  for(const t of s.tasks){
+  for(const original of s.tasks){
+   const t=p.evidenceScope?{...original,...scopedTask(p,original)}:original;
    // Keep the v1 template encoding stable. Empty evidence fields in READ.md
    // must survive editors that strip trailing whitespace.
    const note=String(t.note||'').trimEnd().replace(/\r?\n/g,'\n    ');
@@ -4075,6 +4125,18 @@ function parseMarkdown(text){
    seen.add(m[1]);s={id:m[1],title:m[2],inputs:[],output:'',tasks:[]};p.stages.push(s);t=null;block='stage';continue
   }
   if(block==='header'){
+   if(l.startsWith('Project ID:')){
+    if(p.projectId||!/^Project ID: [A-Za-z0-9_-]{6,80}$/.test(l))throw Error(modelText('Invalid project ID.','ID de projeto inválido.'));
+    p.projectId=l.slice(12);continue;
+   }
+   if(l.startsWith('Export revision:')){
+    if(p.revision||!/^Export revision: [1-9]\d{0,11}$/.test(l))throw Error(modelText('Invalid revision.','Revisão inválida.'));
+    p.revision=Number(l.slice(17));continue;
+   }
+   if(l.startsWith('Evidence scope:')){
+    if(p.evidenceScope||!['Public disclosures','Internal records'].includes(l.slice(16)))throw Error(modelText('Invalid evidence scope.','Escopo de evidências inválido.'));
+    p.evidenceScope=l.slice(16);continue;
+   }
    if(l==='<!-- Model Studio 1 -->')continue;
    if(l==='<!-- Selected blocks -->'){p.blank=true;continue}
    if((m=l.match(/^<!-- Library (fpa|val)(?: v([23456789]))? -->$/))&&(p.blank||p.wf===m[1])){p.wf=m[1];libraryVersion=Number(m[2]||1);continue}
@@ -4099,7 +4161,7 @@ function parseMarkdown(text){
   }
   if(block==='files'&&l.startsWith('- ')){p.inventory.push(l.slice(2));continue}
   if(block==='reference'&&parseReferenceLine(p.designReference,l))continue;
-  if(block==='agent'&&(l===agents||l===targetAgents||l===scopeRule||l===instructions||isDeliveryLine(l)||(l.startsWith('- ')&&acceptedDirections.has(l.slice(2)))))continue;
+  if(block==='agent'&&(l===handoffInstruction||l===agents||l===targetAgents||l===scopeRule||l===instructions||isDeliveryLine(l)||(l.startsWith('- ')&&(acceptedDirections.has(l.slice(2))||scopeInstructionSet.has(l.slice(2))))))continue;
   if(block==='stage'){
    if(l.startsWith('Inputs:')){s.inputs=l.slice(7).split(',').map(x=>x.trim()).filter(x=>x&&x!=='None');continue}
    if(l.startsWith('Output:')){s.output=l.slice(7).trim();continue}
@@ -4113,6 +4175,8 @@ function parseMarkdown(text){
   }
   throw new Error('READ.md line '+(j+1)+' is not recognized. Keep extra text below Project notes.');
  }
+ if(!!p.projectId!==!!p.revision)throw Error(modelText('A tracked brief requires both project ID and revision.','Um projeto identificado requer ID e revisão.'));
+ if(p.evidenceScope)for(const t of allTasks(p))Object.assign(t,unscopedTask(p,t));
  if(p.designReference)p.designReference=normalizeReference(p.designReference);
  validateRules(p.customRules,p.wf);
  p.customRules=userRules(p.customRules);
@@ -6168,6 +6232,261 @@ function setBlocks(p,keys,maps=[]){
 }
 
 
+// The evidence scope changes the test a reviewer can perform, independently of
+// source format, calculation permission and which blocks are in the project.
+const evidenceDirections={
+ 'Public disclosures':[
+  'Use public disclosures only. Cite the issuer, filing or release, publication date, period, page or table, units and model cells. Keep the information cutoff explicit and identify any later restatement or retrospective use.',
+  'Reconcile published totals to the statements and notes. Separate reported results, guidance, market observations and analyst assumptions. Identify estimates and limitations. A public reconciliation cannot establish transaction-level completeness or internal controls.',
+  'Use only applicable, disclosed balances. Mark an inapplicable test [-] with the reason. Leave missing or insufficient evidence open [ ] with a BLOCKED note. Never treat an undisclosed figure as zero or claim to have inspected private records.'
+ ],
+ 'Internal records':[
+  'Use only authorized internal records. Identify the entity, owner, version, cutoff, units, source location and model cells. Confirm access before using extracts. Keep personal data, credentials and confidential record contents out of the brief.',
+  'Tie account and transaction detail to the approved close and financial statements. Record control totals, exceptions and the tests actually performed. Public disclosures can corroborate totals but cannot replace a required internal check. Leave unsupported tests open [ ] with a BLOCKED note.'
+ ]
+};
+const scopeInstructionSet=new Set(Object.values(evidenceDirections).flat());
+function scopeDirections(p){
+ return Object.hasOwn(evidenceDirections,p.evidenceScope)?evidenceDirections[p.evidenceScope]:[];
+}
+
+// Match by stable ID and exact built-in text. An edited task, its note and status
+// must survive both an export round trip and a later change of evidence scope.
+const evidenceOriginals=new Map([
+ ...BOOK.val.stages.flatMap(s=>s.tasks),...BOOK.fpa.stages.flatMap(s=>s.tasks),
+ ...modelingRows.flatMap(row=>row.block.tasks),...modelRules,...checkRules
+].map(item=>[item.id,item]));
+const internalEvidence={
+ 'MData.1':['Confirm internal access and scope','Confirm the authorized owner, permitted use, entity, cutoff, currency, scale and version of each extract. Identify missing permissions before reading internal records.'],
+ 'MData.2':['Map the approved records to the model','Map each material figure to the approved report, source field, period and model range. Document filters, joins, exclusions, unit conversions and the reconciliation to the closed totals.'],
+ 'MData.3':['Reconcile internal control totals','Check counts and totals before and after mapping. Trace a sample to authorized source records, identify duplicates and unmatched items, and record unresolved differences without copying private details.']
+};
+const publicEvidence={
+ // Statements, working capital and the valuation schedules.
+ 'MData.1':['Confirm the public reporting scope','Identify the issuer, consolidation boundary, fiscal calendar, currency, units and information cutoff. List relevant filings, interim releases and amendments with their publication dates.'],
+ 'MData.2':['Map disclosures to the model','Cite the public document, page or table, period, source line and model range for each material input. Separate reported figures, guidance, market data and estimates.'],
+ 'MData.3':['Reconcile published totals','Trace a sample to the cited disclosure. Check the original totals against the mapped values after conversions, eliminations and restatements. Record undisclosed items and unresolved differences.'],
+ 'MInputs.1':['Map public evidence','Record the filing, note or public data series, observation and release dates, unit, scale and sign. Separate published history from estimates, confirmed zeros and missing values.'],
+ 'MAssets.3':['Reconcile additions and closing assets','Compare the calculated close with the published PP&E balance. Separate cash purchases from disclosed noncash additions. Explain disposals, other movements and unresolved residuals.'],
+ 'MWC.1':['Map disclosed operating balances to drivers','Use receivable days on sales and payable days on purchases or a labeled cost proxy. Include inventory days only when material and separately disclosed. Divide each activity and days product by period days. State the balance convention.'],
+ 'MBs.1':['Link reported period-end assets','Link cash, receivables, net PP&E and other applicable disclosed assets for the same date and units. Show current assets and total assets. Preserve combined captions where the breakdown is unavailable.'],
+ 'R.CFIINDEP':['Verify depreciation inputs from disclosures','Compare the modeled asset base, useful lives and historical charge with the published policy and PP&E note. Identify estimated dates and allocations. For a sales ratio, verify the source period.'],
+ 'R.CFIINDEBT':['Verify the opening debt terms','Match opening balances to reported borrowings and trace rates, maturities and reset provisions to the debt note or filed agreements. Flag terms the issuer does not disclose.'],
+ 'R.CFIINWC':['Reconcile opening operating balances','Match the opening balances to the comparative balance sheet. Identify disclosed allowances, nontrade components and changes in classification before computing days.'],
+ 'R.CFIWORKEND':['Tie operating balances','Match each applicable closing operating balance to the corresponding statement line or note. Explain differences in scope or presentation.'],
+ 'R.CFICOSTWC':['Verify working capital days','Check supplier days against disclosed purchases or a labeled cost proxy. Test inventory days only when material and separately disclosed. Document period days and the balance convention.'],
+ 'R.CFITRADEBRIDGE':['Reconcile purchases and gross profit where disclosed','Where inventory is material and disclosed, bridge cost of sales and the stock movement to purchases. Isolate disclosed write-downs and other adjustments. Otherwise reconcile reported cost of revenue and gross profit and explain the limitation.'],
+ 'R.CFIDATAREVENUE':['Reconcile disclosed revenue','Sum the published segments or revenue categories and reconcile eliminations and other adjustments to consolidated revenue. Check recognition policies, changes in presentation and the reporting cutoff.'],
+ 'R.CFIDATACOSTS':['Reconcile published expenses','Tie cost of revenue and operating expenses to published totals and notes. Identify unallocated amounts, reclassifications and double counting. Flag unavailable expense breakdowns.'],
+ 'R.CFIDATADEP':['Verify reported depreciation','Tie the historical expense to the disclosed depreciation policy, asset classes and cash flow reconciliation. Separate amortization where disclosed. Label any allocation estimate.'],
+ 'R.CFIDATAASSETS':['Reconcile the PP&E note','Match opening and closing cost, accumulated depreciation and carrying value to the filing where disclosed. Bridge additions to cash purchases, noncash investment and timing differences.'],
+ 'R.CFIDATADEBT':['Match debt to public borrowing disclosures','Reconcile reported principal, carrying value, rates and maturities to the debt note and filed terms. Distinguish disclosed obligations from estimated financing needs. Flag unavailable terms.'],
+ 'R.CFIDATATAX':['Reconcile the tax note','Compare current and deferred expense, statutory and effective rates and reported cash taxes across the tax note and supplemental disclosures. Identify unreported components and uncertain estimates.'],
+ 'R.CFIDATAWC':['Reconcile disclosed working capital','Tie published operating balances, allowances and accruals to the comparative statements and reconcile the signed cash effects. Isolate nontrade amounts and undisclosed components.'],
+ 'R.CFIDATAIS':['Reconcile published income','Tie revenue, operating profit and net income to the income statement and notes for each period. Explain restatements, reclassifications, units and sign changes.'],
+ 'R.CFIDATAEQUITY':['Verify reported movements in equity','Tie disclosed share changes, repurchases, distributions and reserve movements to the statement of equity and notes. Reconcile cash settlements to financing flows.'],
+ 'R.CFIDATACF':['Reconcile the published cash movement','Tie opening and closing cash to the statements. Reconcile restricted cash, currency effects and financing flows. Identify noncash movements and differences in cash definitions.'],
+ 'R.CFIDATABS':['Check reported balance sheet coverage','Match each published caption once to the model. Reconcile assets, liabilities and equity at each reporting date. Explain offsetting differences and aggregate captions.'],
+ 'R.CFIDATAGROSS':['Rebuild consolidated gross profit','Subtract published cost of revenue from reported revenue on the same basis. Compare with disclosed gross profit where available. Do not infer segment gross profit from operating profit.'],
+ 'R.CFIDATAINVESTCASH':['Reconcile reported capex to investing cash','Compare cash purchases with disclosed capital additions and changes in unpaid investment. Identify reported noncash investment and explain timing differences without inventing individual purchase dates.'],
+ 'R.CFIDATAVALUE':['Reconcile disclosed claims on enterprise value','Source cash, debt and other bridge adjustments from dated disclosures. Match shares and dilution to published share counts and explain any basis or date differences. Check for overlapping claims.'],
+ 'R.CFIDATACAPITAL':['Verify the invested capital perimeter','Match operating balances to reported captions and footnotes. Document the basis for exclusions, excess cash and tax adjustments. Reconcile opening and closing capital.'],
+ // Turnover, liquidity and financing. Do not infer missing disclosure from a balanced model.
+ 'MUtil.1':['Match activity to reported balances','Use published sales, costs and the corresponding balances. Check turnover only where the numerator and denominator are both available. State period days and the balance convention.'],
+ 'MUtil.2':['Reconcile the disclosed cash cycle','Check collection days less supplier days plus stock days where applicable and supported. Rebuild one days ratio from turnover. Identify a partial cycle if material data is missing.'],
+ 'MLiquidity.1':['Measure current coverage','Link current assets and liabilities. Explain which disclosed assets are excluded from quick assets and why. If material exclusions cannot be measured, state the limitation.'],
+ 'R.CFIISUTIL':['Verify turnover numerators','Use the matching period’s net revenue for asset turnover. Check stock turnover only for a disclosed material balance with matching cost of sales. Explain any annualization.'],
+ 'R.CFIWCUTIL':['Reconcile operating days to the cash cycle','Use only supported components of operating working capital. Identify timing, seasonality or averaging differences. Explain whether the resulting cycle is complete.'],
+ 'R.CFIWCLIQ':['Reconcile trade balances to quick assets','Tie eligible receivables and trade payables to reported closing balances. Isolate disclosed restrictions and any nonliquid balances removed from quick assets.'],
+ 'R.CFIWORKDAYS':['Check the supported conversion cycle','Derive period days for each disclosed material trade balance using matching activity. Explain missing components, the purchase basis and any cost proxy.'],
+ 'R.CFIWCFUND':['Isolate the trading funding need','Bridge projected funding needs to cash absorbed by the disclosed operating balances. Separate other uses and exclude amounts already in projected cash.'],
+ 'R.CFICREDLIQ':['Verify short-term repayment resources','Compare current assets, obligations and cash restrictions with published notes. Assess disclosed collection and conversion risks. Flag unavailable maturity detail.'],
+ 'R.CFIDATALEVERAGE':['Substantiate leverage adjustments','Tie borrowing and eligible cash to the financial statements and notes. Reconcile each earnings adjustment to published support. Flag unreported restrictions.'],
+ 'R.CFIDATALIQUIDITY':['Verify disclosed short-term resources','Trace reported liquidity, near-term obligations and restrictions to the notes. Identify funds whose availability the filing does not establish.'],
+ 'R.CFIDATAPROFIT':['Reconcile reported and adjusted earnings','Rebuild a material return from published figures. Compare reported and adjusted earnings, tracing each adjustment and the comparative period to dated disclosures.'],
+ 'R.CFIDATASERVICE':['Verify scheduled debt payments','Trace principal, interest and fees to public maturity tables and filed agreements. Label estimates of payment timing and flag undisclosed terms.'],
+ 'R.CFIDATACOVENANT':['Identify published covenant terms','Cite filed terms, amendments and waivers for each disclosed limit, test date and adjustment. Leave compliance unresolved where definitions or thresholds are missing.'],
+ 'R.CFIDATADSCR':['Recompute coverage from disclosed terms','Rebuild eligible cash and required service using published debt terms for one test date. Distinguish an analyst coverage ratio from the contractual test. Flag omissions.'],
+ 'R.CFIDATALIQUIDITYGAP':['Check projected borrowing capacity','Use reported unrestricted cash, drawn amounts, committed lines and disclosed restrictions at the reporting date. Show the assumptions needed to project availability at the shortfall date.'],
+ 'R.CFIDATAFUNDING':['Reconcile disclosed transaction funding','Tie each financing source, use and fee to the filed transaction announcement and published financing terms. Separate assumptions from confirmed net proceeds.'],
+ 'R.CFIDATASWEEP':['Validate disclosed repayment terms','Cite filed cash reserve, sweep and repayment priority provisions. Compare projected repayment to reported flows where available. Keep undisclosed restrictions unresolved.'],
+ 'R.CFIDATARETURNS':['Check the investor cash flow basis','Use public deal terms to substantiate the ownership interest, net contributions and distributions. Identify projected cash flows and any missing investor-level detail.'],
+ 'R.CFIDATABUYOUT':['Trace the modeled sponsor investment','Reconcile entry equity, ownership, financing and exit proceeds to public terms or explicit assumptions. Distinguish projected returns from observed cash proceeds.'],
+ 'R.CFIDATAPURCHASE':['Check the disclosed purchase allocation','Trace consideration, acquired assets, liabilities and goodwill to the acquisition note. Identify provisional amounts and distinguish estimates from published adjustments.'],
+ 'R.CFIDATASYNERGY':['Evaluate announced savings','Trace the baseline to published costs or revenue and the target to the deal announcement. Identify estimated timing, execution costs and overlap between initiatives.'],
+ 'R.CFIDATAMERGER':['Reconcile the public deal version','Match consideration, funding, ownership and dilution to the same dated filing. Reconcile reported earnings bases and separately identify modeled effects on earnings per share.'],
+ 'R.CFIDATAINVESTMENT':['Check the basis for project cash flows','Cite public capital commitments, spending guidance and reported progress. Label modeled incremental cash flows and recovery assumptions. Exclude sunk spending.'],
+ 'R.CFIDATAPROJECTRETURN':['Verify the investment comparison','Cite announced timing and capital requirements. Label analyst hurdle rates, projected cash timing and recovery assumptions. Flag unavailable approval or timing details.'],
+ // FP&A assumptions are estimates unless a dated public release substantiates them.
+ 'MStaff.1':['Roll forward the reported workforce','Start from the latest disclosed headcount or FTEs. Model net changes with explicit timing and employment assumptions. Identify differences in workforce definitions across periods.'],
+ 'MStaff.2':['Estimate workforce costs','Use disclosed compensation or expense categories where available. Identify modeled cost per employee, benefits and allocation assumptions. Check for labor costs already embedded in other lines.'],
+ 'MStaff.3':['Test workforce timing','Tie opening headcount and any disclosed compensation to the filing. Test one assumed start date and separate projected expense from cash timing. Identify unavailable detail.'],
+ 'MActuals.1':['Identify the last reported period','Record the fiscal calendar, publication date, release version and line mapping. Separate reported history from preliminary results, estimates and missing periods.'],
+ 'MBudget.1':['Define the planning boundary','Identify the entity, horizon, published targets and guidance date. State which allocations are analyst estimates and what approvals are unknown.'],
+ 'MBudget.2':['Phase the operating plan','Use disclosed segment totals and supported seasonal patterns. Label any estimated monthly or departmental split. Reconcile sales, costs, gross profit and operating income to the annual plan.'],
+ 'MBudget.3':['Freeze the comparison baseline','Compare the phased plan with the annual total and disclosed targets. Preserve the dated baseline for revisions. Never describe an analyst plan as an approved budget.'],
+ 'MReceipts.1':['Estimate collections','Use reported receivables, revenue and supported collection assumptions. Distinguish cash sales and other receipts. Label modeled settlement dates and identify undisclosed timing.'],
+ 'MReceipts.2':['Reconcile collection estimates','Bridge opening receivables and sales to closing receivables, adjustments and modeled collections. Keep balances beyond the horizon visible. Check that receipts are counted once.'],
+ 'MPayments.1':['Estimate payment timing','Use reported payables, expense categories, tax disclosures, investment plans and maturity tables. Separate published obligations from estimated amounts and settlement dates.'],
+ 'MPayments.2':['Remove duplicate projected payments','Reconcile opening obligations, new commitments and projected payments to remaining balances. Exclude noncash items and identify amounts due beyond the forecast horizon.'],
+ 'MCashPlan.1':['Set a supported liquidity horizon','Identify the latest reported cash date, currency and restrictions. Choose a forecast interval supported by the disclosures. Label assumptions for reserves and undisclosed timing.'],
+ 'MPipeline.1':['Estimate future bookings','Use published backlog, remaining obligations, bookings or other disclosed indicators. Keep assumed conversion rates and timing explicit. Distinguish booked and recognized amounts.'],
+ 'R.CFIINSTAFF':['Verify reported staffing','Tie baseline headcount to the public workforce disclosure. Reconcile changes in employee definitions and identify estimated FTEs.'],
+ 'R.CFIINBUD':['Tie the plan to published targets','Compare the plan with dated public targets and explain estimated allocations to departments. Distinguish announced guidance from internal approvals.'],
+ 'R.CFIINREC':['Verify opening collections assumptions','Match starting receivables and allowances to reported balances. Tie timing assumptions to published terms or label them as estimates.'],
+ 'R.CFIINPAY':['Verify opening payment commitments','Tie opening obligations and published commitments to statement lines and notes. Identify estimated settlement terms.'],
+ 'R.CFIINPIPE':['Verify reported backlog','Reconcile the opening revenue pipeline to the dated public definition of bookings or backlog. Flag missing coverage or duplicated revenue.'],
+ 'R.CFICLEARIN':['Check the collection cutoff','Separate collections of opening receivables from receipts on new sales. Tie the opening balance to the latest reporting date and check for duplicated cash.'],
+ 'R.CFICLEAROUT':['Check the payment cutoff','Compare opening obligations with reported payables and commitments. Check that modeled payments reduce each balance once and any remaining amount rolls forward.'],
+ 'R.CFILAG':['Reconcile settlement timing','Tie changes in disclosed operating balances to modeled receipts and payments. Distinguish cash timing from accounting recognition. Show any unobservable adjustment separately.'],
+ 'R.CFISUPPLIERCASH':['Infer supplier payments from disclosed balances','Use disclosed purchases or a labeled cost proxy adjusted for material stock movements where available. Deduct the increase in trade payables. Reconcile other cash adjustments.'],
+ 'R.CFICASHCUTOFF':['Reconcile the first forecast period','Begin with published unrestricted cash. Match the reporting cutoff and exclude payments or receipts already recognized before it. Label intervening estimates.'],
+ 'R.CFIPAYROLLBUDGET':['Check for labor costs counted twice','Reconcile total modeled workforce costs to the estimated operating plan. Compare with published expense categories and identify allocations already included in other costs.'],
+ 'R.CFIDATASTAFF':['Reconcile public workforce disclosures','Match reported employee counts, compensation and measurement dates where disclosed. Explain changes in perimeter and identify modeled hires, exits and allocations.'],
+ 'R.CFIDATABUDGET':['Identify the planning baseline','Match the period, perimeter and release date of published targets. Explain how the model allocates them and label assumed targets separately.'],
+ 'R.CFIDATARECEIPTS':['Trace the collection estimate','Reconcile projected receipts to reported receivables, disclosed allowances and revenue. Explain timing assumptions and changes in collection patterns.'],
+ 'R.CFIDATAPAYMENTS':['Trace the payment estimate','Match projected obligations to reported payables, commitments, expense captions and maturity tables. Isolate overlaps and distinguish disclosed due dates from estimates.'],
+ 'R.CFIDATACASHPLAN':['Confirm reported cash availability','Reconcile cash and cash equivalents to the latest filing. Identify disclosed restrictions and explain any adjustments to usable opening cash.'],
+ 'R.CFIDATAPIPELINE':['Verify the disclosed bookings basis','Check definitions, reporting dates and perimeter for reported bookings or remaining obligations. Flag changes in definitions and unsupported conversion rates.'],
+ 'R.CFIDATACUTOFF':['Check reporting cutoff and comparability','Compare fiscal periods, publication dates and any revised figures. Keep post-cutoff information separate and explain the first period affected.'],
+ 'R.CFIDATATRADE':['Reconcile opening settlement estimates','Tie modeled collections and payments to opening trade balances and publicly disclosed terms. Account for adjustments and amounts beyond the horizon.'],
+ 'R.CFIDATAWAGES':['Reconcile workforce cost allocations','Compare compensation estimates to public headcount, pay and cost disclosures. Check that estimated allocations sum to the total without duplication.'],
+ 'R.CFIDATADEALS':['Trace bookings into forecast revenue','Follow an observed backlog or bookings measure into forecast sales under the stated recognition assumptions. Exclude amounts already recorded as actuals.'],
+ 'R.CFIDATAPLANERROR':['Rebuild the variance to plan','Compare reported results with the dated public guidance or explicitly labeled analyst baseline. Reconcile differences in definitions, timing and reporting perimeter.'],
+ // The full workflows, source formats and setup checks share the same boundary.
+ 'V2.1':['Collect the published reporting package','Gather annual and interim reports, notes and investor releases available by the cutoff. Cover three to five years where available. Identify restatements, ownership disclosures and missing periods.'],
+ 'V2.4':['Reconcile published revenue, cash and debt','Match segment and consolidated revenue to reported sales. Reconcile cash and debt at the valuation date to the statements, notes and maturity disclosures. Explain timing differences and unresolved variances.'],
+ 'V2.5':['Identify disclosed related parties and nonoperating items','Review related-party notes, nonoperating investments, financing and disclosed commitments. Cite the source and valuation treatment of each material item and explain any coverage gap.'],
+ 'V2.6':['Review published contingencies','Use footnotes and filed exhibits to identify litigation, guarantees, leases, tax obligations and other claims. Flag undisclosed amounts and distinguish recognized balances from contingent exposures.'],
+ 'V4.5':['Project supported working capital','Use reported operating balances and activity measures. Model inventory only where separately disclosed and material. Isolate customer advances and explain assumptions for seasonal effects.'],
+ 'F2.1':['Collect published planning inputs','Gather dated financial statements and guidance, with the reporting entity, period, units and available breakdowns. Identify gaps and unavailable periods.'],
+ 'F2.2':['Collect published operating terms','Review disclosures on pricing, leases, staffing, tax, financing and commitments. Tag each unsupported planning input as an estimate or unresolved item.'],
+ 'F2.3':['Create a disclosure register','Record the metric, filing or release, page, reporting date, publication date, units and caveats. Map each public figure once to the model.'],
+ 'F2.4':['Reconcile reported opening balances','Tie published sales, trade balances, cash and borrowings to the same reporting period and notes. Record unexplained differences and limits on the available detail.'],
+ 'F7.4':['Check whether the tax test is supported','Identify the stated regime, eligibility criteria and periods. If public records do not establish the required amounts or eligibility, leave the conclusion open and document the gap.'],
+ 'F8.1':['Identify disclosed settlement terms','Check public notes for payment terms, channels, fees and timing. Label any modeled collection or settlement assumptions that lack published support.'],
+ 'F8.2':['Estimate changes in receivables','Compare opening receivables, sales and reported adjustments with the closing balance. Separate modeled collections, allowances and timing assumptions.'],
+ 'F8.4':['Estimate payment timing by expense','Apply published payment terms where available, with clearly labeled timing assumptions elsewhere. Include opening obligations and separate accruals from cash settlements.'],
+ 'F8.8':['Check supported collection and payment periods','Match each reported average operating balance to its activity measure and period days. Document any proxy and explain missing inputs. Test the cash effect of a change in assumed collection days.'],
+ 'F9.1':['Establish the disclosed investment plan','Gather published capital spending, investment commitments, project milestones and guidance. Label any estimates for timing, useful lives and payment terms.'],
+ 'F10.3':['Build the balance sheet','Link disclosed assets, liabilities and equity to schedules using a consistent perimeter. Separate estimated breakdowns and carry earnings, distributions and owner contributions through equity.'],
+ 'F12.1':['Freeze the dated planning baseline','Preserve the original release, forecast assumptions and any analyst allocation. Maintain a separate version for subsequent revisions.'],
+ 'F12.7':['Reconcile the latest reported period','Tie the newly published period to the statements and notes before refreshing the outlook. Isolate restatements and preserve the previous forecast. Document any gap between reporting dates.'],
+ 'R.SRCF5':['Tie operating activity to reported sales','Compare disclosed activity, realized prices and reported sales on a common basis. Label unsupported discounts or operating assumptions.'],
+ 'R.SRCF6':['Reconcile disclosed labor costs','Check published workforce changes against compensation and operating expenses. Flag undisclosed allocations and avoid double counting modeled labor costs.'],
+ 'R.SRCF8':['Verify estimated settlement timing','Compare payment and collection assumptions with changes in published balances and cash flows. Disclose the limits of reporting frequency and timing data.'],
+ 'R.SRCF12':['Reconstruct the comparison from dated releases','Compare reported actuals with the forecast or published targets available before release. Separate any analyst baseline, later restatements and changes of scope.'],
+ 'R.SRCBLEASES':['Verify disclosed lease commitments','Tie the maturity table and lease note to reported balances. Explain amendments, changes in scope and estimated renewals.'],
+ 'R.SRCK1':['Rebuild reported recurring revenue','Bridge published subscription and recurring revenue indicators using the issuer’s definitions. Identify unsupported movement components and separate one-time amounts.'],
+ 'R.SRCK4':['Check the disclosed lease classification','Match lease commitments to published accounting policies and maturity disclosures. Flag unreported terms and possible duplication.'],
+ 'R.SRCSQLREV':['Check revenue joins in public data','Compare sales totals by filing, segment and period before and after the joins. Identify duplicate revisions, unmatched keys and double counting between subtotals and consolidated facts.'],
+ 'R.SRCSQLSTAFF':['Check public workforce observations','Match the reported entity, measurement date and workforce definition. Check for duplicate filings and overlapping populations before aggregating headcount.'],
+ 'R.SETBOTTOMWC':['Trace reported balances to activity','Map each disclosed trade balance to its driver and settlement assumption. Separate volume effects from timing changes. Explain when the required split is unavailable.'],
+ 'R.REF9CASH':['Separate opening obligations from new activity','Map collection and payment curves to disclosed opening balances. Check the forecast boundary for duplicated receipts and payments and label estimated timing.'],
+ 'MVariance.1':['Select the dated comparison version','Choose dated guidance or an archived analyst forecast from before the results. Align fiscal periods, scope and units. Identify any revisions and missing baseline.'],
+ 'R.CFIBUDGETACT':['Compare public results with the plan','Compare published actuals and the dated plan on matching periods and definitions. Calculate actual less plan and explain material variances.'],
+ 'R.CFIBUDGETROLL':['Compare the outlook with the dated plan','Compare the rolling horizon with the same fiscal year in the planning baseline. Show later periods separately and label any estimated period splits.'],
+ 'R.CFIPLANDASH':['Check the planning summary','Match the displayed targets to the original public guidance or analyst baseline. Show the source, release date and current forecast separately.'],
+ 'R.CFISCENBUD':['Preserve the baseline across cases','Tie the baseline to its dated snapshot before and after switching cases. Trace any change in the gap to active scenario assumptions.'],
+ 'R.CFIFULLYEAR':['Explain the full-year gap to plan','Reconcile the prior gap to the implied full-year result using newly disclosed actuals and forecast revisions. Keep the original plan and perimeter fixed.'],
+ 'R.23':['Freeze the forecast vintage','Record the last reported period, prior forecast version, dated planning assumptions, new horizon and source of each change. Separate published results from projections.'],
+ 'R.26':['Isolate the downside in the rolling forecast','Freeze reported periods and compare the remaining outlook with the downside case. Keep the same opening balances and planning baseline across cases.'],
+ 'R.SRCBPLANS':['Verify reported subscription mix','Tie disclosed subscription counts, pricing and mix to a common reporting date. Separate estimates of migration or cancellation where detail is unavailable.'],
+ 'R.SETVERIFYBUDGET':['Check the planning baseline independently','Recompute one allocation from the dated assumptions. Tie it to published targets and compare the annual total with the reported plan. Label estimates.'],
+ 'R.SETUPDATEBUDGET':['Keep the dated comparator fixed','Identify the baseline and publication date used for the comparison. Verify that changes affect only the intended forecast version and leave that baseline intact.'],
+ 'R.SETBUDGETOWNER':['Distinguish the issuer from the model owner','Record who published the targets and who prepared the modeled allocations. Leave unsupported claims of internal approval unresolved.'],
+ 'R.SETXBUDGETSIGN':['Identify the source of each revision','Separate issuer updates from analyst revisions. Retain the original reporting date, scope and source for the fixed baseline.'],
+ 'R.REFBUDGET':['Identify the planning baseline on the dashboard','Verify that the example’s grouping matches published categories. Use a separately labeled analyst allocation where needed. Check that case changes preserve the baseline.'],
+ 'R.REF9BUDGET':['Preserve the dated comparison','Map the example’s revised targets and comparison baseline to distinct locations. Keep original guidance visible and explain modeled reallocations.'],
+ 'R.CFIPAYSTAFF':['Reconcile modeled compensation payments','Tie estimated workforce costs to public expense information. Explain assumptions for accruals and payment dates. Check opening and closing obligations where available.'],
+ 'R.CFISTAFFBUDGET':['Reconcile modeled labor allocations','Sum the modeled staffing and cost allocations. Compare with the plan and published compensation where available. Identify any overlaps or unsupported timing.'],
+ 'R.CFIVARSTAFF':['Explain workforce cost movements','Use public headcount and expense disclosures to explain changes in workforce costs. Label estimated pay, mix, timing and benefits effects.'],
+ 'R.SETBOTTOMSTAFF':['Reconcile modeled staffing to public totals','Tie baseline workforce counts to the report. Explain modeled hires, exits and period fractions. Check a partial period and identify estimates.'],
+ 'R.CFIPAYSERVICE':['Check projected debt payment dates','Confirm the timing of principal and interest against filed debt terms and published maturity tables. Flag undisclosed exact dates and identify any estimates.'],
+ 'R.SETXCASHDATE':['Review opening cash after a cutoff change','Match opening cash to the reporting date selected for the new forecast. Isolate subsequent disclosed movements and any estimate between published dates.'],
+ 'R.CFIINSAL':['Reconcile opening sales','Tie opening sales to the published revenue categories and consolidation adjustments. Explain changes in reporting basis and check currency and scale before applying growth.'],
+ 'R.CFIINASSET':['Match opening fixed assets','Tie opening net assets to the comparative PP&E note. Where cost and accumulated depreciation are separately disclosed, reconcile their difference to the carrying amount.'],
+ 'R.CFIINTAX':['Verify the opening tax position','Compare reported current tax obligations and disclosed loss balances with the tax note. Document effective dates and identify unsupported loss utilization.'],
+ 'R.CFIINEQ':['Verify the opening equity position','Tie opening share capital and retained earnings to the comparative disclosures. Cite published restatements and separate any opening adjustment from the current-period result.'],
+ 'R.CFIINVALUE':['Reconcile published share counts','Compare outstanding shares, dilutive instruments and other claims with the dated share disclosures. Explain differences from weighted-average counts and avoid duplicate dilution.'],
+ 'R.CFIINVOICE':['Test a modeled sale collected after period end','Use a hypothetical credit sale to trace profit, closing receivables and subsequent collection. Hold costs and taxes fixed. Verify there is no immediate cash benefit and no repeat recognition at collection. Label the example as a model test.'],
+ 'R.CFICASHCUT':['Reconcile opening cash to the reporting cutoff','Start with the reported cash reconciliation and deduct disclosed restrictions. Avoid counting cash movements already in the opening balance. Identify unreported intervening movements.'],
+ 'R.CFITIMESTAFF':['Test workforce cost proration','Use a modeled midperiod staffing change. Check the days assumed in each period and reconcile the effect on estimated compensation.'],
+ 'R.CFIDRVBUD':['Trace assumptions to the planning baseline','Compare the dated drivers with the baseline rates and volumes. Verify that switching cases preserves the original target and allocation assumptions.'],
+ 'R.CFIPIPEACT':['Exclude revenue already reported','Reconcile the model cutoff with published backlog and recognized revenue. Exclude amounts already earned and flag missing detail on cancellations or settlements.'],
+ 'R.CFIPIPEINCOME':['Trace bookings to reported and projected sales','Use disclosed obligations and recognition timing where available. Reconcile the amount earned within the horizon to the opening baseline and remaining commitments. Label estimated timing.'],
+ 'R.CFITIMEPIPE':['Align bookings with the cutoff','Compare expected service periods with the reporting date. Check the modeled recognition lag against public information and identify unavailable detail.'],
+ 'R.CFIDRVPIPE':['Check conversion assumptions','Apply supported recognition rates to eligible backlog. Reconcile the total to public information and identify estimated conversion rates for activity outside reported commitments.'],
+ 'R.CFIPIPE':['Reconcile changes in projected sales','Explain the change in reported bookings or backlog, then bridge estimated timing and conversion effects to forecast sales. Flag unreported additions and cancellations.'],
+};
+function changeEvidenceText(p,t,restore){
+ const {title,detail}=t;
+ const table=p.evidenceScope==='Public disclosures'?publicEvidence:p.evidenceScope==='Internal records'?internalEvidence:null;
+ if(!table||!Object.hasOwn(table,t.id))return {title,detail};
+ const [heading,check]=table[t.id],original=evidenceOriginals.get(t.id);
+ if(!original)return {title,detail};
+ const variant={title:heading,detail:check},from=restore?variant:original,to=restore?original:variant;
+ // A mapped check can carry a known workbook-specific reference after its text.
+ const mapped=Object.values(modelLinks).some(links=>links[t.id.slice(5)]&&detail===from.detail+' '+links[t.id.slice(5)]);
+ return {title:title===from.title?to.title:title,
+  detail:detail===from.detail||mapped?to.detail+detail.slice(from.detail.length):detail};
+}
+function scopedTask(p,t){return changeEvidenceText(p,t,false)}
+function unscopedTask(p,t){return changeEvidenceText(p,t,true)}
+
+// Project identities belong to saved work, never to a reusable design.
+// Revision tracks instructions and requirements. Progress and canvas position may change in a return.
+const handoffInstruction='- Keep Project ID, Export revision and all requirements unchanged. Return this READ.md with task status and Note updates. Cite workbook evidence as Sheet!B6 or \'Cash Flow\'!C8:D8. For an exact saved value use Outputs!B4 = 123.45 or Inputs!C5 = 15%. Include the test, period, expected and observed result. Explain every N/A. A reviewer checks the evidence separately.';
+function evidenceIssue(t){
+ if(t.status===' ')return '';
+ const n=(t.note||'').trim();
+ if(n.length<3||/^(?:done|complete[dt]?|ok|pass(?:ed)?|yes|true|n\/?a|tbd|todo|none|no evidence|no source available|verified|checked|feito|conclu[ií]do|verificado|sem evidência|[-?.…]+)[.! ]*$/i.test(n))
+  return t.status==='-'?modelText('Reason required','Justificativa obrigatória'):modelText('Evidence required','Evidência obrigatória');
+ if(/^(BLOCKED|DEVIATION)\b/i.test(n))return modelText('Unresolved exception','Exceção pendente');
+ return '';
+}
+function scopeBody(text){
+ const body=[];
+ let note=false;
+ for(const line of text.replace(/\r\n?/g,'\n').split('\n')){
+  if(line==='## Project notes')break;
+  if(note&&line.startsWith('    '))continue;
+  note=line.startsWith('  - Note:');
+  if(note||!line.trim()||/^(?:<!-- Canvas |Project ID: |Export revision: )/.test(line))continue;
+  body.push(line.trimEnd().replace(/^- \[[ xX-]\] \*\*/,'- [ ] **'));
+ }
+ return body.join('\n');
+}
+function compareReturn(p,text){
+ const mismatch=reason=>({ok:false,reason});
+ let q;
+ try{q=parseMarkdown(text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'))}
+ catch(e){return mismatch(e.message)}
+ if(!p.projectId||!q.projectId)return mismatch(modelText('Missing project ID. Import this legacy brief as a separate project.','ID ausente. Importe este documento antigo como projeto separado.'));
+ if(p.projectId!==q.projectId)return mismatch(modelText('Different project ID','ID de outro projeto')+' · '+q.projectId);
+ const before=new Map(),after=new Map();
+ for(const [project,map] of [[p,before],[q,after]])for(const stage of project.stages)for(const task of stage.tasks){
+  map.set(task.id,{stage:stage.id,task});
+ }
+ const missing=[],added=[],edited=[],changes=[];
+ for(const [key,{stage,task:t}] of before){
+  const item=after.get(key);
+  if(!item){missing.push(key);continue}
+  const u=item.task;
+  if(stage!==item.stage||['title','detail','kind','essential'].some(k=>flat(t[k])!==flat(u[k])))edited.push(key);
+  if(t.status!==u.status||t.note.trimEnd()!==u.note.trimEnd())changes.push({id:key,from:t,to:u});
+ }
+ for(const key of after.keys())if(!before.has(key))added.push(key);
+ const issues=[];
+ if(q.revision!==p.revision)issues.push(modelText('Different revision','Revisão diferente')+' · '+q.revision+' / '+p.revision);
+ if(missing.length)issues.push(modelText('Missing','Ausentes')+' · '+missing.join(', '));
+ if(added.length)issues.push(modelText('Added','Adicionadas')+' · '+added.join(', '));
+ if(edited.length)issues.push(modelText('Changed','Alteradas')+' · '+edited.join(', '));
+ if(!issues.length&&scopeBody(markdown(p))!==scopeBody(text.replace(/^\uFEFF/,'')))issues.push(modelText('The instructions, settings or task order changed.','As instruções, configurações ou a ordem das tarefas mudaram.'));
+ if(issues.length)return mismatch(issues.join('\n'));
+ return {ok:true,changes,context:q.context!==p.context?q.context:''};
+}
+
 // This section is derived from the active checklist. It grants no permissions
 // and adds no tasks. Keep it out of portable designs and private project data.
 const deliveryCopy={
@@ -6305,7 +6624,7 @@ function deliveryLines(p,matches){
  const existing=isUpdate(p)||!!p.modelFile||['Blank template','Partly filled','Filled model'].includes(p.model);
  const linked=has('MIs','MCf','MBs');
  if(modelPacks.find(pack=>pack.id==='dcf').keys.every(key=>ids.has(key==='dcf'?'Bdcf':key)))lines.push(d.phases,'');
- if(has('MData'))lines.push(d.source,'');
+ if(has('MData')&&!p.evidenceScope)lines.push(d.source,'');
  if(sheet&&!blocked){
   lines.push(d.design,'');
   if(p.platform==='Undecided')lines.push(d.confirm);
@@ -6588,6 +6907,17 @@ async function receiveFiles(collection,folder,attach=false){
   info.why=modelText('Suggested from the workbook name or tabs. Review the selected modules before sharing the brief.','Sugestão baseada no nome do arquivo ou nas abas. Revise os módulos antes de enviar as instruções.');
  }
  const prior=info.existing;
+ if(!attach&&md&&prior?.projectId){
+  if(!await flush())return;
+  if(prior.projectId!==P.projectId){
+   const match=(await api('list')).projects.find(r=>r.text.split('## Agent instructions')[0].split(/\r?\n/).includes('Project ID: '+prior.projectId));
+   if(match){
+    if(!await askConfirm(modelText('This project is already saved. Open it to compare the returned brief?','Este projeto já foi salvo. Abrir para comparar o documento devolvido?'),modelText('Compare','Comparar')))return;
+    resetFilter();tab='map';adopt(match);
+   }
+  }
+  if(prior.projectId===P.projectId){showBrief();returnPanel(await md.text());return}
+ }
  info.modelFile=prior?.modelFile|| (workbooks.length===1?rel(workbooks[0]):'');
  if(attach){
   const inventory=[...new Set([...sourceDraft,...info.inventory])];
@@ -6722,6 +7052,21 @@ document.addEventListener('change',async e=>{
 
 // The picker records a location for the agent. It never changes the Projects sync directory.
 const sourceLabel=pair=>modelText(...pair);
+function evidenceField(p){
+ const choices=[
+  ['',modelText('Unspecified','Não definido')],
+  ['Public disclosures',modelText('Public disclosures','Divulgações públicas')],
+  ['Internal records',modelText('Internal records','Registros internos')]
+ ];
+ return '<label class="field">'+modelText('Evidence scope','Escopo das evidências')+
+  '<select id="evidenceScope" aria-describedby="evidenceHelp">'+options(choices,p.evidenceScope||'')+'</select>'+
+  '<small id="evidenceHelp"></small></label>';
+}
+function evidenceHelp(scope){
+ if(scope==='Public disclosures')return modelText('Check published statements, notes and filings. Flag gaps in public data.','Confira demonstrações, notas e relatórios publicados. Sinalize as lacunas nos dados públicos.');
+ if(scope==='Internal records')return modelText('Trace totals to authorized company records. Keep checks open when evidence is missing.','Confira os totais nos registros internos autorizados. Mantenha as verificações em aberto quando faltarem evidências.');
+ return modelText('Choose the evidence available for the checks in READ.md.','Escolha as evidências disponíveis para as verificações do READ.md.');
+}
 const actionChoices=()=>[
  ['Unspecified',modelText('Unspecified · separate output','Não definido · saída separada')],
  ['Create new model',modelText('Create new model','Criar novo modelo')],
@@ -6755,10 +7100,16 @@ function sourceFields(p,editor){
  const output='<div class="source-panel"><strong>'+modelText('Model output','Destino do modelo')+'</strong>'+
   '<div class="specgrid"><label class="field">'+modelText('Output action','Ação de saída')+'<select id="outputAction" data-spec="outputAction">'+options(actionChoices(),p.outputAction||'Unspecified')+'</select></label>'+
   referenceInput('modelFile',modelText('Starting workbook','Planilha inicial'),p.modelFile,modelText('Workbook path or URL','Caminho ou link da planilha'),files.filter(f=>dataKinds.find(k=>k.key==='sheet').files.test(f)))+'</div>'+
-  '<div class="delivery" data-purpose="'+(isUpdate(p)?'update':'create')+'">'+field('destination',deliveryLabel(p),p.destination,isUpdate(p)?modelText('Target tabs, ranges and changes','Abas, intervalos e alterações'):modelText('Folder, filename or sheet URL','Pasta, nome do arquivo ou link'))+'</div>'+
+  '<div class="delivery" data-purpose="'+(isUpdate(p)?'update':'create')+'"><div class="workspace-path">'+
+  field('destination',deliveryLabel(p),p.destination,isUpdate(p)?modelText('Target tabs, ranges and changes','Abas, intervalos e alterações'):modelText('Folder, filename or sheet URL','Pasta, nome do arquivo ou link'))+
+  btn('chooseOutputFolder',modelText('Choose folder','Escolher pasta'),'folder','btn',modelText('Choose folder for output','Escolher pasta de destino'))+'</div>'+
+  '<input type="file" id="outputFolderPicker" webkitdirectory multiple hidden>'+
+  '<div id="outputBrowser" role="group" aria-label="'+modelText('Output folder','Pasta de destino')+'" hidden></div>'+
+  '<p class="source-note" id="outputFolderNote" role="status" hidden></p></div>'+
   '<p class="source-note" id="explain-outputAction" aria-live="polite">'+esc(actionHelp(p))+'</p></div>';
  const linkPath=linkedDirectory?.path&&id&&editor?linkedDirectory.path+'/'+id:'';
  const workspace='<div class="source-panel"><strong>'+modelText('Financial data sources','Fontes de dados financeiros')+'</strong>'+
+  evidenceField(p)+
   '<p class="source-note">'+modelText('Select one or more sources for READ.md. Add the Financial data sources block for a mapping and reconciliation checklist.','Escolha as fontes para o READ.md. Para mapear e conciliar os dados, adicione o bloco Fontes de dados financeiros.')+'</p>'+
   '<div class="workspace-path">'+field('workspace',modelText('Workspace folder','Pasta no espaço de trabalho'),p.workspace,modelText('./Finance or an absolute path','./Financeiro ou caminho absoluto'))+
   btn('chooseSourceFolder',modelText('Choose folder','Escolher pasta'),'folder')+'</div>'+
@@ -6775,34 +7126,43 @@ function sourceFields(p,editor){
 }
 function readSources(){
  const dataSources=dataKinds.filter(k=>$('use-'+k.key)?.checked).map(k=>k.name).join(', ');
- return selectedDataFields({dataSources,...Object.fromEntries(Object.keys(dataHeaders).filter(k=>k!=='dataSources').map(k=>[k,val(k)]))});
+ const data=selectedDataFields({dataSources,...Object.fromEntries(Object.keys(dataHeaders).filter(k=>k!=='dataSources').map(k=>[k,val(k)]))});
+ return {...data,evidenceScope:val('evidenceScope')};
 }
 function updateSourceView(){
  if(!$('sourcePreview'))return;
  const dest=$('destination'),delivery=dest.closest('.delivery');
  const purpose=isUpdate({outputAction:val('outputAction')})?'update':'create';
  if(purpose!==delivery.dataset.purpose){
+  closeOutputBrowser();
   delivery.dataset[delivery.dataset.purpose]=dest.value;
   dest.value=delivery.dataset[purpose]||'';
   delivery.dataset.purpose=purpose;
  }
+ delivery.querySelector('[data-a="chooseOutputFolder"]').hidden=purpose==='update';
+ const note=$('outputFolderNote');
+ note.hidden=purpose==='update'||!note.textContent||dest.value!==note.dataset.forValue;
  const p=readDesign();
+ $('evidenceHelp').textContent=evidenceHelp(p.evidenceScope);
  refreshRulePreview(p);
  for(const k of dataKinds)$('ref-'+k.key).hidden=!$('use-'+k.key).checked;
  $('explain-outputAction').textContent=actionHelp(p);
  dest.parentElement.firstChild.nodeValue=deliveryLabel(p);
  dest.placeholder=isUpdate(p)?modelText('Target tabs, ranges and changes','Abas, intervalos e alterações'):modelText('Folder, filename or sheet URL','Pasta, nome do arquivo ou link');
- const keys=['calculations','outputAction','modelFile','destination','source',...Object.keys(dataHeaders)];
+ const keys=['calculations','outputAction','modelFile','destination','source','evidenceScope',...Object.keys(dataHeaders)];
  const lines=keys.filter(k=>p[k]&&p[k]!=='Unspecified').map(k=>headerLabel(p,k)+': '+p[k]);
  const directions=instructionsFor(p);
  $('explain-calculations').textContent=directions[1];
  $('explain-model').textContent=directions[0]||actionHelp(p);
- $('sourcePreview').textContent=lines.concat('',[directions[1],directions.at(-1),...dataInstructions(p)].filter(Boolean).map(x=>'- '+x)).join('\n');
+ $('sourcePreview').textContent=lines.concat('',[directions[1],directions.at(-1),...scopeDirections(p),...dataInstructions(p)].filter(Boolean).map(x=>'- '+x)).join('\n');
 }
-function useWorkspaceFolder(value,picked=false){
+const workspaceHandles=new WeakMap();
+function useWorkspaceFolder(value,handle=null){
  if(!$('workspace'))return;
+ if(handle)workspaceHandles.set($('workspace'),handle);
+ else workspaceHandles.delete($('workspace'));
  $('workspace').value=value;
- $('workspaceNote').textContent=picked?modelText('Only the folder name is available. Check its path relative to the agent’s workspace or enter the full path.','Apenas o nome da pasta está disponível. Confira o caminho relativo ao espaço do agente ou informe o caminho completo.'):modelText('The agent will resolve relative file paths from this folder. The Projects sync location stays unchanged.','O agente usará esta pasta para caminhos relativos. A pasta de sincronização dos projetos não muda.');
+ $('workspaceNote').textContent=handle?modelText('Only the folder name is available. Check its path relative to the agent’s workspace or enter the full path.','Apenas o nome da pasta está disponível. Confira o caminho relativo ao espaço do agente ou informe o caminho completo.'):modelText('The agent will resolve relative file paths from this folder. The Projects sync location stays unchanged.','O agente usará esta pasta para caminhos relativos. A pasta de sincronização dos projetos não muda.');
  $('workspace').focus();updateSourceView();
 }
 async function chooseSourceFolder(){
@@ -6810,7 +7170,7 @@ async function chooseSourceFolder(){
   const input=$('workspace');
   try{
    const folder=await window.showDirectoryPicker({mode:'read',id:'model-studio-source'});
-   if(input===$('workspace'))useWorkspaceFolder(folder.name,true);
+   if(input===$('workspace'))useWorkspaceFolder(folder.name,folder);
    return;
   }catch(e){if(e.name==='AbortError')return;if(!['NotAllowedError','SecurityError','TypeError'].includes(e.name))throw e}
  }
@@ -6819,14 +7179,152 @@ async function chooseSourceFolder(){
 document.addEventListener('change',e=>{
  if(e.target.id==='workspacePicker'){
   const folder=e.target.files[0]?.webkitRelativePath?.split('/')[0];
-  if(folder)useWorkspaceFolder(folder,true);
+  if(folder)useWorkspaceFolder(folder,{name:folder});
   e.target.value='';
  }
  if(e.target.closest('.source-panel')||e.target.dataset.spec)updateSourceView();
 });
 document.addEventListener('input',e=>{
+ if(e.target.id==='workspace')workspaceHandles.delete(e.target);
  if(e.target.closest('.source-panel')&&e.target.type==='text')updateSourceView();
 });
+
+// This picker supplies a location to the brief. Only the destination text is saved.
+function outputNote(message){
+ const note=$('outputFolderNote');
+ note.textContent=message;
+ note.dataset.forValue=$('destination').value;
+ note.hidden=!message;
+}
+function setOutputFolder(path,nameOnly=false){
+ const dest=$('destination');
+ if(!dest||isUpdate({outputAction:val('outputAction')}))return;
+ if(!path||/[\r\n]/.test(path)){
+  outputNote(modelText('This folder has no usable name. Choose another folder.','Não foi possível usar o nome desta pasta. Escolha outra pasta.'));
+  return;
+ }
+ const current=dest.value.trim();
+ const file=!current.includes('://')&&/\.(xlsx?|xls[mb]|xlt[xm]|ods|numbers|csv|pdf|docx|pptx|md)$/i.test(current)?current.split(/[\\/]/).pop():'';
+ dest.value=path.replace(/\/+$/,'')+'/'+file;
+ outputNote(nameOnly?modelText('The browser shared only the folder name. Check that the agent can find it in the workspace.','O navegador informou apenas o nome da pasta. Confira se o agente consegue encontrá-la no espaço de trabalho.'):'');
+ closeOutputBrowser();
+ dest.focus();
+ updateSourceView();
+}
+async function chooseOutputFolder(){
+ const dest=$('destination'),picker=$('outputFolderPicker');
+ if(!dest||isUpdate({outputAction:val('outputAction')}))return;
+ if(!$('outputBrowser').hidden){closeOutputBrowser(true);return}
+ if(window.claude){
+  const desktop=desktopApi||await desktopReady;
+  if(!dest.isConnected||isUpdate({outputAction:val('outputAction')}))return;
+  if(desktop?.fs?.readdir){browseOutputFolders();return}
+ }
+ if(window.showDirectoryPicker&&!window.claude){
+  try{
+   const folder=await window.showDirectoryPicker({mode:'read',id:'model-studio-output'});
+   const root=workspaceHandles.get($('workspace')),previous=dest.value;
+   let parts=null;
+   if(root?.resolve){
+    try{parts=await root.resolve(folder)}catch{} // Access to the workspace may have expired.
+   }
+   if(!dest.isConnected||dest.value!==previous)return;
+   if(parts&&root===workspaceHandles.get($('workspace')))setOutputFolder(parts.join('/')||'.');
+   else setOutputFolder(folder.name,true);
+   return;
+  }catch(e){
+   if(e.name==='AbortError'||!dest.isConnected)return;
+   if(!['SecurityError','TypeError'].includes(e.name)){
+    outputNote(modelText('Unable to open the folder. Check folder access and try again.','Não foi possível abrir a pasta. Confira a permissão de acesso e tente novamente.'));
+    return;
+   }
+  }
+ }
+ // Unlike the source inventory, the fallback only needs the directory name.
+ if(!('webkitdirectory' in picker)){
+  outputNote(modelText('Folder selection is unavailable here. Try a desktop browser or enter a location.','O seletor de pastas não está disponível aqui. Use um navegador de computador ou informe o destino.'));
+  return;
+ }
+ picker.value='';
+ picker.onchange=()=>{
+  const name=picker.files[0]?.webkitRelativePath?.split('/')[0];
+  picker.value='';
+  if(name&&dest.isConnected)setOutputFolder(name,true);
+ };
+ picker.click();
+}
+function closeOutputBrowser(focus=false){
+ const panel=$('outputBrowser'),button=document.querySelector('[data-a="chooseOutputFolder"]');
+ panel.hidden=true;
+ panel.replaceChildren();
+ button.setAttribute('aria-expanded','false');
+ if(focus)button.focus();
+}
+// In an installed Claude app browse one directory at a time. Never open a file,
+// scan subtrees or create a project in the selected folder.
+function browseOutputFolders(){
+ const panel=$('outputBrowser'),trigger=document.querySelector('[data-a="chooseOutputFolder"]');
+ const places=[
+  [modelText('Documents','Documentos'),'~/Documents'],
+  [modelText('Downloads','Downloads'),'~/Downloads'],
+  [modelText('Desktop','Mesa'),'~/Desktop'],
+  [modelText('Home','Pasta pessoal'),'~'],
+  [modelText('Volumes','Volumes'),'/Volumes']
+ ];
+ if(linkedDirectory?.path)places.unshift([modelText('Linked projects','Projetos vinculados'),linkedDirectory.path]);
+ const history=[];
+ function control(text,css,action,symbol=''){
+  const button=document.createElement('button');
+  button.type='button';button.className=css;
+  button.innerHTML=icon(symbol)+'<span>'+esc(text)+'</span>';
+  button.onclick=action;
+  return button;
+ }
+ async function render(){
+  const path=history.at(-1);
+  const head=document.createElement('div'),list=document.createElement('div'),foot=document.createElement('div');
+  head.className='output-head';list.className='output-list';foot.className='output-actions';
+  if(path)head.append(control(modelText('Back','Voltar'),'light',()=>{history.pop();render()}));
+  const title=document.createElement('strong');
+  title.textContent=path||modelText('Choose a location','Escolha um local');
+  head.append(title);
+  foot.append(control(modelText('Cancel','Cancelar'),'btn',()=>closeOutputBrowser(true)));
+  panel.replaceChildren(head,list,foot);
+  const row=(name,next)=>control(name,'output-row',()=>{history.push(next);render()},'folder');
+  if(!path){
+   for(const [label,location] of places)list.append(row(label,location));
+   list.firstChild.focus({preventScroll:true});
+  }else{
+   const use=control(modelText('Use this folder','Usar esta pasta'),'btn prime',()=>setOutputFolder(path));
+   use.disabled=true;foot.append(use);
+   head.firstChild.focus({preventScroll:true});
+   list.textContent=modelText('Opening folder…','Abrindo pasta…');
+   try{
+    const folders=[];
+    for await(const item of deskDir(path).values()){
+     if(item.kind==='directory'&&!item.name.startsWith('.')&&!/[\/\r\n]/.test(item.name))folders.push(item.name);
+    }
+    if(!list.isConnected)return;
+    folders.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+    list.replaceChildren(...folders.map(name=>row(name,path+'/'+name)));
+    if(!folders.length){
+     list.setAttribute('role','status');
+     list.textContent=modelText('No subfolders','Nenhuma subpasta');
+    }
+    use.disabled=false;
+   }catch{
+    list.setAttribute('role','alert');
+    list.textContent=modelText('Cannot open this folder. Check file access in the app’s Permissions menu or choose another folder.','Não foi possível abrir a pasta. Confira o acesso aos arquivos no menu Permissões do app ou escolha outra pasta.');
+   }
+  }
+  if(panel.isConnected)panel.scrollIntoView({block:'nearest'});
+ }
+ panel.hidden=false;
+ trigger.setAttribute('aria-expanded','true');
+ trigger.setAttribute('aria-controls',panel.id);
+ render();
+}
+
 
 // A design reference is a snapshot, never a second editable project.
 function referenceFields(value){
@@ -7002,7 +7500,7 @@ async function deleteProject(index){
   const active=record.id===id;
   if(active&&record.text!==last)throw Error(modelText('The open project has changed. Reload it before deleting.','O projeto aberto mudou. Recarregue antes de excluir.'));
   await api('delete',{record});
-  try{removeLocal(localRuleKey(record.id))}catch{}
+  try{removeLocal(localRuleKey(record.id));removeLocal('ms-legacy-id:'+localRuleKey(record.id))}catch{}
   records=records.filter(r=>r.id!==record.id);
   if(active){
    clearTimeout(timer);resetFilter();tab='map';
@@ -7253,11 +7751,11 @@ function previewSelection(){
  // Keep the disclosure and its reading position while the draft changes.
  brief.hidden=!rows.length;
  const position=preview.scrollTop;
- preview.textContent=rows.length?markdown(p):'';
+ preview.textContent=rows.length?revisionText(p):'';
  preview.scrollTop=position;
  $('pickSummary').innerHTML=`${rows.length?`<div class="picked-list">${rows.join('')}</div>`:'<p class="hint">'+t.none+'</p>'}
  <div class="pick-rules"><strong>${t.checks}${extra.length?' · '+extra.length:''}</strong>
- ${extra.map(r=>`<p><small>${esc(r.reason)}</small>${esc(r.title)}</p>`).join('')||'<p class="hint">'+t.noChecks+'</p>'}</div>
+ ${extra.map(r=>`<p><small>${esc(r.reason)}</small>${esc(scopedTask(p,r).title)}</p>`).join('')||'<p class="hint">'+t.noChecks+'</p>'}</div>
  ${!count&&pickerGroup==='focus'?'<div class="pair-tip">'+t.tip+'</div>':''}
  ${!count&&pickerGroup==='statements'?'<div class="pair-tip">'+t.single+'</div>':''}
  ${P.stages.some(s=>!p.stages.some(a=>a.id===s.id))?'<p class="hint">'+t.remove+'</p>':''}`;
@@ -7453,10 +7951,10 @@ function blueprint(){
  const count=(n,noun)=>n+' '+noun+(n===1?'':'s');
  const style=k=>'left:'+layout[k][0]+'px;top:'+layout[k][1]+'px';
  const cards=P.stages.map((s,i)=>{
-  const n=stats(s.tasks),next=s.tasks.find(t=>t.status===' '),flag=errors.some(x=>x.id===s.id);
+  const n=stats(s.tasks),next=s.tasks.find(t=>t.status===' '||evidenceIssue(t)),flag=errors.some(x=>x.id===s.id);
   const progress=s.tasks.map(t=>'<i class="'+(t.status==='x'?'filled':t.status==='-'?'na':'')+'"></i>').join('');
   const meta=flag?'Check order':n.total?n.done+' / '+n.total:s.tasks.length?'N/A':'Empty';
-  const label=next?next.title:s.tasks.length?(n.done?'All checks complete':'No applicable tasks'):'Add a task';
+  const label=next?scopedTask(P,next).title:s.tasks.length?(n.done?modelText('All tasks documented','Todas as tarefas documentadas'):'No applicable tasks'):'Add a task';
   return `<section data-node="${s.id}" data-id="${s.id}" data-phase="${phase(s)}" class="module ${flag?'flag':''}" style="${style(s.id)}">
    <div class="split handle"><span class="module-logo">${icon(stageIcon(s))}</span><span class="sequence">${fNum(i+1)}</span>
    <span class="stretch"></span>${ico('trace:'+s.id,'fork','Inspect connections for '+s.title)}${ico('editStage:'+s.id,'edit','Edit '+s.title)}</div>
@@ -7662,6 +8160,359 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>{if(e.key===' ')spaceDown=false});
 window.addEventListener('blur',()=>{spaceDown=false});
 
+// Read only SpreadsheetML cells and their saved values. No formulas, macros or links run.
+function evidenceAddress(text){
+ const match=/^\$?([A-Z]{1,3})\$?([1-9][0-9]{0,6})$/i.exec(text);
+ if(!match)return null;
+ const letters=match[1].toUpperCase(),row=Number(match[2]);
+ let col=0;
+ for(const letter of letters)col=26*col+letter.charCodeAt(0)-64;
+ return col<=16384&&row<=1048576?{col,row,key:letters+row}:null;
+}
+const evidenceNumber=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+async function readEvidenceWorkbook(file){
+ const mb=1024*1024;
+ const invalid=()=>{throw Error(modelText('Choose a readable, unencrypted Excel workbook (.xlsx or .xlsm).','Escolha uma pasta de trabalho do Excel legível e sem criptografia (.xlsx ou .xlsm).'))};
+ const limit=()=>{throw Error(modelText('Workbook exceeds the local evidence check limits.','A planilha excede os limites da conferência local de evidências.'))};
+ if(!file||!/\.xls[xm]$/i.test(file.name)||file.size<22)invalid();
+ if(file.size>32*mb)limit();
+ let data;
+ try{data=new DataView(await file.arrayBuffer())}catch{invalid()}
+ if(data.byteLength!==file.size)invalid();
+ const u16=i=>data.getUint16(i,true),u32=i=>data.getUint32(i,true);
+ const entries=new Map(),decode=bytes=>new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+ let end=data.byteLength-22,remaining=64*mb;
+ while(end>=Math.max(0,data.byteLength-65557)&&u32(end)!==0x06054b50)end--;
+ if(end<0||u32(end)!==0x06054b50||end+22+u16(end+20)!==data.byteLength||u32(end+4)||u16(end+8)!==u16(end+10))invalid();
+ const start=u32(end+16);
+ if(start+u32(end+12)!==end)invalid();
+ if(u16(end+10)>8000)limit();
+ let pos=start;
+ for(let i=0;i<u16(end+10);i++){
+  if(pos+46>end||u32(pos)!==0x02014b50)invalid();
+  const len=u16(pos+28),next=pos+46+len+u16(pos+30)+u16(pos+32);
+  if(next>end||len>1024)invalid();
+  const name=decode(new Uint8Array(data.buffer,pos+46,len));
+  if(entries.has(name))invalid();
+  entries.set(name,pos);
+  pos=next;
+ }
+ if(pos!==end)invalid();
+ // Stream decompression with both declared and actual size limits, even for malformed archives.
+ async function xml(name,root){
+  const p=entries.get(name);
+  if(p===undefined)invalid();
+  const at=u32(p+42),method=u16(p+10),size=u32(p+20),expected=u32(p+24);
+  if(expected>remaining)limit();
+  remaining-=expected;
+  if(at+30>start||u32(at)!==0x04034b50||u16(at+8)!==method||(u16(at+6)|u16(p+8))&1)invalid();
+  const offset=at+30+u16(at+26)+u16(at+28);
+  if(offset+size>start||decode(new Uint8Array(data.buffer,at+30,u16(at+26)))!==name)invalid();
+  const packed=new Uint8Array(data.buffer,offset,size);
+  let bytes=packed;
+  if(method===8){
+   if(typeof DecompressionStream==='undefined')invalid();
+   const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+   bytes=new Uint8Array(expected);
+   let read=0;
+   while(true){
+    const {value,done}=await stream.read();if(done)break;
+    if(read+value.length>expected){await stream.cancel();invalid()}
+    bytes.set(value,read);read+=value.length;
+   }
+   if(read!==expected)invalid();
+  }else if(method!==0||size!==expected)invalid();
+  const source=decode(bytes);
+  if(/<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i.test(source))invalid();
+  const doc=new DOMParser().parseFromString(source,'application/xml');
+  if(doc.documentElement.localName!==root||doc.getElementsByTagNameNS('*','parsererror').length)invalid();
+  return doc.documentElement;
+ }
+ const children=(node,key)=>Array.from(node.children).filter(child=>child.localName===key);
+ const richText=node=>Array.from(node.children).map(child=>child.localName==='t'?child.textContent:child.localName==='r'?children(child,'t').map(t=>t.textContent).join(''):'').join('');
+ const links=new Map(),sheets=new Map(),names=new Set(),shared=[];
+ let sharedPath='',count=0;
+ const rels=await xml('xl/_rels/workbook.xml.rels','Relationships');
+ for(const rel of children(rels,'Relationship')){
+  const type=rel.getAttribute('Type')||'',id=rel.getAttribute('Id');
+  if(!/\/(worksheet|sharedStrings)$/.test(type))continue;
+  const target=decodeURIComponent(rel.getAttribute('Target')||'');
+  if(!id||links.has(id)||rel.getAttribute('TargetMode')==='External'||!target||/(?:^|\/)\.\.(?:\/|$)|[:\\?#]/.test(target))invalid();
+  const path=target.startsWith('/')?target.slice(1):'xl/'+target.replace(/^\.\//,'');
+  if(!path.startsWith('xl/'))invalid();
+  if(type.endsWith('/sharedStrings'))sharedPath=path;
+  else links.set(id,path);
+ }
+ if(sharedPath){
+  const table=await xml(sharedPath,'sst');
+  for(const entry of children(table,'si')){
+   if(shared.length>=500000)limit();
+   shared.push(richText(entry));
+  }
+ }
+ function cellValue(cell){
+  const type=cell.getAttribute('t')||'n',formula=children(cell,'f').length>0;
+  const raw=children(cell,'v')[0]?.textContent??'';
+  let value=null;
+  if(type==='e')return {value,formula,error:raw||'#ERROR!'};
+  if(type==='inlineStr'&&!formula){
+   const inline=children(cell,'is')[0];
+   if(inline)value=richText(inline);
+  }else if(raw.trim()){
+   if(type==='s'&&/^\d+$/.test(raw))value=shared[Number(raw)]??null;
+   else if(type==='str'||type==='d')value=raw;
+   else if(type==='b'&&/^[01]$/.test(raw))value=raw==='1';
+   else if(type==='n'&&evidenceNumber.test(raw)&&Number.isFinite(Number(raw)))value=Number(raw);
+  }
+  return {value,formula};
+ }
+ const book=await xml('xl/workbook.xml','workbook');
+ const list=children(book,'sheets')[0];
+ if(!list)invalid();
+ const tabs=children(list,'sheet');
+ if(tabs.length>100)limit();
+ for(const tab of tabs){
+  const name=tab.getAttribute('name'),rid=Array.from(tab.attributes).find(a=>a.localName==='id')?.value;
+  if(!name||names.has(name.toUpperCase()))invalid();
+  names.add(name.toUpperCase());
+  const target=links.get(rid);
+  if(!target)continue; // Chart sheets have no cells.
+  const sheet=await xml(target,'worksheet'),cells=new Map();
+  const grid=children(sheet,'sheetData')[0];
+  if(!grid)invalid();
+  for(const row of children(grid,'row'))for(const cell of children(row,'c')){
+   if(++count>500000)limit();
+   const address=evidenceAddress(cell.getAttribute('r'));
+   if(!address||cells.has(address.key))invalid();
+   cells.set(address.key,cellValue(cell));
+  }
+  sheets.set(name,cells);
+ }
+ if(!sheets.size)invalid();
+ return {name:file.name,sheets};
+}
+
+// Explicit sheet-qualified A1 references only. A simple "= 12.5%" after a single
+// cell compares with the saved numeric result. Never infer facts from prose.
+function checkWorkbookEvidence(note,workbook){
+ const text=String(note||'').trim(),refs=[];
+ const result=(status,reason)=>({status,reason,refs});
+ const unknown=reason=>result('unverified',reason),fail=reason=>result('failed',reason);
+ const tooLarge=modelText('Use a shorter note or cite fewer cells.','Use uma anotação menor ou cite menos células.');
+ const syntax=modelText("Cite every cell or range with its sheet, for example 'Cash Flow'!B2:B5.","Cite a aba de cada célula ou intervalo, por exemplo 'Fluxo de Caixa'!B2:B5.");
+ if(text.length>16384)return unknown(tooLarge);
+ const pattern=/(?:'((?:[^'\r\n]|''){1,62})'|([\p{L}\p{M}\p{N}_.]{1,64}))!(\$?[a-z]{1,8}\$?\d{1,10})(?:[ \t]*:[ \t]*(\$?[a-z]{1,8}\$?\d{1,10}))?/giu;
+ const matches=Array.from(text.matchAll(pattern));
+ if(matches.length>128)return unknown(tooLarge);
+ for(const m of matches)refs.push(m[0]);
+ if(!matches.length)return unknown(syntax);
+ if(!workbook?.sheets)return unknown(modelText('Choose the returned workbook to check these references.','Escolha a planilha devolvida para conferir as referências.'));
+ // In prose FY2025 and Q1 2025 are common period labels. Standalone Q1,
+ // absolute references, ranges and numeric claims must still name a sheet.
+ const rest=text.replace(pattern,' ').replace(/(?<![$!])\b(?:Q[1-4][ \t]+(?:FY[ \t]*)?(?:19|20)\d\d|FY(?:19|20)\d\d(?:[ \t]+Q[1-4])?)\b(?!\s*(?:=|:\s*\$?[a-z]{1,3}\$?\d))/gi,' ');
+ if(/![\w$#]|(?:^|[^\p{L}\p{N}_.])\$?[a-z]{1,3}\$?\d+(?![\p{L}\p{N}_])/iu.test(rest))return unknown(syntax);
+ const sheets=new Map(Array.from(workbook.sheets,([name,cells])=>[name.toUpperCase(),cells]));
+ const numeric=modelText('For a numeric check use one cell and a decimal value, such as Outputs!B4 = 123.45.','Para conferir um número, cite uma célula com valor decimal, como Outputs!B4 = 123.45.');
+ let remaining=10000,claims=0,missingCache='';
+ for(const m of matches){
+  const [ref,quoted,plain,from,to]=m,name=plain||quoted.replace(/''/g,"'");
+  const before=text.slice(0,m.index),after=text.slice(m.index+ref.length);
+  if(/[\p{L}\p{M}\p{N}_$\]!'\[]$/u.test(before)||/[\[\]:]/.test(name)||/^[\p{L}\p{M}\p{N}_$!#]|^\s*:/u.test(after))return unknown(syntax);
+  const a=evidenceAddress(from),b=to?evidenceAddress(to):a;
+  if(!a||!b)return fail(ref+' · '+modelText('Address outside the worksheet.','Endereço fora dos limites da aba.'));
+  const cells=sheets.get(name.toUpperCase());
+  if(!cells)return fail(ref+' · '+modelText('Sheet not found.','Aba não encontrada.'));
+  remaining-=(Math.abs(a.col-b.col)+1)*(Math.abs(a.row-b.row)+1);
+  if(remaining<0)return unknown(tooLarge);
+  let expected;
+  if(/^\s*=/.test(after)){
+   const claim=/^\s*=\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)([ \t]*%)?(?=$|\s|[.,;)](?=\s|$))/i.exec(after);
+   if(to||!claim||/^\s*[+*/^%=<>-]/.test(after.slice(claim[0].length)))return unknown(numeric);
+   expected=Number(claim[1])/(claim[2]?100:1);
+   if(!Number.isFinite(expected))return unknown(numeric);
+   claims++;
+  }
+  for(let col=Math.min(a.col,b.col);col<=Math.max(a.col,b.col);col++){
+   let letters='';
+   for(let c=col;c>0;c=Math.floor((c-1)/26))letters=String.fromCharCode(65+(c-1)%26)+letters;
+   for(let row=Math.min(a.row,b.row);row<=Math.max(a.row,b.row);row++){
+    const key=letters+row,cell=cells.get(key),prefix=name+'!'+key+' · ';
+    if(cell?.error)return fail(prefix+modelText('Excel error.','Erro do Excel.'));
+    const v=cell?.value;
+    if(v==null||typeof v==='string'&&!v.trim()){
+     if(cell?.formula){
+      missingCache||=prefix+modelText('Formula has no saved result.','A fórmula não tem resultado salvo.');
+      continue;
+     }
+     return fail(prefix+modelText('Cell missing or blank.','Célula ausente ou vazia.'));
+    }
+    if(expected!==undefined){
+     if(typeof v!=='number'||!Number.isFinite(v))return fail(prefix+modelText('Expected a numeric cell.','A célula deve ser numérica.'));
+     if(Math.abs(v-expected)>1e-14*Math.max(Math.abs(v),Math.abs(expected)))return fail(prefix+modelText('Saved value differs from the note.','O valor salvo difere da anotação.'));
+    }
+   }
+  }
+ }
+ if(missingCache)return unknown(missingCache);
+ return result('supported',claims?modelText('Cited cells and numeric claims match saved values.','Células citadas e valores informados conferem com os dados salvos.'):modelText('Cited cells contain saved values.','As células citadas contêm valores salvos.'));
+}
+
+// Identity is separate from the folder name and browser record key.
+const newProjectId=()=>globalThis.crypto?.randomUUID?.()||unique()+'-'+unique();
+let currentVersion=null,reviewBook=null,reviewSignoffs=new Map(),pendingReturn=null;
+function clearReview(){
+ reviewBook=null;reviewSignoffs.clear();pendingReturn=null;
+}
+function beginVersion(p,key){
+ if(!p.projectId){
+  // Give legacy records a consistent ID without rewriting a user's linked file on open.
+  const slot='ms-legacy-id:'+localRuleKey(key);
+  p.projectId=(key&&local(slot))||newProjectId();p.revision=1;
+  if(key)local(slot,p.projectId);
+ }
+ currentVersion={id:p.projectId,revision:p.revision,body:scopeBody(markdown(p)),context:p.context};
+ clearReview();
+}
+function revisionText(p,commitVersion=false){
+ const text=markdown(p);
+ if(!currentVersion||currentVersion.id!==p.projectId)return text;
+ const body=scopeBody(text),changed=body!==currentVersion.body||p.context!==currentVersion.context;
+ const next=currentVersion.revision+(changed?1:0);
+ if(commitVersion){
+  if(changed)clearReview();
+  currentVersion={id:p.projectId,revision:next,body,context:p.context};
+  p.revision=next;
+ }
+ return text.replace(/^Export revision: \d+$/m,'Export revision: '+next);
+}
+function reviewPanel(p){
+ return '<section class="review-panel"><div class="review-top"><strong>'+modelText('Return review','Revisão da entrega')+'</strong><span>'+modelText('Revision ','Revisão ')+p.revision+'</span></div>'+
+  '<p class="review-id">'+modelText('Project ID','ID do projeto')+' · '+esc(p.projectId)+'</p>'+
+  '<div class="review-tools">'+btn('reviewReturn',modelText('Compare READ.md','Comparar READ.md'),'import')+
+  btn('reviewWorkbook',modelText('Check workbook','Conferir planilha'),'verify')+'</div>'+
+  '<input hidden type="file" id="returnedBrief" accept=".md,text/markdown,text/plain"><input hidden type="file" id="reviewWorkbookFile" accept=".xlsx,.xlsm">'+
+  '<div id="returnReview" hidden role="status"></div><div id="evidenceChecks"></div></section>';
+}
+function returnPanel(text){
+ const root=$('returnReview');
+ const result=compareReturn(P,text);
+ pendingReturn=null;
+ root.hidden=false;
+ if(!result.ok){
+  root.innerHTML='<strong class="review-error">'+modelText('Cannot apply this return','Não é possível aplicar esta entrega')+'</strong><p>'+esc(result.reason)+'</p>';
+  return;
+ }
+ const updates=result.changes;
+ pendingReturn=result;
+ const invalid=updates.filter(c=>evidenceIssue(c.to));
+ const detail=updates.map(({from,to})=>'<li><strong>'+esc(to.id)+'</strong> <span class="mono">['+from.status+'] → ['+to.status+']</span> '+esc(scopedTask(P,from).title)+
+  (from.note?'<del>'+esc(from.note)+'</del>':'')+'<p>'+esc(to.note)+'</p><span class="review-error">'+esc(evidenceIssue(to))+'</span></li>').join('');
+ root.innerHTML='<strong>'+modelText('Matches this project and revision','Projeto e revisão conferem')+'</strong>'+
+  (updates.length?'<details><summary>'+updates.length+modelText(' task changes',' alterações de tarefas')+'</summary><ul>'+detail+'</ul></details>':'<p>'+modelText('No progress changes.','Nenhuma alteração no progresso.')+'</p>')+
+  (result.context?'<details><summary>'+modelText('Returned project notes · preview only','Notas do projeto devolvido · apenas visualização')+'</summary><p>'+esc(result.context)+'</p></details>':'')+
+  (invalid.length?'<p class="review-error">'+invalid.length+modelText(' tasks will reopen for missing evidence or unresolved exceptions.',' tarefas serão reabertas por falta de evidência ou exceções pendentes.')+'</p>':'')+
+  (updates.length?'<p>'+modelText('Apply the listed statuses and notes only. This replaces local progress for those tasks.','Aplicar apenas os status e as anotações listados. Isso substitui o progresso local dessas tarefas.')+'</p>'+btn('applyReturn',modelText('Apply progress','Aplicar progresso'),'','btn prime'):'');
+}
+function applyReturn(){
+ if(!pendingReturn?.ok||!pendingReturn.changes.length)return;
+ checkpoint();
+ for(const {from,to} of pendingReturn.changes){
+  from.note=to.note;
+  from.status=evidenceIssue(to)?' ':to.status;
+  reviewSignoffs.delete(from.id);
+ }
+ pendingReturn=null;
+ schedule();render();showBrief();
+ toast(modelText('Progress applied. Review the evidence below.','Progresso aplicado. Confira as evidências abaixo.'));
+}
+function checkStatus(t){
+ const issue=evidenceIssue(t);
+ if(issue)return {status:'failed',reason:issue};
+ if(t.status==='-')return {status:'manual',reason:modelText('Confirm the exclusion.','Confirme a exclusão.')};
+ if(!/!\$?[a-z]+\$?\d/i.test(t.note)){
+  if(/!\$?[a-z]+:|(?:^|[\s(])\$?[a-z]{1,3}\$?\d+\s*[:=]/i.test(t.note))return checkWorkbookEvidence(t.note,null);
+  return {status:'manual',reason:modelText('Review the cited source directly.','Confira a fonte citada diretamente.')};
+ }
+ if(!reviewBook)return {status:'unverified',reason:modelText('Select the workbook to check the cited cells.','Selecione a planilha para conferir as células citadas.')};
+ return checkWorkbookEvidence(t.note,reviewBook);
+}
+function displayEvidence(){
+ const target=$('evidenceChecks');
+ if(!target)return;
+ const closed=allTasks(P).filter(t=>t.status!==' ');
+ const rows=closed.map(t=>({t,...checkStatus(t)}));
+ const groups=[
+  ['failed',modelText('Needs correction','Exige correção')],
+  ['unverified',modelText('Unchecked references','Referências pendentes')],
+  ['manual',modelText('Source or exclusion review','Revisão da fonte ou exclusão')],
+  ['supported',modelText('Workbook references matched','Referências conferidas')]
+ ];
+ const small=reviewBook?'<div class="review-file">'+icon('book')+'<span>'+esc(reviewBook.name)+'</span>'+ico('forgetWorkbook','close',modelText('Remove workbook','Remover planilha'))+'</div>':'';
+ const verified=rows.filter(r=>reviewSignoffs.get(r.t.id)===r.t.note).length;
+ target.innerHTML=small+'<p>'+modelText('Compare a returned brief, then check its citations against saved Excel values. Use ','Compare as instruções devolvidas e confira as citações nos valores salvos do Excel. Use ')+
+  '<code>Outputs!B4 = 123.45</code>'+modelText(' for an exact value. Formulas are not recalculated.',' para conferir um valor exato. As fórmulas não são recalculadas.')+'</p>'+
+  (closed.length?'<div class="review-count">'+modelText('Verified by you this session','Verificadas por você nesta sessão')+' <strong id="verifiedCount">'+verified+' / '+closed.length+'</strong></div>'+
+  '<p>'+modelText('Confirm each conclusion only after independently checking its source, method and result. A matching cell alone cannot verify a task.','Confirme cada conclusão só após conferir a fonte, o método e o resultado de forma independente. Uma célula correspondente não valida a tarefa por si só.')+'</p>':'')+
+  groups.map(([status,title])=>{
+   const matches=rows.filter(r=>r.status===status);
+   if(!matches.length)return '';
+   return '<details class="review-group '+status+'"><summary>'+title+' · '+matches.length+'</summary><ul>'+matches.map(({t,reason})=>
+    '<li><strong>'+esc(t.id)+'</strong> '+esc(scopedTask(P,t).title)+'<p>'+esc(t.note)+'</p><small>'+esc(reason)+'</small>'+
+    (status==='supported'||status==='manual'?'<label><input type="checkbox" data-verify="'+esc(t.id)+'" '+(reviewSignoffs.get(t.id)===t.note?'checked':'')+'>'+modelText('I independently verified this task','Verifiquei esta tarefa de forma independente')+'</label>':
+     btn('reopenEvidence:'+t.id,modelText('Reopen task','Reabrir tarefa'),'','light'))+'</li>').join('')+'</ul></details>';
+  }).join('');
+}
+function changeProgress(t,status){
+ const issue=evidenceIssue({...t,status});
+ if(issue){
+  const note=$('nt-'+t.id);
+  $('ck-'+t.id).checked=t.status==='x';
+  note.hidden=false;note.focus();
+  toast(issue+' · '+t.id);
+  return;
+ }
+ checkpoint();t.status=status;reviewSignoffs.delete(t.id);schedule();redraw();
+}
+async function loadReviewFile(input){
+ const file=input.files[0];input.value='';
+ if(!file)return;
+ const root=$('returnReview');
+ pendingReturn=null;
+ root.hidden=false;
+ root.textContent=modelText('Checking file…','Conferindo arquivo…');
+ const request={};
+ root.request=request;
+ try{
+  if(input.id==='returnedBrief'){
+   if(file.size>4194304)throw Error(modelText('Choose a brief under 4 MB.','Escolha um documento com menos de 4 MB.'));
+   const text=await file.text();
+   if(input.isConnected&&root.request===request)returnPanel(text);
+  }else{
+   reviewBook=null;reviewSignoffs.clear();displayEvidence();
+   const book=await readEvidenceWorkbook(file);
+   if(!input.isConnected||root.request!==request)return;
+   const expected=flat(isUpdate(P)?P.modelFile:P.destination).split(/[\\/]/).pop();
+   if(/\.xls[xm]$/i.test(expected)&&expected.toLowerCase()!==file.name.toLowerCase()){
+    const ok=await askConfirm(modelText('The brief names “'+expected+'”. Check “'+file.name+'” as a copy of this workbook?','O documento indica “'+expected+'”. Conferir “'+file.name+'” como cópia desta planilha?'),modelText('Check copy','Conferir cópia'));
+    if(!input.isConnected||root.request!==request)return;
+    if(!ok){root.hidden=true;return}
+   }
+   reviewBook=book;root.hidden=true;
+   displayEvidence();
+  }
+ }catch(e){if(input.isConnected&&root.request===request)root.textContent=e.message}
+}
+document.addEventListener('change',e=>{
+ const input=e.target;
+ if(input.id==='returnedBrief'||input.id==='reviewWorkbookFile')loadReviewFile(input);
+ if(input.dataset.verify){
+  const t=task(input.dataset.verify);
+  if(input.checked)reviewSignoffs.set(t.id,t.note);
+  else reviewSignoffs.delete(t.id);
+  $('verifiedCount').textContent=reviewSignoffs.size+' / '+allTasks(P).filter(t=>t.status!==' ').length;
+ }
+});
+
 
 'use strict';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
@@ -7739,7 +8590,9 @@ async function reloadSources(){
  const list=await api('list');root=list.root;records=list.projects;
 }
 function adopt(rec,parsed){
- P=parsed||resumeRules(parseMarkdown(rec.text),rec.id);if(parsed)rememberRules(P,rec.id);camera=null;gesture=null;setCanvasTool('arrow');id=rec.id;last=rec.text;dirty=0;conflict=false;undo=null;selected='';local(lastKey,id);$('syncwarn')?.remove();closeDialog();render();$('page').scrollTop=0;
+ const project=parsed||resumeRules(parseMarkdown(rec.text),rec.id);
+ beginVersion(project,rec.id);
+ P=project;if(parsed)rememberRules(P,rec.id);camera=null;gesture=null;setCanvasTool('arrow');id=rec.id;last=rec.text;dirty=0;conflict=false;undo=null;selected='';local(lastKey,id);$('syncwarn')?.remove();closeDialog();render();$('page').scrollTop=0;
 }
 async function syncFromFile(){
  if(checking||dirty||saving||!id||conflict||popup||gesture||document.hidden||['TEXTAREA','INPUT','SELECT'].includes(document.activeElement?.tagName))return;
@@ -7747,11 +8600,16 @@ async function syncFromFile(){
  try{
   const rec=await api('read',{id});if(!rec)throw new Error('Project file is missing.');
   if(rec.id!==id||id!==refId||dirty||saving||popup||gesture||conflict||rec.text===last)return;
-  const current=resumeRules(parseMarkdown(rec.text),id);if(!current.stages.some(s=>s.id===selected))selected=current.stages[0]?.id||'';if(!current.stages.length&&tab==='trace')tab='map';P=current;last=rec.text;undo=null;render();toast('Updated from READ.md');
+  const current=resumeRules(parseMarkdown(rec.text),id);
+  if(last.includes('\nProject ID: ')&&(P.projectId!==current.projectId||current.revision<P.revision||current.revision===P.revision&&scopeBody(rec.text)!==scopeBody(last))){
+   warn(modelText('The linked brief changed identity, revision or requirements. Review it before reloading.','O documento vinculado mudou de ID, revisão ou requisitos. Confira antes de recarregar.'));return;
+  }
+  beginVersion(current,id);
+  if(!current.stages.some(s=>s.id===selected))selected=current.stages[0]?.id||'';if(!current.stages.length&&tab==='trace')tab='map';P=current;last=rec.text;undo=null;render();toast('Updated from READ.md');
  }catch(e){warn(e?.message||String(e))}finally{checking=false}
 }
 function checkpoint(){undo=copy(P)}
-function commit(){schedule();render()}
+function commit(){revisionText(P,true);schedule();render()}
 
 const appearance={
  en:{label:'Appearance',day:'Light',night:'Dark'},
@@ -7766,7 +8624,7 @@ function sidebar(){
  $('sidebar').innerHTML=`<div class="brand">${brand}Model Studio<div class="stretch"></div><div class="mobile">${ico('menu','close','Close sidebar')}</div></div>
  <button class="projectpick" data-a="projects" title="Switch project"><span class="tile">${icon('folder')}</span><span class="stretch"><strong class="ellipsis">${esc(P.name)}</strong><small>${modelLabel(P)} · Projects</small></span>${icon('swap')}</button>
  ${btn('new','New project','plus','sidebar-btn')+btn('pick','Import project','import','sidebar-btn')+btn('templates','Templates','layers','sidebar-btn')+btn('profile','Model setup','sliders','sidebar-btn mobile-setup')}
- <div class="progress-card"><div class="split"><span class="caps">Progress</span><span class="pct">${count.total?count.pct+'%':'—'}</span></div><div class="meter"><i style="width:${count.pct}%"></i></div><small>${count.done} of ${count.total} tasks complete${count.skip?' · '+count.skip+' N/A':''}</small></div>
+ <div class="progress-card"><div class="split"><span class="caps">Progress</span><span class="pct">${count.total?count.pct+'%':'—'}</span></div><div class="meter"><i style="width:${count.pct}%"></i></div><small>${count.done} / ${count.total} ${modelText('tasks documented','tarefas documentadas')}${count.skip?' · '+count.skip+' N/A':''}</small></div>
  <div class="split rail-head"><span class="caps">${P.blank?'Blocks':'Stages'} · ${P.stages.length}</span>${P.blank?ico('blocks','plus','Choose blocks'):ico('addStage','plus','Add stage')}</div><div class="stage-nav" id="stageRail">
  ${!P.stages.length?'<p class="blank-hint">Selected blocks will appear here in working order.</p>':''}
  ${P.stages.map((s,i)=>{const q=stats(s.tasks);return `<button class="stepnav ${selected===s.id?'selected':''}" data-a="stage:${s.id}" title="${esc(s.title)}"><span class="num ${q.total&&q.done===q.total?'filled':q.done?'begun':''}">${q.total&&q.done===q.total?icon('check'):i+1}</span><span class="ellipsis">${esc(nameOf(s))}</span></button>`}).join('')}</div>
@@ -7784,13 +8642,16 @@ function render(){
  $('page').scrollTop=old;mountCanvas();
 }
 function taskCard(t){
+ t={...t,...scopedTask(P,t)};
  return `<article class="task ${t.status==='x'?'done':t.status==='-'?'skip':''}" id="task-${t.id}"><input type="checkbox" data-check="${t.id}" id="ck-${t.id}" ${t.status==='x'?'checked':''} aria-label="Complete ${t.id}"><div class="stretch">
  <div class="head"><span class="mono muted">${t.id}</span><span class="tag ${t.kind}">${t.kind}</span>${t.essential?'<span title="Essential" class="star">'+icon('star')+'</span>':''}</div><label for="ck-${t.id}">${esc(t.title)}</label>
  <p class="checkbody">${esc(t.detail)}</p>
+ ${evidenceIssue(t)?'<small class="review-error">'+esc(evidenceIssue(t))+'</small>':''}
  <div class="taskbar">${btn('note:'+t.id,t.note?'Note':'Add note','note',t.note?'set':'plain')+btn('skip:'+t.id,t.status==='-'?'N/A · restore':'N/A','',t.status==='-'?'set':'plain')+btn('editTask:'+t.id,'Edit','edit','plain')}</div>
  <textarea rows="2" id="nt-${t.id}" data-note="${t.id}" placeholder="Evidence, decision, owner or reason to skip" ${t.note?'':'hidden'}>${esc(t.note)}</textarea></div></article>`
 }
 function filtered(t){
+ if(filter.q&&P.evidenceScope)t={...t,...scopedTask(P,t)};
  return (!filter.star||t.essential)&&(!filter.kind||t.kind===filter.kind)&&(!filter.status||(filter.status==='notes'?t.note:t.status===filter.status))&&(!filter.q||[t.id,t.title,t.detail,t.note,t.kind].join(' ').toLowerCase().includes(filter.q.toLowerCase()))
 }
 function options(rows,value){return rows.map(([k,v])=>`<option ${k===value?'selected':''} value="${esc(k)}">${esc(v)}</option>`).join('')}
@@ -7948,6 +8809,7 @@ function saveStage(){
  checkpoint();P.stages=changed;if(P.blank)syncSelection(P);selected=s.id;if(!editing)camera=null;commit();stageView(s.id);
 }
 function editTask(t,sid){
+ if(t)t={...t,...scopedTask(P,t)};
  editing=t?.id||'';
  modal('editTask',t?'Edit task':'Add task',modelLabel(P),
  `<label class="field">Stage<select id="parent">${options(P.stages.map(s=>[s.id,s.title]),sid||drawer||selected||P.stages[0].id)}</select></label>`+
@@ -7963,7 +8825,8 @@ function saveTask(){
  if(editing){
   const t=task(editing),parent=P.stages.find(a=>a.tasks.includes(t));
   if(parent!==s){parent.tasks=parent.tasks.filter(x=>x!==t);s.tasks.push(t)}
-  Object.assign(t,{title,detail,kind,essential:star});
+  const shown=scopedTask(P,t);
+  Object.assign(t,{title:title===shown.title?t.title:title,detail:detail===shown.detail?t.detail:detail,kind,essential:star});
  }else addTask(s,title,detail,kind,star);
  commit();
  if(drawer||tab==='map'){stageView(s.id);if(!editing)$('dialogbody').scrollTop=$('dialogbody').scrollHeight}else{closeDialog();toast('Task saved')}
@@ -7980,20 +8843,20 @@ function briefEvidence(p){
  for(const t of tasks){
   if(t.status===' ')continue;
   const note=t.note.trim();
-  if(!note)(t.status==='x'?missing:reasons).push(t.id);
-  else if(/^(BLOCKED|DEVIATION)\b/i.test(note))reopen.push(t.id);
+  if(/^(BLOCKED|DEVIATION)\b/i.test(note))reopen.push(t.id);
+  else if(evidenceIssue(t))(t.status==='x'?missing:reasons).push(t.id);
  }
  const ids=(label,list)=>list.length?'<p>'+label+' · <span class="mono">'+esc(list.join(', '))+'</span></p>':'';
  const gaps=missing.length+reasons.length;
  return `<div class="brief-evidence">
  <p><strong>${modelText('Open','Em aberto')} ${remaining} · ${modelText('Done','Feitas')} ${done} · N/A ${skip}</strong></p>
- ${next?'<p>'+modelText('Next open task','Próxima tarefa em aberto')+' · '+esc(next.id+' '+next.title)+'</p>':''}
+ ${next?'<p>'+modelText('Next open task','Próxima tarefa em aberto')+' · '+esc(next.id+' '+scopedTask(p,next).title)+'</p>':''}
  ${gaps?`<details><summary>${modelText('Missing notes','Sem anotação')} · ${gaps}</summary>
  ${ids(modelText('[x] Add evidence','[x] Inclua a evidência'),missing)}
  ${ids(modelText('[-] Explain why this does not apply','[-] Explique por que não se aplica'),reasons)}</details>`:''}
  ${reopen.length?`<details><summary>${modelText('Reopen tasks marked BLOCKED or DEVIATION','Reabra as tarefas marcadas como BLOCKED ou DEVIATION')} · ${reopen.length}</summary>
  ${ids(modelText('Task IDs','IDs das tarefas'),reopen)}</details>`:''}
- <p>${modelText('Model Studio tracks task status and notes. It does not verify evidence or audit the workbook.','O Model Studio registra o status e as anotações das tarefas. Ele não valida as evidências nem audita a planilha.')}</p></div>`;
+ <p>${modelText('Progress counts documented tasks. Independent review is tracked separately.','O progresso conta tarefas documentadas. A revisão independente é registrada separadamente.')}</p></div>`;
 }
 function showBrief(){
  const extra=activeChecks(P);
@@ -8005,11 +8868,13 @@ function showBrief(){
  modal('brief','Agent brief','READ.md · '+modelLabel(P),
  `<div class="mini"><div class="path">${esc(path)}</div><p><strong>${briefControls(P)}</strong></p><p>${esc(instructionsFor(P)[1])}</p>
  ${briefEvidence(P)}${ordered(P).length?'<p>Check stage order before handoff.</p>':''}</div>
- <p class="hint">${linkedDirectory?'This artifact and your agent share this Markdown file. External progress changes appear when you return to the main view.':'Download this snapshot, then import the edited file to resume in the browser. Use Link Projects folder for live file sync in compatible browsers.'}</p>
+ ${reviewPanel(P)}
+ <p class="hint">${linkedDirectory?'This artifact and your agent share this Markdown file. External progress changes appear when you return to the main view.':modelText('Send the downloaded brief to the agent. Compare the returned file here to update this project.','Envie o documento baixado ao agente. Compare aqui o arquivo devolvido para atualizar o projeto.')}</p>
  ${extra.length?'<details class="reasons"><summary>Why these extra checks appear</summary>'+rulePreview(P,extra)+'</details>':''}
  <div class="tools">${btn('copyPrompt','Copy agent prompt','copy')+btn('copyText','Copy Markdown','agent')+btn('catalog','WORKFLOWS.md','import')+btn('rules','AGENTS.md','import')}</div>
  <p id="prompt" hidden>${esc(prompt)}</p><pre id="raw">${esc(text)}</pre>`,
  btn('close','Close')+btn('download','Download READ.md','import','btn prime'),'wide');
+ displayEvidence();
 }
 async function copyText(str){
  try{await navigator.clipboard.writeText(str);toast('Copied');return}catch{}
@@ -8021,6 +8886,7 @@ async function copyText(str){
 
 
 async function createRecord(p){
+ if(!p.projectId){p.projectId=newProjectId();p.revision=1}
  const text=markdown(p);parseMarkdown(text);
  const r=await api('create',{name:p.name,text});if(!r?.id||r.conflict)throw Error('Could not create the project. Choose another name and try again.');tab='map';filter={q:'',status:'',kind:'',star:false,compact:false};
  adopt({...r,text},p);
@@ -8081,6 +8947,7 @@ async function action(code){
  case 'workspaceRoot':useWorkspaceFolder('.');break;
  case 'workspaceProject':if(linkedDirectory?.path&&id)useWorkspaceFolder(linkedDirectory.path+'/'+id);break;
  case 'chooseSourceFolder':await chooseSourceFolder();break;
+ case 'chooseOutputFolder':await chooseOutputFolder();break;
  case 'attachFolder':case 'attachFiles':attaching=true;{const input=$(a==='attachFolder'?'folderUpload':'upload');input.value='';input.click();break}
  case 'clearInventory':refreshForm({inventory:[]});break;
  case 'pick':importView();break;
@@ -8106,6 +8973,11 @@ async function action(code){
    if(newInfo.existing.source&&design.source===newInfo.source)design.source=newInfo.existing.source;
   }
   Object.assign(q,design);if(q.blank)syncSelection(q);else{addSuggestions(q);applyRules(q)}
+  const prior=newInfo.existing;
+  if(newInfo.restore&&prior?.projectId&&$('keep')?.checked&&prior.wf===q.wf){
+   q.projectId=prior.projectId;q.revision=prior.revision;
+   if(scopeBody(markdown(q))!==scopeBody(markdown(prior)))q.revision++;
+  }
   if(await flush()){await createRecord(q);toast('Created '+P.name)}
   break
  }
@@ -8129,6 +9001,11 @@ async function action(code){
   P.topics=selectedTopics();P.customRules=copy(draftRules);P.context=val('context');if(P.blank)syncSelection(P);else applyRules(P);commit();closeDialog();break
  }
  case 'brief':await flush();showBrief();break;
+ case 'reviewReturn':$('returnedBrief').click();break;
+ case 'reviewWorkbook':$('reviewWorkbookFile').click();break;
+ case 'forgetWorkbook':reviewBook=null;reviewSignoffs.clear();displayEvidence();break;
+ case 'applyReturn':applyReturn();break;
+ case 'reopenEvidence':changeProgress(task(k),' ');showBrief();break;
  case 'copyText':await copyText(markdown(P));break;
  case 'copyPrompt':await copyText($('prompt').textContent);break;
  case 'copyRequest':await copyText(BOOK[P.wf].request);break;
@@ -8137,7 +9014,7 @@ async function action(code){
  case 'compact':filter.compact=!filter.compact;render();break;
  case 'reset':resetFilter();render();break;
  case 'note':{const node=$('nt-'+k);node.hidden=!node.hidden;if(!node.hidden)node.focus();break}
- case 'skip':{checkpoint();const t=task(k);t.status=t.status==='-'?' ':'-';schedule();redraw();break}
+ case 'skip':{const t=task(k);changeProgress(t,t.status==='-'?' ':'-');break}
  case 'addTask':editTask(null,k);break;
  case 'editTask':{const t=task(k);editTask(t,P.stages.find(s=>s.tasks.includes(t)).id);break}
  case 'saveTask':saveTask();break;
@@ -8202,6 +9079,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(deletingProject)return;
+ if(e.key==='Escape'&&$('outputBrowser')&&!$('outputBrowser').hidden){e.preventDefault();closeOutputBrowser(true);return}
  if(e.key==='Escape'){if(popup){e.stopImmediatePropagation();closeDialog();}else $('layout').classList.remove('open');return}
  if(e.key==='Enter'&&e.target.classList.contains('node')&&e.target.tagName==='DIV')e.target.click();
  if(e.key==='Enter'&&e.target.id==='templateName')document.querySelector('[data-a="confirmTemplate"]')?.click();
@@ -8211,13 +9089,21 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('input',e=>{
  const node=e.target;
- if(node.dataset.note){task(node.dataset.note).note=node.value;undo=null;schedule();topbar()}
+ if(node.dataset.note){
+  const t=task(node.dataset.note);t.note=node.value;reviewSignoffs.delete(t.id);
+  if(evidenceIssue(t)){
+   t.status=' ';$('ck-'+t.id).checked=false;
+   node.closest('.task').classList.remove('done','skip');sidebar();
+   toast(modelText('Task reopened. Add evidence before completing it.','Tarefa reaberta. Inclua a evidência antes de concluir.'));
+  }
+  undo=null;schedule();topbar();
+ }
  if(node.id==='search'){filter.q=node.value;$('groups').innerHTML=groups()}
 });
 document.addEventListener('change',async e=>{
  try{
   const node=e.target;
-  if(node.dataset.check){checkpoint();task(node.dataset.check).status=node.checked?'x':' ';schedule();redraw()}
+  if(node.dataset.check)changeProgress(task(node.dataset.check),node.checked?'x':' ');
   if(['status','kind'].includes(node.id)){filter[node.id]=node.value;$('groups').innerHTML=groups()}
   if(node.id==='focusstage'){selected=node.value;render()}
   if(['upload','folderUpload'].includes(node.id)&&node.files[0])await receiveFiles(node.files,node.id==='folderUpload',attaching)
@@ -8230,7 +9116,7 @@ async function init(){
   await reloadSources();
   const current=records.find(x=>x.id===local(lastKey))||records[0];
   if(current)adopt(current);else await createRecord(blankProject('fpa','Untitled model'));
- }catch(e){P=blankProject('fpa','Untitled model');render();toast(e.message||String(e))}
+ }catch(e){P=blankProject('fpa','Untitled model');beginVersion(P,'');render();toast(e.message||String(e))}
 
  setInterval(syncFromFile,3200);
 }

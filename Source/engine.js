@@ -13,14 +13,14 @@ const copy=o=>JSON.parse(JSON.stringify(o));
 const unique=()=>('C'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).toUpperCase();
 const allTasks=p=>p.stages.flatMap(s=>s.tasks);
 function stats(tasks){
- const done=tasks.filter(t=>t.status==='x').length,skip=tasks.filter(t=>t.status==='-').length;
+ const done=tasks.filter(t=>t.status==='x'&&!evidenceIssue(t)).length,skip=tasks.filter(t=>t.status==='-'&&!evidenceIssue(t)).length;
  const total=tasks.length-skip,remaining=total-done;
  return {done,skip,total,remaining,pct:total?Math.round(100*done/total):0};
 }
 function fresh(wf,name){
  const letter=wf==='val'?'V':'F';
  const stages=copy(BOOK[wf].stages).map((s,i)=>({...s,id:letter+(i+1),inputs:sequence[wf][i].map(n=>letter+n),tasks:s.tasks.map(t=>({...t,note:'',status:' '}))}));
- return {...defaults(),...blankDataFields(),topics:[],customRules:[],destination:'',modelFile:'',name:name||modeName(wf)+' project',wf,date:'',decision:'',currency:'',owner:'',source:'',inventory:[],context:'',stages};
+ return {...defaults(),...blankDataFields(),evidenceScope:'',topics:[],customRules:[],destination:'',modelFile:'',name:name||modeName(wf)+' project',wf,date:'',decision:'',currency:'',owner:'',source:'',inventory:[],context:'',stages};
 }
 function ordered(p){
  const seen=new Set(),errors=[];
@@ -41,6 +41,7 @@ function topological(p){
 }
 function branch(p,name,reset=true){
  const q=copy(p);q.name=name;
+ delete q.projectId;delete q.revision;
  if(reset){
   delete q.designReference;
   if(q.layout){delete q.layout.folder;if(!Object.keys(q.layout).length)delete q.layout}
@@ -60,6 +61,7 @@ const targetAgents=agents.replace('Preserve the original model.','Follow the out
 const instructions='Use [ ] for open, [x] for done, and [-] for not applicable. ★ marks an essential task. Edit this file in place. Keep task IDs, field labels and stage IDs stable. For a multiline task note, indent continuation lines by four spaces.';
 const scopeRule='The calculation permission above governs every task, including extra checks. In planning mode, describe the test and leave its numerical result open.';
 function headerLabel(p,key){
+ if(key==='evidenceScope')return 'Evidence scope';
  return key==='destination'&&isUpdate(p)?'Update scope':fields[key];
 }
 function markdown(p,portable=false){
@@ -87,6 +89,14 @@ function markdown(p,portable=false){
     ...directions.map(x=>'- '+x),'');
   if(p.inventory.length)lines.push('## Source inventory','',...p.inventory.map(f=>'- '+flat(f)),'');
  }
+ if(p.evidenceScope){
+  lines.splice(lines.indexOf('## Agent instructions')-1,0,'Evidence scope: '+p.evidenceScope);
+  lines.splice(lines.indexOf('## Agent instructions')+2,0,...scopeDirections(p).map(x=>'- '+x));
+ }
+ if(!portable&&p.projectId){
+  lines.splice(3,0,'Project ID: '+p.projectId,'Export revision: '+p.revision);
+  if(p.stages.length)lines.splice(lines.indexOf('## Agent instructions')+2,0,handoffInstruction);
+ }
  if(!portable&&p.stages.length){
   const inventory=lines.indexOf('## Source inventory');
   lines.splice(inventory<0?lines.length:inventory,0,...deliveryLines(p,matches));
@@ -100,7 +110,8 @@ function markdown(p,portable=false){
  if(!portable&&p.designReference)lines.push(...referenceLines(p.designReference));
  for(const s of p.stages){
   lines.push('## '+s.id+' · '+flat(s.title),'','Inputs: '+(s.inputs.join(', ')||'None'),'Output: '+flat(s.output),'');
-  for(const t of s.tasks){
+  for(const original of s.tasks){
+   const t=p.evidenceScope?{...original,...scopedTask(p,original)}:original;
    // Keep the v1 template encoding stable. Empty evidence fields in READ.md
    // must survive editors that strip trailing whitespace.
    const note=String(t.note||'').trimEnd().replace(/\r?\n/g,'\n    ');
@@ -134,6 +145,18 @@ function parseMarkdown(text){
    seen.add(m[1]);s={id:m[1],title:m[2],inputs:[],output:'',tasks:[]};p.stages.push(s);t=null;block='stage';continue
   }
   if(block==='header'){
+   if(l.startsWith('Project ID:')){
+    if(p.projectId||!/^Project ID: [A-Za-z0-9_-]{6,80}$/.test(l))throw Error(modelText('Invalid project ID.','ID de projeto inválido.'));
+    p.projectId=l.slice(12);continue;
+   }
+   if(l.startsWith('Export revision:')){
+    if(p.revision||!/^Export revision: [1-9]\d{0,11}$/.test(l))throw Error(modelText('Invalid revision.','Revisão inválida.'));
+    p.revision=Number(l.slice(17));continue;
+   }
+   if(l.startsWith('Evidence scope:')){
+    if(p.evidenceScope||!['Public disclosures','Internal records'].includes(l.slice(16)))throw Error(modelText('Invalid evidence scope.','Escopo de evidências inválido.'));
+    p.evidenceScope=l.slice(16);continue;
+   }
    if(l==='<!-- Model Studio 1 -->')continue;
    if(l==='<!-- Selected blocks -->'){p.blank=true;continue}
    if((m=l.match(/^<!-- Library (fpa|val)(?: v([23456789]))? -->$/))&&(p.blank||p.wf===m[1])){p.wf=m[1];libraryVersion=Number(m[2]||1);continue}
@@ -158,7 +181,7 @@ function parseMarkdown(text){
   }
   if(block==='files'&&l.startsWith('- ')){p.inventory.push(l.slice(2));continue}
   if(block==='reference'&&parseReferenceLine(p.designReference,l))continue;
-  if(block==='agent'&&(l===agents||l===targetAgents||l===scopeRule||l===instructions||isDeliveryLine(l)||(l.startsWith('- ')&&acceptedDirections.has(l.slice(2)))))continue;
+  if(block==='agent'&&(l===handoffInstruction||l===agents||l===targetAgents||l===scopeRule||l===instructions||isDeliveryLine(l)||(l.startsWith('- ')&&(acceptedDirections.has(l.slice(2))||scopeInstructionSet.has(l.slice(2))))))continue;
   if(block==='stage'){
    if(l.startsWith('Inputs:')){s.inputs=l.slice(7).split(',').map(x=>x.trim()).filter(x=>x&&x!=='None');continue}
    if(l.startsWith('Output:')){s.output=l.slice(7).trim();continue}
@@ -172,6 +195,8 @@ function parseMarkdown(text){
   }
   throw new Error('READ.md line '+(j+1)+' is not recognized. Keep extra text below Project notes.');
  }
+ if(!!p.projectId!==!!p.revision)throw Error(modelText('A tracked brief requires both project ID and revision.','Um projeto identificado requer ID e revisão.'));
+ if(p.evidenceScope)for(const t of allTasks(p))Object.assign(t,unscopedTask(p,t));
  if(p.designReference)p.designReference=normalizeReference(p.designReference);
  validateRules(p.customRules,p.wf);
  p.customRules=userRules(p.customRules);

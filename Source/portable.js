@@ -253,6 +253,17 @@ async function receiveFiles(collection,folder,attach=false){
   info.why=modelText('Suggested from the workbook name or tabs. Review the selected modules before sharing the brief.','Sugestão baseada no nome do arquivo ou nas abas. Revise os módulos antes de enviar as instruções.');
  }
  const prior=info.existing;
+ if(!attach&&md&&prior?.projectId){
+  if(!await flush())return;
+  if(prior.projectId!==P.projectId){
+   const match=(await api('list')).projects.find(r=>r.text.split('## Agent instructions')[0].split(/\r?\n/).includes('Project ID: '+prior.projectId));
+   if(match){
+    if(!await askConfirm(modelText('This project is already saved. Open it to compare the returned brief?','Este projeto já foi salvo. Abrir para comparar o documento devolvido?'),modelText('Compare','Comparar')))return;
+    resetFilter();tab='map';adopt(match);
+   }
+  }
+  if(prior.projectId===P.projectId){showBrief();returnPanel(await md.text());return}
+ }
  info.modelFile=prior?.modelFile|| (workbooks.length===1?rel(workbooks[0]):'');
  if(attach){
   const inventory=[...new Set([...sourceDraft,...info.inventory])];

@@ -227,11 +227,11 @@ function previewSelection(){
  // Keep the disclosure and its reading position while the draft changes.
  brief.hidden=!rows.length;
  const position=preview.scrollTop;
- preview.textContent=rows.length?markdown(p):'';
+ preview.textContent=rows.length?revisionText(p):'';
  preview.scrollTop=position;
  $('pickSummary').innerHTML=`${rows.length?`<div class="picked-list">${rows.join('')}</div>`:'<p class="hint">'+t.none+'</p>'}
  <div class="pick-rules"><strong>${t.checks}${extra.length?' · '+extra.length:''}</strong>
- ${extra.map(r=>`<p><small>${esc(r.reason)}</small>${esc(r.title)}</p>`).join('')||'<p class="hint">'+t.noChecks+'</p>'}</div>
+ ${extra.map(r=>`<p><small>${esc(r.reason)}</small>${esc(scopedTask(p,r).title)}</p>`).join('')||'<p class="hint">'+t.noChecks+'</p>'}</div>
  ${!count&&pickerGroup==='focus'?'<div class="pair-tip">'+t.tip+'</div>':''}
  ${!count&&pickerGroup==='statements'?'<div class="pair-tip">'+t.single+'</div>':''}
  ${P.stages.some(s=>!p.stages.some(a=>a.id===s.id))?'<p class="hint">'+t.remove+'</p>':''}`;
