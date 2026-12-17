@@ -36,7 +36,7 @@ function reviewPanel(p){
 }
 function returnPanel(text){
  const root=$('returnReview');
- const result=compareReturn(P,text);
+ const result=compareReturn(P,text,last);
  pendingReturn=null;
  root.hidden=false;
  if(!result.ok){

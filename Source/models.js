@@ -369,10 +369,10 @@ const modelingInstructions={
  verify:'Trace each requested output to its observed input cells. For each selected check, record the source, comparison, residual and first period affected. Keep the original unchanged.',
  targeted:'Follow the output action for the selected modules only. Trace each result to its input cells and document unresolved exceptions by period and owner.',
  build:'Build only the requested modules in a separate copy. Trace the results to input cells and report each unresolved exception, its period and its owner.',
- design:'Define the decision and sketch the requested results first. Work backward from each output through the supporting calculations to the required inputs. Request missing evidence without adding unselected blocks. CFI Financial Modeling Guidelines, pp. 9–10.',
+ design:'Define the decision and sketch the requested results first. Work backward from each output through the supporting calculations to the required inputs. Identify missing evidence without adding unselected blocks. CFI Financial Modeling Guidelines, pp. 9–10.',
  schedules:'Keep major calculations in schedules. Group source links at the top, show intermediate calculations in the middle and link totals from the bottom. Use simple formulas with visible precedents.',
  statements:'Link reported lines to their sources. Keep only transparent subtotals and checks on the statements. Align actuals and forecasts across periods and show units and scale.',
- stacked:'For a new workbook, stack related schedules vertically on the same sheet with dates across contiguous columns. Use one period frequency per section. Preserve the layout of a supplied template.',
+ stacked:'For a new workbook, stack related schedules vertically on the same sheet with dates across contiguous columns. Use one period frequency per section. Preserve required template conventions.',
  single:'Use one authoritative source per input. Distinguish missing data from zero. Record the source, period and evidence for each completed check in its Note line.'
 };
 function selectedInstructions(p){

@@ -21,7 +21,16 @@ function scopeBody(text){
  }
  return body.join('\n');
 }
-function compareReturn(p,text){
+// A previous version may have issued different wording for identical settings.
+// Only trust it when the saved original and the returned scope match exactly.
+function matchesSavedBrief(p,q,issued,returned,current){
+ if(!issued||issued.includes(guideCopy.judgment)||scopeBody(issued.replace(/^\uFEFF/,''))!==returned)return false;
+ try{
+  const original=parseMarkdown(issued.replace(/^\uFEFF/,''));
+  return original.projectId===p.projectId&&original.revision===p.revision&&scopeBody(markdown(q))===current;
+ }catch{return false}
+}
+function compareReturn(p,text,issued=''){
  const mismatch=reason=>({ok:false,reason});
  let q;
  try{q=parseMarkdown(text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'))}
@@ -46,7 +55,10 @@ function compareReturn(p,text){
  if(missing.length)issues.push(modelText('Missing','Ausentes')+' · '+missing.join(', '));
  if(added.length)issues.push(modelText('Added','Adicionadas')+' · '+added.join(', '));
  if(edited.length)issues.push(modelText('Changed','Alteradas')+' · '+edited.join(', '));
- if(!issues.length&&scopeBody(markdown(p))!==scopeBody(text.replace(/^\uFEFF/,'')))issues.push(modelText('The instructions, settings or task order changed.','As instruções, configurações ou a ordem das tarefas mudaram.'));
+ if(!issues.length){
+  const current=scopeBody(markdown(p)),returned=scopeBody(text.replace(/^\uFEFF/,''));
+  if(current!==returned&&!matchesSavedBrief(p,q,issued,returned,current))issues.push(modelText('The instructions, settings or task order changed.','As instruções, configurações ou a ordem das tarefas mudaram.'));
+ }
  if(issues.length)return mismatch(issues.join('\n'));
  return {ok:true,changes,context:q.context!==p.context?q.context:''};
 }

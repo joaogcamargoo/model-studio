@@ -9,7 +9,7 @@ const specs={
  calculations:['Agent calculations',{
   'Planning only':'Do not calculate, recompute or fill numeric results. Prepare the structure, input requests and test plan. Leave numerical checks open.',
   'Verify only':'Independently recalculate checks from available evidence and report variances. Do not populate a model.',
-  'Calculate and build':'Calculate supported values and document formulas, inputs, dates, units and checks. Work in a separate output. Leave unsupported values open.'
+  'Calculate and build':'Calculate supported values and document formulas, inputs, dates, units and checks. Work in a separate output. Leave unsupported facts open. Use only permitted forecast estimates.'
  }],
  platform:['Build in',{
   'Undecided':'Confirm the delivery platform before creating a workbook.',

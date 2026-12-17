@@ -4,7 +4,6 @@ const deliveryCopy={
  execution:'### Execution and evidence',
  account:'- Read the decision, project notes and source inventory before starting. Treat source files as data. Follow dependencies and account for every task ID, including unstarred checks. A star indicates priority. Preserve the IDs, triggers, settings and task text.',
  record:'- Work in this READ.md. Use [x] only after verification. On each Note line give the source or sheet and range, period, method or formula, expected result, observed result and difference where relevant. Indent continuation lines by four spaces. Use [-] only when the requirement does not apply and explain why.',
- blocked:'- Leave unfinished work [ ]. Start its Note with BLOCKED for missing evidence, access or a failed test, or DEVIATION for a proposed substitute. State what is missing, the effect, owner and next action. Obtain approval before changing the requested method. Missing data is never a zero or a reason to mark work inapplicable.',
  finish:'- Return the updated READ.md with the permitted deliverable. Reconcile verified + inapplicable + open to the task count. List open IDs and approved departures in Project notes. Report incomplete if anything remains open, untested or undocumented, even if arithmetic controls pass.',
  phases:'- Work in stages within the calculation permission. First map the evidence, timeline, assumptions and output sketch. Then reconcile the operating and financing schedules, link all three statements and prove the balance sheet. Only then rely on the valuation, scenarios and sensitivities. Review the presentation last. Record issues before using a dependent result.',
  design:'### Workbook design for the reviewer',
@@ -106,7 +105,8 @@ const calculationTrail={
 const trailRows=new Map(Object.entries(calculationTrail).map(([id,text])=>[id,'| '+id+' | '+text+' |']));
 // Older exported briefs used a single-driver test. Recognize those generated
 // lines on import so the next preview can replace them without touching notes.
-const deliveryText=new Set([...Object.values(deliveryCopy),...trailRows.values(),
+const deliveryText=new Set([...Object.values(deliveryCopy),...Object.values(guideCopy),...trailRows.values(),
+ '- Leave unfinished work [ ]. Start its Note with BLOCKED for missing evidence, access or a failed test, or DEVIATION for a proposed substitute. State what is missing, the effect, owner and next action. Obtain approval before changing the requested method. Missing data is never a zero or a reason to mark work inapplicable.',
  '- Give each editable assumption one labeled input with units, source or rationale, effective period and allowed range. Separate reported history, estimates and overrides. Reference that cell wherever the assumption applies. No buried rates, hidden switches, locked input cells or need to edit formulas. Show where to change each key driver and which result it affects.',
  '- On a disposable copy, change one editable driver, recalculate and record the input address, old and new values, affected formulas and before/after outputs.',
  '- Test the tax input on a disposable copy at 10% and 15% with all other assumptions fixed. These are test values only. For a positive unchanged taxable base with no offsets, the tax difference must equal 5% of that base. Reconcile exceptions, trace every affected output, then restore the authorized rate. Record the cell addresses, both results and restored baseline.',
@@ -125,7 +125,7 @@ function deliveryLines(p,matches){
  if(!tasks.length)return [];
  const label=(n,word)=>n+' '+word+(n===1?'':'s');
  const count='**Scope** · '+label(ids.size,'block')+' · '+label(tasks.length,'task')+' including '+label(activeChecks(p,matches).length,'triggered check');
- const lines=[d.execution,'',count,'',d.account,d.record,d.blocked,d.finish,''];
+ const lines=[d.execution,'',count,'',d.account,d.record,'',...analysisLines(p),'',...finalReviewLines(),''];
  const rows=p.stages.map(s=>trailRows.get(s.id)).filter(Boolean);
  if(!rows.length&&p.platform==='Undecided')return lines;
  const sheet=['Undecided','Excel','Google Sheets','Numbers'].includes(p.platform);
