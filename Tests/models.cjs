@@ -79,6 +79,18 @@ for(const [id,blocks] of Object.entries(required)){
  for(const block of blocks)assert(p.stages.some(s=>s.id===block),id+' requires '+block);
 }
 const keysFor=id=>modelPacks.find(p=>p.id===id).keys;
+const originalDcf='MTime MDrivers MInputs MRevenue MCosts MDep MAssets MTax MWC MIs MFcf MDiscount MTerminal dcf MValue MSensitivity MDash'.split(' ');
+const additions=['MCover','MData','MDebt','MEquity','MCf','MBs','MScenario','MFormat'];
+assert.deepEqual([...keysFor('dcf')].sort(),[...originalDcf,...additions].sort());
+for(const scope of [originalDcf,[...originalDcf,'MData','MScenario'],[...keysFor('dcf'),'MActuals']]){
+ const p=setBlocks(blankProject('val','Custom scope'),scope);
+ const md=markdown(p);
+ assert.match(md,/^Model: DCF$/m);
+ verifySelection(parseMarkdown(md),scope);
+ verifySelection(unpackDesign(packDesign(p,p.name)),scope);
+}
+const dcfWithMerger=setBlocks(presetProject('dcf'),[...keysFor('dcf'),...keysFor('merger')]);
+assert.match(markdown(dcfWithMerger),/^Model: DCF \+ M&A$/m);
 for(const [keep,drop] of [['capital','dcf'],['dcf','capital'],['credit','lbo'],['lbo','credit']]){
  const p=setBlocks(presetProject(keep),[...keysFor(keep),...keysFor(drop)]);
  for(const id of required[drop])assert(p.stages.some(s=>s.id===id),'Missing combined block '+id);

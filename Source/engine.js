@@ -87,6 +87,10 @@ function markdown(p,portable=false){
     ...directions.map(x=>'- '+x),'');
   if(p.inventory.length)lines.push('## Source inventory','',...p.inventory.map(f=>'- '+flat(f)),'');
  }
+ if(!portable&&p.stages.length){
+  const inventory=lines.indexOf('## Source inventory');
+  lines.splice(inventory<0?lines.length:inventory,0,...deliveryLines(p,matches));
+ }
  if(!p.blank&&p.topics.length)lines.splice(4,0,'Extra checks: '+p.topics.map(k=>topics[p.wf][k]).join(' | '));
  if(!p.blank&&setupVersion)lines.splice(4,0,'<!-- Library '+p.wf+' v'+setupVersion+' -->');
  const reasons=new Map(matches.map(rule=>[rule.id,rule.reason]));
@@ -97,7 +101,10 @@ function markdown(p,portable=false){
  for(const s of p.stages){
   lines.push('## '+s.id+' · '+flat(s.title),'','Inputs: '+(s.inputs.join(', ')||'None'),'Output: '+flat(s.output),'');
   for(const t of s.tasks){
-   lines.push(`- [${t.status}] **${t.id}** ${t.essential?'★ ':''}[${t.kind}] ${flat(t.title)}`,...(reasons.has(t.id)?['  - Trigger: '+reasons.get(t.id)]:[]),'  - Check: '+flat(t.detail),'  - Note: '+String(t.note||'').trimEnd().replace(/\r?\n/g,'\n    '),'');
+   // Keep the v1 template encoding stable. Empty evidence fields in READ.md
+   // must survive editors that strip trailing whitespace.
+   const note=String(t.note||'').trimEnd().replace(/\r?\n/g,'\n    ');
+   lines.push(`- [${t.status}] **${t.id}** ${t.essential?'★ ':''}[${t.kind}] ${flat(t.title)}`,...(reasons.has(t.id)?['  - Trigger: '+reasons.get(t.id)]:[]),'  - Check: '+flat(t.detail),'  - Note:'+(note||portable?' '+note:''),'');
   }
  }
  if(!p.blank||p.context)lines.push('## Project notes','',String(p.context||'').trimEnd(),'');
@@ -151,7 +158,7 @@ function parseMarkdown(text){
   }
   if(block==='files'&&l.startsWith('- ')){p.inventory.push(l.slice(2));continue}
   if(block==='reference'&&parseReferenceLine(p.designReference,l))continue;
-  if(block==='agent'&&(l===agents||l===targetAgents||l===scopeRule||l===instructions||(l.startsWith('- ')&&acceptedDirections.has(l.slice(2)))))continue;
+  if(block==='agent'&&(l===agents||l===targetAgents||l===scopeRule||l===instructions||isDeliveryLine(l)||(l.startsWith('- ')&&acceptedDirections.has(l.slice(2)))))continue;
   if(block==='stage'){
    if(l.startsWith('Inputs:')){s.inputs=l.slice(7).split(',').map(x=>x.trim()).filter(x=>x&&x!=='None');continue}
    if(l.startsWith('Output:')){s.output=l.slice(7).trim();continue}
@@ -199,7 +206,8 @@ function imported(pick){
  const v=score(/valuation|wacc|dcf|fcff|fcfe|enterprise value|comparables|valor terminal|equity bridge|avaliação/g);
  const f=score(/fp&a|fpa|forecast|budget|orçamento|orcamento|\bdre\b|vendas|cash plan|premissas|ocupacao|ocupação|desvios|monthly close/g);
  let wf=f>v?'fpa':'val',existing=null,why=(f||v)?'Suggested from file names, headings or workbook tabs.':'No clear workflow signal. Choose a workflow below.',restore=false,extra=[];
- if(md.includes('<!-- Model Studio 1 -->')){existing=parseMarkdown(md);wf=existing.wf;why='Found a Model Studio design. Start clean or carry over progress.';restore=true}
+ const studio=md.includes('<!-- Model Studio 1 -->');
+ if(studio){existing=parseMarkdown(md);wf=existing.wf;why='Found a Model Studio design. Start clean or carry over progress.';restore=true}
  else if(pick.backup){
   let b;try{b=JSON.parse(pick.backup)}catch(_){}
   if(b?.app==='workflow-checklist'&&b.items&&typeof b.items==='object'){
@@ -245,7 +253,9 @@ function imported(pick){
    if(extra.length)why+=` Found ${extra.length} checklist items to add as a separate stage.`;
   }
  }
- return {wf,existing,restore,why,extra,name:existing?.name||base,source:pick.path||'',inventory:[...sheets.map(s=>'Worksheet · '+s),...files.map(s=>'File · '+s)].map(flat)};
+ // Restoring an exported brief must not count that same file as financial evidence.
+ const sources=studio?files.filter(file=>file!==pick.path):files;
+ return {wf,existing,restore,why,extra,name:existing?.name||base,source:pick.path||'',inventory:[...sheets.map(s=>'Worksheet · '+s),...sources.map(s=>'File · '+s)].map(flat)};
 }
 function fromPick(info,name,wf,keep){
  const compatible=info.existing&&info.existing.wf===wf;

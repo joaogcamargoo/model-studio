@@ -54,6 +54,10 @@
 }
 @media(max-height:550px){.pick-layout{height:55dvh}.picker .dialog-body{overflow:auto}}
 .start-options summary{margin-bottom:16px}
+.brief-evidence{margin-top:10px;border-top:1px solid var(--line);padding-top:6px;font-variant-numeric:tabular-nums}
+.brief-evidence details{margin:7px 0}
+.brief-evidence summary{font-weight:600}
+.brief-evidence p:last-child{font-size:12px}
 .template-actions,.template-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .template-actions{margin-bottom:14px}
 .template-heading{margin:20px 0 8px;font-size:13px;color:var(--sub);font-weight:620}

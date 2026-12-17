@@ -17,8 +17,8 @@ const modelPacks=[
  {id:'capital',group:'fpa',title:modelText('Capital budgeting / DCF','Orçamento de capital / FCD'),description:modelText('Evaluate a project with payback, NPV, IRR and ROI.','Avalie projetos por payback, VPL, TIR e ROI.'),
   keys:['MTime','MInputs','MDrivers','MInvestment','MProjectReturn','MSensitivity','MDash']},
  {id:'trend',group:'fpa',title:modelText('Trend analysis','Análise de tendências'),description:modelText('Five ratio families, period averages and trend charts.','Cinco grupos de indicadores, médias e gráficos de tendência.'),keys:['MProfit','MUtil','MLeverage','MLiquidity','MGrowth','MTrend']},
- {id:'dcf',group:'val',title:modelText('DCF','FCD'),description:modelText('Value a business using discounted cash flows and a bridge to equity.','Avalie uma empresa por fluxo de caixa descontado e reconcilie o valor do patrimônio.'),
-  keys:['MTime','MDrivers','MInputs','MRevenue','MCosts','MDep','MAssets','MTax','MWC','MIs','MFcf','MDiscount','MTerminal','dcf','MValue','MSensitivity','MDash']},
+ {id:'dcf',group:'val',title:modelText('DCF','FCD'),description:modelText('Link editable assumptions, supporting schedules and all three statements to free cash flow, discounted value, equity value and scenario comparisons.','Vincule premissas editáveis, quadros de apoio e as três demonstrações ao fluxo de caixa livre, ao valor presente, ao valor do patrimônio e à comparação de cenários.'),
+  keys:['MCover','MTime','MDrivers','MData','MInputs','MRevenue','MCosts','MDep','MAssets','MDebt','MTax','MWC','MIs','MEquity','MCf','MBs','MFcf','MScenario','MDiscount','MTerminal','dcf','MValue','MSensitivity','MDash','MFormat']},
  {id:'lbo',group:'val',title:modelText('LBO','LBO'),description:modelText('Model buyout funding, debt repayment, exit and sponsor returns.','Modele uma aquisição alavancada, amortização, saída e retorno do investidor.'),
   keys:['MTime','MInputs','MDrivers','MEntry','MFunding','MRevenue','MCosts','MDep','MAssets','MWC','MDebt','MTax','MIs','MSweep','MExit','MReturns','MDash']},
  {id:'credit',group:'val',title:modelText('Credit analysis','Análise de crédito'),description:modelText('Review borrower liquidity, leverage, debt service and downside headroom.','Avalie liquidez, alavancagem, serviço da dívida e folga em cenários adversos.'),
@@ -51,12 +51,12 @@ moduleRow('MTime','setup','clock','Timeline & units','A common time axis, report
 moduleRow('MDrivers','setup','sliders','Drivers','Material, uncertain assumptions with a visible active case.','','CFI pp. 11–14 · Intro Model 10–27','drivers direcionadores cenários scenarios assumptions',[
  ['Ask','Identify what moves the decision','Trace the requested result back to the few variables that both materially affect it and plausibly vary. Record source, units, owner and basis for each range.'],
  ['Build','Select a case in one place','Where scenarios are needed, store supported low, base and high values and feed a single selected row for each driver. If one switch controls several drivers, display the active case wherever results are shown.'],
- ['Validate','Trace a driver change','Specify one controlled change, its expected direction and the output it should affect. With calculation permission, test the response, restore the baseline and record the comparison.']
+ ['Validate','Test every assumption','For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.']
 ]);
 registerDataBlock();
 moduleRow('MInputs','setup','data','Inputs','Source-backed actuals, opening balances and other assumptions entered once.','MData','CFI pp. 14–15, 60–63, 83–87','premissas dados historical historicals actuals assumptions',[
  ['Ask','Map source evidence','Record the source file, tab or page, date, unit, scale and sign for each required item. Separate reported history from estimates, confirmed zeroes and missing values. Request unresolved inputs.'],
- ['Build','Maintain one source per value','Group editable assumptions together. Enter each value once and link each use directly to the original or its local anchor. Use blue for typed values and black for formulas and links, respecting an existing workbook legend.'],
+ ['Build','Maintain one source per value','Expose every modeling assumption as an editable input. Keep reported history and calculated results separate. Link all dependent formulas to one active value per assumption, period and case. Use blue for typed values and black for formulas and links, respecting an existing workbook legend.'],
  ['Validate','Reconcile the starting point','Tie actuals and opening balances to the supplied evidence. Identify any reclassifications and currency conversions. Retain the original file and log every difference with its unit and period.']
 ]);
 moduleRow('MRevenue','schedules','trend','Revenue','Revenue by period with a traceable bridge from the operating assumptions.','MDrivers MInputs MOperating','CFI pp. 10, 43–44, 69 · Intro Model 10, 35','receita vendas sales turnover preço volume',[
@@ -323,12 +323,17 @@ function exactModel(stages){
  const ids=new Set(stages.map(s=>s.id));
  return modelPacks.find(pack=>pack.keys.length===ids.size&&pack.keys.every(k=>ids.has(k==='dcf'?'Bdcf':k)));
 }
+// Recognize earlier DCF briefs by their original blocks. Only the full preset
+// qualifies for its new purpose and the checkmark in the picker.
+const originalDcfStages='MTime MDrivers MInputs MRevenue MCosts MDep MAssets MTax MWC MIs MFcf MDiscount MTerminal Bdcf MValue MSensitivity MDash'.split(' ');
 function modelLabel(p){
  if(!p.blank)return modeName(p.wf);
  const ids=new Set(p.stages.map(s=>s.id));
  const exact=exactModel(p.stages);
  if(exact)return exact.title;
- const labels=modelPacks.filter(pack=>pack.group!=='examples'&&pack.id!=='three'&&pack.keys.every(id=>ids.has(id==='dcf'?'Bdcf':id))).map(pack=>pack.title);
+ const matches=modelPacks.filter(pack=>pack.group!=='examples'&&pack.id!=='three'&&
+  (pack.id==='dcf'?originalDcfStages:pack.keys).every(id=>ids.has(id)));
+ const labels=matches.filter(pack=>!matches.some(other=>other!==pack&&pack.keys.every(key=>other.keys.includes(key)))).map(pack=>pack.title);
  if(labels.length)return labels.join(' + ');
  if(modelPacks[0].keys.every(k=>ids.has(k)))return modelPacks[0].title;
  return !ids.size||p.stages.some(s=>modelIndex.has(s.id))?modelText('Financial model','Modelo financeiro'):modeName(p.wf);

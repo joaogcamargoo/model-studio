@@ -2,7 +2,7 @@
 // Exercise the shipped offline artifact. Browser storage and downloads are temporary.
 const {chromium}=require('playwright');
 const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
-const {modelPacks,blockLibrary,modelRules,markdown,presetProject,unpackDesign}=require('../Source/build.cjs')();
+const {modelPacks,blockLibrary,modelRules,markdown,presetProject,unpackDesign,blankProject,setBlocks}=require('../Source/build.cjs')();
 const url=pathToFileURL(path.join(__dirname,'../ModelStudio.html')).href;
 const three=['MIs','MCf','MBs'];
 const stageFor=new Map(blockLibrary().map(row=>[row.key,row.block.id]));
@@ -124,8 +124,8 @@ async function run(){
   await pack('dcf');await pack('merger');
   assert.deepEqual(await selected(),sorted(new Set([...three,...packs.dcf,...packs.merger])),'Selections persist across desktop groups');
   await pack('dcf');
-  const remaining=sorted(new Set([...three,...packs.merger]));
-  assert.deepEqual(await selected(),remaining,'Removing DCF preserves blocks shared with the other two models');
+  const remaining=sorted(packs.merger);
+  assert.deepEqual(await selected(),remaining,'Removing DCF clears nested statements but preserves all M&A blocks');
   assert.equal(await preset('dcf').getAttribute('aria-pressed'),'false');
   assert.equal(await preset('merger').getAttribute('aria-pressed'),'true');
   checkDraft(await el('#scopeLive .pick-brief pre').textContent(),remaining);
@@ -155,6 +155,9 @@ async function run(){
    await preview.waitFor();
    const complete=await preview.textContent();
    checkDraft(complete,keys);
+   const count=(complete.match(/^  - Trigger: /gm)||[]).length;
+   assert.equal(await el('#pickSummary .pick-rules > p:not(.hint)').count(),count,key+' preview shows every exported trigger');
+   if(key==='dcf')assert.equal(await el('#pickSummary .pick-rules strong').textContent(),'Additional checks · '+count);
    assert.equal(await preset(key).getAttribute('aria-pressed'),'true');
    if(extended.includes(key)){
     const drop=removals[key];
@@ -169,16 +172,18 @@ async function run(){
     assert.equal(await preset(key).getAttribute('aria-pressed'),'true');
     assert.equal(await preview.textContent(),complete,'Reapplying '+key+' restores the same draft');
    }
-   if(key==='credit'){
-    // The three statements are nested in Credit analysis. Either model can be removed.
-    await pack('three');
-    const rest=keys.filter(k=>!three.includes(k));
+   for(const nested of key==='dcf'?['three','scenarios']:key==='credit'?['three']:[]){
+    assert.equal(await preset(nested).getAttribute('aria-pressed'),'true');
+    await pack(nested);
+    const rest=keys.filter(k=>!packs[nested].includes(k));
     assert.deepEqual(await selected(),sorted(rest));
     checkDraft(await preview.textContent(),rest);
-    await pack('credit');
+    await pack(key);
     assert.equal(await preview.textContent(),complete);
-    await pack('credit');
-    assert.deepEqual(await selected(),[],'Removing Credit analysis also removes its nested statements');
+   }
+   if(key==='credit'||key==='dcf'){
+    await pack(key);
+    assert.deepEqual(await selected(),[],'Removing '+key+' clears its nested presets');
     assert.equal(await preview.textContent(),'');
     assert(await preview.isHidden());
    }
@@ -332,6 +337,24 @@ async function run(){
    await el('[role="alertdialog"] [data-c="1"]').click();await imported.waitFor({state:'detached'});
    await checkTemplates([template]);await close();
   }
+  // Importing a previous DCF keeps the original scope until the user chooses the expanded preset.
+  const oldKeys='MTime MDrivers MInputs MRevenue MCosts MDep MAssets MTax MWC MIs MFcf MDiscount MTerminal dcf MValue MSensitivity MDash'.split(' ');
+  const earlier=setBlocks(blankProject('val','Earlier DCF'),oldKeys);
+  earlier.inventory=['File · history.xlsx'];
+  earlier.stages.find(s=>s.id==='MRevenue').tasks[0].note='Verified revenue source';
+  await click('pick','#sidebar');
+  const [upload]=await Promise.all([page.waitForEvent('filechooser'),click('pickFile')]);
+  await upload.setFiles({name:'READ.md',mimeType:'text/markdown',buffer:Buffer.from(markdown(earlier))});
+  await el('#name').fill(earlier.name);await click('create');await settled();await reload();
+  await open();
+  assert.deepEqual(await selected(),sorted(oldKeys));
+  assert.equal(await preset('dcf').getAttribute('aria-pressed'),'false');
+  await pack('dcf');await apply(packs.dcf);
+  const upgraded=await downloadBrief();
+  assert(upgraded.includes('File · history.xlsx')&&!upgraded.includes('File · READ.md'),'The imported brief is not financial evidence');
+  checkDraft(upgraded,packs.dcf);
+  assert.match(upgraded,/^Model: DCF$/m);
+  assert(upgraded.includes('Verified revenue source'),'Completing an old DCF preserves evidence');
   assert.deepEqual(errors,[]);
   console.log('Passed statement combinations,',modelPacks.length,'packs, live READ.md previews, downloads, template reuse and deletion, removals and short-viewport theme checks.');
  }finally{await browser.close()}

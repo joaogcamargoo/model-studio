@@ -24,10 +24,16 @@ The library includes 61 reusable financial blocks across 13 models and three exa
 
 | Model | Purpose | Blocks | Triggered checks | Files |
 |---|---|---:|---:|---|
-| DCF | Value a business using discounted cash flows and a bridge to equity. | 17 | 69 | [READ.md](../Examples/DCF/READ.md) · [Template](../Templates/DCF.modelstudio.json) |
+| DCF | Trace editable assumptions through the three statements, free cash flow, discounted value and equity value across scenarios. | 25 | 162 | [READ.md](../Examples/DCF/READ.md) · [Template](../Templates/DCF.modelstudio.json) |
 | LBO | Model buyout funding, debt repayment, exit and sponsor returns. | 17 | 69 | [READ.md](../Examples/LBO/READ.md) · [Template](../Templates/LBO.modelstudio.json) |
 | Credit analysis | Review borrower liquidity, leverage, debt service and downside headroom. | 15 | 55 | [READ.md](../Examples/Credit%20analysis/READ.md) · [Template](../Templates/Credit%20analysis.modelstudio.json) |
 | M&A | Combine buyer and target and check EPS accretion or dilution. | 11 | 31 | [READ.md](../Examples/M%26A/READ.md) · [Template](../Templates/M%26A.modelstudio.json) |
+
+### Corporate DCF
+
+The default [DCF brief](../Examples/DCF/READ.md) has **231 tasks, including 162 triggered checks**. The 25 blocks include financial data sources, the three statements, PP&E and depreciation, debt and interest, equity, taxes, scenario cases and workbook layout. The **Calculation trail** shows what a reviewer should be able to follow in each block. Settings and source choices can change the totals.
+
+Opening an older DCF keeps its original blocks. To expand it, open **Add blocks → Valuation** and click **DCF** once if it shows a partial count such as **17/25**. Review **Preview READ.md**, then choose **Apply selection**. A checkmark means all 25 blocks are already selected.
 
 ## Optional template files
 
@@ -47,9 +53,7 @@ Choosing another preset adds its blocks to the selection. For example, adding **
 
 Click a checked preset again to remove it. With **Budgeting** and **Rolling forecast** selected, removing **Budgeting** keeps the blocks shared with **Rolling forecast**. Clicking **Budgeting** again restores its missing blocks.
 
-A preset gets a checkmark whenever all its blocks are present, even if you added them separately. For example, **DCF** and **Credit analysis** together also select **Scenario & sensitivity**. Removing **DCF** keeps the sensitivity block for that preset. You can uncheck the individual block to remove it.
-
-When one preset is entirely inside another, you can remove either one. For example, **Credit analysis** includes the **Three-statement model**. Click the checked **Three-statement model** to remove just the statements, or click the checked **Credit analysis** to remove the whole preset.
+A preset gets a checkmark whenever all its blocks are present, even if you added them separately. **DCF** includes both **Three-statement model** and **Scenario & sensitivity**. With DCF alone selected, clicking the checked **Three-statement model** removes just the statements. Clicking the now partial **DCF** restores them. Clicking the checked **DCF** removes the whole preset.
 
 ![Budgeting combined with the three statements on the same canvas](images/budget.png)
 
