@@ -75,7 +75,9 @@ async function reloadSources(){
  const list=await api('list');root=list.root;records=list.projects;
 }
 function adopt(rec,parsed){
- P=parsed||resumeRules(parseMarkdown(rec.text),rec.id);if(parsed)rememberRules(P,rec.id);camera=null;gesture=null;setCanvasTool('arrow');id=rec.id;last=rec.text;dirty=0;conflict=false;undo=null;selected='';local(lastKey,id);$('syncwarn')?.remove();closeDialog();render();$('page').scrollTop=0;
+ const project=parsed||resumeRules(parseMarkdown(rec.text),rec.id);
+ beginVersion(project,rec.id);
+ P=project;if(parsed)rememberRules(P,rec.id);camera=null;gesture=null;setCanvasTool('arrow');id=rec.id;last=rec.text;dirty=0;conflict=false;undo=null;selected='';local(lastKey,id);$('syncwarn')?.remove();closeDialog();render();$('page').scrollTop=0;
 }
 async function syncFromFile(){
  if(checking||dirty||saving||!id||conflict||popup||gesture||document.hidden||['TEXTAREA','INPUT','SELECT'].includes(document.activeElement?.tagName))return;
@@ -83,11 +85,16 @@ async function syncFromFile(){
  try{
   const rec=await api('read',{id});if(!rec)throw new Error('Project file is missing.');
   if(rec.id!==id||id!==refId||dirty||saving||popup||gesture||conflict||rec.text===last)return;
-  const current=resumeRules(parseMarkdown(rec.text),id);if(!current.stages.some(s=>s.id===selected))selected=current.stages[0]?.id||'';if(!current.stages.length&&tab==='trace')tab='map';P=current;last=rec.text;undo=null;render();toast('Updated from READ.md');
+  const current=resumeRules(parseMarkdown(rec.text),id);
+  if(last.includes('\nProject ID: ')&&(P.projectId!==current.projectId||current.revision<P.revision||current.revision===P.revision&&scopeBody(rec.text)!==scopeBody(last))){
+   warn(modelText('The linked brief changed identity, revision or requirements. Review it before reloading.','O documento vinculado mudou de ID, revisão ou requisitos. Confira antes de recarregar.'));return;
+  }
+  beginVersion(current,id);
+  if(!current.stages.some(s=>s.id===selected))selected=current.stages[0]?.id||'';if(!current.stages.length&&tab==='trace')tab='map';P=current;last=rec.text;undo=null;render();toast('Updated from READ.md');
  }catch(e){warn(e?.message||String(e))}finally{checking=false}
 }
 function checkpoint(){undo=copy(P)}
-function commit(){schedule();render()}
+function commit(){revisionText(P,true);schedule();render()}
 
 const appearance={
  en:{label:'Appearance',day:'Light',night:'Dark'},
@@ -102,7 +109,7 @@ function sidebar(){
  $('sidebar').innerHTML=`<div class="brand">${brand}Model Studio<div class="stretch"></div><div class="mobile">${ico('menu','close','Close sidebar')}</div></div>
  <button class="projectpick" data-a="projects" title="Switch project"><span class="tile">${icon('folder')}</span><span class="stretch"><strong class="ellipsis">${esc(P.name)}</strong><small>${modelLabel(P)} · Projects</small></span>${icon('swap')}</button>
  ${btn('new','New project','plus','sidebar-btn')+btn('pick','Import project','import','sidebar-btn')+btn('templates','Templates','layers','sidebar-btn')+btn('profile','Model setup','sliders','sidebar-btn mobile-setup')}
- <div class="progress-card"><div class="split"><span class="caps">Progress</span><span class="pct">${count.total?count.pct+'%':'—'}</span></div><div class="meter"><i style="width:${count.pct}%"></i></div><small>${count.done} of ${count.total} tasks complete${count.skip?' · '+count.skip+' N/A':''}</small></div>
+ <div class="progress-card"><div class="split"><span class="caps">Progress</span><span class="pct">${count.total?count.pct+'%':'—'}</span></div><div class="meter"><i style="width:${count.pct}%"></i></div><small>${count.done} / ${count.total} ${modelText('tasks documented','tarefas documentadas')}${count.skip?' · '+count.skip+' N/A':''}</small></div>
  <div class="split rail-head"><span class="caps">${P.blank?'Blocks':'Stages'} · ${P.stages.length}</span>${P.blank?ico('blocks','plus','Choose blocks'):ico('addStage','plus','Add stage')}</div><div class="stage-nav" id="stageRail">
  ${!P.stages.length?'<p class="blank-hint">Selected blocks will appear here in working order.</p>':''}
  ${P.stages.map((s,i)=>{const q=stats(s.tasks);return `<button class="stepnav ${selected===s.id?'selected':''}" data-a="stage:${s.id}" title="${esc(s.title)}"><span class="num ${q.total&&q.done===q.total?'filled':q.done?'begun':''}">${q.total&&q.done===q.total?icon('check'):i+1}</span><span class="ellipsis">${esc(nameOf(s))}</span></button>`}).join('')}</div>
@@ -120,13 +127,16 @@ function render(){
  $('page').scrollTop=old;mountCanvas();
 }
 function taskCard(t){
+ t={...t,...scopedTask(P,t)};
  return `<article class="task ${t.status==='x'?'done':t.status==='-'?'skip':''}" id="task-${t.id}"><input type="checkbox" data-check="${t.id}" id="ck-${t.id}" ${t.status==='x'?'checked':''} aria-label="Complete ${t.id}"><div class="stretch">
  <div class="head"><span class="mono muted">${t.id}</span><span class="tag ${t.kind}">${t.kind}</span>${t.essential?'<span title="Essential" class="star">'+icon('star')+'</span>':''}</div><label for="ck-${t.id}">${esc(t.title)}</label>
  <p class="checkbody">${esc(t.detail)}</p>
+ ${evidenceIssue(t)?'<small class="review-error">'+esc(evidenceIssue(t))+'</small>':''}
  <div class="taskbar">${btn('note:'+t.id,t.note?'Note':'Add note','note',t.note?'set':'plain')+btn('skip:'+t.id,t.status==='-'?'N/A · restore':'N/A','',t.status==='-'?'set':'plain')+btn('editTask:'+t.id,'Edit','edit','plain')}</div>
  <textarea rows="2" id="nt-${t.id}" data-note="${t.id}" placeholder="Evidence, decision, owner or reason to skip" ${t.note?'':'hidden'}>${esc(t.note)}</textarea></div></article>`
 }
 function filtered(t){
+ if(filter.q&&P.evidenceScope)t={...t,...scopedTask(P,t)};
  return (!filter.star||t.essential)&&(!filter.kind||t.kind===filter.kind)&&(!filter.status||(filter.status==='notes'?t.note:t.status===filter.status))&&(!filter.q||[t.id,t.title,t.detail,t.note,t.kind].join(' ').toLowerCase().includes(filter.q.toLowerCase()))
 }
 function options(rows,value){return rows.map(([k,v])=>`<option ${k===value?'selected':''} value="${esc(k)}">${esc(v)}</option>`).join('')}
@@ -284,6 +294,7 @@ function saveStage(){
  checkpoint();P.stages=changed;if(P.blank)syncSelection(P);selected=s.id;if(!editing)camera=null;commit();stageView(s.id);
 }
 function editTask(t,sid){
+ if(t)t={...t,...scopedTask(P,t)};
  editing=t?.id||'';
  modal('editTask',t?'Edit task':'Add task',modelLabel(P),
  `<label class="field">Stage<select id="parent">${options(P.stages.map(s=>[s.id,s.title]),sid||drawer||selected||P.stages[0].id)}</select></label>`+
@@ -299,7 +310,8 @@ function saveTask(){
  if(editing){
   const t=task(editing),parent=P.stages.find(a=>a.tasks.includes(t));
   if(parent!==s){parent.tasks=parent.tasks.filter(x=>x!==t);s.tasks.push(t)}
-  Object.assign(t,{title,detail,kind,essential:star});
+  const shown=scopedTask(P,t);
+  Object.assign(t,{title:title===shown.title?t.title:title,detail:detail===shown.detail?t.detail:detail,kind,essential:star});
  }else addTask(s,title,detail,kind,star);
  commit();
  if(drawer||tab==='map'){stageView(s.id);if(!editing)$('dialogbody').scrollTop=$('dialogbody').scrollHeight}else{closeDialog();toast('Task saved')}
@@ -316,20 +328,20 @@ function briefEvidence(p){
  for(const t of tasks){
   if(t.status===' ')continue;
   const note=t.note.trim();
-  if(!note)(t.status==='x'?missing:reasons).push(t.id);
-  else if(/^(BLOCKED|DEVIATION)\b/i.test(note))reopen.push(t.id);
+  if(/^(BLOCKED|DEVIATION)\b/i.test(note))reopen.push(t.id);
+  else if(evidenceIssue(t))(t.status==='x'?missing:reasons).push(t.id);
  }
  const ids=(label,list)=>list.length?'<p>'+label+' · <span class="mono">'+esc(list.join(', '))+'</span></p>':'';
  const gaps=missing.length+reasons.length;
  return `<div class="brief-evidence">
  <p><strong>${modelText('Open','Em aberto')} ${remaining} · ${modelText('Done','Feitas')} ${done} · N/A ${skip}</strong></p>
- ${next?'<p>'+modelText('Next open task','Próxima tarefa em aberto')+' · '+esc(next.id+' '+next.title)+'</p>':''}
+ ${next?'<p>'+modelText('Next open task','Próxima tarefa em aberto')+' · '+esc(next.id+' '+scopedTask(p,next).title)+'</p>':''}
  ${gaps?`<details><summary>${modelText('Missing notes','Sem anotação')} · ${gaps}</summary>
  ${ids(modelText('[x] Add evidence','[x] Inclua a evidência'),missing)}
  ${ids(modelText('[-] Explain why this does not apply','[-] Explique por que não se aplica'),reasons)}</details>`:''}
  ${reopen.length?`<details><summary>${modelText('Reopen tasks marked BLOCKED or DEVIATION','Reabra as tarefas marcadas como BLOCKED ou DEVIATION')} · ${reopen.length}</summary>
  ${ids(modelText('Task IDs','IDs das tarefas'),reopen)}</details>`:''}
- <p>${modelText('Model Studio tracks task status and notes. It does not verify evidence or audit the workbook.','O Model Studio registra o status e as anotações das tarefas. Ele não valida as evidências nem audita a planilha.')}</p></div>`;
+ <p>${modelText('Progress counts documented tasks. Independent review is tracked separately.','O progresso conta tarefas documentadas. A revisão independente é registrada separadamente.')}</p></div>`;
 }
 function showBrief(){
  const extra=activeChecks(P);
@@ -341,11 +353,13 @@ function showBrief(){
  modal('brief','Agent brief','READ.md · '+modelLabel(P),
  `<div class="mini"><div class="path">${esc(path)}</div><p><strong>${briefControls(P)}</strong></p><p>${esc(instructionsFor(P)[1])}</p>
  ${briefEvidence(P)}${ordered(P).length?'<p>Check stage order before handoff.</p>':''}</div>
- <p class="hint">${linkedDirectory?'This artifact and your agent share this Markdown file. External progress changes appear when you return to the main view.':'Download this snapshot, then import the edited file to resume in the browser. Use Link Projects folder for live file sync in compatible browsers.'}</p>
+ ${reviewPanel(P)}
+ <p class="hint">${linkedDirectory?'This artifact and your agent share this Markdown file. External progress changes appear when you return to the main view.':modelText('Send the downloaded brief to the agent. Compare the returned file here to update this project.','Envie o documento baixado ao agente. Compare aqui o arquivo devolvido para atualizar o projeto.')}</p>
  ${extra.length?'<details class="reasons"><summary>Why these extra checks appear</summary>'+rulePreview(P,extra)+'</details>':''}
  <div class="tools">${btn('copyPrompt','Copy agent prompt','copy')+btn('copyText','Copy Markdown','agent')+btn('catalog','WORKFLOWS.md','import')+btn('rules','AGENTS.md','import')}</div>
  <p id="prompt" hidden>${esc(prompt)}</p><pre id="raw">${esc(text)}</pre>`,
  btn('close','Close')+btn('download','Download READ.md','import','btn prime'),'wide');
+ displayEvidence();
 }
 async function copyText(str){
  try{await navigator.clipboard.writeText(str);toast('Copied');return}catch{}
@@ -357,6 +371,7 @@ async function copyText(str){
 
 
 async function createRecord(p){
+ if(!p.projectId){p.projectId=newProjectId();p.revision=1}
  const text=markdown(p);parseMarkdown(text);
  const r=await api('create',{name:p.name,text});if(!r?.id||r.conflict)throw Error('Could not create the project. Choose another name and try again.');tab='map';filter={q:'',status:'',kind:'',star:false,compact:false};
  adopt({...r,text},p);
@@ -417,6 +432,7 @@ async function action(code){
  case 'workspaceRoot':useWorkspaceFolder('.');break;
  case 'workspaceProject':if(linkedDirectory?.path&&id)useWorkspaceFolder(linkedDirectory.path+'/'+id);break;
  case 'chooseSourceFolder':await chooseSourceFolder();break;
+ case 'chooseOutputFolder':await chooseOutputFolder();break;
  case 'attachFolder':case 'attachFiles':attaching=true;{const input=$(a==='attachFolder'?'folderUpload':'upload');input.value='';input.click();break}
  case 'clearInventory':refreshForm({inventory:[]});break;
  case 'pick':importView();break;
@@ -442,6 +458,11 @@ async function action(code){
    if(newInfo.existing.source&&design.source===newInfo.source)design.source=newInfo.existing.source;
   }
   Object.assign(q,design);if(q.blank)syncSelection(q);else{addSuggestions(q);applyRules(q)}
+  const prior=newInfo.existing;
+  if(newInfo.restore&&prior?.projectId&&$('keep')?.checked&&prior.wf===q.wf){
+   q.projectId=prior.projectId;q.revision=prior.revision;
+   if(scopeBody(markdown(q))!==scopeBody(markdown(prior)))q.revision++;
+  }
   if(await flush()){await createRecord(q);toast('Created '+P.name)}
   break
  }
@@ -465,6 +486,11 @@ async function action(code){
   P.topics=selectedTopics();P.customRules=copy(draftRules);P.context=val('context');if(P.blank)syncSelection(P);else applyRules(P);commit();closeDialog();break
  }
  case 'brief':await flush();showBrief();break;
+ case 'reviewReturn':$('returnedBrief').click();break;
+ case 'reviewWorkbook':$('reviewWorkbookFile').click();break;
+ case 'forgetWorkbook':reviewBook=null;reviewSignoffs.clear();displayEvidence();break;
+ case 'applyReturn':applyReturn();break;
+ case 'reopenEvidence':changeProgress(task(k),' ');showBrief();break;
  case 'copyText':await copyText(markdown(P));break;
  case 'copyPrompt':await copyText($('prompt').textContent);break;
  case 'copyRequest':await copyText(BOOK[P.wf].request);break;
@@ -473,7 +499,7 @@ async function action(code){
  case 'compact':filter.compact=!filter.compact;render();break;
  case 'reset':resetFilter();render();break;
  case 'note':{const node=$('nt-'+k);node.hidden=!node.hidden;if(!node.hidden)node.focus();break}
- case 'skip':{checkpoint();const t=task(k);t.status=t.status==='-'?' ':'-';schedule();redraw();break}
+ case 'skip':{const t=task(k);changeProgress(t,t.status==='-'?' ':'-');break}
  case 'addTask':editTask(null,k);break;
  case 'editTask':{const t=task(k);editTask(t,P.stages.find(s=>s.tasks.includes(t)).id);break}
  case 'saveTask':saveTask();break;
@@ -538,6 +564,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(deletingProject)return;
+ if(e.key==='Escape'&&$('outputBrowser')&&!$('outputBrowser').hidden){e.preventDefault();closeOutputBrowser(true);return}
  if(e.key==='Escape'){if(popup){e.stopImmediatePropagation();closeDialog();}else $('layout').classList.remove('open');return}
  if(e.key==='Enter'&&e.target.classList.contains('node')&&e.target.tagName==='DIV')e.target.click();
  if(e.key==='Enter'&&e.target.id==='templateName')document.querySelector('[data-a="confirmTemplate"]')?.click();
@@ -547,13 +574,21 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('input',e=>{
  const node=e.target;
- if(node.dataset.note){task(node.dataset.note).note=node.value;undo=null;schedule();topbar()}
+ if(node.dataset.note){
+  const t=task(node.dataset.note);t.note=node.value;reviewSignoffs.delete(t.id);
+  if(evidenceIssue(t)){
+   t.status=' ';$('ck-'+t.id).checked=false;
+   node.closest('.task').classList.remove('done','skip');sidebar();
+   toast(modelText('Task reopened. Add evidence before completing it.','Tarefa reaberta. Inclua a evidência antes de concluir.'));
+  }
+  undo=null;schedule();topbar();
+ }
  if(node.id==='search'){filter.q=node.value;$('groups').innerHTML=groups()}
 });
 document.addEventListener('change',async e=>{
  try{
   const node=e.target;
-  if(node.dataset.check){checkpoint();task(node.dataset.check).status=node.checked?'x':' ';schedule();redraw()}
+  if(node.dataset.check)changeProgress(task(node.dataset.check),node.checked?'x':' ');
   if(['status','kind'].includes(node.id)){filter[node.id]=node.value;$('groups').innerHTML=groups()}
   if(node.id==='focusstage'){selected=node.value;render()}
   if(['upload','folderUpload'].includes(node.id)&&node.files[0])await receiveFiles(node.files,node.id==='folderUpload',attaching)
@@ -566,7 +601,7 @@ async function init(){
   await reloadSources();
   const current=records.find(x=>x.id===local(lastKey))||records[0];
   if(current)adopt(current);else await createRecord(blankProject('fpa','Untitled model'));
- }catch(e){P=blankProject('fpa','Untitled model');render();toast(e.message||String(e))}
+ }catch(e){P=blankProject('fpa','Untitled model');beginVersion(P,'');render();toast(e.message||String(e))}
 
  setInterval(syncFromFile,3200);
 }

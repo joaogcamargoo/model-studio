@@ -42,9 +42,15 @@ Open **Model setup**. These choices change the instructions in the brief. They c
 
 **Verify only** asks a reviewer to recalculate checks and report differences. **Calculate and build** allows a separately authorized agent to populate supported results. These options are instructions in a text file. You control access and permissions in the tool doing the work.
 
-Under **Output action**, select **Create new model** and specify a destination for a new workbook. To request changes to an existing one, choose **Update existing model**, identify the starting workbook, specify the permitted changes and keep a recoverable copy.
+For a new workbook, select **Create new model** under **Model output**. Click **Choose folder** beside the output location. In the installed Claude app, open the destination and click **Use this folder**. You can add a filename or keep one you already entered. Click **Save** to include the location in `READ.md`. The agent uses this destination for the finished model. Project sync and downloads keep their own settings.
+
+In a browser, select **Workspace folder** first, then choose a folder inside it during the same setup session. When the browser can resolve the path, the brief uses the path relative to that workspace. If you see a folder name only, check that the agent can find it there.
+
+To request changes to an existing workbook, choose **Update existing model**, identify the starting workbook, specify the permitted changes and keep a recoverable copy.
 
 ## 4. Point to evidence and design examples
+
+Under **Evidence scope**, choose **Public disclosures** for published reports or **Internal records** when authorized to use company data. The selection changes the relevant task descriptions across models. **Unspecified** keeps the existing requirements.
 
 Open **Data sources**. For a fictional project, enter `./Finance/FY27` as the workspace folder. Select the source types you need and give each a precise reference. A PDF could use `annual-report.pdf, pages 34–36`. A spreadsheet could use `actuals.xlsx, P&L!B5:M24`. For SQL, Python or CSV, identify the approved view, saved output or file. Keep credentials out of the brief.
 
@@ -71,7 +77,8 @@ For a new company valuation, choose **Models & blocks → Valuation → DCF**. T
 
 1. Ask for the saved workbook and the updated `READ.md`. Every assumption must be editable in a visible, unlocked cell on **Inputs**. Check its units, period, source and default value. Where an override applies, show how to enter it and restore the default. Changing an input must automatically recalculate the dependent formulas on **Model** and results on **Outputs**. Approved templates may use different tab names.
 2. The agent must test each assumption individually on a copy. For each test, record the cell address, original and trial values, affected formulas and results before and after the change. Explain any unexpected result. Restore the original value and confirm the baseline and historical figures before the next test.
-3. Import the returned `READ.md` with **Carry over progress, evidence and project notes** selected. In **Agent brief**, review **Open**, **Done**, **N/A** and the next open task. Expand **Missing notes** for task IDs that need evidence or an N/A reason. Reopen closed items flagged **BLOCKED** or **DEVIATION**. Model Studio checks the record. Verify the cited cells and results in the workbook yourself.
+3. In **Agent brief → Compare READ.md**, choose the returned brief. Review changed tasks before applying their status and notes. A different project ID, an older revision, or edited requirements prevent a merge. You can still import an older untracked brief as a separate project.
+4. Choose **Check workbook** and select the saved `.xlsx` or `.xlsm`. Cite ranges as `'Cash Flow'!C8:D8`. Use `Inputs!C5 = 15%` to compare an exact value. The app checks saved cells locally and flags missing references, blanks, errors and conflicting values. Use Excel to recalculate formulas and verify the method. Reviewer confirmations apply to the current session and file. Reopen tasks with unresolved evidence.
 
 ## Suggest a missing check
 

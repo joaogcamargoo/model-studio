@@ -74,10 +74,10 @@ function blueprint(){
  const count=(n,noun)=>n+' '+noun+(n===1?'':'s');
  const style=k=>'left:'+layout[k][0]+'px;top:'+layout[k][1]+'px';
  const cards=P.stages.map((s,i)=>{
-  const n=stats(s.tasks),next=s.tasks.find(t=>t.status===' '),flag=errors.some(x=>x.id===s.id);
+  const n=stats(s.tasks),next=s.tasks.find(t=>t.status===' '||evidenceIssue(t)),flag=errors.some(x=>x.id===s.id);
   const progress=s.tasks.map(t=>'<i class="'+(t.status==='x'?'filled':t.status==='-'?'na':'')+'"></i>').join('');
   const meta=flag?'Check order':n.total?n.done+' / '+n.total:s.tasks.length?'N/A':'Empty';
-  const label=next?next.title:s.tasks.length?(n.done?'All checks complete':'No applicable tasks'):'Add a task';
+  const label=next?scopedTask(P,next).title:s.tasks.length?(n.done?modelText('All tasks documented','Todas as tarefas documentadas'):'No applicable tasks'):'Add a task';
   return `<section data-node="${s.id}" data-id="${s.id}" data-phase="${phase(s)}" class="module ${flag?'flag':''}" style="${style(s.id)}">
    <div class="split handle"><span class="module-logo">${icon(stageIcon(s))}</span><span class="sequence">${fNum(i+1)}</span>
    <span class="stretch"></span>${ico('trace:'+s.id,'fork','Inspect connections for '+s.title)}${ico('editStage:'+s.id,'edit','Edit '+s.title)}</div>

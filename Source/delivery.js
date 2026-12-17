@@ -135,7 +135,7 @@ function deliveryLines(p,matches){
  const existing=isUpdate(p)||!!p.modelFile||['Blank template','Partly filled','Filled model'].includes(p.model);
  const linked=has('MIs','MCf','MBs');
  if(modelPacks.find(pack=>pack.id==='dcf').keys.every(key=>ids.has(key==='dcf'?'Bdcf':key)))lines.push(d.phases,'');
- if(has('MData'))lines.push(d.source,'');
+ if(has('MData')&&!p.evidenceScope)lines.push(d.source,'');
  if(sheet&&!blocked){
   lines.push(d.design,'');
   if(p.platform==='Undecided')lines.push(d.confirm);

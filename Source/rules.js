@@ -93,7 +93,7 @@ function activeChecks(p,matches=matchesFor(p)){
  return matches.filter(r=>ids.has(r.id));
 }
 function rulePreview(p,rows=matchesFor(p)){
- return rows.length?`<strong>${rows.length} extra ${rows.length===1?'check':'checks'} in READ.md</strong>`+rows.map(r=>`<div class="trigger"><small>${esc(r.reason)}</small><span>${esc(r.title)}</span></div>`).join(''):p.blank?'Choose blocks on the canvas or add a rule below.':'Choose a focus to add specific checks. The base workflow stays available.';
+ return rows.length?`<strong>${rows.length} extra ${rows.length===1?'check':'checks'} in READ.md</strong>`+rows.map(r=>`<div class="trigger"><small>${esc(r.reason)}</small><span>${esc(scopedTask(p,r).title)}</span></div>`).join(''):p.blank?'Choose blocks on the canvas or add a rule below.':'Choose a focus to add specific checks. The base workflow stays available.';
 }
 function ruleInputs(values,editor){
  draftRules=copy(values.customRules||[]);

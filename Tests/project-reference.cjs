@@ -76,8 +76,9 @@ async function run(){
   for(const [key,value] of Object.entries(original))await el('#'+key).selectOption(value);
   await el('#context').fill(privateData[0]);await el('#workspace').fill(privateData[2]);
   await el('#modelFile').fill(privateData[3]);await dismiss('saveProfile');
-  await click('tab:tasks','#top');await el('[data-check="R.CFILINK"]').check();
+  await click('tab:tasks','#top');
   await click('note:R.CFILINK','#page');await el('[data-note="R.CFILINK"]').fill(privateData[1]);
+  await el('[data-check="R.CFILINK"]').check();
   await click('tab:map','#top');await reload();
   const saved=await brief();
   for(const item of privateData)assert(saved.includes(item),'Missing source fixture '+item);

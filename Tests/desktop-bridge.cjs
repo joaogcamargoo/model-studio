@@ -11,7 +11,18 @@ const {pathToFileURL}=require('node:url');
   page.on('pageerror',err=>failures.push(err.message));
   await page.exposeFunction('hostSave',file=>saves.push(file));
   await page.addInitScript(()=>{
-   const desktop={app:{dock:{async setIcon(){}}},fs:{}};
+   window.visited=[];
+   const desktop={app:{dock:{async setIcon(){}}},fs:{
+    async readdir(path){
+     window.visited.push(path);
+     if(path==='~/Documents')return [
+      {name:'Exports & reports',isDirectory:true},{name:'.hidden',isDirectory:true},
+      {name:'Private.xlsx',isDirectory:false},{name:'Finance',isDirectory:true}
+     ];
+     if(path==='~/Documents/Exports & reports')return [];
+     throw Error('EPERM');
+    }
+   }};
    window.claude={use:name=>name==='desktop'?desktop:name==='downloads'?{save:window.hostSave}:null};
   });
   const el=s=>page.locator(s);
@@ -35,9 +46,39 @@ const {pathToFileURL}=require('node:url');
   await el('#notice').filter({hasText:'Saved READ.md'}).waitFor();
   assert.deepEqual(saves,[{filename:'READ.md',data:updated}]);
   await el('#overlay [data-a="close"]').first().click();
+  await el('#top [data-a="profile"]').click();
+  await el('#outputAction').selectOption('Create new model');
+  await el('#destination').fill('Previous/Model.xlsx');
+  const choose=el('[data-a="chooseOutputFolder"]'),folders=el('#outputBrowser');
+  const pick=name=>folders.getByRole('button',{name,exact:true}).click();
+  await choose.click();
+  assert.deepEqual(await page.evaluate(()=>window.visited),[]);
+  await pick('Desktop');
+  await folders.getByText(/Cannot open/).waitFor();
+  assert(await folders.getByRole('button',{name:'Use this folder'}).isDisabled());
+  await pick('Back');
+  await pick('Documents');
+  await folders.getByText('Finance').waitFor();
+  assert.doesNotMatch(await folders.innerText(),/Private|hidden/);
+  await page.keyboard.press('Escape');
+  assert(!await folders.isVisible());
+  assert.equal(await el('#destination').inputValue(),'Previous/Model.xlsx');
+  await choose.click();
+  await pick('Documents');
+  await pick('Exports & reports');
+  await folders.getByText('No subfolders').waitFor();
+  await pick('Use this folder');
+  const target='~/Documents/Exports & reports/Model.xlsx';
+  assert.equal(await el('#destination').inputValue(),target);
+  assert.equal(await el('#workspace').inputValue(),'');
+  assert.deepEqual(await page.evaluate(()=>window.visited),['~/Desktop','~/Documents','~/Documents','~/Documents/Exports & reports']);
+  await el('[data-a="saveProfile"]').click();
+  await el('#top [data-a="brief"]').click();
+  assert((await el('#raw').textContent()).split('\n').includes('Output location: '+target));
+  await el('#overlay [data-a="close"]').first().click();
   await el('#sidebar').getByText('Link Projects folder').click();
   assert.equal(await el('#folderPath').inputValue(),'~/Documents/Model Studio');
   assert.deepEqual(failures,[]);
-  console.log('Offline desktop host simulation passed. Credit preview, removal, export payload and Projects dialog checked.');
+  console.log('Offline desktop host simulation passed. Credit preview, export, output folder browsing and Projects dialog checked.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

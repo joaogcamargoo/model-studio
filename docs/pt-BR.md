@@ -45,13 +45,20 @@ O [DCF padrão](../Examples/DCF/READ.md) reúne 25 blocos e 231 tarefas, incluin
 2. Para autorizar a construção da planilha, escolha **Excel** e **Calculate and build**. O Model Studio gera as instruções. Peça ao agente a planilha com as fórmulas e o `READ.md` atualizado.
 3. Cada premissa deve ser editável em uma célula visível e desbloqueada na aba **Inputs**. Confira a unidade, o período, a fonte e o valor padrão. Quando houver ajuste manual, indique como aplicá-lo e restaurar o padrão. Ao alterar a premissa, o Excel deve recalcular automaticamente as fórmulas dependentes em **Model** e os resultados em **Outputs**.
 4. Em uma cópia, o agente deve testar uma premissa por vez até verificar todas. Para cada teste, registre o endereço da célula, os valores original e testado, as fórmulas afetadas e os resultados antes e depois da alteração. Explique resultados inesperados. Restaure o valor original e confira os resultados e o histórico antes do próximo teste.
-5. Importe o `READ.md` devolvido com **Carry over progress, evidence and project notes** marcado. Em **Agent brief**, confira as tarefas em aberto, concluídas e não aplicáveis. Em **Missing notes**, veja quais IDs precisam de evidência ou justificativa. Reabra as tarefas encerradas com **BLOCKED** ou **DEVIATION**. O resumo acompanha as anotações. Confira os cálculos nas células indicadas.
+5. Abra **Agent brief → Compare READ.md** e selecione o documento devolvido. Confira as alterações antes de aplicar os status e as anotações. O app bloqueia a mesclagem se o ID do projeto, a revisão ou os requisitos forem diferentes.
+6. Em **Check workbook**, selecione o arquivo `.xlsx` ou `.xlsm`. Cite intervalos como `'Cash Flow'!C8:D8`. Para conferir um valor exato, use `Inputs!C5 = 15%`. O app lê os valores salvos localmente. Confira o método e recalcule as fórmulas no Excel antes de confirmar cada tarefa. As confirmações valem para a sessão e o arquivo atuais.
 
 ## Dados, referências e cópias de segurança
 
+Em **Evidence scope**, selecione **Public disclosures** para usar relatórios publicados ou **Internal records** quando houver autorização para consultar registros da empresa. A seleção adapta os testes correspondentes. **Unspecified** preserva os requisitos existentes.
+
 Em **Data sources**, indique a pasta de trabalho e as fontes. Para incluir conferências de origem, adicione o bloco **Financial data sources** em **Setup & dashboard**. Um caminho digitado serve de referência. **Index folder** registra uma lista de arquivos. **Link Projects folder** permite salvar os projetos em disco em ambientes compatíveis.
 
-Em **Design reference**, indique um projeto para orientar a estrutura ou a apresentação. Em **Output action**, escolha entre criar um modelo e atualizar um arquivo existente. Para atualizações, guarde uma cópia do original e delimite as alterações permitidas.
+Em **Design reference**, indique um projeto para orientar a estrutura ou a apresentação. Para criar um modelo, selecione **Create new model** em **Model output**. Clique em **Choose folder** ao lado do destino. No app instalado do Claude, abra a pasta e clique em **Use this folder**. Você pode acrescentar um nome de arquivo ou manter o que já digitou. Clique em **Save** para incluir o destino do modelo no `READ.md`. A sincronização dos projetos e os downloads mantêm suas próprias configurações.
+
+No navegador, escolha primeiro a pasta em **Workspace folder**. Sem fechar a janela de configuração, escolha uma subpasta como destino. Quando possível, o Model Studio usa o caminho relativo à pasta de trabalho. Se aparecer apenas o nome da pasta, confira se o agente consegue encontrá-la ali.
+
+Para atualizar um arquivo existente, selecione **Update existing model**, indique a planilha inicial, guarde uma cópia do original e delimite as alterações permitidas.
 
 Antes de trocar de navegador ou atualizar o HTML, baixe o `READ.md` de cada projeto. Para reabrir, use **Import project → Choose financial files**. Para reaproveitar a estrutura, use **Templates → Save as template**. Revise nomes, caminhos e anotações antes de compartilhar qualquer arquivo.
 

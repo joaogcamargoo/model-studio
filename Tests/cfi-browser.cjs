@@ -2,7 +2,13 @@
 // Exercise the shipped offline artifact. Browser storage and downloads are temporary.
 const {chromium}=require('playwright');
 const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
-const {modelPacks,blockLibrary,modelRules,markdown,presetProject,unpackDesign,blankProject,setBlocks}=require('../Source/build.cjs')();
+const {modelPacks,blockLibrary,modelRules,markdown,parseMarkdown,presetProject,unpackDesign,blankProject,setBlocks}=require('../Source/build.cjs')();
+function designOnly(text){
+ const p=parseMarkdown(text);
+ assert(p.projectId&&p.revision);
+ delete p.projectId;delete p.revision;
+ return markdown(p);
+}
 const url=pathToFileURL(path.join(__dirname,'../ModelStudio.html')).href;
 const three=['MIs','MCf','MBs'];
 const stageFor=new Map(blockLibrary().map(row=>[row.key,row.block.id]));
@@ -228,9 +234,10 @@ async function run(){
   await el('#ruleDetail').fill('Verify the three sign-offs in the project log.');
   await click('addRule');await click('saveProfile');await settled();
   await click('tab:tasks','#top');
-  await el('[data-check="R.CFILINK"]').check();
-  await click('note:R.CFILINK','#page');
+  await el('[data-check="R.CFILINK"]').click();
+  assert(!await el('[data-check="R.CFILINK"]').isChecked(),'Missing evidence cannot complete a task');
   await el('[data-note="R.CFILINK"]').fill(evidence);
+  await el('[data-check="R.CFILINK"]').check();
   await click('tab:map','#top');
   const original=await brief(three,'',true);
   assert(original.includes('[x] **R.CFILINK**')&&original.includes(evidence));
@@ -294,7 +301,8 @@ async function run(){
   await click('templates','#sidebar');await row.locator('[data-a^="useTemplate:"]').click();
   await el('#name').fill('Combined copy');await click('create');await settled();
   const copied=await downloadBrief();
-  assert.equal(copied,originalMix.replace(/^# Combined project/,'# Combined copy'));
+  assert.notEqual(parseMarkdown(copied).projectId,parseMarkdown(originalMix).projectId);
+  assert.equal(designOnly(copied),designOnly(originalMix).replace(/^# Combined project/,'# Combined copy'));
   await click('templates','#sidebar');await row.locator('[data-a^="deleteTemplate:"]').click();
   await el('[role="alertdialog"] [data-c="1"]').click();await row.waitFor({state:'detached'});
   await close();await reload();await click('templates','#sidebar');
@@ -325,7 +333,7 @@ async function run(){
    assert.deepEqual(await el('#page .module').evaluateAll(ns=>ns.map(n=>n.dataset.id).sort()),stageIds(keys));
    const raw=await downloadBrief();
    checkDraft(raw,keys);
-   assert.equal(raw,markdown(expected),key+' example retains every block and check');
+   assert.equal(designOnly(raw),markdown(expected),key+' example retains every block and check');
    await page.setViewportSize({width:960,height:800});await open();
    assert.deepEqual(await selected(),sorted(known[key]||keys));
    assert.equal(await el('[data-model-group][aria-pressed="true"]').getAttribute('data-model-group'),expected.wf);

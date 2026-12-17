@@ -172,7 +172,7 @@ async function deleteProject(index){
   const active=record.id===id;
   if(active&&record.text!==last)throw Error(modelText('The open project has changed. Reload it before deleting.','O projeto aberto mudou. Recarregue antes de excluir.'));
   await api('delete',{record});
-  try{removeLocal(localRuleKey(record.id))}catch{}
+  try{removeLocal(localRuleKey(record.id));removeLocal('ms-legacy-id:'+localRuleKey(record.id))}catch{}
   records=records.filter(r=>r.id!==record.id);
   if(active){
    clearTimeout(timer);resetFilter();tab='map';
