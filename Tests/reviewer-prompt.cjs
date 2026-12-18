@@ -35,6 +35,33 @@ const plan=reviewerPrompt(fixture({calculations:'Planning only'}));
 assert(plan.includes('Planning only')&&!/Independently recompute|isolated copy|live formulas/.test(plan));
 const verify=reviewerPrompt(fixture({calculations:'Verify only'}));
 assert(verify.includes('Verify only')&&verify.includes('Independently recompute')&&!verify.includes('isolated copy'));
+// The rule follows both agents across permissions, without imposing a question quota.
+const ask='Ask the user focused questions whenever you are unsure. Never invent financial data.';
+const gap=copy.split('\n').find(line=>line.startsWith('- **Ask before guessing.**'));
+assert(gap&&gap.includes(ask)&&gap.includes('missing, unclear or contradictory'));
+assert.match(gap,/Wait for clarification.*keep affected checks open.*continue unaffected work/);
+assert.doesNotMatch(gap,/\b(?:five|5)\b|only if/i);
+assert(agentGuide().includes(gap));
+for(const q of [p,fixture({calculations:'Planning only'}),fixture({calculations:'Verify only'}),fixture({outputAction:'Update existing model',modelFile:''})]){
+ const brief=markdown(q);
+ assert.equal(brief.split('\n').filter(l=>l===gap).length,1);
+ assert.equal(brief.split('\n').filter(l=>l==='> '+gap).length,1);
+ assert(reviewerPrompt(q).includes(gap));
+ assert(agentPrompt(q,'READ.md').includes(ask));
+ assert(!brief.includes('Ask about a missing input only if'));
+}
+assert(!markdown(blankProject('fpa')).includes(ask));
+assert(!agentPrompt(blankProject('fpa'),'READ.md').includes(ask));
+assert(!packDesign(p,'Reusable').includes(ask));
+// Return progress against a saved v0.5.0 brief without trusting modified instructions.
+const previous='- Record missing evidence and continue unaffected work within permission. Ask about a missing input only if no defensible calculation is possible or a prescribed method would have to change. Always respect access and approval requirements.';
+const issued=md.replace(gap,previous).replace('> '+gap+'\n','');
+assert.equal(markdown(parseMarkdown(issued)),md);
+const updated=issued.replace('Private evidence 7319','Evidence updated');
+assert.equal(compareReturn(p,updated,issued).changes.length,1);
+assert(!compareReturn(p,updated,md).ok);
+assert(!compareReturn(p,updated.replace(previous,'- Guess when unsure.'),issued).ok);
+assert(!compareReturn(p,md.replace('> '+gap,''),md).ok);
 const internal=reviewerPrompt(fixture({platform:'Excel',evidenceScope:'Internal records'}));
 assert(internal.includes('final Excel workbook')&&internal.includes('authorized internal records')&&!internal.includes('public disclosure boundary'));
 const pub=reviewerPrompt(fixture({evidenceScope:'Public disclosures'}));
