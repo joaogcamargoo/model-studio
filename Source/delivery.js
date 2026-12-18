@@ -103,10 +103,10 @@ const calculationTrail={
  MFormat:'Check reading order, consistent styles, navigation, input legend, aligned time periods and print areas at normal zoom.'
 };
 const trailRows=new Map(Object.entries(calculationTrail).map(([id,text])=>[id,'| '+id+' | '+text+' |']));
-// Older exported briefs used a single-driver test. Recognize those generated
-// lines on import so the next preview can replace them without touching notes.
+// Recognize retired instructions on import without changing user notes.
+const previousGapInstruction='- Record missing evidence and continue unaffected work within permission. Ask about a missing input only if no defensible calculation is possible or a prescribed method would have to change. Always respect access and approval requirements.';
 const deliveryText=new Set([reviewerText.handoff,reviewerText.files,reviewerText.packet,reviewerText.copy,...Object.values(reviewerText).map(line=>'> '+line),
- ...Object.values(deliveryCopy),...Object.values(guideCopy),...trailRows.values(),
+ ...Object.values(deliveryCopy),...Object.values(guideCopy),...trailRows.values(),previousGapInstruction,
  '- Leave unfinished work [ ]. Start its Note with BLOCKED for missing evidence, access or a failed test, or DEVIATION for a proposed substitute. State what is missing, the effect, owner and next action. Obtain approval before changing the requested method. Missing data is never a zero or a reason to mark work inapplicable.',
  '- Give each editable assumption one labeled input with units, source or rationale, effective period and allowed range. Separate reported history, estimates and overrides. Reference that cell wherever the assumption applies. No buried rates, hidden switches, locked input cells or need to edit formulas. Show where to change each key driver and which result it affects.',
  '- On a disposable copy, change one editable driver, recalculate and record the input address, old and new values, affected formulas and before/after outputs.',

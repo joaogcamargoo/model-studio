@@ -42,6 +42,8 @@ Open **Model setup**. These choices change the instructions in the brief. They c
 
 **Verify only** asks a reviewer to recalculate checks and report differences. **Calculate and build** allows a separately authorized agent to populate supported results. These options are instructions in a text file. You control access and permissions in the tool doing the work.
 
+**Ask before guessing** applies to builders and reviewers. They check authorized sources first and ask focused questions whenever doubt remains. For example, if the source shows a one-hour break and the model uses two hours, the agent should cite both cells and ask which schedule to use before relying on it. Unrelated work can continue while the affected checks stay open.
+
 For a new workbook, select **Create new model** under **Model output**. Click **Choose folder** and select the destination in your system’s folder dialog. Model Studio keeps any workbook filename you already entered. Click **Save** to include the destination in `READ.md`. Project sync and downloads keep their own settings.
 
 To use a relative path, select **Workspace folder** first, then choose an output folder inside it during the same setup session. Model Studio uses the relative path when the picker supports it. If only a folder name appears, check that the agent can find it in the workspace. If the picker cannot identify an empty folder, enter its location in the field.

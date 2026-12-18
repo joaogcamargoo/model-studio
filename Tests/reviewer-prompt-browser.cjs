@@ -40,6 +40,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../ModelStudio.html')).href;
   await preview.locator('xpath=ancestor::details[1]/summary').click();
   await preview.waitFor();
   const prompt=await preview.textContent();
+  for(const text of [original,builder,prompt])assert.match(text,/focused questions whenever you are unsure\. Never invent financial data\./);
   for(const value of [p.name,p.projectId,p.platform,'READ - For Reviewer.md'])assert(prompt.includes(value),value);
   assert.match(prompt,/revision[^\n\d]{0,12}42\b/i);
   assert.doesNotMatch(prompt,/Confidential (project|task) annotation|847192\.32/);
