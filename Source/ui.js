@@ -508,6 +508,8 @@ async function action(code){
  case 'applyReturn':applyReturn();break;
  case 'reopenEvidence':changeProgress(task(k),' ');showBrief();break;
  case 'copyText':await copyText(markdown(P));break;
+ case 'copyReviewer':await copyText($('reviewerPrompt').textContent);break;
+ case 'downloadReviewer':await saveFile(reviewerFile,$('reviewerPrompt').textContent);break;
  case 'copyPrompt':await copyText($('prompt').textContent);break;
  case 'copyRequest':await copyText(BOOK[P.wf].request);break;
  case 'download':await saveFile('READ.md',markdown(P));break;

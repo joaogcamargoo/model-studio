@@ -37,6 +37,15 @@ Os nomes dos botões abaixo seguem a interface em inglês.
 
 Em **Models & blocks**, clique novamente em um modelo marcado para removê-lo. Se o modelo estiver parcialmente selecionado, o clique adiciona os blocos que faltam. Confira o resultado em **Preview READ.md** antes de clicar em **Apply selection**.
 
+## Como pedir uma revisão independente
+
+1. Guarde o `READ.md` original. Peça ao agente que montou o modelo para entregar a planilha final, os registros de testes, o `READ - For Reviewer.md` e o `Reviewer Prompt.md` na pasta de saída autorizada ou como anexos. O primeiro arquivo Markdown registra as verificações declaradas pelo agente. O segundo orienta a revisão.
+2. Abra uma conversa nova com outro agente que possa acessar as fontes e inspecionar a planilha no aplicativo original. Cole o conteúdo de `Reviewer Prompt.md`. Se a entrega for anterior a essa função, use **Agent brief → Return review → Copiar prompt de revisão** ou baixe **Reviewer Prompt.md**. Confira os caminhos e identifique a versão final da planilha e os registros corretos.
+3. Forneça as instruções originais, a lista devolvida, as fontes autorizadas, a referência de apresentação, o modelo e os registros. Um caminho não concede acesso ao arquivo. Retire informações confidenciais desnecessárias.
+4. Leia o relatório separado `Independent Review.md`. Confira as evidências por ID, os cálculos independentes, as diferenças, os testes visuais e as limitações de acesso. Valores salvos, por si só, não comprovam as fórmulas nem o recálculo.
+
+**Compare READ.md** aceita o arquivo `READ - For Reviewer.md` devolvido pelo agente. **Check workbook** compara valores salvos no Excel. Esses controles não iniciam outro agente nem aprovam a revisão.
+
 ## Como revisar um DCF
 
 O [DCF padrão](../Examples/DCF/READ.md) reúne 25 blocos e 231 tarefas, incluindo 162 verificações. O roteiro liga as três demonstrações aos cálculos de imobilizado, depreciação, dívida, juros, patrimônio líquido, impostos e fluxo de caixa livre. As fontes e configurações podem alterar a contagem.

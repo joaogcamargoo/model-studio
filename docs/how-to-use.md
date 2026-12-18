@@ -71,6 +71,15 @@ To borrow another project’s layout, open **Model setup → Design reference**.
 
 [Storage and recovery](install.md#storage-and-backups) explains where the app saves your work. [The model catalog](models.md) covers all 16 presets and project deletion.
 
+## Ask a second agent to review a model
+
+1. Save the original `READ.md` before the build. Ask the builder to deliver the final model, verification logs, `READ - For Reviewer.md` and `Reviewer Prompt.md` in the authorized output folder or as attachments. The first Markdown file records what the builder claims to have checked. The second tells another agent how to verify the work.
+2. Start a fresh conversation with an agent that can open the original inputs and inspect the final model in its native application. Paste the builder’s `Reviewer Prompt.md`. If you have an older handoff, open **Agent brief → Return review → Copy reviewer prompt** in Model Studio or download **Reviewer Prompt.md**. Preview the paths first and identify the exact model and logs to review.
+3. Provide the issued brief, the returned checklist, authorized source files, approved design reference, model and logs. A path does not give an agent access. Remove sensitive information that the reviewer does not need.
+4. Read the separate `Independent Review.md`. Look for evidence by task ID, independent calculations, differences, visual checks and missing access. An agent that can read saved numbers alone cannot verify live formulas or recalculation. Keep the original files unchanged.
+
+**Compare READ.md** accepts `READ - For Reviewer.md` as the builder’s returned checklist. **Check workbook** compares saved Excel values locally. Neither control runs a second agent or approves its findings.
+
 ## Review a DCF workbook and its evidence
 
 For a new company valuation, choose **Models & blocks → Valuation → DCF**. To [expand an older DCF](models.md#corporate-dcf), click the partial preset in **Add blocks**. Review the selection and apply it. In **Model setup**, choose **Excel** and **Calculate and build** if the agent may create the workbook. Model Studio generates the instructions. Give the agent the brief, source files and any approved design reference.
