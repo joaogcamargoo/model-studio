@@ -26,13 +26,22 @@ function revisionText(p,commitVersion=false){
  }
  return text.replace(/^Export revision: \d+$/m,'Export revision: '+next);
 }
+function reviewerTools(p){
+ const prompt=reviewerPrompt(p);
+ if(!prompt)return '';
+ return '<div class="review-handoff"><strong>'+modelText('Independent review','Revisão independente')+'</strong>'+
+  '<p>'+modelText('Give a second agent the original brief, inputs, final model, READ - For Reviewer.md and test logs. Check the paths in the prompt before sharing.','Envie a outro agente as instruções originais, os dados de entrada, o modelo final, o READ - For Reviewer.md e os registros de testes. Confira os caminhos antes de compartilhar.')+'</p>'+
+  '<div class="review-tools">'+btn('copyReviewer',modelText('Copy reviewer prompt','Copiar prompt de revisão'),'copy')+
+  btn('downloadReviewer',reviewerFile,'import','btn',modelText('Download reviewer prompt','Baixar prompt de revisão'))+'</div>'+
+  '<details><summary>'+modelText('Preview reviewer prompt','Prévia do prompt de revisão')+'</summary><pre id="reviewerPrompt">'+esc(prompt)+'</pre></details></div>';
+}
 function reviewPanel(p){
  return '<section class="review-panel"><div class="review-top"><strong>'+modelText('Return review','Revisão da entrega')+'</strong><span>'+modelText('Revision ','Revisão ')+p.revision+'</span></div>'+
   '<p class="review-id">'+modelText('Project ID','ID do projeto')+' · '+esc(p.projectId)+'</p>'+
   '<div class="review-tools">'+btn('reviewReturn',modelText('Compare READ.md','Comparar READ.md'),'import')+
   btn('reviewWorkbook',modelText('Check workbook','Conferir planilha'),'verify')+'</div>'+
   '<input hidden type="file" id="returnedBrief" accept=".md,text/markdown,text/plain"><input hidden type="file" id="reviewWorkbookFile" accept=".xlsx,.xlsm">'+
-  '<div id="returnReview" hidden role="status"></div><div id="evidenceChecks"></div></section>';
+  '<div id="returnReview" hidden role="status"></div><div id="evidenceChecks"></div>'+reviewerTools(p)+'</section>';
 }
 function returnPanel(text){
  const root=$('returnReview');

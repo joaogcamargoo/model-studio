@@ -24,7 +24,7 @@ function scopeBody(text){
 // A previous version may have issued different wording for identical settings.
 // Only trust it when the saved original and the returned scope match exactly.
 function matchesSavedBrief(p,q,issued,returned,current){
- if(!issued||issued.includes(guideCopy.judgment)||scopeBody(issued.replace(/^\uFEFF/,''))!==returned)return false;
+ if(!issued||issued.includes(reviewerText.handoff)||scopeBody(issued.replace(/^\uFEFF/,''))!==returned)return false;
  try{
   const original=parseMarkdown(issued.replace(/^\uFEFF/,''));
   return original.projectId===p.projectId&&original.revision===p.revision&&scopeBody(markdown(q))===current;

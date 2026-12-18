@@ -237,7 +237,7 @@ async function receiveFiles(collection,folder,attach=false){
  if(!files.length)throw new Error('No supported sources found. Choose a workbook, Markdown checklist or project folder.');
  files.sort((a,b)=>b.lastModified-a.lastModified);
  const chosen=files[0],name=folder?rel(chosen).split('/')[0]:chosen.name;
- const md=attach?null:files.find(f=>/^read\.md$/i.test(f.name))||files.find(f=>/^workflow.*\.md$/i.test(f.name))||(!folder?files.find(f=>/\.md$/i.test(f.name)):null);
+ const md=attach?null:files.find(f=>/^read\.md$/i.test(f.name))||files.find(f=>/^read - for reviewer\.md$/i.test(f.name))||files.find(f=>/^workflow.*\.md$/i.test(f.name))||(!folder?files.find(f=>/\.md$/i.test(f.name)):null);
  const json=!attach&&!folder&&!md&&/\.json$/i.test(chosen.name)?chosen:null;
  if((md||json)?.size>4194304)throw new Error('Choose a checklist smaller than 4 MB.');
  if(json&&/\.modelstudio\.json$/i.test(json.name)){
