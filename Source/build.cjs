@@ -7,13 +7,13 @@ const write=(name,value)=>{
  fs.mkdirSync(path.dirname(filename),{recursive:true});
  fs.writeFileSync(filename,value);
 };
-const core=['workflows','specs','sources','source-checks','setup-checks','setup-interactions','setup-combinations','rules','engine','design-reference','reference-checks','reference-interactions','planning','analysis','combinations','interactions','fpa','valuation','models','blocks','evidence-scope','handoff','agent-guide','reviewer','delivery'];
+const core=['workflows','specs','sources','source-checks','setup-checks','setup-interactions','setup-combinations','rules','engine','design-reference','reference-checks','reference-interactions','planning','analysis','combinations','interactions','fpa','valuation','models','blocks','evidence-scope','handoff','maestro','agent-guide','reviewer','delivery'];
 const files=[...core,'portable','templates','source-ui','output-folder','project-ui','picker','folder','canvas','workbook-evidence','review','ui'];
 const js=files.map(name=>read(name+'.js')).join('\n');
 const css=['style0','style1','style2','style3','picker','sources','projects','folder','review'].map(name=>read(name+'.css')).join('\n');
 function engine(){
  const engineScript=core.map(name=>read(name+'.js')).join('\n')+'\n'+read('templates.js').split('function templateItems')[0];
- return new Function(engineScript+'\nreturn {modelPacks,fpaSections,valuationApproaches,valuationIssues,presetProject,modelIndex,modelRules,checkRules,blockLibrary,blankProject,setBlocks,markdown,parseMarkdown,packDesign,unpackDesign,allTasks,copy,ordered,applyRules,matchesFor,validateRules,catalog,suggestModel,fresh,topological,branch,syncSelection,scopedTask,unscopedTask,scopeDirections,compareReturn,scopeBody,evidenceIssue,agentGuide,agentPrompt}')();
+ return new Function(engineScript+'\nreturn {modelPacks,fpaSections,valuationApproaches,valuationIssues,presetProject,modelIndex,modelRules,checkRules,blockLibrary,blankProject,setBlocks,markdown,parseMarkdown,packDesign,unpackDesign,allTasks,copy,ordered,applyRules,matchesFor,validateRules,catalog,suggestModel,fresh,topological,branch,syncSelection,scopedTask,unscopedTask,scopeDirections,compareReturn,scopeBody,evidenceIssue,agentGuide,agentPrompt,maestroPlan}')();
 }
 module.exports=engine;
 if(require.main===module){

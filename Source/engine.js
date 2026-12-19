@@ -44,6 +44,7 @@ function branch(p,name,reset=true){
  delete q.projectId;delete q.revision;
  if(reset){
   delete q.designReference;
+  delete q.maestro;
   if(q.layout){delete q.layout.folder;if(!Object.keys(q.layout).length)delete q.layout}
  }
  if(reset){for(const t of allTasks(q)){t.status=' ';t.note=''}Object.assign(q,{...blankDataFields(),dataSources:p.dataSources||'',calculations:'Planning only',model:'Unconfirmed',destination:'',modelFile:'',date:'',decision:'',owner:'',currency:'',context:'',source:'',inventory:[]})}
@@ -90,6 +91,11 @@ function markdown(p,portable=false){
     ...directions.map(x=>'- '+x),'');
   if(p.inventory.length)lines.push('## Source inventory','',...p.inventory.map(f=>'- '+flat(f)),'');
  }
+ if(!portable&&maestroEnabled(p)){
+  lines.splice(lines.indexOf('## Agent instructions')-1,0,maestroHeader);
+  const inventory=lines.indexOf('## Source inventory');
+  lines.splice(inventory<0?lines.length:inventory,0,...maestroLines(p,matches),'');
+ }
  if(p.evidenceScope){
   lines.splice(lines.indexOf('## Agent instructions')-1,0,'Evidence scope: '+p.evidenceScope);
   lines.splice(lines.indexOf('## Agent instructions')+2,0,...scopeDirections(p).map(x=>'- '+x));
@@ -134,10 +140,14 @@ const retiredDirections=[
 function parseMarkdown(text){
  const lines=text.replace(/\r\n?/g,'\n').split('\n');
  if(!text.includes('<!-- Model Studio 1 -->')||!lines[0].startsWith('# '))throw new Error('Unrecognized project format.');
- const p=fresh('val',lines[0].slice(2).trim());p.stages=[];p.wf=null;
+ // Tracked full workflows can put the library and extra checks between
+ // project ID and revision. Resolve their workflow from the header first.
+ const workflowId=line=>line==='Workflow: FP&A'?'fpa':line==='Workflow: Valuation'?'val':null;
+ const header=lines.slice(1,Math.max(1,lines.indexOf('## Agent instructions')));
+ const p=fresh('val',lines[0].slice(2).trim());p.stages=[];p.wf=workflowId(header.find(workflowId));
  const triggers=[];
  const acceptedDirections=new Set([...retiredDirections,...Object.values(modelingInstructions),...Object.values(dataDirections),...dataKinds.map(k=>k.direction),...Object.values(specs).flatMap(([,options])=>Object.values(options))].filter(Boolean));
- let libraryVersion=1;
+ let libraryVersion=1,waterfall=null;
  let block='header',s=null,t=null,seen=new Set(),inNote=false;
  for(let j=1;j<lines.length;j++){
   let l=lines[j],m;
@@ -155,6 +165,7 @@ function parseMarkdown(text){
    seen.add(m[1]);s={id:m[1],title:m[2],inputs:[],output:'',tasks:[]};p.stages.push(s);t=null;block='stage';continue
   }
   if(block==='header'){
+   if(l===maestroHeader&&!p.maestro){p.maestro=true;continue}
    if(l.startsWith('Project ID:')){
     if(p.projectId||!/^Project ID: [A-Za-z0-9_-]{6,80}$/.test(l))throw Error(modelText('Invalid project ID.','ID de projeto inválido.'));
     p.projectId=l.slice(12);continue;
@@ -182,7 +193,7 @@ function parseMarkdown(text){
     if(!layout||Array.isArray(layout)||typeof layout!=='object'||!Object.entries(layout).every(([k,xy])=>/^(?:[A-Z][a-zA-Z0-9_-]+|memo|folder)$/.test(k)&&Array.isArray(xy)&&xy.length===2&&xy.every(v=>Number.isFinite(v)&&Math.abs(v)<=100000)))throw Error('Invalid canvas coordinates.');
     p.layout=layout;continue
    }
-   if(l.startsWith('Workflow: ')){p.wf=l.trim()==='Workflow: FP&A'?'fpa':l.trim()==='Workflow: Valuation'?'val':null;validateRules(p.customRules,p.wf);continue}
+   if(l.startsWith('Workflow: ')){p.wf=workflowId(l.trim());validateRules(p.customRules,p.wf);continue}
    if(l.startsWith('Extra checks: ')&&p.wf){
     p.topics=l.slice(14).split(' | ').map(label=>Object.keys(topics[p.wf]).find(key=>topics[p.wf][key]===label));
     if(p.topics.includes(undefined))throw Error('Unrecognized project focus. Use Model setup to change the checks.');
@@ -191,6 +202,12 @@ function parseMarkdown(text){
    if(l.startsWith('Update scope:')){p.destination=l.slice('Update scope:'.length).trim();continue}
    const k=Object.keys(fields).find(k=>l.startsWith(fields[k]+':'));
    if(k){p[k]=l.slice(fields[k].length+1).trim();continue}
+  }
+  if(block==='agent'&&l===maestroHeading&&p.maestro&&!waterfall){
+   const end=lines.indexOf(maestroEnd,j+1);
+   if(end<0)throw Error(modelText('Incomplete Maestro instructions.','Instruções incompletas do Maestro.'));
+   waterfall=lines.slice(j,end+1).filter(line=>line.trim());
+   j=end;continue;
   }
   if(block==='files'&&l.startsWith('- ')){p.inventory.push(l.slice(2));continue}
   if(block==='reference'&&parseReferenceLine(p.designReference,l))continue;
@@ -226,6 +243,10 @@ function parseMarkdown(text){
  }
  if(p.stages.some(s=>new Set(s.inputs).size!==s.inputs.length))throw Error('Remove duplicate stage inputs.');
  topological({stages:p.stages.slice()});
+ // Validate the issued assignment map before any migration. Progress notes
+ // never change scheduling, and a modified map cannot authorize a launch.
+ if(p.maestro&&(!maestroEnabled(p)||!waterfall||waterfall.join('\n')!==maestroLines(p,matches).filter(Boolean).join('\n')))
+  throw Error(modelText('Maestro instructions do not match the project. Export a fresh brief.','As instruções do Maestro não correspondem ao projeto. Exporte um novo arquivo.'));
  // Upgrade old briefs in place without rebuilding edited tasks or restoring deleted ones.
  if(libraryVersion<currentLibraryVersion)for(const r of matches){
   if((checkIntroduced.get(r.id)||1)>libraryVersion&&!seen.has(r.id)&&!p.customRules.some(c=>c.id===r.id)){

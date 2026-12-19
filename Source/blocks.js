@@ -129,7 +129,7 @@ function selectionMatches(p,subset){
   const target=(custom||rule.blocks?.length)?rule.to[0]:partners.at(-1)?.id||rule.to.find(k=>ids.has(k))||stages[0].id;
   const settings=isSetupRule(rule)?setupConditions(rule):conditions.map(([,v])=>v);
   const reason=[...settings,...sourceConditions(rule),...triggers.map(id=>flat(stages.find(s=>s.id===id).title))].join(' + ');
-  rows.push({...mappedCheck(rule,stages),target,reason});
+  rows.push({...mappedCheck(rule,stages),target,reason,triggerIds:triggers});
  }
  return rows;
 }

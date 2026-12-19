@@ -37,6 +37,16 @@ Os nomes dos botões abaixo seguem a interface em inglês.
 
 Em **Models & blocks**, clique novamente em um modelo marcado para removê-lo. Se o modelo estiver parcialmente selecionado, o clique adiciona os blocos que faltam. Confira o resultado em **Preview READ.md** antes de clicar em **Apply selection**.
 
+## Como coordenar especialistas com o Maestro
+
+Em **Model setup**, escolha **Agent calculations → Calculate and build**, marque **Um especialista por bloco** e salve. Abra **Agent brief → Sequência do Maestro** para conferir a ordem prevista. Envie o `READ.md` e o texto de **Copy agent prompt** para uma sessão autorizada que possa iniciar agentes, executar código e recalcular a planilha. O HTML apenas prepara as instruções.
+
+A sessão principal assume o papel de Maestro. Blocos independentes podem avançar em paralelo. O especialista em fluxo de caixa, por exemplo, só começa quando o responsável pela DRE termina e o Maestro confere o lucro líquido, mesmo que precise apenas do endereço da célula. Blocos compartilhados têm um único responsável.
+
+Cada especialista devolve código e evidências. O Maestro integra a planilha, atualiza a lista de tarefas e testa as correções e os resultados afetados. Após duas tentativas de correção sem sucesso, o Maestro tenta resolver o problema e consulta o usuário se a falha persistir. Decisões financeiras exigem consulta imediata. Sem acesso aos especialistas, o Maestro pede autorização antes de continuar sozinho.
+
+A opção começa desmarcada. Manter o progresso de um projeto importado pode restaurá-la. Iniciar um projeto a partir de um modelo reutilizável ou selecionar **Planning only** ou **Verify only** desativa a opção.
+
 ## Como escolher um modelo de FP&A
 
 O indicador **Incluído** significa que os blocos já estão na seleção. Clique no modelo para mantê-lo de forma independente. Por exemplo, selecione o modelo de três demonstrações junto com o DCF para conservar as demonstrações ao remover o DCF. Use **Manter** para conservar um bloco individual. Em projetos antigos sem registro das escolhas, os blocos existentes são tratados como escolhas individuais.

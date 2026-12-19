@@ -50,13 +50,26 @@ const instructionsFor=p=>Object.entries(specs).map(([key,[,rules]])=>{
 });
 const defaults=()=>Object.fromEntries(Object.entries(specs).map(([k,[,rules]])=>[k,Object.keys(rules)[0]]));
 const designKeys=[...Object.keys(specs),'destination','modelFile','source'];
+function maestroField(values,editor){
+ const build=values.calculations==='Calculate and build';
+ const count=editor?values.stages.length:0;
+ const label=count===1?modelText('1 block','1 bloco'):modelText(count+' blocks',count+' blocos');
+ return `<label class="maestro-option"${build?'':' hidden'}>
+  <input type="checkbox" id="maestro" aria-labelledby="maestroLabel" aria-describedby="maestroHelp"${build?'':' disabled'}${build&&values.maestro===true?' checked':''}>
+  <span><strong id="maestroLabel">${modelText('One specialist per block','Um especialista por bloco')}</strong>${count?'<small>'+label+'</small>':''}</span>
+  <small id="maestroHelp">${modelText('The session receiving your prompt acts as Maestro. Each specialist waits for all prerequisite blocks to finish and for the Maestro to verify their outputs.','A sessão que recebe seu prompt atua como Maestro. Cada especialista só começa quando todos os blocos necessários terminam e o Maestro confere os resultados.')}</small>
+ </label>`;
+}
+function readMaestro(){
+ return val('calculations')==='Calculate and build'&&!!$('maestro')?.checked;
+}
 function setupFields(values,editor=false){
  const list=Object.entries(specs).filter(([key])=>key!=='outputAction').map(([key,[label,rules]])=>{
   const v=values[key]||Object.keys(rules)[0];
   const caption=key==='orientation'?modelText('Period axis','Eixo dos períodos'):label;
   return `<label class="field">${caption}<select id="${key}" data-spec="${key}">${options(Object.keys(rules).map(x=>[x,x]),v)}</select><small id="explain-${key}">${esc(rules[v])}</small></label>`;
  });
- return '<div class="specgrid">'+list.slice(0,2).join('')+'</div>'+referenceFields(values.designReference)+sourceFields(values,editor)+
+ return '<div class="specgrid">'+list.slice(0,2).join('')+'</div>'+maestroField(values,editor)+referenceFields(values.designReference)+sourceFields(values,editor)+
   '<div class="specgrid">'+list.slice(2).join('')+'</div>'+ruleInputs(values,editor);
 }
 function inventoryView(items){
@@ -64,10 +77,11 @@ function inventoryView(items){
 }
 let sourceDraft=[];
 function readDesign(){
- return {...readSources(),designReference:readReference(),customRules:copy(draftRules),topics:selectedTopics(),...Object.fromEntries(designKeys.map(k=>[k,flat(val(k))])),inventory:[...sourceDraft]};
+ return {...readSources(),maestro:readMaestro(),designReference:readReference(),customRules:copy(draftRules),topics:selectedTopics(),...Object.fromEntries(designKeys.map(k=>[k,flat(val(k))])),inventory:[...sourceDraft]};
 }
 function briefControls(p){
- return [p.model,p.calculations,hasAction(p)&&p.outputAction,p.dataSources,p.platform,p.orientation,p.method,p.direction].filter(x=>x&&x!=='Undecided'&&x!=='Unconfirmed').map(esc).join(' · ');
+ const specialists=p.maestro&&p.calculations==='Calculate and build'&&modelText('One specialist per block','Um especialista por bloco');
+ return [p.model,p.calculations,specialists,hasAction(p)&&p.outputAction,p.dataSources,p.platform,p.orientation,p.method,p.direction].filter(x=>x&&x!=='Undecided'&&x!=='Unconfirmed').map(esc).join(' · ');
 }
 function refreshForm(added){
  const offset=$('dialogbody')?.scrollTop||0;
@@ -86,6 +100,11 @@ function refreshForm(added){
 globalThis.document?.addEventListener('change',e=>{
  const k=e.target.dataset.spec;
  if(k&&k!=='outputAction')$('explain-'+k).textContent=specs[k][1][e.target.value];
+ if(k==='calculations'){
+  const toggle=$('maestro');
+  toggle.disabled=toggle.parentElement.hidden=e.target.value!=='Calculate and build';
+  if(toggle.disabled)toggle.checked=false;
+ }
 });
 
 // Each selected topic contributes a task. Combinations contribute additional tasks.
