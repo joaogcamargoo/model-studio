@@ -17,12 +17,13 @@ const exampleFiles={intro:'Intro to 3-Statement Modeling',cash:'CFI Figure 06 - 
 const examples=Object.keys(exampleFiles);
 const groups={
  fpa:['three','budgetForecast','dcf','scenarios','zbb','aop','pricing','capacity','allocation','automation'],
- val:['dcf','lbo','credit','merger']
+ val:['income','market','assetBased','deals','dcf','lbo','credit','merger']
 };
 const visible=[...new Set([...groups.fpa,...groups.val])];
 const removals={
  budgetForecast:'MPlanCycle',scenarios:'MCaseImpact',zbb:'MZeroBase',aop:'MAop',pricing:'MPricing',
  capacity:'MWorkforce',allocation:'MAllocation',automation:'MParallel',
+ income:'MIncomeBasis',market:'MMarketBasis',assetBased:'MAssetBasis',deals:'MDealBasis',
  lbo:'MReturns',dcf:'MTerminal',credit:'MCovenant',merger:'MPurchase'
 };
 const extended=['budgetForecast','lbo','dcf','credit','merger'];
@@ -126,7 +127,7 @@ async function run(){
   assert.deepEqual(await selected(),sorted(three),'The shortcut preselects exactly three statements');
   const sections=el('#pickPresets .preset-group');
   assert.deepEqual(await sections.evaluateAll(ns=>ns.map(n=>n.dataset.collection)),['fpa','val'],'Model picker sections');
-  assert.equal(await el('#pickPresets [data-pack]').count(),14);
+  assert.equal(await el('#pickPresets [data-pack]').count(),groups.fpa.length+groups.val.length);
   for(const group of ['fpa','val']){
    const section=el('#pickPresets [data-collection="'+group+'"]');
    assert(await section.locator('.preset-group-title').isVisible());
@@ -151,8 +152,10 @@ async function run(){
   await pack('scenarios');await el('#nextModels').click();
   assert.deepEqual(await visiblePage(),groups.fpa.slice(5));
   await pack('allocation');
-  await el('[data-model-group="val"]').click();await pack('credit');await pack('merger');
-  assert.deepEqual(await visiblePage(),groups.val);
+  await el('[data-model-group="val"]').click();
+  assert.deepEqual(await visiblePage(),groups.val.slice(0,4),'Show approaches before standalone Valuation models');
+  await el('#nextModels').click();await pack('credit');await pack('merger');
+  assert.deepEqual(await visiblePage(),groups.val.slice(4));
   const mixedKeys=sorted(new Set([...packs.scenarios,...packs.allocation,...packs.credit,...packs.merger]));
   assert.deepEqual(await selected(),mixedKeys,'Selections persist across model groups and pages');
   checkDraft(await el('#scopeLive .pick-brief pre').textContent(),mixedKeys);

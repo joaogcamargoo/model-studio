@@ -8,7 +8,7 @@ const packIds=modelPacks.map(p=>p.id);
 const groups={
  fpa:['three','budgetForecast','scenarios','zbb','aop','pricing','capacity','allocation','automation'],
  legacy:['budget','forecast','drivers','liquidity','scenarioLegacy','variance','capital','trend'],
- val:['dcf','lbo','credit','merger'],
+ val:['income','market','assetBased','deals','dcf','lbo','credit','merger'],
  examples:['intro','cash','retail']
 };
 assert.equal(packIds.length,count(packIds));

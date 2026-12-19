@@ -50,10 +50,18 @@ Em **New project → Blank canvas → FP&A**, abra **FP&A model or project** ou 
 
 O DCF usa os mesmos blocos em FP&A e Valuation. O projeto de automação descreve o mapeamento, os controles de atualização e a conciliação em paralelo. O HTML não conecta sistemas nem publica relatórios. Projetos antigos preservam as seleções e o progresso. Os [modelos anteriores](models.md#earlier-fpa-templates) continuam disponíveis para importação.
 
+## Como escolher os métodos de valuation
+
+Em **New project → Blank canvas → Valuation**, escolha uma das [quatro abordagens](models.md#valuation) de renda, de mercado, patrimonial ou de transações e opções. Cada abordagem começa com seis blocos e 13 verificações adicionais. Marque os métodos que deseja incluir no `READ.md`. Nenhum vem selecionado.
+
+Em **Add blocks → Valuation**, você pode combinar abordagens. Abra **Methods** para incluir ou remover métodos. A opção **Football field comparison** pede um gráfico de faixas de valor. Se houver menos de dois resultados vinculados, o aplicativo avisa na tela e no `READ.md`. Uma conexão interrompida ou uma etapa ausente no cálculo do DCF ou do LBO exclui o resultado afetado da contagem. Cabe ao agente conferir se as faixas são comparáveis.
+
+Os atalhos de **DCF**, **LBO**, **Credit analysis** e **M&A** continuam em **Standalone models**. Em telas menores, use a seta acima das abordagens para chegar aos atalhos.
+
 ## Como pedir uma revisão independente
 
 1. Guarde o `READ.md` original. Peça ao agente que montou o modelo para entregar a planilha final, os registros de testes, o `READ - For Reviewer.md` e o `Reviewer Prompt.md` na pasta de saída autorizada ou como anexos. O primeiro arquivo Markdown registra as verificações declaradas pelo agente. O segundo orienta a revisão.
-2. Abra uma conversa nova com outro agente que possa acessar as fontes e inspecionar a planilha no aplicativo original. Cole o conteúdo de `Reviewer Prompt.md`. Se a entrega for anterior a essa função, use **Agent brief → Return review → Copiar prompt de revisão** ou baixe **Reviewer Prompt.md**. Confira os caminhos e identifique a versão final da planilha e os registros corretos.
+2. Abra uma conversa nova com outro agente que possa acessar as fontes e inspecionar a planilha no aplicativo original. Cole o conteúdo de `Reviewer Prompt.md`. O `READ.md` original também contém as instruções de revisão. Confira os caminhos e identifique a versão final da planilha e os registros corretos.
 3. Forneça as instruções originais, a lista devolvida, as fontes autorizadas, a referência de apresentação, o modelo e os registros. Um caminho não concede acesso ao arquivo. Retire informações confidenciais desnecessárias.
 4. Leia o relatório separado `Independent Review.md`. Confira as evidências por ID, os cálculos independentes, as diferenças, os testes visuais e as limitações de acesso. Valores salvos, por si só, não comprovam as fórmulas nem o recálculo.
 

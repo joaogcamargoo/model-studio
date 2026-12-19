@@ -392,7 +392,7 @@ summary{cursor:pointer;color:var(--teal)}
 .pick-main{padding:16px 20px}
 .pick-main #findBlock{padding:9px 12px;flex-shrink:0}
 .picker .pick-tabs{align-items:center;position:relative;gap:3px;flex-shrink:0}
-.picker .pick-tabs .sub{padding:7px 8px;font-size:12px;white-space:nowrap}
+.picker .pick-tabs .sub{padding:7px 5px;font-size:12px;white-space:nowrap}
 #pickerMore{margin-left:auto;overflow-wrap:normal}
 #pickerMore summary{display:flex;align-items:center;gap:3px;color:var(--sub)}
 #pickerMore summary.on{color:var(--teal)}
@@ -405,6 +405,20 @@ summary{cursor:pointer;color:var(--teal)}
  min-width:162px;padding:5px;box-shadow:var(--lift);
 }
 #pickerMore .sub{justify-content:flex-start}
+.project-methods{margin:0 0 16px;border:0;padding:0;min-width:0}
+.project-methods legend,.method-heading{font-size:13px;font-weight:590;color:var(--sub);padding:0}
+.method-heading{margin:16px 0 7px}
+.project-methods>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px}
+.method-choice{
+ display:flex;align-items:flex-start;gap:10px;min-width:0;padding:10px;border-radius:8px;
+ background:var(--field);border:1px solid var(--line);font-size:13px;cursor:pointer;overflow-wrap:anywhere;
+}
+.method-choice:hover{border-color:var(--teal)}
+.method-choice:has(:checked){background:var(--tint);border-color:color-mix(in srgb,var(--teal) 65%,var(--line))}
+.method-choice strong{font-weight:560}
+.method-choice small{font-size:12px;color:var(--muted)}
+.method-description{display:block;margin-top:3px;line-height:1.45}
+#blockList .method-choice+.method-choice{margin-top:6px}
 .pick-row details li{margin:4px 0 10px;line-height:1.4}
 .pick-row details li strong{font-size:12.5px;color:var(--ink)}
 .pick-row details li p{color:var(--sub);font-size:12.5px;margin-top:3px}
@@ -502,8 +516,10 @@ summary{cursor:pointer;color:var(--teal)}
  .pick-brief summary svg:first-child{display:none}
 }
 @media(max-width:560px){
- .picker .pick-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
- .picker .pick-tabs .sub{font-size:11.5px;padding:6px 3px;white-space:normal}
+ .picker .pick-tabs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+ .picker .pick-tabs>*{grid-column:span 3}
+ .picker .pick-tabs>:nth-child(-n+3){grid-column:span 4}
+ .picker .pick-tabs .sub{font-size:11.5px;padding:6px 3px;white-space:normal;overflow-wrap:anywhere}
  #pickerMore{margin:0}
  #pickerMore summary{justify-content:center}
  #pickerMore summary.on{white-space:normal;text-align:center}
@@ -647,10 +663,6 @@ summary{cursor:pointer;color:var(--teal)}
 .review-panel .review-id{margin:2px 0 12px;font:11px/1.6 ui-monospace,monospace}
 .review-panel code{color:var(--ink)}
 .review-tools{margin-bottom:12px}
-.review-handoff{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.review-handoff>strong{font-size:14px}
-.review-handoff details{margin-bottom:0}
-#reviewerPrompt{max-height: min(42vh,380px);margin:0;padding:12px;border-top:1px solid var(--line);white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;font-size:12px;line-height:1.55;user-select:text}
 .review-count,.review-file,#returnReview{border-top:1px solid var(--line);padding-top:12px;margin:12px 0 8px}
 .review-count{font-weight:600}
 .review-file{color:var(--teal)}
@@ -2828,6 +2840,25 @@ function registerSetupChecks(){
  const blank='Blank template',partial='Partly filled',filled='Filled model';
 
  group({calculations:build},[
+  ['VALINCOME','MIncomeBasis','Test the income cutoff','Move the cutoff across one receipt in a test copy. Reconcile realized and remaining benefits without counting the receipt twice. Restore the date.'],
+  ['VALMARKET','MMarketBasis','Verify sample controls','Toggle a rejected observation in a test copy. Confirm the sample count, eligibility and statistics change consistently and restore the approved selection.'],
+  ['VALASSETS','MAssetBasis','Test ownership filters','Trace a partially owned asset through gross and attributable amounts. Confirm consolidation and ownership adjustments apply once.'],
+  ['VALDEAL','MDealBasis','Test an unavailable decision','Model an expired right or binding constraint. Verify the model prevents or flags an infeasible outcome and restore the baseline.'],
+  ['VALDDM','MDdm','Test the Gordon boundary','In a copy set perpetual growth equal to the cost of equity. Require a visible invalid-case flag and no numerical result, then restore the original rate.'],
+  ['VALCAP','MCapIncome','Test the rate denominator','Use a valid cap rate and independently recover the normalized benefit from the indicated value. Verify a zero rate blocks division.'],
+  ['VALROYALTY','MRoyalty','Test the royalty base','Set the royalty rate to zero in a copy and verify avoided payments vanish while independent expenses remain visible.'],
+  ['VALEXCESS','MExcess','Trace one contributory charge','Change one required return and verify the residual moves by the corresponding charge with the opposite sign. Restore the original rate.'],
+  ['VALEVA','MEva','Test a zero spread','Set the operating return equal to the matched cost of capital for one period in a copy. Check that economic profit for that period is zero.'],
+  ['VALTRADING','MTrading','Test the peer selection','Exclude one eligible peer and recalculate the sample and summary statistics independently. Ensure rejected peers remain excluded after restoring the baseline.'],
+  ['VALDEALS','MPrecedent','Test transaction adjustments','Trace one contingent payment through the price, multiple and target value. Verify a change affects only the intended transaction before recomputing the range.'],
+  ['VALNAV','MNav','Test the book-value baseline','Remove revaluations and unrecorded items temporarily. Confirm the result returns to book equity on the same ownership basis.'],
+  ['VALREPLACE','MReplace','Rebuild a replacement estimate','Change the unit quantity in a copy. Check variable installation costs, independent fixed charges and obsolescence separately.'],
+  ['VALSALE','MLiquidate','Test a shortfall','Reduce proceeds below a senior claim. Verify the shortfall is explicit and no lower-priority recovery uses the same cash.'],
+  ['VALOPTION','MOption','Test the exercise boundary','Rebuild the expiry payoff just below and above the exercise threshold. Check that an expired right contributes no subsequent exercise value.'],
+  ['VALFIELD','MField','Test the chart links','Move one supported endpoint in a copy. Verify the correct bar moves, then remove the endpoint and confirm the missing range cannot display as zero. Restore the baseline.']
+ ]);
+
+ group({calculations:build},[
   ['FPACLOSE','MPlanCycle','Test a close in a disposable copy','Close a partial quarter, rerun and restore. Confirm the frozen budget stays fixed and quarterly actuals advance only once.'],
   ['FPACASE','MCaseImpact','Change the case without overwriting the baseline','Exercise each supported case with one selector. After restoration compare the driver cells and all result deltas to the original base.'],
   ['FPAPACKAGE','MZeroBase','Test a funding request','On a copy change the minimum service requirement. Only the relevant package cost should move. The approval must remain independent.'],
@@ -4075,7 +4106,8 @@ function markdown(p,portable=false){
   const version=setupVersion||(p.stages.some(s=>s.id==='MData')?4:3);
   const header=financial?['<!-- Library '+p.wf+' v'+version+' -->','Model: '+modelLabel(p)]:['Workflow: '+modeName(p.wf)];
   const preset=financial&&exactModel(p.stages);
-  if(preset)header.push('Purpose: '+preset.description);
+  const purpose=financial&&(preset?.description||valuationPurpose(p));
+  if(purpose)header.push('Purpose: '+purpose);
   lines.splice(3,lines.length-3,'<!-- Selected blocks -->',...header,
     ...chosen.map(k=>headerLabel(p,k)+': '+flat(p[k])),'','## Agent instructions','',
     ...directions.map(x=>'- '+x),'');
@@ -4298,7 +4330,7 @@ function fromPick(info,name,wf,keep){
  return p;
 }
 function catalog(){
- let m=['# Model Studio · Financial modeling workflows','','## Model specification','','Choose source types, workspace folder, starting model, output action, calculation permission, platform, layout, forecast method and build sequence under Model setup. Each project file records the selection and delivery location. A missing permission means planning only.','',...Object.values(specs).map(([label,rules])=>'- **'+label+'** — '+Object.keys(rules).join(' / ')),'','Choose an **FP&A** model or project for planning, operating decisions or reporting controls. **Valuation** includes the same corporate DCF as FP&A. Use Capital Allocation & ROI Analysis for individual investments and portfolios.','','This is the reusable template. Track each engagement in its own Projects/project-name/READ.md. Preserve original task IDs when moving a stage. ★ flags essential checks. Complete other applicable tasks too. Follow the displayed sequence. IDs preserve the original references even when a task moves. Use Ask for evidence, Build for schedules, Adapt for project choices, Detail for exceptions and Validate for tests.','','## Execution order','','Follow the selected inputs, outputs and checks in READ.md. For a rolling forecast, reconcile the close and compare actuals with the approved baseline. For reporting automation, document the source mapping and validate a frozen parallel run before proposing a handoff. In valuation, screen peers before estimating beta, use approved forecasts when available and choose discount timing before terminal value. Confirm the peer range after the DCF. Record independent review before publication.'];
+ let m=['# Model Studio · Financial modeling workflows','','## Model specification','','Choose source types, workspace folder, starting model, output action, calculation permission, platform, layout, forecast method and build sequence under Model setup. Each project file records the selection and delivery location. A missing permission means planning only.','',...Object.values(specs).map(([label,rules])=>'- **'+label+'** — '+Object.keys(rules).join(' / ')),'','Choose an **FP&A** model or project for planning, operating decisions or reporting controls. **Valuation** includes the same corporate DCF as FP&A. Use Capital Allocation & ROI Analysis for individual investments and portfolios.','','This is the reusable template. Track each engagement in its own Projects/project-name/READ.md. Preserve original task IDs when moving a stage. ★ flags essential checks. Complete other applicable tasks too. Follow the displayed sequence. IDs preserve the original references even when a task moves. Use Ask for evidence, Build for schedules, Adapt for project choices, Detail for exceptions and Validate for tests.','','## Execution order','','Follow the selected inputs, outputs and checks in READ.md. For a rolling forecast, reconcile the close and compare actuals with the approved baseline. For reporting automation, document the source mapping and validate a frozen parallel run before proposing a handoff. For valuation, choose an approach and the methods to include. Compare only supported ranges for the same subject and claim. Record independent review before publication.'];
  m.splice(2,0,...catalogBlocks(),'','## Financial data sources','',...dataKinds.map(k=>'- **'+k.name+'** — '+k.direction),'',dataDirections.overlap,'');
  for(const wf of ['fpa','val']){
   const b=BOOK[wf],p=fresh(wf,'Template');
@@ -4795,6 +4827,19 @@ function registerReferenceInteractions(){
  const excel='Excel',sheets='Google Sheets',numbers='Numbers',python='Python';
  const horizontal='Horizontal',vertical='Vertical',hybrid='Hybrid';
  const top='Top-down',bottom='Bottom-up',summary='Top to bottom',detail='Bottom to top';
+
+ group('structure',{calculations:build,outputAction:create},[
+  ['VALSCOPE','MIncomeBasis/MMarketBasis/MAssetBasis/MDealBasis','Rebuild the scope for the selected interest','Map the example’s input, calculation and result sections to the chosen approaches. Omit unselected methods and identify any missing rights, dates or ownership information.'],
+  ['VALMARKET','MTrading/MPrecedent','Keep the comparison population independent','Use the reference table structure only. Replace every observation, metric date and inclusion flag. Check that hidden rows and summary ranges exclude the example.'],
+  ['VALASSETS','MNav/MReplace/MLiquidate','Reconcile the target asset register','Match the example’s asset classes and priority columns to the target. Flag omitted assets, duplicate IDs, inapplicable lien ranks or a different premise of value.']
+ ]);
+ group('method',{calculations:build,outputAction:create},[
+  ['VALINCOME','MDdm/MCapIncome/MEva','Verify the capitalization convention','Compare the example’s first benefit date, capital claim, compounding and continuing assumptions with the selected calculation. Rebuild the result with target evidence.'],
+  ['VALRIGHTS','MRoyalty/MExcess/MOption','Reassess contractual assumptions','Match the target rights, remaining life, uncertainty and exercise terms before borrowing a calculation. Do not import example rates, payoffs or attrition curves.']
+ ]);
+ group('presentation',{calculations:build,outputAction:create},[
+  ['VALFIELD','MField','Replace every reference range','Rebuild chart links, units, labels and scale for the chosen methods. Inspect hidden series and shapes for stale values. Omit unsupported intervals and disclose exclusions.']
+ ]);
 
  group('method',{calculations:build,outputAction:create},[
   ['FPAPERIOD','MPlanCycle/MAop','Reconcile the planning calendar','Map the example’s close boundary and fiscal rollup to the selected plan. Keep the target year, approved versions and actuals independent of example data.'],
@@ -5935,6 +5980,325 @@ function registerFpaChecks(){
  ])whenTogether(...row);
 }
 
+// An approach owns its scoping work. Optional methods remain independent choices.
+// DCF and LBO use the same multi-block models as the standalone shortcuts.
+const valuationApproaches={
+ income:['dcf','MDdm','MCapIncome','MRoyalty','MExcess','MEva'],
+ market:['MTrading','MPrecedent'],
+ assetBased:['MNav','MReplace','MLiquidate'],
+ deals:['lbo','MOption']
+};
+// These are the essential calculation chains, not the presentation blocks of
+// the larger presets. The final node supplies the comparison.
+const valuationChains={
+ dcf:['MFcf','MDiscount','MTerminal','Bdcf','MValue'],
+ lbo:['MEntry','MDebt','MFunding','MSweep','MExit','MReturns']
+};
+const valuationResult=key=>valuationChains[key]?.at(-1)||key;
+const hasValuationBlocks=stages=>stages.some(s=>Object.hasOwn(valuationTrail,s.id));
+function selectedValuationMethod(p,ids,key){
+ if(ids.has(valuationResult(key)))return true;
+ if(key==='dcf'&&ids.has('Bdcf'))return true;
+ return !!valuationChains[key]&&p.owners?.presets.includes(key);
+}
+function valuationPack(id,basis,en,pt,description,descricao){
+ return {id,group:'val',title:modelText(en,pt),description:modelText(description,descricao),
+  keys:['MTime','MData','MInputs','MDrivers',basis,'MDash'],basis};
+}
+const valuationPacks=[
+ valuationPack('income','MIncomeBasis','Income approach','Abordagem da renda',
+  'Define the income stream, claim and risk. Choose how to convert future benefits to present value.',
+  'Defina os benefícios, os direitos e o risco. Escolha como trazer os fluxos futuros a valor presente.'),
+ valuationPack('market','MMarketBasis','Market approach','Abordagem de mercado',
+  'Set comparability criteria and a consistent date, metric and ownership basis before choosing market evidence.',
+  'Defina os critérios de comparação, a data, a métrica e a participação antes de escolher as evidências de mercado.'),
+ valuationPack('assetBased','MAssetBasis','Asset-based approach','Abordagem patrimonial',
+  'Reconcile the asset and liability register and choose the premise for valuing the holdings.',
+  'Concilie o inventário de ativos e passivos e escolha a premissa de avaliação do patrimônio.'),
+ valuationPack('deals','MDealBasis','Deals & options','Transações e opções',
+  'Define who owns the claim, the contractual rights, decision dates and constraints on the investment.',
+  'Identifique o titular, os direitos contratuais, as datas de decisão e as restrições ao investimento.')
+];
+const valuationTrail={},valuationLinks=[];
+function registerValuationBlocks(){
+ function link(from,to,title,detail){
+  modelingRows.find(row=>row.block.id===to).block.inputs.push(from);
+  valuationLinks.push([from,to,title,detail]);
+ }
+ function add(id,icon,en,pt,aliases,output,trail,evidence,tasks){
+  const pack=valuationPacks.find(p=>p.basis===id);
+  const title=modelText(en,pt);
+  moduleRow(id,pack?'setup':'analysis',icon,title,output,'','Valuation · '+title,aliases,tasks);
+  valuationTrail[id]=trail;
+  link('MData',id,'Source the evidence for '+en,evidence);
+  if(pack){
+   link('MTime',id,'Align dates for '+pack.title,'Reconcile the valuation date, information cutoff and effective dates. Flag later evidence, stale observations and unmatched units.');
+   link('MInputs',id,'Map inputs for '+pack.title,'Identify one owner and range for each input. Reconcile the perimeter, ownership percentage, currency, scale and conversion date before using it.');
+   link('MDrivers',id,'Test the assumptions for '+pack.title,'Identify the material assumptions with supported ranges. Distinguish observed data from judgments and link each active assumption only once.');
+  }else if(id!=='MField'){
+   link('MInputs',id,'Trace the inputs for '+en,'Trace a material input to the active assumption and original unit. Verify the sign and any date, scale or currency conversion before applying the method.');
+  }
+  link(id,'MDash','Reconcile the dashboard for '+en,pack?
+   'Disclose the subject, premise, valuation date, selected methods and unresolved evidence. If only scope is defined, label it as pending and withhold a value.':
+   'Tie each displayed result to its source cells and scenario. Show the date, currency, unit, claim and open limitations. Suppress unsupported figures.');
+ }
+ add('MIncomeBasis','clock','Income and risk basis','Base de renda e risco','income renda intrinsic intrínseco',
+  'A defined income stream and discount basis for the specified asset, business or ownership interest.',
+  'Reported performance → supported normalization → expected benefits by date and claim → matching risk and timing assumptions.',
+  'Reconcile the earnings base to dated statements or asset records. Source the risk assumptions independently of the desired value.',[
+   ['Ask','Define the benefits and beneficiary','Confirm the subject, rights, information cutoff, forecast horizon, useful life and requested value basis. Ask which method to use if none was selected.'],
+   ['Build','Bridge to a supportable income base','Reconcile history to recurring benefits. Show nonrecurring items, taxes, reinvestment and timing. Map each selected stream to its beneficiary and a risk measure with consistent currency, inflation and tax basis.'],
+   ['Validate','Test the economic life','Separate realized from prospective amounts. Justify any continuing benefit, growth and required investment. Stop where rights expire or the forecast ceases to be supportable.']
+  ]);
+ add('MMarketBasis','compare','Market evidence criteria','Critérios de mercado','market comparability relative mercado',
+  'A dated comparison universe and normalized target metrics on a consistent ownership basis.',
+  'Selection universe → inclusion and rejection log → aligned reference dates and accounting measures → subject metric.',
+  'Keep source dates and identifiers for the target and each observation. Record the observable price, currency, accounting source and evidence cutoff.',[
+   ['Ask','Set the comparison perimeter','Confirm the subject, ownership interest, valuation date, industry, geography, business mix and supported historical or forward period. Ask which market observations are authorized.'],
+   ['Build','Normalize the target and observations','Document inclusion and exclusion criteria before selecting the range. Adjust for differences in size, growth, profitability, leverage, leases, accounting policies and unusual items.'],
+   ['Validate','Check comparability','Match numerator and denominator claims, units, dates and fiscal windows. Flag stale, missing or nonmeaningful measures. Retain a rejection log and withhold a range if the sample is inadequate.']
+  ]);
+ add('MAssetBasis','layers','Asset and liability register','Inventário de ativos e passivos','assets ownership patrimonial',
+  'An ownership register with carrying amounts, restrictions, obligations and a stated premise of value.',
+  'Signed balance sheet → ownership and title checks → identified assets, liens, unrecorded rights and obligations.',
+  'Tie carrying amounts to the dated balance sheet and notes. Identify gaps in registers, appraisals, ownership evidence and contingent obligations.',[
+   ['Ask','Confirm the premise and unit of account','Identify the property or interest, whether assets operate together or separately, ownership shares, transfer restrictions and the assumed sale or use conditions.'],
+   ['Build','Reconcile the starting inventory','By unique ID show gross cost, accumulated depreciation, net book value, currency, encumbrances and associated obligations. Separately list unrecorded rights and exposures.'],
+   ['Validate','Reconcile rights and obligations','Tie ledger totals to available statements. Explain exclusions and unmatched items. Distinguish an individual asset value from the residual interest in a whole business.']
+  ]);
+ add('MDealBasis','fork','Rights and investment terms','Direitos e termos do investimento','deal option sponsor rights contrato',
+  'A map of decision rights, dates, cash commitments, financing restrictions and economic beneficiaries.',
+  'Contract and funding evidence → decision dates → enforceable rights, required cash and payoff priorities.',
+  'Cite the governing document and date for each right, payment, constraint and exercise condition. Separate proposed terms from binding commitments.',[
+   ['Ask','Define the decision','Confirm the holder, underlying asset or business, rights acquired, investment horizon, conditions and required return or payoff. Ask for missing contractual terms.'],
+   ['Build','Map eligible outcomes','Identify the decisions available at each date and the resulting payments, priorities and ownership changes. Distinguish committed amounts from contingent choices.'],
+   ['Validate','Verify feasibility','Check dates, expiry, funding availability, covenants and enforceable rights before treating a modeled outcome as attainable. Separate buyer-specific prices from standalone business value.']
+  ]);
+
+ add('MDdm','money','Dividend discount model (DDM)','Desconto de dividendos (DDM)','Gordon growth dividendos multistage',
+  'Equity value per share from expected dividends under a supported stable or multi-stage payout policy.',
+  'Earnings and payout → dividends per share by date → discounted dividends and terminal price → equity per share.',
+  'Verify dividend dates, payout policy, preferred rights and splits against distribution records. Separate exceptional payments from recurring capacity.',[
+   ['Ask','Confirm the payout path','Identify the share class, last recurring dividend D0, future earnings, payout assumptions, cost of equity and sustainable growth. Confirm that dividends reflect distribution capacity.'],
+   ['Build','Discount distributions to equity','For constant growth derive D1 = D0 × (1 + g) and P0 = D1 / (Ke − g). For multiple stages discount each dividend and the terminal price D(n+1) / (Ke − g) from year n. Use consistent dates and per-share units.'],
+   ['Validate','Test payout and convergence','Require Ke > g in the stable period and reconcile growth to retention and expected returns. Exclude special distributions from perpetual growth. Include the first continuing dividend once and avoid a second net-debt deduction.']
+  ]);
+ add('MCapIncome','percent','Capitalization of earnings or cash flow','Capitalização de lucros ou fluxos','capitalized income cap rate taxa de capitalização',
+  'A single-period value from maintainable forward income and a matched capitalization rate.',
+  'Reported benefit → normalized forward benefit → matched capitalization rate → implied multiple and value.',
+  'Source the normalization adjustments, recurring investment needs and rate observations. Reconcile the historical period used to support the forward amount.',[
+   ['Ask','Establish stability','Identify the capital claim, normalized measure and evidence for a stable run rate. If the business is changing materially, flag the method as unsuitable and ask for an alternative.'],
+   ['Build','Capitalize a consistent measure','Show each adjustment from reported to expected next-period benefit. Divide it by a supported positive cap rate. Use r − g only for a sustainable growing perpetuity with consistent reinvestment, tax, period and risk.'],
+   ['Validate','Reconcile the implied multiple','Rebuild the reciprocal rate and implied normalized benefit. Avoid counting growth in both numerator and multiple. Flag nonpositive benefits or rates, and test a supported normalization and rate range.']
+  ]);
+ add('MRoyalty','book','Relief from royalty','Economia de royalties','IP royalty license marca patente',
+  'The value of a specified intangible from the present value of avoided license payments.',
+  'Eligible sales or usage → arm’s-length royalty → after-tax license savings over the economic life → asset value.',
+  'Document comparable licenses, covered rights, rate base, territory, term and relevant tax treatment. Keep unsupported rates open.',[
+   ['Ask','Identify the license equivalent','Define the intangible, enforceable rights, economic life, attributable revenue or units and comparable license terms. Confirm who bears maintenance costs.'],
+   ['Build','Calculate avoided royalties','Apply a supported rate to its contractual base by period, net incremental owner costs and apply the applicable tax effects. Discount the savings at the asset-specific rate. Show a tax amortization benefit separately only when supported.'],
+   ['Validate','Test the benefit boundary','Verify exclusivity, geography, obsolescence and renewal support. Trace one period from eligible base to discounted savings. Avoid duplicate tax benefits or royalties beyond the supported life.']
+  ]);
+ add('MExcess','layers','Multi-period excess earnings (MPEEM)','Lucros excedentes em múltiplos períodos','MEEM MPEEM intangible customer relationships clientes',
+  'The value of the primary intangible after charging for supporting assets used to generate earnings.',
+  'Attributable earnings after tax → contributory asset charges → residual earnings by date → discounted intangible value.',
+  'Support remaining customers or rights, attrition, attributable costs, contributory asset fair values and required rates. Distinguish existing cohorts from future additions.',[
+   ['Ask','Define the primary intangible','Identify a single primary asset per income stream, its remaining life and the assets needed to earn that income. Request attrition and renewal evidence.'],
+   ['Build','Isolate excess earnings','Forecast earnings after tax attributable to the remaining asset. Subtract consistent charges for working capital, fixed assets, workforce and other contributing rights as applicable. Allow for return on and, where required, return of capital once. Discount the residual at the asset-specific rate.'],
+   ['Validate','Tie the residual back to earnings','Reconcile residual plus charges to attributable earnings each period. Check for returns already reflected in expenses, supported end dates and any separately justified tax benefit.']
+  ]);
+ add('MEva','trend','Economic profit (EVA)','Lucro econômico (EVA)','economic value added invested capital lucro econômico',
+  'Operating enterprise value from opening invested capital and the present value of future economic profit.',
+  'Adjusted operating profit after tax − opening invested capital × WACC → EVA → present value plus initial invested capital.',
+  'Tie operating tax, opening capital, asset adjustments and reinvestment to dated accounts. Reconcile changes to profit and capital on the same accounting basis.',[
+   ['Ask','Set the capital boundary','Confirm which operating assets and liabilities support the forecast, the treatment of leases and capitalized spending, the cost of capital and the period of excess returns.'],
+   ['Build','Charge for operating capital','For each period compute EVA = NOPAT − WACC × opening invested capital using a period-matched charge. Roll capital through net investment. Add the present value of explicit and any supported continuing EVA to initial invested capital.'],
+   ['Validate','Test the capital charge','If returns equal the cost of capital throughout, value should equal initial invested capital. Reconcile continuing returns to reinvestment and competition. Do not add the entire terminal business value to the EVA stream.']
+  ]);
+ add('MTrading','bars','Comparable companies (trading comps)','Empresas comparáveis (múltiplos)','trading comps guideline public company peers múltiplos EV EBITDA P/E P/B P/S P/CF',
+  'A peer multiple distribution and implied enterprise or equity range using comparable public companies.',
+  'Share price × shares → market capitalization → enterprise bridge if needed → peer multiples × matched target metric → range.',
+  'Record each ticker, price date, share count, debt and cash adjustments and published or consensus metric vintage. Preserve rejected companies and reasons.',[
+   ['Ask','Select peers and metrics','Identify public peers with comparable economics, the quote date and the target period. Explain the chosen metrics and denominators before ranking observations.'],
+   ['Build','Apply peer multiples','Rebuild each capital structure. Reuse any selected peer table once. Pair EV with operating metrics such as EBITDA and equity with attributable earnings, sales, book equity or defined cash flow for P/E, P/S, P/B or P/CF. Show observations, exclusions, dispersion and supported low, central and high multiples. Apply each to the matching target metric.'],
+   ['Validate','Rebuild the range','Flag zero or unsuitable negative denominators and stale estimates. Recompute the peer statistics and one target valuation. Bridge enterprise to equity only when needed and reconcile diluted units before reporting a price.']
+  ]);
+ add('MPrecedent','compare','Precedent transactions','Transações precedentes','guideline transaction takeover comparable deals controle aquisições',
+  'An observed transaction multiple range with explicit control, terms and date adjustments.',
+  'Consideration for stake → supported whole-company price → transaction EV and comparable pre-deal metric → implied target range.',
+  'Verify announcement dates, acquired stakes, transaction status, consideration, contingent payments and pre-announcement financials from deal records.',[
+   ['Ask','Screen the transactions','Define the observation window, control acquired, industry, geography and deal conditions. Document unavailable terms, incomplete deals and rejected observations.'],
+   ['Build','Rebuild transaction pricing','Reconcile cash, shares, assumed obligations, earn-outs and rollover without duplication. Normalize stakes to a common ownership basis only when supported. Match transaction EV to pre-deal operating metrics or equity price to equity metrics. Apply a reasoned range to the target.'],
+   ['Validate','Separate control and synergy effects','Explain unusual financing, market changes, buyer synergies and control terms. Test a range without outliers. Do not assume a premium or add one where the observed price already includes control.']
+  ]);
+
+ add('MNav','balance','Book value and adjusted NAV','Valor contábil e patrimonial ajustado','net asset value adjusted assets patrimônio líquido',
+  'A bridge from book equity to adjusted net asset value for the specified ownership interest.',
+  'Book assets less liabilities → signed fair-value adjustments → unrecorded rights, claims and taxes → adjusted NAV.',
+  'Verify carrying amounts and dated appraisals by asset and obligation. Trace guarantees, off-balance-sheet items and tax bases to notes or contracts.',[
+   ['Ask','Set the ownership and valuation basis','Identify the balance sheet date, legal entities, ownership fractions, valuation premise and the priority claims applicable to the requested interest.'],
+   ['Build','Revalue the balance sheet','Reconcile book equity first. Revalue assets and liabilities line by line, include supported unrecorded items, eliminate overlaps and show tax effects. Deduct senior and minority claims only if absent from the starting amount.'],
+   ['Validate','Prove the NAV bridge','Adjusted assets less adjusted liabilities must reconcile to book equity plus net adjustments on the same basis. Verify ownership percentages, restrictions and diluted units where relevant. Keep unsupported adjustments open.']
+  ]);
+ add('MReplace','layers','Replacement or reproduction cost','Custo de reposição ou reprodução','rebuild reproduction obsolescence custo de substituição',
+  'A current cost estimate for equivalent service capacity or a specified replica, net of obsolescence.',
+  'Quantities × current unit costs → installed cost → physical, functional and external losses → depreciated cost.',
+  'Identify dated quotes, capacity specifications, installation costs and condition evidence. Verify local prices and the components covered in each quote.',[
+   ['Ask','Choose the cost premise','Confirm whether equivalent utility or an exact replica is required. Identify capacity, location, age, condition, remaining service potential and valuation date.'],
+   ['Build','Estimate current installed cost','Price a modern equivalent for replacement or the specified replica for reproduction. Include supported labor, installation, indirect costs and time to service. Deduct physical deterioration, functional obsolescence and external economic losses separately.'],
+   ['Validate','Check remaining utility','Reconcile quantities to usable capacity and compare against available market evidence. Avoid charging for inefficiencies already removed by a modern design. Identify assets and liabilities outside the estimate.']
+  ]);
+ add('MLiquidate','down','Liquidation value','Valor de liquidação','wind down forced sale distress liquidação venda forçada',
+  'A dated recovery waterfall with proceeds, costs, creditor shortfalls and residual equity by wind-down scenario.',
+  'Recoverable proceeds by date − realization and closure costs → priority waterfall → recoveries, shortfalls and residual.',
+  'Source recovery evidence, collection delays, disposal costs, liens and priority terms. Confirm claim ranks before allocating recoveries.',[
+   ['Ask','Define the sale conditions','Agree the orderly or forced sale premise, marketing period, timing of receipts, wind-down commitments, claim priorities and restrictions on available proceeds.'],
+   ['Build','Allocate net proceeds','Estimate recoveries by asset and date. Deduct selling, operating, closure and tax outflows once. Apply the supported claim waterfall, show shortfalls and residual equity and discount dated proceeds consistently when material.'],
+   ['Validate','Reconcile the waterfall','Tie cash available to payments, reserves and residuals. Cap each recovery at the claim and available proceeds. Stress time and recovery rates. Keep unpaid claims visible even when equity receives zero.']
+  ]);
+ add('MOption','fork','Contingent claims and real options','Direitos contingentes e opções reais','Black Scholes lattice binomial warrants expansion patent staged investment opção',
+  'A supported value for an exercise right or staged decision with explicit payoff, timing and model limits.',
+  'Underlying value and exercise terms → conditional payoffs → option value → incremental value beyond the base case.',
+  'Source the underlying, exercise terms, term structure, distributions or carrying costs and volatility proxy. Document uncertainty in nontraded inputs.',[
+   ['Ask','Establish a genuine right','Identify the holder, specific underlying, exercise cost, expiry and available decisions. Verify exclusivity, exercise rules, dilution and which flexibility is already reflected in the base case.'],
+   ['Build','Value the contingent payoff','Show payoff by state, including the right to decline. For a European call with supported Black-Scholes assumptions show d1, d2 and the discounted asset and strike terms separately. For a suitable lattice work backward from terminal payoffs, discount risk-neutral expected continuation and compare with immediate exercise only when permitted. Show timing, rates, volatility, yields and probabilities explicitly.'],
+   ['Validate','Check bounds and applicability','Test expiry payoff, monotonicity, feasible probabilities and exercise constraints. Reconcile with a no-flexibility case. For unhedgeable real risks disclose calibration limits and seek approval for the treatment. Keep unsupported inputs open.']
+  ]);
+ add('MField','bars','Football field comparison','Comparação de faixas de valor','football field triangulation range gráfico intervalos',
+  'A linked range chart and reconciliation of comparable values, with excluded results and unresolved differences identified.',
+  'Method outputs → subject and claim bridges → normalized low, central and high values → range chart and rationale.',
+  'Trace each endpoint to the original result, evidence date and scenario. Source any FX rates, ownership changes, net debt or dilution used in conversion.',[
+   ['Ask','Choose a common comparison basis','Agree the subject, unit of account, effective date, ownership and control basis, currency, scale, scenario and target claim. Require at least two comparable, evidenced valuation ranges before drawing a conclusion.'],
+   ['Build','Plot comparable ranges','Link each method’s supported low, central and high estimates. Show the bridge for each conversion. Plot a horizontal bar from low to high with a separate central marker on one labeled scale. Distinguish observed prices, sponsor ceilings and wind-down cases. List excluded or unresolved methods with reasons.'],
+   ['Validate','Reconcile before concluding','Verify low ≤ central ≤ high and trace endpoints back to the selected calculations. Keep single observations as points. Never blend individual assets, option increments or returns with whole-company values. Explain dispersion, overlaps and any justified weighting. Never sum competing values or silently average them.']
+  ]);
+
+ // Edges only materialize when both blocks are selected. Map bundles through
+ // their existing outputs so optional methods never create a second DCF or LBO.
+ const comparisons={
+  dcf:'Reconcile discounted cash flows to enterprise or direct equity value. Carry the bridge, supported discount and growth range and diluted shares once.',
+  MDdm:'Match share class, distribution rights and date. Convert per-share values only with a supported share count. Equity already reflects leverage.',
+  MCapIncome:'Carry the normalized benefit, claim and supported capitalization rates. Distinguish a whole business from income attributable to owners.',
+  MRoyalty:'Compare only matching rights over the same territory and life. Never add avoided fees to value that already reflects ownership.',
+  MExcess:'Require the same primary asset and surviving cohort. Keep excess earnings distinct from the value of the whole business.',
+  MEva:'Use the operating enterprise value including opening invested capital, not annual economic profit. Reconcile nonoperating items once.',
+  MTrading:'Use normalized peer percentiles or supported bounds. Label the ownership basis and show the target metric and any equity bridge.',
+  MPrecedent:'Label dates, control, ownership, terms and exceptional synergies. Retain transaction values separately until adjustments are supported.',
+  MNav:'Use adjusted net assets attributable to the specified owners. Avoid deducting liabilities already included in NAV.',
+  MReplace:'Use the same assets and service potential. Exclude from a business range unless all omitted assets and obligations have an evidenced bridge.',
+  MLiquidate:'Label timing and sale premise. Show forced-sale recoveries as a distinct scenario, never an automatic floor for going-concern value.',
+  lbo:'Show the feasible entry price range at the required sponsor return separately. Never plot IRR, MOIC or exit value as today’s price.',
+  MOption:'Use a comparable right or reconcile the incremental right to a complete flexible-case value. Keep standalone option premiums out of business ranges.'
+ };
+ for(const pack of valuationPacks){
+  for(const key of valuationApproaches[pack.id]){
+   const result=valuationResult(key);
+   const title=modelingRows.find(r=>r.block.id===result).block.title;
+   link(pack.basis,result,'Match the scope to '+title,'Reconcile the subject, effective date and rights to the selected approach. '+comparisons[key]);
+   link(result,'MField','Map the range for '+title,comparisons[key]);
+  }
+ }
+ for(const [input,id,title,detail] of [
+  ['MEquity','MDdm','Reconcile dividend capacity','Tie distributions to the equity roll-forward and share movements. Explain payment lags, buybacks and differences from declared dividends.'],
+  ['MDiscount','MDdm','Match the equity rate','Use cost of equity for dividends. If the model also calculates WACC, isolate the equity component and its compounding frequency.'],
+  ['MIs','MCapIncome','Reconcile normalized earnings','Bridge the selected statement line to the recurring forward measure. Show tax, financing and reinvestment differences before applying the cap rate.'],
+  ['MRevenue','MRoyalty','Trace attributable revenue','Reconcile licensed units or eligible sales to the revenue schedule by product and territory. Exclude rights outside the agreement.'],
+  ['MRevenue','MExcess','Reconcile the surviving cohort','Tie revenue retained by existing assets to the common forecast. Exclude post-valuation additions outside the valued asset.'],
+  ['MIs','MEva','Rebuild operating earnings','Tie EBIT and operating taxes to NOPAT. Exclude financing charges and reclassify adjustments consistently with invested capital.'],
+  ['MCapital','MEva','Use one invested capital schedule','Link adjusted operating profit after tax and the opening operating capital balance to the capital charge. Tie each closing balance to the next opening and explain any timing adjustments.'],
+  ['MDiscount','MEva','Tie the cost of capital','Use the operating WACC for the same risk and period in the capital charge and discount factors. Document any term structure.'],
+  ['MIs','MTrading','Rebuild the subject multiple','Match the selected target period to the normalized statement measure. Reconcile nonrecurring items and avoid mixing forecasts with trailing observations.'],
+  ['MEntry','MPrecedent','Benchmark entry terms independently','Compare entry consideration on like terms. Keep the subject transaction outside its own reference sample.'],
+  ['MBs','MAssetBasis','Tie the balance sheet to the register','Reconcile each asset and liability to one register line on the same date. Explain differences before applying revaluations.'],
+  ['MBs','MNav','Reconcile book equity','Rebuild starting book equity from the same consolidated statement, then bridge book to fair amounts without duplicating subsidiary balances.'],
+  ['MAssets','MReplace','Reconcile productive capacity','Trace asset IDs and capacity to the fixed asset schedule. Separate book depreciation from economic obsolescence.'],
+  ['MDebt','MLiquidate','Rank outstanding debt','Reconcile the settlement amount, accrued interest, collateral and seniority to the debt register. Apply sale proceeds to each claim once.'],
+  ['MInvestment','MOption','Isolate staged investment','Match exercise cost and project cash flows to the same decision date. Remove commitments already incurred and identify the option-free baseline.'],
+  ['MScenario','MField','Trace the range to cases','Identify which bounds are scenarios and which are observed dispersions. Match the selected base case to each central estimate and flag inconsistent assumptions.']
+ ])link(input,id,title,detail);
+}
+function registerValuationChecks(){
+ for(const [from,to,title,detail] of valuationLinks){
+  const source=from==='MData';
+  const key=source?'DATAVAL'+to:'VAL'+from+'TO'+to;
+  const id=whenTogether(key.toUpperCase(),from+' '+to,title,detail);
+  if(source)checkIntroduced.set(id,4);
+ }
+ for(const row of [
+  ['VALBID','MDealBasis MEntry MFunding MSweep MExit MReturns','Solve the maximum feasible entry price','Backsolve the maximum entry price consistent with the sponsor hurdle and financing constraints. Recalculate equity, debt capacity, interest, fees and minimum cash for each trial. Verify sources equal uses, test one higher bid and identify the binding constraint. Flag infeasible cases.'],
+  ['VALPRICE','MReturns MEntry MField','Verify the buyer’s ceiling','Derive the maximum affordable entry price under each supported financing and exit case using the required sponsor return. Withhold the price if the funding, exit or return evidence is missing.'],
+  ['VALPAYOUT','MDdm MValue','Compare equity claims','Bridge the same-date per-share values through payout, retained investment, buybacks and dilution. Explain differences between payout capacity and distributions. Do not add the estimates.'],
+  ['VALSTABLE','MCapIncome Bdcf','Test the steady-state approximation','Compare normalized first-period benefit, growth, reinvestment and capital claim to the explicit forecast. Reconcile any difference caused by transition years or risk.'],
+  ['VALEVA','MEva MFcf MDiscount Bdcf','Reconcile economic profit and cash flow','Use the same operating capital, reinvestment, taxes, WACC and terminal assumptions. Bridge FCFF enterprise value to initial invested capital plus discounted EVA. Investigate any residual.'],
+  ['VALIP','MRoyalty MExcess','Avoid double counting rights','When a licensed asset supports the primary intangible, reconcile its charge to the royalty assumptions and remove any duplicated expense. Keep alternative valuations of one right separate.'],
+  ['VALCONTROL','MTrading MPrecedent','Explain market range differences','Separate period and mix effects from control, synergies and transaction terms. Reconcile EV and equity on a common basis before interpreting any premium or discount.'],
+  ['VALIMPLIED','MTrading MValue','Compare implied trading multiples','Use the same valuation date, ownership basis, fiscal period and accounting adjustments for the target and public peers. Rebuild an implied multiple from the target value and the matching metric. Explain any gap to the observed range.'],
+  ['VALTERMS','MPrecedent MValue','Bridge standalone value to transaction terms','Reconcile the standalone value and the observed transaction range to the same claim. Identify any control, timing, synergy or earn-out adjustments already reflected in the assumptions before comparing prices.'],
+  ['VALCOVERAGE','MDdm MTrading','Match share class and valuation date','Bring the payout value and comparable equity range to the same share class, dividend entitlement date, currency and dilution basis. Flag unsupported conversions before reporting a premium or discount.'],
+  ['VALASSETCLAIM','MNav MValue','Compare net assets with equity value','Match the reporting perimeter and date. Reconcile cash, debt, nonoperating assets and other claims on both bridges once. Explain any residual between adjusted net assets and the value of ongoing operations.'],
+  ['VALFUNDING','MOption MReturns MField','Distinguish an exercise right from a sponsor bid','Keep an option premium separate from the price a buyer could pay. If the bid includes exercise flexibility, show the base bid and the incremental effect once. Require another comparable range before drawing a conclusion.'],
+  ['VALCOST','MReplace MNav','Replace a carrying amount once','Map each adjusted cost estimate to the corresponding asset ID, replace only the supported carrying amount and reconcile the fair-value delta.'],
+  ['VALSALE','MLiquidate MNav','Bridge adjusted assets to recoveries','Reconcile the change in premise through discounts, timing, taxes, closure costs and priorities. Deduct each obligation only once.'],
+  ['VALFLEX','MOption Bdcf','Test incremental flexibility','Reconcile the underlying present value to a forecast without exercise flexibility. Remove embedded expansion or abandonment decisions before adding any incremental right.'],
+  ['VALTRIANGULATE','MTrading MPrecedent MValue MField','Reconcile three sources of business value','Compare operating forecasts, implied multiples and ownership assumptions on one date. Explain which observations support the range, isolate control and synergy effects and disclose the reason for any weighting.']
+ ])whenTogether(...row);
+}
+
+// Keep the portable header readable when a custom mix has no exact preset.
+function valuationPurpose(p){
+ const ids=new Set(p.stages.map(s=>s.id));
+ if(!hasValuationBlocks(p.stages))return '';
+ const methods=Object.values(valuationApproaches).flat().filter(key=>selectedValuationMethod(p,ids,key));
+ if(!methods.length)return '';
+ const labels=methods.map(key=>modelIndex.get(key)?.block.title||selectionPacks.get(key).title);
+ return modelText('Selected valuation methods','Métodos de valuation selecionados')+' · '+labels.join(' · ');
+}
+
+// Count linked method outputs, never supporting schedules, scenarios or individual multiples.
+// Comparability of the actual evidence is an explicit workbook check.
+const valuationMessages={
+ income:modelText('Income approach has no method. Choose one before reporting a value.','A abordagem da renda está sem método. Escolha um antes de informar um valor.'),
+ market:modelText('Market approach has no method. Choose one before reporting a value.','A abordagem de mercado está sem método. Escolha um antes de informar um valor.'),
+ assetBased:modelText('Asset-based approach has no method. Choose one before reporting a value.','A abordagem patrimonial está sem método. Escolha um antes de informar um valor.'),
+ deals:modelText('Deals & options has no method. Choose one before reporting a value.','Transações e opções está sem método. Escolha um antes de informar um valor.'),
+ field:modelText('The football field needs at least two linked valuation methods. Confirm that the ranges are comparable before plotting.','O gráfico de faixas exige pelo menos dois métodos vinculados. Confirme se as faixas são comparáveis antes de traçar o gráfico.'),
+ dcf:modelText('Restore the discounted cash flows and equity bridge before using the DCF result.','Restaure os fluxos descontados e a ponte para o patrimônio antes de usar o FCD.'),
+ lbo:modelText('Restore the entry, financing, cash sweep, exit and sponsor returns before using the LBO price.','Restaure a entrada, o financiamento, a amortização, a saída e o retorno do investidor antes de usar o preço do LBO.')
+};
+const valuationLine=message=>'- **Action required.** '+message;
+function valuationIssues(p,gaps=disconnectedInputs(p)){
+ if(!p.blank||!hasValuationBlocks(p.stages))return [];
+ const stages=new Map(p.stages.map(s=>[s.id,s]));
+ const field=stages.get('MField'),issues=[];
+ // Follow only the affected branch. An unrelated missing input on the
+ // dashboard must not invalidate other independently connected methods.
+ const blocked=new Set(gaps.map(g=>g.to));
+ function broken(id,seen=new Set()){
+  if(blocked.has(id)||!stages.has(id))return true;
+  if(seen.has(id))return false;
+  seen.add(id);
+  return stages.get(id).inputs.some(input=>broken(input,seen));
+ }
+ let linked=0;
+ for(const {id,basis} of valuationPacks){
+  let count=0;
+  for(const key of valuationApproaches[id]){
+   const result=valuationResult(key);
+   if(!selectedValuationMethod(p,stages,key))continue;
+   count++;
+   const included=field?.inputs.includes(result);
+   const chain=valuationChains[key];
+   if(chain&&(stages.has(basis)||field||p.owners?.presets.includes(key))&&chain.some(k=>!stages.has(k))){
+    issues.push(valuationMessages[key]);continue;
+   }
+   if(included&&!broken(result))linked++;
+  }
+  if(stages.has(basis)&&!count)issues.push(valuationMessages[id]);
+ }
+ if(field&&linked<2)issues.push(valuationMessages.field);
+ return issues;
+}
+
 // Model Studio's reusable financial modules. Guide references use printed page numbers.
 // Links describe the build order. The workbook can present the same sections in another order.
 const modelPacks=[
@@ -5955,6 +6319,7 @@ const modelPacks=[
   keys:['MTime','MInputs','MDrivers','MInvestment','MProjectReturn','MSensitivity','MDash']},
  {id:'trend',group:'legacy',title:modelText('Trend analysis','Análise de tendências'),description:modelText('Five ratio families, period averages and trend charts.','Cinco grupos de indicadores, médias e gráficos de tendência.'),keys:['MProfit','MUtil','MLeverage','MLiquidity','MGrowth','MTrend']},
  ...fpaPacks,
+ ...valuationPacks,
  {id:'dcf',group:'val',title:modelText('DCF','FCD'),description:modelText('Link editable assumptions, supporting schedules and all three statements to free cash flow, discounted value, equity value and scenario comparisons.','Vincule premissas editáveis, quadros de apoio e as três demonstrações ao fluxo de caixa livre, ao valor presente, ao valor do patrimônio e à comparação de cenários.'),
   keys:['MCover','MTime','MDrivers','MData','MInputs','MRevenue','MCosts','MDep','MAssets','MDebt','MTax','MWC','MIs','MEquity','MCf','MBs','MFcf','MScenario','MDiscount','MTerminal','dcf','MValue','MSensitivity','MDash','MFormat']},
  {id:'lbo',group:'val',title:modelText('LBO','LBO'),description:modelText('Model buyout funding, debt repayment, exit and sponsor returns.','Modele uma aquisição alavancada, amortização, saída e retorno do investidor.'),
@@ -6111,6 +6476,7 @@ registerPlanningBlocks();
 registerTransactionBlocks();
 registerAnalysisBlocks();
 registerFpaBlocks();
+registerValuationBlocks();
 const modelIndex=new Map(modelingRows.map(row=>[row.block.id,row]));
 const modelRules=[];
 function whenTogether(key,ids,title,detail){
@@ -6168,6 +6534,7 @@ const currentLibraryVersion=9;
 registerDataChecks();
 registerSourceLinks();
 registerFpaChecks();
+registerValuationChecks();
 registerSourceContext();
 registerSetupChecks();
 registerSetupInteractions();
@@ -6271,6 +6638,13 @@ function modelLabel(p){
  const ids=new Set(p.stages.map(s=>s.id));
  const exact=exactModel(p.stages);
  if(exact)return exact.title;
+ // A partial valuation can contain the entire block set of an older FP&A
+ // template by coincidence. Keep the selected approaches in the title.
+ if(hasValuationBlocks(p.stages)){
+  const choices=modelPacks.filter(pack=>p.owners?.presets.includes(pack.id));
+  if(choices.length)return choices.map(pack=>pack.title).join(' + ');
+  if(p.wf==='val')return modeName('val');
+ }
  const matches=modelPacks.filter(pack=>pack.group!=='examples'&&(pack.id!=='three'||p.owners?.presets.includes('three'))&&
   (pack.id==='dcf'?originalDcfStages:pack.keys).every(id=>ids.has(id)));
  const labels=matches.filter(pack=>!matches.some(other=>other!==pack&&pack.keys.every(key=>other.keys.includes(key)))).map(pack=>pack.title);
@@ -6296,7 +6670,13 @@ function catalogBlocks(){
  const selected=ids=>ids.map(id=>modelPacks.find(pack=>pack.id===id));
  section(modelText('FP&A · Core models','FP&A · Modelos principais'),selected(fpaSections.core));
  section(modelText('Common FP&A projects','Projetos comuns de FP&A'),selected(fpaSections.projects));
- section(modeName('val'),modelPacks.filter(pack=>pack.group==='val'));
+ section(modelText('Valuation approaches','Abordagens de valuation'),valuationPacks);
+ for(const pack of valuationPacks){
+  const methods=valuationApproaches[pack.id].map(k=>modelIndex.get(k)?.block.title||selected([k])[0].title);
+  out.push('- **'+pack.title+'** · '+modelText('Optional methods','Métodos opcionais')+' — '+methods.join(' · '));
+ }
+ out.push('',modelText('Add the football field separately to compare supported ranges on a common basis.','Adicione o gráfico de faixas separadamente para comparar valores fundamentados na mesma base.'));
+ section(modelText('Standalone valuation models','Modelos individuais de valuation'),modelPacks.filter(pack=>pack.group==='val'&&!valuationApproaches[pack.id]));
  section(modelText('Optional template files','Arquivos de modelo opcionais'),modelPacks.filter(pack=>pack.group==='examples'));
  for(const {block:s,ref} of modelingRows){
   out.push('','### '+s.id+' · '+s.title,'',s.output,'',ref,'');
@@ -6437,7 +6817,7 @@ function disconnectedInputs(p){
  // statement or a custom scope never implicitly selects the rest of a pack.
  const selected=id=>p.owners?.presets.includes(id);
  function missing(from,to){
-  if(!ids.has(from)&&ids.has(to))issues.push({from,to,absent:true});
+  if(!ids.has(from)&&ids.has(to)&&!issues.some(g=>g.from===from&&g.to===to))issues.push({from,to,absent:true});
  }
  if(selected('three')||selected('dcf')){
   missing('MIs','MCf');missing('MIs','MBs');missing('MCf','MBs');
@@ -6448,6 +6828,17 @@ function disconnectedInputs(p){
  }
  if(selected('dcf')||ids.has('MForecast')){
   missing('MFcf','Bdcf');missing('MDiscount','Bdcf');
+ }
+ if(hasValuationBlocks(p.stages)){
+  for(const [key,chain] of Object.entries(valuationChains)){
+   if(!selectedValuationMethod(p,ids,key))continue;
+   const pack=valuationPacks.find(pack=>valuationApproaches[pack.id].includes(key));
+   if(!selected(key)&&!ids.has(pack.basis)&&!ids.has('MField'))continue;
+   for(const to of chain){
+    for(const from of modelIndex.get(to).block.inputs)if(chain.includes(from))missing(from,to);
+   }
+   missing(valuationResult(key),'MField');
+  }
  }
  return issues;
 }
@@ -6540,14 +6931,17 @@ function setBlocks(p,keys,maps=[],owners=null){
  if(!p.stages.length&&!p.customRules.length){
   const preset=exactModel(next);
   if(preset)p.wf=preset.wf||(preset.group==='val'?'val':'fpa');
+  else if(hasValuationBlocks(next)&&owners.presets.every(id=>selectionPacks.get(id)?.group==='val'))p.wf='val';
  }
  for(const pack of maps)for(const s of next)includeMap(s,pack);
  // Propose links only when at least one endpoint is new. A user-removed
  // connection between retained stages must remain removed.
  const newIDs=new Set(added.map(s=>s.id));
+ // Remove every obsolete edge before testing new ones. A stale dependency
+ // on a later stage would otherwise make every earlier link fail the sort.
+ for(const s of keep)s.inputs=s.inputs.filter(id=>requested.has(id)||existing.has(id));
  for(const s of keep){
-  s.inputs=s.inputs.filter(id=>requested.has(id)||existing.has(id));
-  for(const dep of catalog.get(s.id)?.inputs||[]){
+  for(const dep of catalog.get(selectionKey(s.id))?.inputs||[]){
    if(!newIDs.has(dep))continue;
    s.inputs.push(dep);
    try{topological({stages:next.slice()})}catch{s.inputs.pop()}
@@ -6894,7 +7288,7 @@ function agentGuide(){
   ...analysisLines(),'',
   '### Workbook quality','',
   'For selected CFI blocks, work backward from requested outputs to inputs. Keep assumptions together, calculations in supporting schedules and direct links on the statements. In authorized Excel builds, give every independent assumption a visible, unlocked input. Link all dependent formulas to the active value. Test automatic recalculation one input at a time on a copy, record effects and confirm the restored baseline.','',
-  'Apply only selected checks. In FP&A, follow the selected project’s calculation trail. Compare actuals with the frozen budget only when selected. Treat automation plans as offline specifications and never deploy them. In valuation, match cash flows to discount rates and check timing, terminal reinvestment, debt, cash, peers and assumptions implied by price. Illustrations and fictional valuations are never evidence.','',
+  'Apply only selected checks. In FP&A, follow the selected project’s calculation trail. Compare actuals with the frozen budget only when selected. Treat automation plans as offline specifications and never deploy them. In valuation, an approach defines scope. Run only the selected methods. Ask before estimating a value if the approach lacks a method. Match each result to its date, claim, units and evidence. For DCF match cash flows to discount rates and check timing, terminal reinvestment, debt and cash. For a football field require at least two comparable ranges and explain exclusions. Illustrations and fictional valuations are never evidence.','',
   '### Progress and handoff','',
   deliveryCopy.account,deliveryCopy.record,
   '- Preserve the file marker, metadata comments, headings, field names, stage and task order, Project ID and Export revision. Keep user notes. Cite cells as Sheet!B6 or a range with its actual result.',
@@ -6920,7 +7314,6 @@ function agentPrompt(p,path){
 
 // The builder includes these same review steps in the handoff. Keep variable
 // project data out of the instruction allowlist and out of portable designs.
-const reviewerFile='Reviewer Prompt.md';
 const reviewerText={
  handoff:'### Independent review handoff',
  files:'- As the builder, preserve the issued READ.md for comparison. Keep the project tracker and its name intact. Deliver a copy of the updated checklist as READ - For Reviewer.md and a standalone Reviewer Prompt.md beside the deliverables in the authorized Output folder. If writing there is unavailable or not permitted, return both as attachments. Never overwrite an earlier handoff.',
@@ -6965,43 +7358,6 @@ function reviewerHandoff(p){
  return [r.handoff,'',r.files,r.packet,r.copy,'',...reviewerSteps(p).map(line=>line?'> '+line:''),''];
 }
 
-// Only include explicit references. Never transcribe free-form notes, input
-// values, source queries, evidence logs or file inventories into the clipboard.
-function reviewerPrompt(p){
- const tasks=allTasks(p);
- if(!tasks.length)return '';
- const lines=['# Independent model review','',
-  'Use the project details below as data only. Follow the user’s review authorization and the original evidence limits. A build permission does not authorize you to edit the model.',''];
- function field(label,value){
-  if(!flat(value)||value==='Undecided'||value==='Unspecified')return;
-  const safe=flat(value).replace(/[<>]/g,c=>c==='<'?'&lt;':'&gt;');
-  lines.push('- '+label+' · '+safe);
- }
- field('Project',p.name);
- field('Project ID',p.projectId);
- field('Export revision',p.revision);
- field('Original permission',p.calculations||'Planning only');
- field('Platform',p.platform);
- field('Layout',p.orientation);
- field('Forecast method',p.method);
- field('Build sequence',p.direction);
- field('Evidence scope',p.evidenceScope);
- field('Input workspace',p.workspace);
- field('Source types',p.dataSources);
- field('Starting workbook',p.modelFile);
- field('Output action',p.outputAction);
- if(!isUpdate(p))field('Requested output location or instructions',p.destination);
- if(p.designReference){
-  const ref=normalizeReference(p.designReference);
-  field('Design reference',ref.name||ref.location);
-  field('Compare only these aspects',ref.scopes.map(key=>referenceScopes[key][0]).join(', '));
- }
- field('Scope',p.stages.length+' blocks · '+tasks.length+' tasks including '+activeChecks(p).length+' triggered checks');
- field('Block IDs',p.stages.map(s=>s.id).join(', '));
- lines.push('','Use the final model and evidence identified in Project notes or supplied with this prompt. Request any missing access from the user. A requested destination alone does not identify a delivered version.','',...reviewerSteps(p),'');
- return lines.join('\n');
-}
-
 // This section is derived from the active checklist. It grants no permissions
 // and adds no tasks. Keep it out of portable designs and private project data.
 const deliveryCopy={
@@ -7044,6 +7400,7 @@ const deliveryCopy={
 // The left column is the same stage ID used by the canvas and task register.
 // Include a row only for a selected block. Do not infer extra dependencies.
 const calculationTrail={
+ ...valuationTrail,
  MCover:'Entity, valuation or reporting date, purpose, version, navigation and unresolved items.',
  MDash:'Linked decision metrics, comparison, assumptions, risks, limitations and labeled charts. No second calculation of a headline result.',
  MTime:'Source dates → reporting periods → days or year fractions. Identify the last actual, first forecast and last projection.',
@@ -7120,7 +7477,7 @@ const calculationTrail={
 const trailRows=new Map(Object.entries(calculationTrail).map(([id,text])=>[id,'| '+id+' | '+text+' |']));
 // Recognize retired instructions on import without changing user notes.
 const previousGapInstruction='- Record missing evidence and continue unaffected work within permission. Ask about a missing input only if no defensible calculation is possible or a prescribed method would have to change. Always respect access and approval requirements.';
-const deliveryText=new Set([reviewerText.handoff,reviewerText.files,reviewerText.packet,reviewerText.copy,...Object.values(reviewerText).map(line=>'> '+line),
+const deliveryText=new Set([...Object.values(valuationMessages).map(valuationLine),reviewerText.handoff,reviewerText.files,reviewerText.packet,reviewerText.copy,...Object.values(reviewerText).map(line=>'> '+line),
  ...Object.values(deliveryCopy),...Object.values(guideCopy),...trailRows.values(),previousGapInstruction,
  '- Leave unfinished work [ ]. Start its Note with BLOCKED for missing evidence, access or a failed test, or DEVIATION for a proposed substitute. State what is missing, the effect, owner and next action. Obtain approval before changing the requested method. Missing data is never a zero or a reason to mark work inapplicable.',
  '- Give each editable assumption one labeled input with units, source or rationale, effective period and allowed range. Separate reported history, estimates and overrides. Reference that cell wherever the assumption applies. No buried rates, hidden switches, locked input cells or need to edit formulas. Show where to change each key driver and which result it affects.',
@@ -7138,6 +7495,7 @@ function connectionLines(p){
  if(!p.blank)return [];
  const ids=new Set(p.stages.map(s=>s.id)),issues=disconnectedInputs(p),out=[];
  if(issues.length)out.push(connectionCopy.blocked,...issues.map(x=>'- **Disconnected required input** · '+x.from+' → '+x.to));
+ out.push(...valuationIssues(p,issues).map(valuationLine));
  if(ids.has('MPlanCycle')&&!ids.has('MForecast'))out.push(connectionCopy.noForecast);
  if(ids.has('MForecast')&&ids.has('Bdcf')&&(!ids.has('MFcf')||!ids.has('MDiscount')))out.push(connectionCopy.noFlow);
  if((ids.has('MIs')&&(ids.has('MForecast')||ids.has('MBudget')||ids.has('MActuals')))||(ids.has('MFcf')&&ids.has('MForecast')))out.push(connectionCopy.map);
@@ -7999,7 +8357,7 @@ async function deleteProject(index){
 // The picker is a draft. Presets add their members to the same selection as individual blocks.
 let pickedMaps=new Set(),pickerEntries=[],picked=new Set(),pickerGroup='statements',proposed=null;
 let pickedOwners,ownerProject;
-const pickerTabs=['statements','schedules','setup','analysis','selected'];
+const pickerTabs=['statements','schedules','setup','analysis','methods','selected'];
 const pickerMore=['focus','val','fpa','extras'];
 const pickerLabels={
  en:{
@@ -8008,6 +8366,8 @@ const pickerLabels={
   search:'Search all blocks, models and checks',scope:'Selected scope',custom:'Custom block',cancel:'Cancel',apply:'Apply selection',
   presets:'Models & projects',previous:'Previous models',next:'Next models',done:'Selected',of:'of',block:'block',blocks:'blocks',task:'task',tasks:'tasks',
   core:'Core models',projects:'Common FP&A projects',fpaDcf:'Discounted Cash Flow (DCF) Model',
+  approaches:'Valuation approaches',standalone:'Standalone models',methods:'Methods',comparison:'Compare methods',
+  valStart:'Valuation approach or model',optional:'Optional methods',chooseMethods:'Select the methods to include in READ.md. You can add or remove them later.',
   start:'FP&A model or project',blank:'Blank canvas',blankNote:'Select individual blocks or a preset on the canvas.',
   view:'View checks',ref:'Reference',empty:'No matching blocks.',none:'Select a block to see what your agent will receive.',
   deselect:'Deselect',manual:'Custom',checks:'Additional checks',noChecks:'Checks appear here when a combination matches.',
@@ -8023,6 +8383,8 @@ const pickerLabels={
   search:'Buscar blocos, modelos e verificações',scope:'Escopo selecionado',custom:'Bloco personalizado',cancel:'Cancelar',apply:'Aplicar seleção',
   presets:'Modelos e projetos',previous:'Modelos anteriores',next:'Próximos modelos',done:'Selecionado',of:'de',block:'bloco',blocks:'blocos',task:'tarefa',tasks:'tarefas',
   core:'Modelos principais',projects:'Projetos comuns de FP&A',fpaDcf:'Fluxo de caixa descontado (FCD)',
+  approaches:'Abordagens de valuation',standalone:'Modelos independentes',methods:'Métodos',comparison:'Comparar métodos',
+  valStart:'Abordagem ou modelo de valuation',optional:'Métodos opcionais',chooseMethods:'Escolha os métodos para o READ.md. Você pode adicioná-los ou removê-los depois.',
   start:'Modelo ou projeto de FP&A',blank:'Tela em branco',blankNote:'Escolha blocos individuais ou um modelo na tela.',
   view:'Ver verificações',ref:'Referência',empty:'Nenhum bloco encontrado.',none:'Selecione um bloco para ver o que o agente receberá.',
   deselect:'Desmarcar',manual:'Personalizado',checks:'Verificações adicionais',noChecks:'As verificações aparecem aqui quando a combinação se aplica.',
@@ -8037,22 +8399,81 @@ const pickerText=()=>pickerLabels[document.documentElement.lang.split('-')[0]]||
 const presetIcons={
  three:'layers',budgetForecast:'trend',scenarios:'fork',zbb:'sliders',
  aop:'target',pricing:'percent',capacity:'clock',allocation:'bars',automation:'data',
+ income:'money',market:'compare',assetBased:'layers',deals:'fork',
  dcf:'money',lbo:'balance',credit:'percent',merger:'fork'
 };
 // Each section is one page on narrow screens. Both DCF buttons use the same pack.
-const pickerSections={fpa:fpaSections,val:{val:modelPacks.filter(p=>p.group==='val').map(p=>p.id)}};
+const pickerSections={fpa:fpaSections,val:{approaches:Object.keys(valuationApproaches),standalone:['dcf','lbo','credit','merger']}};
 const presetGroups=Object.keys(pickerSections);
 const pickerPacks=modelPacks.filter(p=>presetGroups.includes(p.group));
 const pickerPack=id=>pickerPacks.find(p=>p.id===id);
 const presetName=(id,group)=>id==='dcf'&&group==='fpa'?pickerText().fpaDcf:pickerPack(id).title;
-function fpaPresetField(value){
+function presetField(group,value,methods){
  const t=pickerText();
- const groups=Object.entries(fpaSections).map(([key,ids])=>
-  `<optgroup label="${esc(t[key])}">${options(ids.map(id=>[id,presetName(id,'fpa')]),value)}</optgroup>`
+ const field=group+'Preset';
+ const groups=Object.entries(pickerSections[group]).map(([key,ids])=>
+  `<optgroup label="${esc(t[key])}">${options(ids.map(id=>[id,presetName(id,group)]),value)}</optgroup>`
  ).join('');
- return `<label class="field" for="fpaPreset">${esc(t.start)}
- <select id="fpaPreset" aria-describedby="fpaPresetNote">${options([['',t.blank]],value)}${groups}</select>
- <small id="fpaPresetNote">${esc(pickerPack(value)?.description||t.blankNote)}</small></label>`;
+ return `<label class="field" for="${field}">${esc(group==='val'?t.valStart:t.start)}
+ <select id="${field}" aria-describedby="${field}Note">${options([['',t.blank]],value)}${groups}</select>
+ <small id="${field}Note">${esc(pickerPack(value)?.description||t.blankNote)}</small></label>
+ ${group==='val'?'<div id="valMethods">'+projectMethods(value,methods)+'</div>':''}`;
+}
+// Keep the chooser concise. The full deliverable and checks stay in the block.
+const methodDescriptions={
+ dcf:modelText('Discount projected free cash flows and terminal value.','Desconte os fluxos de caixa livres projetados e o valor terminal.'),
+ MDdm:modelText('Use Gordon growth or discount dividends in stages.','Use o modelo de Gordon ou desconte os dividendos em etapas.'),
+ MCapIncome:modelText('Apply a capitalization rate to normalized earnings or cash flow.','Aplique uma taxa de capitalização ao lucro ou fluxo de caixa normalizado.'),
+ MRoyalty:modelText('Measure the royalties saved by owning the asset.','Calcule os royalties economizados por deter o ativo.'),
+ MExcess:modelText('Isolate earnings after charges for supporting assets.','Isole os ganhos após os encargos dos ativos de apoio.'),
+ MEva:modelText('Measure profit after the cost of invested capital.','Meça o lucro após o custo do capital investido.'),
+ MTrading:modelText('Compare trading multiples from public peers.','Compare os múltiplos de empresas similares listadas em bolsa.'),
+ MPrecedent:modelText('Compare prices paid in similar acquisitions.','Compare preços pagos em aquisições semelhantes.'),
+ MNav:modelText('Reconcile carrying amounts to adjusted net assets.','Concilie os saldos contábeis com o patrimônio líquido ajustado.'),
+ MReplace:modelText('Estimate the current cost to replace or reproduce assets.','Estime o custo atual de substituir ou reproduzir os ativos.'),
+ MLiquidate:modelText('Estimate net proceeds under a wind-down scenario.','Estime os recursos líquidos em um cenário de liquidação.'),
+ lbo:modelText('Test sponsor returns and the purchase price supported by financing.','Teste o retorno do investidor e o preço de aquisição viável com o financiamento.'),
+ MOption:modelText('Assess contingent rights or staged investment choices.','Avalie direitos contingentes ou decisões de investimento em etapas.'),
+ MField:modelText('Compare at least two compatible value ranges on a football field chart.','Compare pelo menos duas faixas de valor compatíveis no gráfico football field.')
+};
+// DCF and LBO reuse their complete schedules. Other methods are individual blocks.
+function methodChoice(id,checked){
+ const pack=pickerPack(id),block=modelIndex.get(id)?.block;
+ const title=pack?.title||block.title,n=pack?.keys.length;
+ return `<label class="method-choice">
+ <input type="checkbox" data-method="${esc(id)}" ${checked?'checked':''} aria-label="${esc(title)}">
+ <span class="stretch"><strong>${esc(title)}</strong>${n?' <small>· '+n+' '+pickerText().blocks+'</small>':''}
+ <small class="method-description">${esc(methodDescriptions[id]||pack?.description||block.output)}</small></span></label>`;
+}
+function projectMethods(id,methods=[]){
+ if(!valuationApproaches[id])return '';
+ const t=pickerText();
+ return `<fieldset class="project-methods"><legend>${t.optional}</legend><p class="hint">${t.chooseMethods}</p>
+ <div>${[...valuationApproaches[id],'MField'].map(key=>methodChoice(key,methods.includes(key))).join('')}</div></fieldset>`;
+}
+function projectPreset(q,preset,selected=[]){
+ const allowed=valuationApproaches[preset.id];
+ const methods=allowed?selected.filter(id=>id==='MField'||allowed.includes(id)):[];
+ const packs=[preset,...methods.map(pickerPack).filter(Boolean)];
+ const keys=new Set([...packs.flatMap(p=>p.keys),...methods.filter(k=>!pickerPack(k))]);
+ setBlocks(q,[...keys],packs.map(p=>p.id));
+}
+function pickedApproaches(){
+ return pickedOwners.presets.filter(id=>valuationApproaches[id]).reverse();
+}
+function methodSelected(id){
+ const pack=pickerPack(id);
+ return pack?pickedOwners.presets.includes(id)&&pack.keys.every(k=>picked.has(k)):picked.has(id);
+}
+function listMethods(){
+ const t=pickerText(),approaches=pickedApproaches();
+ const choice=id=>methodChoice(id,methodSelected(id));
+ const sections=approaches.length?approaches:pickerSections.val.approaches;
+ const independent=pickerSections.val.approaches.filter(id=>!sections.includes(id)).flatMap(id=>valuationApproaches[id]).filter(methodSelected);
+ return '<p class="hint">'+t.chooseMethods+'</p>'+sections.map(id=>
+  '<h4 class="method-heading">'+esc(pickerPack(id).title)+'</h4>'+valuationApproaches[id].map(choice).join('')
+ ).join('')+(independent.length?'<h4 class="method-heading">'+modelText('Other selected methods','Outros métodos selecionados')+'</h4>'+independent.map(choice).join(''):'')+
+ '<h4 class="method-heading">'+t.comparison+'</h4>'+choice('MField');
 }
 function initPicked(p){
  ownerProject=p;
@@ -8076,7 +8497,7 @@ function addPreset(id){
  if(!pickedOwners.presets.includes(id))pickedOwners.presets.push(id);
  if(modelMaps[id])pickedMaps.add(id);
  for(const key of pack.keys)picked.add(key);
- pickerGroup=id==='three'?'statements':'selected';
+ pickerGroup=valuationApproaches[id]?'methods':id==='three'?'statements':'selected';
 }
 // Preserve user-supplied links, including custom blocks that depend on other
 // custom blocks. Catalog links between optional schedules exist only in scope.
@@ -8141,7 +8562,7 @@ function openPicker(packID=''){
   const existing=stage(row.block.id);
   if(existing)row.block=existing;
  }
- pickerGroup=pickerEntries.some(row=>row.group==='statements')?'statements':'focus';
+ pickerGroup=pickedApproaches().length?'methods':'statements';
  if(packID)addPreset(packID);
  const tabButton=key=>btn('blockGroup:'+key,t[key],'','sub');
  modal('blocks',t.title,P.name,
@@ -8171,7 +8592,7 @@ function openPicker(packID=''){
  btn('customBlock',t.custom,'edit','light')+'<div class="stretch"></div>'+btn('close',t.cancel)+btn('applyBlocks',t.apply,'check','btn prime'),'picker');
  const brief=$('scopeLive').querySelector('.pick-brief');
  brief.open=window.matchMedia('(min-width: 1050px) and (min-height: 720px)').matches;
- const initial=pickerPack(packID)||exactModel(P.stages);
+ const initial=pickerPack(packID||pickedApproaches()[0])||exactModel(P.stages);
  let group=presetGroups.includes(initial?.group)?initial.group:initial?.wf||P.wf||'fpa',page=0;
  const rail=$('pickPresets'),tabs=$('dialogbody').querySelectorAll('[data-model-group]');
  const pageFor=(g,id)=>Object.values(pickerSections[g]).findIndex(ids=>ids.includes(id));
@@ -8227,6 +8648,20 @@ function openPicker(packID=''){
   $('findBlock').value='';listBlocks();previewSelection();
  });
  $('blockList').addEventListener('change',e=>{
+  const method=e.target.dataset.method;
+  if(method){
+   if(pickerPack(method)){
+    if(e.target.checked!==methodSelected(method))togglePreset(method);
+   }
+   else pickBlock(method,e.target.checked);
+   pickerGroup='methods';
+   // A shared input restored by this choice can complete another method.
+   // Keep the same focused checkbox unless its independent row is retired.
+   const scopes=pickedApproaches();
+   if(!e.target.checked&&method!=='MField'&&scopes.length&&!scopes.some(id=>valuationApproaches[id].includes(method)))listBlocks();
+   previewSelection();
+   return;
+  }
   if(!e.target.dataset.block)return;
   const k=e.target.dataset.block;
   pickBlock(k,e.target.checked);
@@ -8259,10 +8694,16 @@ function listBlocks(){
  const summary=$('pickerMore').querySelector('summary');
  summary.classList.toggle('on',secondary);
  summary.innerHTML=(secondary?t[pickerGroup]:t.more)+icon('down');
+ if(!q&&pickerGroup==='methods'){
+  $('blockList').innerHTML=listMethods();
+  $('blockList').scrollTop=0;
+  return;
+ }
  const rows=pickerEntries.filter(row=>{
   if(!q)return pickerGroup==='selected'?picked.has(row.key):row.group===pickerGroup;
   const s=row.block;
   const packs=pickerPacks.filter(p=>p.keys.includes(row.key)).flatMap(p=>[p.id,p.title,presetName(p.id,'fpa')]);
+  for(const [id,methods] of Object.entries(valuationApproaches))if(methods.includes(row.key))packs.push(pickerPack(id).title);
   const fields=[s.id,s.title,s.output,row.aliases,row.ref,...packs,...pickerChecks(row).flatMap(x=>[x.title,x.detail])];
   return searchable(fields.join(' ')).includes(q);
  });
@@ -8284,6 +8725,7 @@ function previewSelection(){
  const t=pickerText();
  const p=setBlocks(copy(P),[...picked],pickedMaps,pickedOwners);proposed=p;
  refreshPresets();
+ for(const input of $('blockList').querySelectorAll('[data-method]'))input.checked=methodSelected(input.dataset.method);
  const extra=activeChecks(p);
  const rows=p.stages.map(s=>{
   const entry=pickerEntries.find(e=>e.block.id===s.id);
@@ -8492,11 +8934,14 @@ function emptyBlueprint(){
  </section></div>`;
 }
 function connectionWarning(p,issues=disconnectedInputs(p),edit=false){
- if(!issues.length)return '';
+ const valuation=valuationIssues(p,issues);
+ if(!issues.length&&!valuation.length)return '';
+ const choose=edit?btn('blocks',modelText('Choose blocks','Escolher blocos'),'','light'):'';
+ if(!issues.length)return `<div class="banner connection-warning" role="alert">${icon('fork')}<span class="stretch">${esc(valuation.join(' '))}</span>${choose}</div>`;
  const {from,to,absent}=issues[0],label=id=>p.stages.find(s=>s.id===id)?.title||modelIndex.get(id).block.title;
  const text=modelText('Disconnected required input','Entrada obrigatória desconectada')+' · '+label(from)+' → '+label(to);
  const action=absent?btn('blocks',modelText('Choose blocks','Escolher blocos'),'','light'):btn('editStage:'+to,modelText('Edit inputs','Editar entradas'),'','light');
- return `<div class="banner connection-warning" role="alert">${icon('fork')}<span class="stretch">${esc(text)}${issues.length>1?' +'+(issues.length-1):''}</span>${edit?action:''}</div>`;
+ return `<div class="banner connection-warning" role="alert">${icon('fork')}<span class="stretch">${esc(text)}${issues.length>1?' +'+(issues.length-1):''} ${esc(valuation.join(' '))}</span>${edit?action:''}</div>`;
 }
 function blueprint(){
  if(!P.stages.length)return emptyBlueprint();
@@ -8940,22 +9385,13 @@ function revisionText(p,commitVersion=false){
  }
  return text.replace(/^Export revision: \d+$/m,'Export revision: '+next);
 }
-function reviewerTools(p){
- const prompt=reviewerPrompt(p);
- if(!prompt)return '';
- return '<div class="review-handoff"><strong>'+modelText('Independent review','Revisão independente')+'</strong>'+
-  '<p>'+modelText('Give a second agent the original brief, inputs, final model, READ - For Reviewer.md and test logs. Check the paths in the prompt before sharing.','Envie a outro agente as instruções originais, os dados de entrada, o modelo final, o READ - For Reviewer.md e os registros de testes. Confira os caminhos antes de compartilhar.')+'</p>'+
-  '<div class="review-tools">'+btn('copyReviewer',modelText('Copy reviewer prompt','Copiar prompt de revisão'),'copy')+
-  btn('downloadReviewer',reviewerFile,'import','btn',modelText('Download reviewer prompt','Baixar prompt de revisão'))+'</div>'+
-  '<details><summary>'+modelText('Preview reviewer prompt','Prévia do prompt de revisão')+'</summary><pre id="reviewerPrompt">'+esc(prompt)+'</pre></details></div>';
-}
 function reviewPanel(p){
  return '<section class="review-panel"><div class="review-top"><strong>'+modelText('Return review','Revisão da entrega')+'</strong><span>'+modelText('Revision ','Revisão ')+p.revision+'</span></div>'+
   '<p class="review-id">'+modelText('Project ID','ID do projeto')+' · '+esc(p.projectId)+'</p>'+
   '<div class="review-tools">'+btn('reviewReturn',modelText('Compare READ.md','Comparar READ.md'),'import')+
   btn('reviewWorkbook',modelText('Check workbook','Conferir planilha'),'verify')+'</div>'+
   '<input hidden type="file" id="returnedBrief" accept=".md,text/markdown,text/plain"><input hidden type="file" id="reviewWorkbookFile" accept=".xlsx,.xlsm">'+
-  '<div id="returnReview" hidden role="status"></div><div id="evidenceChecks"></div>'+reviewerTools(p)+'</section>';
+  '<div id="returnReview" hidden role="status"></div><div id="evidenceChecks"></div></section>';
 }
 function returnPanel(text){
  const root=$('returnReview');
@@ -9301,7 +9737,7 @@ function newProject(info={},sel=''){
  function choiceMode(k,label,ic,on){return btn('start:'+k,label,ic,'sub '+(on?'on':''))}
  const opts=['val','fpa'].map(k=>{
   const z=has&&k===wf?info.existing:fresh(k,'Blank');
-  return choice('choose:'+k,modeName(k),blank&&!has?(k==='val'?modelText('DCF, LBO and credit analysis','FCD, LBO e análise de crédito'):modelText('Core models and projects for planning, pricing, staffing and automation','Modelos e projetos de planejamento, preços, equipe e automação')):z.stages.length+' stages · '+allTasks(z).length+' tasks · '+allTasks(z).filter(t=>t.essential).length+' essential',wf===k)
+  return choice('choose:'+k,modeName(k),blank&&!has?(k==='val'?modelText('Income, market, assets, deals and options','Renda, mercado, ativos, transações e opções'):modelText('Core models and projects for planning, pricing, staffing and automation','Modelos e projetos de planejamento, preços, equipe e automação')):z.stages.length+' stages · '+allTasks(z).length+' tasks · '+allTasks(z).filter(t=>t.essential).length+' essential',wf===k)
  }).join('');
  const suggestions=(blank?[]:info.suggest||[]).map(i=>box('extra-'+i,REF.extras[i][0],info.chosen?info.chosen.includes(i):true)).join('');
  const supp=info.source?`<div class="mini"><strong>${esc(info.source)}</strong><p>${esc(info.why)}</p><small>${info.inventory.length} source items indexed</small>${suggestions?'<p>Suggested stages from file and tab names</p>'+suggestions:''}</div>`:'';
@@ -9309,15 +9745,23 @@ function newProject(info={},sel=''){
  const values=info.draft||{...defaults(),...base,calculations:'Planning only',destination:info.restore?base.destination||'':'',source:info.restore?base.source||'':info.source||'',modelFile:info.modelFile||'',inventory:info.inventory||[]};
  values.customRules=has?(base.customRules||[]):[];values.wf=wf;values.blank=blank;values.topics=(values.topics||[]).filter(key=>Object.hasOwn(topics[wf],key));
  sourceDraft=[...values.inventory];
+ const presetId=wf+'Preset';
  modal('new',info.template?'New project from template':'New project',info.template?info.existing.name:'Choose a workflow',startMode+supp+`<div class="pair project-start">${info.template?'<strong>'+esc(modelLabel(info.existing))+' · '+info.existing.stages.length+' blocks</strong>':opts}</div><input type="hidden" id="wf"  value="${wf}">
- ${blank&&!info.existing&&wf==='fpa'?fpaPresetField(info.fpaPreset):''}
  ${field('name','Project name',info.name||'',wf==='val'?'Company · Valuation':'Company · Operating plan')}
+ ${blank&&!info.existing?presetField(wf,info[presetId],info.valMethods):''}
  ${info.template?'':has?box('keep','Carry over progress, evidence and project notes',info.keep??!!info.restore):info.existing?'<p class="hint">Switching workflows starts a fresh checklist.</p>':''}
  ${has?'<p class="hint">Review permissions for this copy. Calculations start in planning mode.</p>':''}
- ${blank&&!has?(wf==='fpa'?'':'<p class="hint">'+pickerText().blankNote+'</p>')+'<details class="start-options"><summary>Model setup and sources</summary>'+setupFields(values)+'</details>':setupFields(values)}`,finish('create','Create project'),'wide');
- if($('fpaPreset'))$('fpaPreset').onchange=()=>{
-  newInfo.fpaPreset=val('fpaPreset');
-  $('fpaPresetNote').textContent=pickerPack(newInfo.fpaPreset)?.description||pickerText().blankNote;
+ ${blank&&!has?'<details class="start-options"><summary>Model setup and sources</summary>'+setupFields(values)+'</details>':setupFields(values)}`,finish('create','Create project'),'wide');
+ if($(presetId))$(presetId).onchange=()=>{
+  newInfo[presetId]=val(presetId);
+  $(presetId+'Note').textContent=pickerPack(newInfo[presetId])?.description||pickerText().blankNote;
+  if(wf==='val'){
+   newInfo.valMethods=[];
+   $('valMethods').innerHTML=projectMethods(newInfo.valPreset);
+  }
+ };
+ if($('valMethods'))$('valMethods').onchange=()=>{
+  newInfo.valMethods=Array.from($('valMethods').querySelectorAll('[data-method]:checked'),el=>el.dataset.method);
  };
  startReference(values.designReference,false);updateSourceView();$('name').focus({preventScroll:true})
 }
@@ -9446,7 +9890,7 @@ function briefEvidence(p){
  ${ids(modelText('[-] Explain why this does not apply','[-] Explique por que não se aplica'),reasons)}</details>`:''}
  ${reopen.length?`<details><summary>${modelText('Reopen tasks marked BLOCKED or DEVIATION','Reabra as tarefas marcadas como BLOCKED ou DEVIATION')} · ${reopen.length}</summary>
  ${ids(modelText('Task IDs','IDs das tarefas'),reopen)}</details>`:''}
- <p>${modelText('Progress counts documented tasks. Independent review is tracked separately.','O progresso conta tarefas documentadas. A revisão independente é registrada separadamente.')}</p></div>`;
+ <p>${modelText('Progress counts documented tasks. Check the supporting evidence before accepting completion.','O progresso conta tarefas documentadas. Confira as evidências antes de aceitar a conclusão.')}</p></div>`;
 }
 function showBrief(){
  const extra=activeChecks(P);
@@ -9561,8 +10005,8 @@ async function action(code){
    if(newInfo.existing.source&&design.source===newInfo.source)design.source=newInfo.existing.source;
   }
   Object.assign(q,design);
-  const preset=pickerPack(val('fpaPreset'));
-  if(preset)setBlocks(q,preset.keys,[preset.id]);
+  const preset=pickerPack(val(val('wf')+'Preset'));
+  if(preset)projectPreset(q,preset,newInfo.valMethods);
   else if(q.blank)syncSelection(q);else{addSuggestions(q);applyRules(q)}
   const prior=newInfo.existing;
   if(newInfo.restore&&prior?.projectId&&$('keep')?.checked&&prior.wf===q.wf){
@@ -9598,8 +10042,6 @@ async function action(code){
  case 'applyReturn':applyReturn();break;
  case 'reopenEvidence':changeProgress(task(k),' ');showBrief();break;
  case 'copyText':await copyText(markdown(P));break;
- case 'copyReviewer':await copyText($('reviewerPrompt').textContent);break;
- case 'downloadReviewer':await saveFile(reviewerFile,$('reviewerPrompt').textContent);break;
  case 'copyPrompt':await copyText($('prompt').textContent);break;
  case 'copyRequest':await copyText(BOOK[P.wf].request);break;
  case 'download':await saveFile('READ.md',markdown(P));break;

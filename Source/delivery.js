@@ -40,6 +40,7 @@ const deliveryCopy={
 // The left column is the same stage ID used by the canvas and task register.
 // Include a row only for a selected block. Do not infer extra dependencies.
 const calculationTrail={
+ ...valuationTrail,
  MCover:'Entity, valuation or reporting date, purpose, version, navigation and unresolved items.',
  MDash:'Linked decision metrics, comparison, assumptions, risks, limitations and labeled charts. No second calculation of a headline result.',
  MTime:'Source dates → reporting periods → days or year fractions. Identify the last actual, first forecast and last projection.',
@@ -116,7 +117,7 @@ const calculationTrail={
 const trailRows=new Map(Object.entries(calculationTrail).map(([id,text])=>[id,'| '+id+' | '+text+' |']));
 // Recognize retired instructions on import without changing user notes.
 const previousGapInstruction='- Record missing evidence and continue unaffected work within permission. Ask about a missing input only if no defensible calculation is possible or a prescribed method would have to change. Always respect access and approval requirements.';
-const deliveryText=new Set([reviewerText.handoff,reviewerText.files,reviewerText.packet,reviewerText.copy,...Object.values(reviewerText).map(line=>'> '+line),
+const deliveryText=new Set([...Object.values(valuationMessages).map(valuationLine),reviewerText.handoff,reviewerText.files,reviewerText.packet,reviewerText.copy,...Object.values(reviewerText).map(line=>'> '+line),
  ...Object.values(deliveryCopy),...Object.values(guideCopy),...trailRows.values(),previousGapInstruction,
  '- Leave unfinished work [ ]. Start its Note with BLOCKED for missing evidence, access or a failed test, or DEVIATION for a proposed substitute. State what is missing, the effect, owner and next action. Obtain approval before changing the requested method. Missing data is never a zero or a reason to mark work inapplicable.',
  '- Give each editable assumption one labeled input with units, source or rationale, effective period and allowed range. Separate reported history, estimates and overrides. Reference that cell wherever the assumption applies. No buried rates, hidden switches, locked input cells or need to edit formulas. Show where to change each key driver and which result it affects.',
@@ -134,6 +135,7 @@ function connectionLines(p){
  if(!p.blank)return [];
  const ids=new Set(p.stages.map(s=>s.id)),issues=disconnectedInputs(p),out=[];
  if(issues.length)out.push(connectionCopy.blocked,...issues.map(x=>'- **Disconnected required input** · '+x.from+' → '+x.to));
+ out.push(...valuationIssues(p,issues).map(valuationLine));
  if(ids.has('MPlanCycle')&&!ids.has('MForecast'))out.push(connectionCopy.noForecast);
  if(ids.has('MForecast')&&ids.has('Bdcf')&&(!ids.has('MFcf')||!ids.has('MDiscount')))out.push(connectionCopy.noFlow);
  if((ids.has('MIs')&&(ids.has('MForecast')||ids.has('MBudget')||ids.has('MActuals')))||(ids.has('MFcf')&&ids.has('MForecast')))out.push(connectionCopy.map);

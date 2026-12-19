@@ -55,7 +55,7 @@
 .pick-main{padding:16px 20px}
 .pick-main #findBlock{padding:9px 12px;flex-shrink:0}
 .picker .pick-tabs{align-items:center;position:relative;gap:3px;flex-shrink:0}
-.picker .pick-tabs .sub{padding:7px 8px;font-size:12px;white-space:nowrap}
+.picker .pick-tabs .sub{padding:7px 5px;font-size:12px;white-space:nowrap}
 #pickerMore{margin-left:auto;overflow-wrap:normal}
 #pickerMore summary{display:flex;align-items:center;gap:3px;color:var(--sub)}
 #pickerMore summary.on{color:var(--teal)}
@@ -68,6 +68,20 @@
  min-width:162px;padding:5px;box-shadow:var(--lift);
 }
 #pickerMore .sub{justify-content:flex-start}
+.project-methods{margin:0 0 16px;border:0;padding:0;min-width:0}
+.project-methods legend,.method-heading{font-size:13px;font-weight:590;color:var(--sub);padding:0}
+.method-heading{margin:16px 0 7px}
+.project-methods>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px}
+.method-choice{
+ display:flex;align-items:flex-start;gap:10px;min-width:0;padding:10px;border-radius:8px;
+ background:var(--field);border:1px solid var(--line);font-size:13px;cursor:pointer;overflow-wrap:anywhere;
+}
+.method-choice:hover{border-color:var(--teal)}
+.method-choice:has(:checked){background:var(--tint);border-color:color-mix(in srgb,var(--teal) 65%,var(--line))}
+.method-choice strong{font-weight:560}
+.method-choice small{font-size:12px;color:var(--muted)}
+.method-description{display:block;margin-top:3px;line-height:1.45}
+#blockList .method-choice+.method-choice{margin-top:6px}
 .pick-row details li{margin:4px 0 10px;line-height:1.4}
 .pick-row details li strong{font-size:12.5px;color:var(--ink)}
 .pick-row details li p{color:var(--sub);font-size:12.5px;margin-top:3px}
@@ -165,8 +179,10 @@
  .pick-brief summary svg:first-child{display:none}
 }
 @media(max-width:560px){
- .picker .pick-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
- .picker .pick-tabs .sub{font-size:11.5px;padding:6px 3px;white-space:normal}
+ .picker .pick-tabs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+ .picker .pick-tabs>*{grid-column:span 3}
+ .picker .pick-tabs>:nth-child(-n+3){grid-column:span 4}
+ .picker .pick-tabs .sub{font-size:11.5px;padding:6px 3px;white-space:normal;overflow-wrap:anywhere}
  #pickerMore{margin:0}
  #pickerMore summary{justify-content:center}
  #pickerMore summary.on{white-space:normal;text-align:center}

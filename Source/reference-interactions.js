@@ -9,6 +9,19 @@ function registerReferenceInteractions(){
  const horizontal='Horizontal',vertical='Vertical',hybrid='Hybrid';
  const top='Top-down',bottom='Bottom-up',summary='Top to bottom',detail='Bottom to top';
 
+ group('structure',{calculations:build,outputAction:create},[
+  ['VALSCOPE','MIncomeBasis/MMarketBasis/MAssetBasis/MDealBasis','Rebuild the scope for the selected interest','Map the example’s input, calculation and result sections to the chosen approaches. Omit unselected methods and identify any missing rights, dates or ownership information.'],
+  ['VALMARKET','MTrading/MPrecedent','Keep the comparison population independent','Use the reference table structure only. Replace every observation, metric date and inclusion flag. Check that hidden rows and summary ranges exclude the example.'],
+  ['VALASSETS','MNav/MReplace/MLiquidate','Reconcile the target asset register','Match the example’s asset classes and priority columns to the target. Flag omitted assets, duplicate IDs, inapplicable lien ranks or a different premise of value.']
+ ]);
+ group('method',{calculations:build,outputAction:create},[
+  ['VALINCOME','MDdm/MCapIncome/MEva','Verify the capitalization convention','Compare the example’s first benefit date, capital claim, compounding and continuing assumptions with the selected calculation. Rebuild the result with target evidence.'],
+  ['VALRIGHTS','MRoyalty/MExcess/MOption','Reassess contractual assumptions','Match the target rights, remaining life, uncertainty and exercise terms before borrowing a calculation. Do not import example rates, payoffs or attrition curves.']
+ ]);
+ group('presentation',{calculations:build,outputAction:create},[
+  ['VALFIELD','MField','Replace every reference range','Rebuild chart links, units, labels and scale for the chosen methods. Inspect hidden series and shapes for stale values. Omit unsupported intervals and disclose exclusions.']
+ ]);
+
  group('method',{calculations:build,outputAction:create},[
   ['FPAPERIOD','MPlanCycle/MAop','Reconcile the planning calendar','Map the example’s close boundary and fiscal rollup to the selected plan. Keep the target year, approved versions and actuals independent of example data.'],
   ['FPADRIVER','MCaseImpact/MPricing/MWorkforce','Verify the driver definitions','Match the unit, timing, population and calculation of each borrowed driver to the target. Rebuild one effect using the target inputs and identify any changed denominator.'],

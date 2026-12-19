@@ -68,11 +68,14 @@ function emptyBlueprint(){
  </section></div>`;
 }
 function connectionWarning(p,issues=disconnectedInputs(p),edit=false){
- if(!issues.length)return '';
+ const valuation=valuationIssues(p,issues);
+ if(!issues.length&&!valuation.length)return '';
+ const choose=edit?btn('blocks',modelText('Choose blocks','Escolher blocos'),'','light'):'';
+ if(!issues.length)return `<div class="banner connection-warning" role="alert">${icon('fork')}<span class="stretch">${esc(valuation.join(' '))}</span>${choose}</div>`;
  const {from,to,absent}=issues[0],label=id=>p.stages.find(s=>s.id===id)?.title||modelIndex.get(id).block.title;
  const text=modelText('Disconnected required input','Entrada obrigatória desconectada')+' · '+label(from)+' → '+label(to);
  const action=absent?btn('blocks',modelText('Choose blocks','Escolher blocos'),'','light'):btn('editStage:'+to,modelText('Edit inputs','Editar entradas'),'','light');
- return `<div class="banner connection-warning" role="alert">${icon('fork')}<span class="stretch">${esc(text)}${issues.length>1?' +'+(issues.length-1):''}</span>${edit?action:''}</div>`;
+ return `<div class="banner connection-warning" role="alert">${icon('fork')}<span class="stretch">${esc(text)}${issues.length>1?' +'+(issues.length-1):''} ${esc(valuation.join(' '))}</span>${edit?action:''}</div>`;
 }
 function blueprint(){
  if(!P.stages.length)return emptyBlueprint();

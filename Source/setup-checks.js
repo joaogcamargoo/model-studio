@@ -45,6 +45,25 @@ function registerSetupChecks(){
  const blank='Blank template',partial='Partly filled',filled='Filled model';
 
  group({calculations:build},[
+  ['VALINCOME','MIncomeBasis','Test the income cutoff','Move the cutoff across one receipt in a test copy. Reconcile realized and remaining benefits without counting the receipt twice. Restore the date.'],
+  ['VALMARKET','MMarketBasis','Verify sample controls','Toggle a rejected observation in a test copy. Confirm the sample count, eligibility and statistics change consistently and restore the approved selection.'],
+  ['VALASSETS','MAssetBasis','Test ownership filters','Trace a partially owned asset through gross and attributable amounts. Confirm consolidation and ownership adjustments apply once.'],
+  ['VALDEAL','MDealBasis','Test an unavailable decision','Model an expired right or binding constraint. Verify the model prevents or flags an infeasible outcome and restore the baseline.'],
+  ['VALDDM','MDdm','Test the Gordon boundary','In a copy set perpetual growth equal to the cost of equity. Require a visible invalid-case flag and no numerical result, then restore the original rate.'],
+  ['VALCAP','MCapIncome','Test the rate denominator','Use a valid cap rate and independently recover the normalized benefit from the indicated value. Verify a zero rate blocks division.'],
+  ['VALROYALTY','MRoyalty','Test the royalty base','Set the royalty rate to zero in a copy and verify avoided payments vanish while independent expenses remain visible.'],
+  ['VALEXCESS','MExcess','Trace one contributory charge','Change one required return and verify the residual moves by the corresponding charge with the opposite sign. Restore the original rate.'],
+  ['VALEVA','MEva','Test a zero spread','Set the operating return equal to the matched cost of capital for one period in a copy. Check that economic profit for that period is zero.'],
+  ['VALTRADING','MTrading','Test the peer selection','Exclude one eligible peer and recalculate the sample and summary statistics independently. Ensure rejected peers remain excluded after restoring the baseline.'],
+  ['VALDEALS','MPrecedent','Test transaction adjustments','Trace one contingent payment through the price, multiple and target value. Verify a change affects only the intended transaction before recomputing the range.'],
+  ['VALNAV','MNav','Test the book-value baseline','Remove revaluations and unrecorded items temporarily. Confirm the result returns to book equity on the same ownership basis.'],
+  ['VALREPLACE','MReplace','Rebuild a replacement estimate','Change the unit quantity in a copy. Check variable installation costs, independent fixed charges and obsolescence separately.'],
+  ['VALSALE','MLiquidate','Test a shortfall','Reduce proceeds below a senior claim. Verify the shortfall is explicit and no lower-priority recovery uses the same cash.'],
+  ['VALOPTION','MOption','Test the exercise boundary','Rebuild the expiry payoff just below and above the exercise threshold. Check that an expired right contributes no subsequent exercise value.'],
+  ['VALFIELD','MField','Test the chart links','Move one supported endpoint in a copy. Verify the correct bar moves, then remove the endpoint and confirm the missing range cannot display as zero. Restore the baseline.']
+ ]);
+
+ group({calculations:build},[
   ['FPACLOSE','MPlanCycle','Test a close in a disposable copy','Close a partial quarter, rerun and restore. Confirm the frozen budget stays fixed and quarterly actuals advance only once.'],
   ['FPACASE','MCaseImpact','Change the case without overwriting the baseline','Exercise each supported case with one selector. After restoration compare the driver cells and all result deltas to the original base.'],
   ['FPAPACKAGE','MZeroBase','Test a funding request','On a copy change the minimum service requirement. Only the relevant package cost should move. The approval must remain independent.'],

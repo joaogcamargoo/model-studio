@@ -1,7 +1,7 @@
 // The picker is a draft. Presets add their members to the same selection as individual blocks.
 let pickedMaps=new Set(),pickerEntries=[],picked=new Set(),pickerGroup='statements',proposed=null;
 let pickedOwners,ownerProject;
-const pickerTabs=['statements','schedules','setup','analysis','selected'];
+const pickerTabs=['statements','schedules','setup','analysis','methods','selected'];
 const pickerMore=['focus','val','fpa','extras'];
 const pickerLabels={
  en:{
@@ -10,6 +10,8 @@ const pickerLabels={
   search:'Search all blocks, models and checks',scope:'Selected scope',custom:'Custom block',cancel:'Cancel',apply:'Apply selection',
   presets:'Models & projects',previous:'Previous models',next:'Next models',done:'Selected',of:'of',block:'block',blocks:'blocks',task:'task',tasks:'tasks',
   core:'Core models',projects:'Common FP&A projects',fpaDcf:'Discounted Cash Flow (DCF) Model',
+  approaches:'Valuation approaches',standalone:'Standalone models',methods:'Methods',comparison:'Compare methods',
+  valStart:'Valuation approach or model',optional:'Optional methods',chooseMethods:'Select the methods to include in READ.md. You can add or remove them later.',
   start:'FP&A model or project',blank:'Blank canvas',blankNote:'Select individual blocks or a preset on the canvas.',
   view:'View checks',ref:'Reference',empty:'No matching blocks.',none:'Select a block to see what your agent will receive.',
   deselect:'Deselect',manual:'Custom',checks:'Additional checks',noChecks:'Checks appear here when a combination matches.',
@@ -25,6 +27,8 @@ const pickerLabels={
   search:'Buscar blocos, modelos e verificações',scope:'Escopo selecionado',custom:'Bloco personalizado',cancel:'Cancelar',apply:'Aplicar seleção',
   presets:'Modelos e projetos',previous:'Modelos anteriores',next:'Próximos modelos',done:'Selecionado',of:'de',block:'bloco',blocks:'blocos',task:'tarefa',tasks:'tarefas',
   core:'Modelos principais',projects:'Projetos comuns de FP&A',fpaDcf:'Fluxo de caixa descontado (FCD)',
+  approaches:'Abordagens de valuation',standalone:'Modelos independentes',methods:'Métodos',comparison:'Comparar métodos',
+  valStart:'Abordagem ou modelo de valuation',optional:'Métodos opcionais',chooseMethods:'Escolha os métodos para o READ.md. Você pode adicioná-los ou removê-los depois.',
   start:'Modelo ou projeto de FP&A',blank:'Tela em branco',blankNote:'Escolha blocos individuais ou um modelo na tela.',
   view:'Ver verificações',ref:'Referência',empty:'Nenhum bloco encontrado.',none:'Selecione um bloco para ver o que o agente receberá.',
   deselect:'Desmarcar',manual:'Personalizado',checks:'Verificações adicionais',noChecks:'As verificações aparecem aqui quando a combinação se aplica.',
@@ -39,22 +43,81 @@ const pickerText=()=>pickerLabels[document.documentElement.lang.split('-')[0]]||
 const presetIcons={
  three:'layers',budgetForecast:'trend',scenarios:'fork',zbb:'sliders',
  aop:'target',pricing:'percent',capacity:'clock',allocation:'bars',automation:'data',
+ income:'money',market:'compare',assetBased:'layers',deals:'fork',
  dcf:'money',lbo:'balance',credit:'percent',merger:'fork'
 };
 // Each section is one page on narrow screens. Both DCF buttons use the same pack.
-const pickerSections={fpa:fpaSections,val:{val:modelPacks.filter(p=>p.group==='val').map(p=>p.id)}};
+const pickerSections={fpa:fpaSections,val:{approaches:Object.keys(valuationApproaches),standalone:['dcf','lbo','credit','merger']}};
 const presetGroups=Object.keys(pickerSections);
 const pickerPacks=modelPacks.filter(p=>presetGroups.includes(p.group));
 const pickerPack=id=>pickerPacks.find(p=>p.id===id);
 const presetName=(id,group)=>id==='dcf'&&group==='fpa'?pickerText().fpaDcf:pickerPack(id).title;
-function fpaPresetField(value){
+function presetField(group,value,methods){
  const t=pickerText();
- const groups=Object.entries(fpaSections).map(([key,ids])=>
-  `<optgroup label="${esc(t[key])}">${options(ids.map(id=>[id,presetName(id,'fpa')]),value)}</optgroup>`
+ const field=group+'Preset';
+ const groups=Object.entries(pickerSections[group]).map(([key,ids])=>
+  `<optgroup label="${esc(t[key])}">${options(ids.map(id=>[id,presetName(id,group)]),value)}</optgroup>`
  ).join('');
- return `<label class="field" for="fpaPreset">${esc(t.start)}
- <select id="fpaPreset" aria-describedby="fpaPresetNote">${options([['',t.blank]],value)}${groups}</select>
- <small id="fpaPresetNote">${esc(pickerPack(value)?.description||t.blankNote)}</small></label>`;
+ return `<label class="field" for="${field}">${esc(group==='val'?t.valStart:t.start)}
+ <select id="${field}" aria-describedby="${field}Note">${options([['',t.blank]],value)}${groups}</select>
+ <small id="${field}Note">${esc(pickerPack(value)?.description||t.blankNote)}</small></label>
+ ${group==='val'?'<div id="valMethods">'+projectMethods(value,methods)+'</div>':''}`;
+}
+// Keep the chooser concise. The full deliverable and checks stay in the block.
+const methodDescriptions={
+ dcf:modelText('Discount projected free cash flows and terminal value.','Desconte os fluxos de caixa livres projetados e o valor terminal.'),
+ MDdm:modelText('Use Gordon growth or discount dividends in stages.','Use o modelo de Gordon ou desconte os dividendos em etapas.'),
+ MCapIncome:modelText('Apply a capitalization rate to normalized earnings or cash flow.','Aplique uma taxa de capitalização ao lucro ou fluxo de caixa normalizado.'),
+ MRoyalty:modelText('Measure the royalties saved by owning the asset.','Calcule os royalties economizados por deter o ativo.'),
+ MExcess:modelText('Isolate earnings after charges for supporting assets.','Isole os ganhos após os encargos dos ativos de apoio.'),
+ MEva:modelText('Measure profit after the cost of invested capital.','Meça o lucro após o custo do capital investido.'),
+ MTrading:modelText('Compare trading multiples from public peers.','Compare os múltiplos de empresas similares listadas em bolsa.'),
+ MPrecedent:modelText('Compare prices paid in similar acquisitions.','Compare preços pagos em aquisições semelhantes.'),
+ MNav:modelText('Reconcile carrying amounts to adjusted net assets.','Concilie os saldos contábeis com o patrimônio líquido ajustado.'),
+ MReplace:modelText('Estimate the current cost to replace or reproduce assets.','Estime o custo atual de substituir ou reproduzir os ativos.'),
+ MLiquidate:modelText('Estimate net proceeds under a wind-down scenario.','Estime os recursos líquidos em um cenário de liquidação.'),
+ lbo:modelText('Test sponsor returns and the purchase price supported by financing.','Teste o retorno do investidor e o preço de aquisição viável com o financiamento.'),
+ MOption:modelText('Assess contingent rights or staged investment choices.','Avalie direitos contingentes ou decisões de investimento em etapas.'),
+ MField:modelText('Compare at least two compatible value ranges on a football field chart.','Compare pelo menos duas faixas de valor compatíveis no gráfico football field.')
+};
+// DCF and LBO reuse their complete schedules. Other methods are individual blocks.
+function methodChoice(id,checked){
+ const pack=pickerPack(id),block=modelIndex.get(id)?.block;
+ const title=pack?.title||block.title,n=pack?.keys.length;
+ return `<label class="method-choice">
+ <input type="checkbox" data-method="${esc(id)}" ${checked?'checked':''} aria-label="${esc(title)}">
+ <span class="stretch"><strong>${esc(title)}</strong>${n?' <small>· '+n+' '+pickerText().blocks+'</small>':''}
+ <small class="method-description">${esc(methodDescriptions[id]||pack?.description||block.output)}</small></span></label>`;
+}
+function projectMethods(id,methods=[]){
+ if(!valuationApproaches[id])return '';
+ const t=pickerText();
+ return `<fieldset class="project-methods"><legend>${t.optional}</legend><p class="hint">${t.chooseMethods}</p>
+ <div>${[...valuationApproaches[id],'MField'].map(key=>methodChoice(key,methods.includes(key))).join('')}</div></fieldset>`;
+}
+function projectPreset(q,preset,selected=[]){
+ const allowed=valuationApproaches[preset.id];
+ const methods=allowed?selected.filter(id=>id==='MField'||allowed.includes(id)):[];
+ const packs=[preset,...methods.map(pickerPack).filter(Boolean)];
+ const keys=new Set([...packs.flatMap(p=>p.keys),...methods.filter(k=>!pickerPack(k))]);
+ setBlocks(q,[...keys],packs.map(p=>p.id));
+}
+function pickedApproaches(){
+ return pickedOwners.presets.filter(id=>valuationApproaches[id]).reverse();
+}
+function methodSelected(id){
+ const pack=pickerPack(id);
+ return pack?pickedOwners.presets.includes(id)&&pack.keys.every(k=>picked.has(k)):picked.has(id);
+}
+function listMethods(){
+ const t=pickerText(),approaches=pickedApproaches();
+ const choice=id=>methodChoice(id,methodSelected(id));
+ const sections=approaches.length?approaches:pickerSections.val.approaches;
+ const independent=pickerSections.val.approaches.filter(id=>!sections.includes(id)).flatMap(id=>valuationApproaches[id]).filter(methodSelected);
+ return '<p class="hint">'+t.chooseMethods+'</p>'+sections.map(id=>
+  '<h4 class="method-heading">'+esc(pickerPack(id).title)+'</h4>'+valuationApproaches[id].map(choice).join('')
+ ).join('')+(independent.length?'<h4 class="method-heading">'+modelText('Other selected methods','Outros métodos selecionados')+'</h4>'+independent.map(choice).join(''):'')+
+ '<h4 class="method-heading">'+t.comparison+'</h4>'+choice('MField');
 }
 function initPicked(p){
  ownerProject=p;
@@ -78,7 +141,7 @@ function addPreset(id){
  if(!pickedOwners.presets.includes(id))pickedOwners.presets.push(id);
  if(modelMaps[id])pickedMaps.add(id);
  for(const key of pack.keys)picked.add(key);
- pickerGroup=id==='three'?'statements':'selected';
+ pickerGroup=valuationApproaches[id]?'methods':id==='three'?'statements':'selected';
 }
 // Preserve user-supplied links, including custom blocks that depend on other
 // custom blocks. Catalog links between optional schedules exist only in scope.
@@ -143,7 +206,7 @@ function openPicker(packID=''){
   const existing=stage(row.block.id);
   if(existing)row.block=existing;
  }
- pickerGroup=pickerEntries.some(row=>row.group==='statements')?'statements':'focus';
+ pickerGroup=pickedApproaches().length?'methods':'statements';
  if(packID)addPreset(packID);
  const tabButton=key=>btn('blockGroup:'+key,t[key],'','sub');
  modal('blocks',t.title,P.name,
@@ -173,7 +236,7 @@ function openPicker(packID=''){
  btn('customBlock',t.custom,'edit','light')+'<div class="stretch"></div>'+btn('close',t.cancel)+btn('applyBlocks',t.apply,'check','btn prime'),'picker');
  const brief=$('scopeLive').querySelector('.pick-brief');
  brief.open=window.matchMedia('(min-width: 1050px) and (min-height: 720px)').matches;
- const initial=pickerPack(packID)||exactModel(P.stages);
+ const initial=pickerPack(packID||pickedApproaches()[0])||exactModel(P.stages);
  let group=presetGroups.includes(initial?.group)?initial.group:initial?.wf||P.wf||'fpa',page=0;
  const rail=$('pickPresets'),tabs=$('dialogbody').querySelectorAll('[data-model-group]');
  const pageFor=(g,id)=>Object.values(pickerSections[g]).findIndex(ids=>ids.includes(id));
@@ -229,6 +292,20 @@ function openPicker(packID=''){
   $('findBlock').value='';listBlocks();previewSelection();
  });
  $('blockList').addEventListener('change',e=>{
+  const method=e.target.dataset.method;
+  if(method){
+   if(pickerPack(method)){
+    if(e.target.checked!==methodSelected(method))togglePreset(method);
+   }
+   else pickBlock(method,e.target.checked);
+   pickerGroup='methods';
+   // A shared input restored by this choice can complete another method.
+   // Keep the same focused checkbox unless its independent row is retired.
+   const scopes=pickedApproaches();
+   if(!e.target.checked&&method!=='MField'&&scopes.length&&!scopes.some(id=>valuationApproaches[id].includes(method)))listBlocks();
+   previewSelection();
+   return;
+  }
   if(!e.target.dataset.block)return;
   const k=e.target.dataset.block;
   pickBlock(k,e.target.checked);
@@ -261,10 +338,16 @@ function listBlocks(){
  const summary=$('pickerMore').querySelector('summary');
  summary.classList.toggle('on',secondary);
  summary.innerHTML=(secondary?t[pickerGroup]:t.more)+icon('down');
+ if(!q&&pickerGroup==='methods'){
+  $('blockList').innerHTML=listMethods();
+  $('blockList').scrollTop=0;
+  return;
+ }
  const rows=pickerEntries.filter(row=>{
   if(!q)return pickerGroup==='selected'?picked.has(row.key):row.group===pickerGroup;
   const s=row.block;
   const packs=pickerPacks.filter(p=>p.keys.includes(row.key)).flatMap(p=>[p.id,p.title,presetName(p.id,'fpa')]);
+  for(const [id,methods] of Object.entries(valuationApproaches))if(methods.includes(row.key))packs.push(pickerPack(id).title);
   const fields=[s.id,s.title,s.output,row.aliases,row.ref,...packs,...pickerChecks(row).flatMap(x=>[x.title,x.detail])];
   return searchable(fields.join(' ')).includes(q);
  });
@@ -286,6 +369,7 @@ function previewSelection(){
  const t=pickerText();
  const p=setBlocks(copy(P),[...picked],pickedMaps,pickedOwners);proposed=p;
  refreshPresets();
+ for(const input of $('blockList').querySelectorAll('[data-method]'))input.checked=methodSelected(input.dataset.method);
  const extra=activeChecks(p);
  const rows=p.stages.map(s=>{
   const entry=pickerEntries.find(e=>e.block.id===s.id);
