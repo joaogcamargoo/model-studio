@@ -56,6 +56,18 @@ To use a relative path, select **Workspace folder** first, then choose an output
 
 To request changes to an existing workbook, choose **Update existing model**, identify the starting workbook, specify the permitted changes and keep a recoverable copy.
 
+### Coordinate specialists with Maestro
+
+1. In **Model setup**, choose **Agent calculations → Calculate and build**. Turn on **One specialist per block** and save.
+2. Open **Agent brief → Maestro waterfall**. Each step shows the earliest a specialist could start. A block on **Hold** needs a missing input or a resolved dependency. Check the connection warning and the block's inputs.
+3. Download `READ.md` and use **Copy agent prompt**. Give both to one authorized session that supports delegation, code execution and workbook recalculation. The optional `AGENTS.md` contains general guidance. Opening the HTML or saving a project never starts an agent.
+
+The receiving session acts as Maestro. It verifies specialist settings, launches independent work in parallel as capacity permits and assigns shared blocks once. For example, the Income Statement specialist must finish and the Maestro must verify net income before the Cash Flow specialist starts, even if that specialist needs only the cell address. The Balance Sheet specialist waits for both.
+
+Each specialist returns code and evidence. Only the Maestro integrates the workbook and updates the checklist. It tests each correction and all affected results. After two failed specialist corrections, it attempts a repair itself. It asks for help if the issue persists or if a financial decision is needed. If specialist execution is unavailable, it must obtain your permission before working alone.
+
+The setting starts off. Keeping an imported project's progress can restore it. A clean template, **Planning only** or **Verify only** clears it. The diagram shows the plan. Check the returned evidence for work actually performed.
+
 ## 4. Point to evidence and design examples
 
 Under **Evidence scope**, choose **Public disclosures** for published reports or **Internal records** when authorized to use company data. The selection changes the relevant task descriptions across models. **Unspecified** keeps the existing requirements.

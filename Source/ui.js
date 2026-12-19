@@ -227,16 +227,25 @@ function newProject(info={},sel=''){
  const suggestions=(blank?[]:info.suggest||[]).map(i=>box('extra-'+i,REF.extras[i][0],info.chosen?info.chosen.includes(i):true)).join('');
  const supp=info.source?`<div class="mini"><strong>${esc(info.source)}</strong><p>${esc(info.why)}</p><small>${info.inventory.length} source items indexed</small>${suggestions?'<p>Suggested stages from file and tab names</p>'+suggestions:''}</div>`:'';
  const base=has?info.existing:{};
- const values=info.draft||{...defaults(),...base,calculations:'Planning only',destination:info.restore?base.destination||'':'',source:info.restore?base.source||'':info.source||'',modelFile:info.modelFile||'',inventory:info.inventory||[]};
+ const keep=info.keep??!!info.restore;
+ const savedTeam=info.restore&&!info.template&&base.maestro===true&&base.calculations==='Calculate and build';
+ const restoreTeam=savedTeam&&keep;
+ const values=info.draft||{...defaults(),...base,calculations:restoreTeam?base.calculations:'Planning only',maestro:!!restoreTeam,destination:info.restore?base.destination||'':'',source:info.restore?base.source||'':info.source||'',modelFile:info.modelFile||'',inventory:info.inventory||[]};
  values.customRules=has?(base.customRules||[]):[];values.wf=wf;values.blank=blank;values.topics=(values.topics||[]).filter(key=>Object.hasOwn(topics[wf],key));
  sourceDraft=[...values.inventory];
  const presetId=wf+'Preset';
  modal('new',info.template?'New project from template':'New project',info.template?info.existing.name:'Choose a workflow',startMode+supp+`<div class="pair project-start">${info.template?'<strong>'+esc(modelLabel(info.existing))+' · '+info.existing.stages.length+' blocks</strong>':opts}</div><input type="hidden" id="wf"  value="${wf}">
  ${field('name','Project name',info.name||'',wf==='val'?'Company · Valuation':'Company · Operating plan')}
  ${blank&&!info.existing?presetField(wf,info[presetId],info.valMethods):''}
- ${info.template?'':has?box('keep','Carry over progress, evidence and project notes',info.keep??!!info.restore):info.existing?'<p class="hint">Switching workflows starts a fresh checklist.</p>':''}
- ${has?'<p class="hint">Review permissions for this copy. Calculations start in planning mode.</p>':''}
+ ${info.template?'':has?box('keep',savedTeam?modelText('Carry over progress, evidence, notes and specialist settings','Manter progresso, evidências, anotações e configuração dos especialistas'):'Carry over progress, evidence and project notes',keep):info.existing?'<p class="hint">Switching workflows starts a fresh checklist.</p>':''}
+ ${has?'<p class="hint">'+(savedTeam?modelText('Review the saved build permissions. Clear this option to start in planning mode.','Confira as permissões de criação salvas. Desmarque esta opção para iniciar no modo de planejamento.'):'Review permissions for this copy. Calculations start in planning mode.')+'</p>':''}
  ${blank&&!has?'<details class="start-options"><summary>Model setup and sources</summary>'+setupFields(values)+'</details>':setupFields(values)}`,finish('create','Create project'),'wide');
+ if(savedTeam)$('keep').onchange=()=>{
+  const restore=$('keep').checked;
+  $('calculations').value=restore?base.calculations:'Planning only';
+  $('maestro').checked=restore;
+  $('calculations').dispatchEvent(new Event('change',{bubbles:true}));
+ };
  if($(presetId))$(presetId).onchange=()=>{
   newInfo[presetId]=val(presetId);
   $(presetId+'Note').textContent=pickerPack(newInfo[presetId])?.description||pickerText().blankNote;
@@ -377,6 +386,36 @@ function briefEvidence(p){
  ${ids(modelText('Task IDs','IDs das tarefas'),reopen)}</details>`:''}
  <p>${modelText('Progress counts documented tasks. Check the supporting evidence before accepting completion.','O progresso conta tarefas documentadas. Confira as evidências antes de aceitar a conclusão.')}</p></div>`;
 }
+// Reapplying unchanged rules would revive deleted checks and move edited
+// tasks back to their original stages on a restore or a simple mode change.
+function ruleSignature(p){
+ return JSON.stringify(matchesFor(p).map(r=>[r.id,r.target,r.title,r.detail,r.reason]));
+}
+function updateSetupChecks(p,before){
+ if(p.blank)p.topics=blockTopics(p.stages);
+ if(before&&before===ruleSignature(p))applyPeriodAxis(p);
+ else if(p.blank)syncSelection(p);
+ else applyRules(p);
+}
+function maestroPreview(p){
+ if(!maestroEnabled(p))return '';
+ const rows=maestroPlan(p);
+ if(!rows.length)return '<p class="hint">'+(blockedWorkbook(p)?
+  modelText('Maestro is on hold. Resolve the output target first.','Maestro em espera. Confirme o destino do modelo.'):
+  modelText('No tasks to assign.','Não há tarefas para distribuir.'))+'</p>';
+ const steps=new Map(),titles=new Map(rows.map(r=>[r.id,r.title]));
+ for(const {step,id,title,inputs,missing} of rows){
+  if(!steps.has(step))steps.set(step,[]);
+  const names=missing.length?missing:inputs;
+  const caption=missing.length?modelText('Disconnected','Desconectado'):modelText('Wait for','Aguardar');
+  const links=names.length?caption+' · '+names.map(k=>titles.get(k)||modelIndex.get(k)?.block.title||k).join(', '):modelText('No prerequisites','Sem pré-requisitos');
+  steps.get(step).push(`<div><strong>${esc(title)}</strong> <code>${esc(id)}</code><small>${esc(links)}</small></div>`);
+ }
+ const groups=[...steps].map(([n,cards])=>`<li class="${n?'':'held'}"><b>${n||modelText('Hold','Pausa')}</b><div>${cards.join('')}</div></li>`);
+ return `<details class="maestro-flow"><summary>${modelText('Maestro waterfall','Sequência do Maestro')} · ${rows.length} ${modelText(rows.length===1?'block':'blocks',rows.length===1?'bloco':'blocos')}</summary>
+ <p>${modelText('Planned order. Each specialist starts after the Maestro verifies all required outputs. Independent blocks can run together.','Ordem prevista. Cada especialista começa após o Maestro conferir todos os resultados necessários. Blocos independentes podem avançar em paralelo.')}</p>
+ <ol>${groups.join('')}</ol></details>`;
+}
 function showBrief(){
  const extra=activeChecks(P);
  const path=linkedDirectory&&id?(linkedDirectory.path||'Projects')+'/'+id+'/READ.md':'READ.md';
@@ -385,7 +424,7 @@ function showBrief(){
  modal('brief','Agent brief','READ.md · '+modelLabel(P),
  `<div class="mini"><div class="path">${esc(path)}</div><p><strong>${briefControls(P)}</strong></p><p>${esc(instructionsFor(P)[1])}</p>
  ${briefEvidence(P)}${ordered(P).length?'<p>Check stage order before handoff.</p>':''}</div>
- ${connectionWarning(P)}${reviewPanel(P)}
+ ${connectionWarning(P)}${maestroPreview(P)}${reviewPanel(P)}
  <p class="hint">${linkedDirectory?'This artifact and your agent share this Markdown file. External progress changes appear when you return to the main view.':modelText('Send the downloaded brief to the agent. Compare the returned file here to update this project.','Envie o documento baixado ao agente. Compare aqui o arquivo devolvido para atualizar o projeto.')}</p>
  ${extra.length?'<details class="reasons"><summary>Why these extra checks appear</summary>'+rulePreview(P,extra)+'</details>':''}
  <div class="tools">${btn('copyPrompt','Copy agent prompt','copy')+btn('copyText','Copy Markdown','agent')+btn('catalog','WORKFLOWS.md','import')+btn('rules','AGENTS.md','import')}</div>
@@ -460,7 +499,11 @@ async function action(code){
  case 'new':if(await flush())newProject();break;
  case 'duplicate':newProject({name:P.name+' copy',wf:P.wf,existing:copy(P)});break;
  case 'start':newProject({...newInfo,start:k,draft:readDesign(),name:val('name')},val('wf'));break;
- case 'choose':newProject({...newInfo,draft:readDesign(),keep:!!$('keep')?.checked,name:val('name'),chosen:(newInfo.suggest||[]).filter(i=>$('extra-'+i)?.checked)},k);break;
+ case 'choose':{
+  const draft=readDesign();
+  if(newInfo.restore&&newInfo.existing?.maestro&&k!==val('wf'))Object.assign(draft,{calculations:'Planning only',maestro:false});
+  newProject({...newInfo,draft,keep:!!$('keep')?.checked,name:val('name'),chosen:(newInfo.suggest||[]).filter(i=>$('extra-'+i)?.checked)},k);break
+ }
  case 'workspaceRoot':useWorkspaceFolder('.');break;
  case 'workspaceProject':if(linkedDirectory?.path&&id)useWorkspaceFolder(linkedDirectory.path+'/'+id);break;
  case 'chooseSourceFolder':await chooseSourceFolder();break;
@@ -491,10 +534,14 @@ async function action(code){
   }
   Object.assign(q,design);
   const preset=pickerPack(val(val('wf')+'Preset'));
-  if(preset)projectPreset(q,preset,newInfo.valMethods);
-  else if(q.blank)syncSelection(q);else{addSuggestions(q);applyRules(q)}
   const prior=newInfo.existing;
-  if(newInfo.restore&&prior?.projectId&&$('keep')?.checked&&prior.wf===q.wf){
+  const restoring=newInfo.restore&&$('keep')?.checked&&prior?.wf===q.wf;
+  if(preset)projectPreset(q,preset,newInfo.valMethods);
+  else{
+   if(!q.blank)addSuggestions(q);
+   updateSetupChecks(q,restoring&&ruleSignature(prior));
+  }
+  if(restoring&&prior.projectId){
    q.projectId=prior.projectId;q.revision=prior.revision;
    if(scopeBody(markdown(q))!==scopeBody(markdown(prior)))q.revision++;
   }
@@ -514,11 +561,11 @@ async function action(code){
  case 'saveProfile':{
   if(val('ruleName')||val('ruleDetail')){changeRule();if(val('ruleName')||val('ruleDetail'))return}
   if(!val('name'))throw new Error('Give your project a name.');
-  const reference=normalizeReference(readReference());
-  checkpoint();P.designReference=reference;
+  const reference=normalizeReference(readReference()),before=ruleSignature(P);
+  checkpoint();P.designReference=reference;P.maestro=readMaestro();
   P.name=flat(val('name'));for(const key of Object.keys(fields))if(!Object.hasOwn(dataHeaders,key))P[key]=flat(val(key));Object.assign(P,readSources());P.inventory=[...sourceDraft];
   if(P.layout&&!hasFolder(P)){delete P.layout.folder;if(!Object.keys(P.layout).length)delete P.layout}
-  P.topics=selectedTopics();P.customRules=copy(draftRules);P.context=val('context');if(P.blank)syncSelection(P);else applyRules(P);commit();closeDialog();break
+  P.topics=selectedTopics();P.customRules=copy(draftRules);P.context=val('context');updateSetupChecks(P,before);commit();closeDialog();break
  }
  case 'brief':await flush();showBrief();break;
  case 'reviewReturn':$('returnedBrief').click();break;
