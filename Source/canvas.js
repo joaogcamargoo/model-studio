@@ -67,21 +67,29 @@ function emptyBlueprint(){
   </div>
  </section></div>`;
 }
+function connectionWarning(p,issues=disconnectedInputs(p),edit=false){
+ if(!issues.length)return '';
+ const {from,to,absent}=issues[0],label=id=>p.stages.find(s=>s.id===id)?.title||modelIndex.get(id).block.title;
+ const text=modelText('Disconnected required input','Entrada obrigatória desconectada')+' · '+label(from)+' → '+label(to);
+ const action=absent?btn('blocks',modelText('Choose blocks','Escolher blocos'),'','light'):btn('editStage:'+to,modelText('Edit inputs','Editar entradas'),'','light');
+ return `<div class="banner connection-warning" role="alert">${icon('fork')}<span class="stretch">${esc(text)}${issues.length>1?' +'+(issues.length-1):''}</span>${edit?action:''}</div>`;
+}
 function blueprint(){
  if(!P.stages.length)return emptyBlueprint();
- const errors=ordered(P),tasks=allTasks(P),layout=layoutFor(P);
+ const errors=ordered(P),tasks=allTasks(P),layout=layoutFor(P),gaps=disconnectedInputs(P);
  const unit=P.blank?'block':'stage',add=P.blank?'blocks':'addStage',addLabel=P.blank?'Add blocks':'Add stage';
  const count=(n,noun)=>n+' '+noun+(n===1?'':'s');
  const style=k=>'left:'+layout[k][0]+'px;top:'+layout[k][1]+'px';
  const cards=P.stages.map((s,i)=>{
   const n=stats(s.tasks),next=s.tasks.find(t=>t.status===' '||evidenceIssue(t)),flag=errors.some(x=>x.id===s.id);
   const progress=s.tasks.map(t=>'<i class="'+(t.status==='x'?'filled':t.status==='-'?'na':'')+'"></i>').join('');
-  const meta=flag?'Check order':n.total?n.done+' / '+n.total:s.tasks.length?'N/A':'Empty';
-  const label=next?scopedTask(P,next).title:s.tasks.length?(n.done?modelText('All tasks documented','Todas as tarefas documentadas'):'No applicable tasks'):'Add a task';
-  return `<section data-node="${s.id}" data-id="${s.id}" data-phase="${phase(s)}" class="module ${flag?'flag':''}" style="${style(s.id)}">
+  const disconnected=gaps.some(x=>x.to===s.id);
+  const meta=disconnected?modelText('Check inputs','Revisar entradas'):flag?'Check order':n.total?n.done+' / '+n.total:s.tasks.length?'N/A':'Empty';
+  const label=disconnected?modelText('Disconnected required input','Entrada obrigatória desconectada'):next?scopedTask(P,next).title:s.tasks.length?(n.done?modelText('All tasks documented','Todas as tarefas documentadas'):'No applicable tasks'):'Add a task';
+  return `<section data-node="${s.id}" data-id="${s.id}" data-phase="${phase(s)}" class="module ${flag||disconnected?'flag':''}" style="${style(s.id)}">
    <div class="split handle"><span class="module-logo">${icon(stageIcon(s))}</span><span class="sequence">${fNum(i+1)}</span>
    <span class="stretch"></span>${ico('trace:'+s.id,'fork','Inspect connections for '+s.title)}${ico('editStage:'+s.id,'edit','Edit '+s.title)}</div>
-   <button data-a="stage:${s.id}" class="module-body" title="${esc(s.title+' — '+s.output)}"><strong>${esc(nameOf(s))}</strong><span class="nexttask">${next?'<i></i>':icon(n.done?'check':'plus')}<span class="ellipsis">${esc(label)}</span></span></button>
+   <button data-a="stage:${s.id}" class="module-body" title="${esc(s.title+' — '+s.output)}"><strong>${esc(nameOf(s))}</strong><span class="nexttask">${next||disconnected?'<i></i>':icon(n.done?'check':'plus')}<span class="ellipsis">${esc(label)}</span></span></button>
    <div class="steps"><div class="segments">${progress}</div><small>${meta}</small></div>
    <button class="port" data-a="wire:${s.id}" title="Connect from ${esc(s.title)}" aria-label="Connect from ${esc(s.title)}">${icon('plus')}</button>
   </section>`;
@@ -90,7 +98,7 @@ function blueprint(){
  const issue=errors.length?`<div class="banner">${icon('fork')}<span class="stretch">${esc(errors[0].text)}${errors.length>1?' +'+(errors.length-1)+' more':''}</span>${btn('sort','Fix order','','light')}</div>`:'';
  return `<div class="workspace">
  ${title(P.name,modelLabel(P)+'  ·  '+count(P.stages.length,unit)+'  ·  '+count(tasks.length,'task')+'  ·  '+tasks.filter(t=>t.essential).length+' essential',btn('order',P.blank?'Block order':'Stage order','list')+btn(add,addLabel,'plus','btn prime'))}
- ${issue}
+ ${connectionWarning(P,gaps,true)}${issue}
  <div id="surface" tabindex="0" aria-label="Model canvas. Drag the background to pan, select a ${unit} for its tasks.">
  <div id="world"><svg id="cables" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>${layout.folder?folderCard(style('folder')):''}${cards}${memo}</div>
  <div id="wiretip" hidden></div>

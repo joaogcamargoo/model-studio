@@ -66,9 +66,8 @@ async function run(){
   const errors=[];
   page.setDefaultTimeout(5000);
   page.on('pageerror',e=>errors.push(e.message));
-  await page.addInitScript(({records,prefix,lastKey})=>{
-   if(location.protocol!=='file:'||sessionStorage.getItem('seeded'))return;
-   sessionStorage.setItem('seeded','yes');
+  const seed=await page.addInitScript(({records,prefix,lastKey})=>{
+   if(location.protocol!=='file:')return;
    for(const r of records)localStorage.setItem(prefix+r.id,JSON.stringify(r));
    localStorage.setItem(lastKey,records[0].id);
   },{records:fixtures,prefix,lastKey});
@@ -111,6 +110,8 @@ async function run(){
   }
 
   await page.goto(url);
+  // Reload only the app's saved state, even if file: session storage is reset.
+  await seed.dispose();
   await active(alpha);
   await projects.click();await listed(fixtures);
   await request(beta);await respond(false);

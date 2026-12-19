@@ -15,11 +15,11 @@ Save the HTML file and open it in a desktop browser. It works offline without a 
 3. Deselect **Balance Sheet**. The cash and equity checks that depend on it disappear. The check linking net income to cash flow stays.
 4. Select **Balance Sheet** again. Choose **Apply selection**, then **Agent brief → Download READ.md**.
 
-[Read the finished example](Examples/Three-statement%20model/READ.md) or [browse all 16 presets](docs/models.md).
+[Read the finished example](Examples/Three-statement%20model/READ.md) or [browse the models and project templates](docs/models.md).
 
 ## What you can do
 
-- Start from a blank canvas or a preset for budgeting, rolling forecasts, DCF, LBO, credit analysis and more.
+- Start with a blank canvas, one of ten FP&A models and projects, or a Valuation preset. Both catalogs share the same DCF.
 - Specify the starting workbook, target platform, period axis, forecast method and build sequence.
 - Identify source documents and datasets, or use a separate project as a design reference.
 - See why a check appears, track evidence, and save a reusable template.

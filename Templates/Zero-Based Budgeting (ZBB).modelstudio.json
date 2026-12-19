@@ -1,0 +1,219 @@
+{
+  "type": "ModelStudio.template",
+  "version": 1,
+  "design": "# Zero-Based Budgeting (ZBB)\n\n<!-- Model Studio 1 -->\n<!-- Selection {\"presets\":[\"zbb\"],\"manual\":[]} -->\n<!-- ProjectRules %5B%7B%22id%22%3A%22R.CFISOURCE%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MInputs%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MInputs%22%5D%2C%22title%22%3A%22Keep%20one%20assumption%20owner%22%2C%22detail%22%3A%22Reconcile%20overlapping%20assumptions%20to%20a%20single%20editable%20cell.%20A%20driver%20switch%20must%20feed%20every%20dependent%20use%20from%20its%20active%20value.%20Other%20inputs%20stay%20fixed%20during%20a%20case%20change.%22%7D%2C%7B%22id%22%3A%22R.CFIPERIOD%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MDrivers%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDrivers%22%5D%2C%22title%22%3A%22Align%20actuals%20and%20assumptions%22%2C%22detail%22%3A%22Use%20historical%20values%20to%20calibrate%20assumptions.%20Check%20days%20per%20period%20and%20formulas%20at%20the%20forecast%20boundary.%20Preserve%20the%20source%20units.%22%7D%2C%7B%22id%22%3A%22R.CFIDISPLAYUNIT%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MDrivers%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20timing%20and%20scale%20on%20a%20displayed%20driver%22%2C%22detail%22%3A%22Trace%20an%20active%20rate%20or%20unit%20assumption%20from%20its%20effective%20date%20to%20the%20first%20affected%20dashboard%20period.%20Check%20the%20conversion%20between%20period%20and%20annual%20measures%2C%20including%20the%20first%20partial%20period%2C%20and%20confirm%20the%20displayed%20units.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAINPUT%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MInputs%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MInputs%22%5D%2C%22title%22%3A%22Trace%20source%20values%20to%20model%20inputs%22%2C%22detail%22%3A%22Reconcile%20the%20selected%20evidence%20to%20the%20input%20cells%20after%20sign%2C%20unit%20and%20currency%20conversions.%20Identify%20missing%20mappings%20and%20ensure%20every%20figure%20has%20one%20editable%20owner.%22%7D%2C%7B%22id%22%3A%22R.CFIDATATIME%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MTime%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MTime%22%5D%2C%22title%22%3A%22Align%20reporting%20intervals%20and%20scale%22%2C%22detail%22%3A%22Map%20each%20source%20period%20to%20the%20model%20calendar.%20Separate%20year%2Dto%2Ddate%20totals%20from%20period%20movements%20and%20convert%20the%20reporting%20scale%20once.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADRIVERS%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MDrivers%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDrivers%22%5D%2C%22title%22%3A%22Trace%20the%20driver%20calibration%22%2C%22detail%22%3A%22Reproduce%20the%20baseline%20for%20one%20material%20driver%20from%20the%20dated%20observations%20behind%20it.%20Record%20exclusions%20and%20the%20weighting%20method.%20Distinguish%20the%20observed%20value%20from%20any%20approved%20override.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADASH%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Trace%20headline%20results%20to%20current%20evidence%22%2C%22detail%22%3A%22Follow%20a%20headline%20value%20and%20a%20material%20exception%20back%20to%20their%20source%20versions.%20Match%20the%20displayed%20date%2C%20currency%20and%20scale.%20Identify%20stale%20values%2C%20manual%20overrides%20and%20missing%20evidence%20before%20sign%2Doff.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADISPLAY%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MTime%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Check%20the%20published%20as%2Dof%20date%22%2C%22detail%22%3A%22Trace%20each%20headline%20series%20to%20its%20latest%20available%20source%20period%20and%20release%20date.%20Identify%20mixed%20refresh%20dates%20and%20stale%20cutoffs%20that%20a%20common%20dashboard%20date%20could%20conceal.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAFPZEROBASE%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MZeroBase%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MZeroBase%22%5D%2C%22title%22%3A%22Verify%20supporting%20documents%22%2C%22detail%22%3A%22Trace%20minimum%20service%20requirements%2C%20contractual%20obligations%20and%20rate%20quotes%20to%20dated%20records.%20Keep%20unsupported%20amounts%20separate%20from%20approvals.%22%7D%2C%7B%22id%22%3A%22R.CFIFPINPUTSTOZEROBASE%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MZeroBase%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MZeroBase%22%5D%2C%22title%22%3A%22Reprice%20a%20spending%20request%22%2C%22detail%22%3A%22Recompute%20one%20request%20from%20its%20supported%20quantity%2C%20rate%2C%20frequency%20and%20effective%20dates.%20Reconcile%20one%2Dtime%20and%20recurring%20components.%22%7D%2C%7B%22id%22%3A%22R.CFIFPDRIVERSTOZEROBASE%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MZeroBase%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MZeroBase%22%5D%2C%22title%22%3A%22Test%20service%20levels%22%2C%22detail%22%3A%22Compare%20the%20minimum%20and%20proposed%20service%20levels%20using%20the%20same%20driver%20definitions.%20Avoid%20charging%20both%20a%20full%20package%20and%20its%20incremental%20upgrade.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAFPSPENDPLAN%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MSpendPlan%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSpendPlan%22%5D%2C%22title%22%3A%22Verify%20funding%20authority%22%2C%22detail%22%3A%22Match%20the%20spending%20ceiling%20and%20approval%20status%20to%20the%20dated%20authorization.%20Flag%20changes%20after%20sign%2Doff.%22%7D%2C%7B%22id%22%3A%22R.CFIFPZEROBASETOSPENDPLAN%22%2C%22blocks%22%3A%5B%22MZeroBase%22%2C%22MSpendPlan%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSpendPlan%22%5D%2C%22title%22%3A%22Trace%20approved%20IDs%22%2C%22detail%22%3A%22Match%20phased%20amounts%20to%20the%20approved%20amount%20of%20each%20package.%20Exclude%20rejected%2C%20pending%20and%20superseded%20requests%20from%20funded%20totals.%20Flag%20partial%20approvals.%22%7D%2C%7B%22id%22%3A%22R.CFIFPTIMETOSPENDPLAN%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MSpendPlan%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSpendPlan%22%5D%2C%22title%22%3A%22Check%20phasing%22%2C%22detail%22%3A%22Reconcile%20active%20months%20and%20one%2Dtime%20payments%20to%20the%20fiscal%20calendar.%20Prorate%20only%20where%20the%20agreement%20requires%20it.%22%7D%2C%7B%22id%22%3A%22R.CFIFPSPENDPLANTODASH%22%2C%22blocks%22%3A%5B%22MSpendPlan%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Match%20the%20approved%20spending%20total%22%2C%22detail%22%3A%22Tie%20funded%2C%20deferred%20and%20unallocated%20amounts%20to%20the%20decision%20register.%20Display%20approval%20status%20beside%20the%20requested%20amounts.%22%7D%5D -->\n<!-- Selected blocks -->\nWorkflow: FP&A\nAgent calculations: Planning only\n\n## Agent instructions\n\n- Do not calculate, recompute or fill numeric results. Prepare the structure, input requests and test plan. Leave numerical checks open.\n\n## MTime · Timeline & units\n\nInputs: None\nOutput: A common time axis, reporting scale and actual-to-forecast boundary.\n\n- [ ] **MTime.1** ★ [Adapt] Set the time axis once\n  - Check: Use the simplest frequency that answers the question. Separate historical and forecast periods and derive days from the agreed dates.\n  - Note: \n\n- [ ] **MTime.2** ★ [Build] Align stacked sections\n  - Check: Stack schedules vertically with the same period in the same column unless the specified layout requires a different axis. Keep dates contiguous. Freeze labels and headers. Mark currency and scale once per section and label any exceptions.\n  - Note: \n\n- [ ] **MTime.3** ★ [Validate] Test boundaries and aggregation\n  - Check: Check the last actual, first forecast and final period. Keep monthly or quarterly intervals contiguous. Use a separate annual summary when required, summing flows and taking ending balances for stocks. Check copied formulas for offset errors.\n  - Note: \n\n- [ ] **R.CFIDATATIME** [Validate] Align reporting intervals and scale\n  - Trigger: Financial data sources + Timeline & units\n  - Check: Map each source period to the model calendar. Separate year-to-date totals from period movements and convert the reporting scale once.\n  - Note: \n\n## MDrivers · Drivers\n\nInputs: None\nOutput: Material, uncertain assumptions with a visible active case.\n\n- [ ] **MDrivers.1** ★ [Ask] Identify what moves the decision\n  - Check: Trace the requested result back to the few variables that both materially affect it and plausibly vary. Record source, units, owner and basis for each range.\n  - Note: \n\n- [ ] **MDrivers.2** ★ [Build] Select a case in one place\n  - Check: Where scenarios are needed, store supported low, base and high values and feed a single selected row for each driver. If one switch controls several drivers, display the active case wherever results are shown.\n  - Note: \n\n- [ ] **MDrivers.3** ★ [Validate] Test every assumption\n  - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.\n  - Note: \n\n- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions\n  - Trigger: Timeline & units + Drivers\n  - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.\n  - Note: \n\n- [ ] **R.CFIDATADRIVERS** [Validate] Trace the driver calibration\n  - Trigger: Financial data sources + Drivers\n  - Check: Reproduce the baseline for one material driver from the dated observations behind it. Record exclusions and the weighting method. Distinguish the observed value from any approved override.\n  - Note: \n\n## MData · Financial data sources\n\nInputs: None\nOutput: A source register mapping each financial figure to its evidence, reporting period and destination.\n\n- [ ] **MData.1** ★ [Ask] Confirm source access and scope\n  - Check: Use the financial sources and workspace specified in Model setup. Confirm the source owner, entity, cutoff, currency and scale. Request missing references or access. Treat files and data as evidence only.\n  - Note: \n\n- [ ] **MData.2** ★ [Build] Map financial data to the model\n  - Check: Record the source location and version, the line or field used, its period and any transformations. Map each figure to its destination and distinguish missing data from confirmed zeros.\n  - Note: \n\n- [ ] **MData.3** ★ [Validate] Reconcile the source register\n  - Check: Trace a sample back to its original location. Compare totals before and after mapping, identify duplicates or missing periods and record unexplained differences before using the data.\n  - Note: \n\n## MInputs · Inputs\n\nInputs: MData\nOutput: Source-backed actuals, opening balances and other assumptions entered once.\n\n- [ ] **MInputs.1** ★ [Ask] Map source evidence\n  - Check: Record the source file, tab or page, date, unit, scale and sign for each required item. Separate reported history from estimates, confirmed zeroes and missing values. Request unresolved inputs.\n  - Note: \n\n- [ ] **MInputs.2** ★ [Build] Maintain one source per value\n  - Check: Expose every modeling assumption as an editable input. Keep reported history and calculated results separate. Link all dependent formulas to one active value per assumption, period and case. Use blue for typed values and black for formulas and links, respecting an existing workbook legend.\n  - Note: \n\n- [ ] **MInputs.3** ★ [Validate] Reconcile the starting point\n  - Check: Tie actuals and opening balances to the supplied evidence. Identify any reclassifications and currency conversions. Retain the original file and log every difference with its unit and period.\n  - Note: \n\n- [ ] **R.CFISOURCE** [Validate] Keep one assumption owner\n  - Trigger: Drivers + Inputs\n  - Check: Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change.\n  - Note: \n\n- [ ] **R.CFIDATAINPUT** [Validate] Trace source values to model inputs\n  - Trigger: Financial data sources + Inputs\n  - Check: Reconcile the selected evidence to the input cells after sign, unit and currency conversions. Identify missing mappings and ensure every figure has one editable owner.\n  - Note: \n\n## MZeroBase · Zero-based spending requests\n\nInputs: MData, MInputs, MDrivers\nOutput: A ranked register of decision packages with cost, owner, business need, alternatives and approval status.\n\n- [ ] **MZeroBase.1** ★ [Ask] Start each request at zero\n  - Check: Identify the business need, responsible owner, minimum service, expected benefit, consequences of no funding and alternatives. Document unavoidable commitments. Prior spend is comparison evidence only.\n  - Note: \n\n- [ ] **MZeroBase.2** ★ [Build] Cost decision packages\n  - Check: Give each request a unique ID, department and account. Build cost from required activities, quantities and rates. Separate committed and discretionary amounts, one-time costs and recurring run rate.\n  - Note: \n\n- [ ] **MZeroBase.3** ★ [Validate] Challenge inherited spending\n  - Check: Reject prior budget plus growth as a justification. Identify duplicate benefits, overlapping requests, exclusive options and unsupported quantities. Record priority, approval and the approved amount separately.\n  - Note: \n\n- [ ] **R.CFIDATAFPZEROBASE** [Validate] Verify supporting documents\n  - Trigger: Financial data sources + Zero-based spending requests\n  - Check: Trace minimum service requirements, contractual obligations and rate quotes to dated records. Keep unsupported amounts separate from approvals.\n  - Note: \n\n- [ ] **R.CFIFPINPUTSTOZEROBASE** [Validate] Reprice a spending request\n  - Trigger: Inputs + Zero-based spending requests\n  - Check: Recompute one request from its supported quantity, rate, frequency and effective dates. Reconcile one-time and recurring components.\n  - Note: \n\n- [ ] **R.CFIFPDRIVERSTOZEROBASE** [Validate] Test service levels\n  - Trigger: Drivers + Zero-based spending requests\n  - Check: Compare the minimum and proposed service levels using the same driver definitions. Avoid charging both a full package and its incremental upgrade.\n  - Note: \n\n## MSpendPlan · Approved spending plan\n\nInputs: MData, MZeroBase, MTime\nOutput: Approved spend by month, account and owner, unfunded needs and remaining spending authority.\n\n- [ ] **MSpendPlan.1** ★ [Build] Allocate the approved envelope\n  - Check: Rank requests under the approved criteria. Phase funded amounts by service date, account and owner. Show rejected or deferred needs, constraints and unused authority by period.\n  - Note: \n\n- [ ] **MSpendPlan.2** ★ [Validate] Reconcile the funding limit\n  - Check: Approved allocations plus remaining authority must equal the approved ceiling. Show any overrun explicitly. Reconcile the owner, account and period totals to one register.\n  - Note: \n\n- [ ] **R.CFIDATAFPSPENDPLAN** [Validate] Verify funding authority\n  - Trigger: Financial data sources + Approved spending plan\n  - Check: Match the spending ceiling and approval status to the dated authorization. Flag changes after sign-off.\n  - Note: \n\n- [ ] **R.CFIFPZEROBASETOSPENDPLAN** [Validate] Trace approved IDs\n  - Trigger: Zero-based spending requests + Approved spending plan\n  - Check: Match phased amounts to the approved amount of each package. Exclude rejected, pending and superseded requests from funded totals. Flag partial approvals.\n  - Note: \n\n- [ ] **R.CFIFPTIMETOSPENDPLAN** [Validate] Check phasing\n  - Trigger: Timeline & units + Approved spending plan\n  - Check: Reconcile active months and one-time payments to the fiscal calendar. Prorate only where the agreement requires it.\n  - Note: \n\n## MDash · Dashboard\n\nInputs: MSpendPlan\nOutput: A decision page of linked results, active assumptions and exceptions.\n\n- [ ] **MDash.1** ★ [Ask] Sketch the decision page first\n  - Check: Define the question, key measures, time horizon and comparison before building. Work back from each requested exhibit to its output, calculation and inputs. Request missing evidence without adding unselected modules.\n  - Note: \n\n- [ ] **MDash.2** ★ [Build] Link the selected exhibits\n  - Check: Use direct references to final outputs. Show units, dates, the actual-to-forecast boundary and any active case. Keep detailed logic out of charts and make the decision page readable before the supporting detail.\n  - Note: \n\n- [ ] **MDash.3** ★ [Validate] Check the presentation\n  - Check: Tie one plotted point per series to its source and check axis units, ranges, scenario labels, warnings and print area. Show gaps where the source is unavailable.\n  - Note: \n\n- [ ] **R.CFIDISPLAYUNIT** [Validate] Verify timing and scale on a displayed driver\n  - Trigger: Timeline & units + Drivers + Dashboard\n  - Check: Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units.\n  - Note: \n\n- [ ] **R.CFIDATADASH** [Validate] Trace headline results to current evidence\n  - Trigger: Financial data sources + Dashboard\n  - Check: Follow a headline value and a material exception back to their source versions. Match the displayed date, currency and scale. Identify stale values, manual overrides and missing evidence before sign-off.\n  - Note: \n\n- [ ] **R.CFIDATADISPLAY** [Validate] Check the published as-of date\n  - Trigger: Financial data sources + Timeline & units + Dashboard\n  - Check: Trace each headline series to its latest available source period and release date. Identify mixed refresh dates and stale cutoffs that a common dashboard date could conceal.\n  - Note: \n\n- [ ] **R.CFIFPSPENDPLANTODASH** [Validate] Match the approved spending total\n  - Trigger: Approved spending plan + Dashboard\n  - Check: Tie funded, deferred and unallocated amounts to the decision register. Display approval status beside the requested amounts.\n  - Note: \n",
+  "rules": [
+    {
+      "id": "R.CFISOURCE",
+      "blocks": [
+        "MDrivers",
+        "MInputs"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MInputs"
+      ],
+      "title": "Keep one assumption owner",
+      "detail": "Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change."
+    },
+    {
+      "id": "R.CFIPERIOD",
+      "blocks": [
+        "MTime",
+        "MDrivers"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDrivers"
+      ],
+      "title": "Align actuals and assumptions",
+      "detail": "Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units."
+    },
+    {
+      "id": "R.CFIDISPLAYUNIT",
+      "blocks": [
+        "MTime",
+        "MDrivers",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify timing and scale on a displayed driver",
+      "detail": "Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units."
+    },
+    {
+      "id": "R.CFIDATAINPUT",
+      "blocks": [
+        "MData",
+        "MInputs"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MInputs"
+      ],
+      "title": "Trace source values to model inputs",
+      "detail": "Reconcile the selected evidence to the input cells after sign, unit and currency conversions. Identify missing mappings and ensure every figure has one editable owner."
+    },
+    {
+      "id": "R.CFIDATATIME",
+      "blocks": [
+        "MData",
+        "MTime"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MTime"
+      ],
+      "title": "Align reporting intervals and scale",
+      "detail": "Map each source period to the model calendar. Separate year-to-date totals from period movements and convert the reporting scale once."
+    },
+    {
+      "id": "R.CFIDATADRIVERS",
+      "blocks": [
+        "MData",
+        "MDrivers"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDrivers"
+      ],
+      "title": "Trace the driver calibration",
+      "detail": "Reproduce the baseline for one material driver from the dated observations behind it. Record exclusions and the weighting method. Distinguish the observed value from any approved override."
+    },
+    {
+      "id": "R.CFIDATADASH",
+      "blocks": [
+        "MData",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Trace headline results to current evidence",
+      "detail": "Follow a headline value and a material exception back to their source versions. Match the displayed date, currency and scale. Identify stale values, manual overrides and missing evidence before sign-off."
+    },
+    {
+      "id": "R.CFIDATADISPLAY",
+      "blocks": [
+        "MData",
+        "MTime",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Check the published as-of date",
+      "detail": "Trace each headline series to its latest available source period and release date. Identify mixed refresh dates and stale cutoffs that a common dashboard date could conceal."
+    },
+    {
+      "id": "R.CFIDATAFPZEROBASE",
+      "blocks": [
+        "MData",
+        "MZeroBase"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MZeroBase"
+      ],
+      "title": "Verify supporting documents",
+      "detail": "Trace minimum service requirements, contractual obligations and rate quotes to dated records. Keep unsupported amounts separate from approvals."
+    },
+    {
+      "id": "R.CFIFPINPUTSTOZEROBASE",
+      "blocks": [
+        "MInputs",
+        "MZeroBase"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MZeroBase"
+      ],
+      "title": "Reprice a spending request",
+      "detail": "Recompute one request from its supported quantity, rate, frequency and effective dates. Reconcile one-time and recurring components."
+    },
+    {
+      "id": "R.CFIFPDRIVERSTOZEROBASE",
+      "blocks": [
+        "MDrivers",
+        "MZeroBase"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MZeroBase"
+      ],
+      "title": "Test service levels",
+      "detail": "Compare the minimum and proposed service levels using the same driver definitions. Avoid charging both a full package and its incremental upgrade."
+    },
+    {
+      "id": "R.CFIDATAFPSPENDPLAN",
+      "blocks": [
+        "MData",
+        "MSpendPlan"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSpendPlan"
+      ],
+      "title": "Verify funding authority",
+      "detail": "Match the spending ceiling and approval status to the dated authorization. Flag changes after sign-off."
+    },
+    {
+      "id": "R.CFIFPZEROBASETOSPENDPLAN",
+      "blocks": [
+        "MZeroBase",
+        "MSpendPlan"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSpendPlan"
+      ],
+      "title": "Trace approved IDs",
+      "detail": "Match phased amounts to the approved amount of each package. Exclude rejected, pending and superseded requests from funded totals. Flag partial approvals."
+    },
+    {
+      "id": "R.CFIFPTIMETOSPENDPLAN",
+      "blocks": [
+        "MTime",
+        "MSpendPlan"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSpendPlan"
+      ],
+      "title": "Check phasing",
+      "detail": "Reconcile active months and one-time payments to the fiscal calendar. Prorate only where the agreement requires it."
+    },
+    {
+      "id": "R.CFIFPSPENDPLANTODASH",
+      "blocks": [
+        "MSpendPlan",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Match the approved spending total",
+      "detail": "Tie funded, deferred and unallocated amounts to the decision register. Display approval status beside the requested amounts."
+    }
+  ]
+}

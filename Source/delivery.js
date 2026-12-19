@@ -94,6 +94,17 @@ const calculationTrail={
  MPipeline:'Trace opportunities and win probabilities through bookings and recognition dates. Identify overlaps with realized activity.',
  MOperating:'Show operating activity, capacity constraints and unit economics. Reconcile resulting revenue and costs to totals.',
  MCapitalNeed:'Measure each period’s shortfall against required liquidity. Trace available facilities and any residual funding requirement.',
+ MPlanCycle:'Month and fiscal quarter → matched closed actuals and locked budget → signed variance and remaining forecast. Reconcile the fiscal outlook to the rolling view.',
+ MCaseImpact:'Trace each case from active drivers through volume, sales, costs and gross margin. Explain changes from base and isolate individual shocks.',
+ MZeroBase:'Trace each business need to quantity, price, frequency and full cost by decision package. Show priority, alternatives and approval.',
+ MSpendPlan:'Reconcile approved amounts by package to monthly allocations, deferred requests and remaining authority by owner.',
+ MAop:'Department submissions → common accounts → eliminations and adjustments → fiscal-year plan. Bridge the result to company targets.',
+ MPricing:'Gross price less concessions → net price and revenue → unit cost, gross profit and contribution. Reconcile margins by customer or segment.',
+ MWorkforce:'Dates and paid FTE → available hours → productivity ramp → effective output, unmet demand and hiring gap. Show payroll separately.',
+ MAllocation:'Show dated incremental cash flows, payback, IRR, NPV and ROI by proposal. Reconcile selected outlays to available capital by period.',
+ MMapping:'Trace each source range and business key through the approved transformation to a destination field. Show row counts, amounts and rejected records.',
+ MRefresh:'Record batch, cutoff and version. Show control totals before and after load, replay results, last good version and recovery steps.',
+ MParallel:'Reconcile the same frozen batch in both reports by account, period and KPI. Show variances, approved tolerances, exceptions and sign-off.',
  MVariance:'Bridge the frozen comparator to actuals with signed driver effects and an explicit unexplained residual.',
  MInvestment:'Show dated cash flows with and without the project. Reconcile incremental investment, operations, taxes and disposal proceeds.',
  MProjectReturn:'Link the same incremental cash flows and dates to NPV, IRR and payback. Show the ROI basis and flag ambiguous returns.',
@@ -113,8 +124,23 @@ const deliveryText=new Set([reviewerText.handoff,reviewerText.files,reviewerText
  '- Test the tax input on a disposable copy at 10% and 15% with all other assumptions fixed. These are test values only. For a positive unchanged taxable base with no offsets, the tax difference must equal 5% of that base. Reconcile exceptions, trace every affected output, then restore the authorized rate. Record the cell addresses, both results and restored baseline.',
  '- Follow the rate change through tax expense, net income, cash taxes, retained earnings and the balance sheet. Check the operating tax used in free cash flow separately. Trace the effect on discounted value and per-share value, including any linked cost-of-debt tax shield. Explain any result that stays unchanged.'
 ]);
+const connectionCopy={
+ blocked:'- **Action required.** Reconnect the inputs below or obtain an explicit decision on the replacement mapping. Keep affected checks open as BLOCKED, even if prior evidence exists. Do not report the dependent outputs as verified.',
+ map:'- **Mapping required before sign-off.** Document the source and target ranges, keys, close date, version, period, currency, scale and sign for each handoff. A canvas link is an instruction only. If a source or mapping is unavailable, ask the user and leave the affected results open as BLOCKED.',
+ noForecast:'- **Action required.** The rolling forecast is missing from the budget comparison. Restore it or confirm an external dated outlook and its mapping. Leave the comparison open until resolved.',
+ noFlow:'- **Action required.** The forecast valuation lacks a free cash flow bridge or discount rate. Require a documented FCFF/WACC mapping or an explicitly approved alternative. Never substitute operating cash flow. Keep the valuation open.'
+};
+function connectionLines(p){
+ if(!p.blank)return [];
+ const ids=new Set(p.stages.map(s=>s.id)),issues=disconnectedInputs(p),out=[];
+ if(issues.length)out.push(connectionCopy.blocked,...issues.map(x=>'- **Disconnected required input** · '+x.from+' → '+x.to));
+ if(ids.has('MPlanCycle')&&!ids.has('MForecast'))out.push(connectionCopy.noForecast);
+ if(ids.has('MForecast')&&ids.has('Bdcf')&&(!ids.has('MFcf')||!ids.has('MDiscount')))out.push(connectionCopy.noFlow);
+ if((ids.has('MIs')&&(ids.has('MForecast')||ids.has('MBudget')||ids.has('MActuals')))||(ids.has('MFcf')&&ids.has('MForecast')))out.push(connectionCopy.map);
+ return out;
+}
 function isDeliveryLine(line){
- return deliveryText.has(line)||/^\*\*Scope\*\* · \d+ blocks? · \d+ tasks? including \d+ triggered checks?$/.test(line);
+ return deliveryText.has(line)||Object.values(connectionCopy).includes(line)||/^- \*\*Disconnected required input\*\* · [A-Z]\w+ → [A-Z]\w+$/.test(line)||/^\*\*Scope\*\* · \d+ blocks? · \d+ tasks? including \d+ triggered checks?$/.test(line);
 }
 function blockedWorkbook(p){
  if(isUpdate(p))return !canTarget(p);
@@ -126,7 +152,7 @@ function deliveryLines(p,matches){
  if(!tasks.length)return [];
  const label=(n,word)=>n+' '+word+(n===1?'':'s');
  const count='**Scope** · '+label(ids.size,'block')+' · '+label(tasks.length,'task')+' including '+label(activeChecks(p,matches).length,'triggered check');
- const lines=[d.execution,'',count,'',d.account,d.record,'',...analysisLines(p),'',...finalReviewLines(),'',...reviewerHandoff(p)];
+ const lines=[d.execution,'',count,'',...connectionLines(p),d.account,d.record,'',...analysisLines(p),'',...finalReviewLines(),'',...reviewerHandoff(p)];
  const rows=p.stages.map(s=>trailRows.get(s.id)).filter(Boolean);
  if(!rows.length&&p.platform==='Undecided')return lines;
  const sheet=['Undecided','Excel','Google Sheets','Numbers'].includes(p.platform);

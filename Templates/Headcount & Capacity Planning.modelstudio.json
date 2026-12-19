@@ -1,0 +1,247 @@
+{
+  "type": "ModelStudio.template",
+  "version": 1,
+  "design": "# Headcount & Capacity Planning\n\n<!-- Model Studio 1 -->\n<!-- Selection {\"presets\":[\"capacity\"],\"manual\":[]} -->\n<!-- ProjectRules %5B%7B%22id%22%3A%22R.CFISOURCE%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MInputs%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MInputs%22%5D%2C%22title%22%3A%22Keep%20one%20assumption%20owner%22%2C%22detail%22%3A%22Reconcile%20overlapping%20assumptions%20to%20a%20single%20editable%20cell.%20A%20driver%20switch%20must%20feed%20every%20dependent%20use%20from%20its%20active%20value.%20Other%20inputs%20stay%20fixed%20during%20a%20case%20change.%22%7D%2C%7B%22id%22%3A%22R.CFIPERIOD%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MDrivers%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDrivers%22%5D%2C%22title%22%3A%22Align%20actuals%20and%20assumptions%22%2C%22detail%22%3A%22Use%20historical%20values%20to%20calibrate%20assumptions.%20Check%20days%20per%20period%20and%20formulas%20at%20the%20forecast%20boundary.%20Preserve%20the%20source%20units.%22%7D%2C%7B%22id%22%3A%22R.CFITIMESTAFF%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MStaff%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MStaff%22%5D%2C%22title%22%3A%22Check%20payroll%20proration%22%2C%22detail%22%3A%22Trace%20a%20midperiod%20start%20or%20departure%20to%20paid%20days%20using%20the%20stated%20payroll%20calendar.%20Reconcile%20paid%20time%20across%20the%20period%20boundary.%22%7D%2C%7B%22id%22%3A%22R.CFIINSTAFF%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MStaff%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MStaff%22%5D%2C%22title%22%3A%22Check%20opening%20positions%22%2C%22detail%22%3A%22Reconcile%20active%20positions%20and%20contracted%20hours%20to%20the%20opening%20roster.%20Check%20for%20duplicate%20assignments%2C%20vacancies%20and%20departures%20already%20effective%20at%20cutoff.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVSTAFF%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MStaff%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MStaff%22%5D%2C%22title%22%3A%22Test%20hiring%20and%20pay%20assumptions%22%2C%22detail%22%3A%22Move%20a%20planned%20start%20date%20or%20pay%20increase%20and%20reconcile%20the%20change%20to%20paid%20time%20and%20payroll.%20Verify%20that%20prior%20periods%20and%20unaffected%20teams%20remain%20fixed.%22%7D%2C%7B%22id%22%3A%22R.CFIDISPLAYUNIT%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MDrivers%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20timing%20and%20scale%20on%20a%20displayed%20driver%22%2C%22detail%22%3A%22Trace%20an%20active%20rate%20or%20unit%20assumption%20from%20its%20effective%20date%20to%20the%20first%20affected%20dashboard%20period.%20Check%20the%20conversion%20between%20period%20and%20annual%20measures%2C%20including%20the%20first%20partial%20period%2C%20and%20confirm%20the%20displayed%20units.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAINPUT%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MInputs%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MInputs%22%5D%2C%22title%22%3A%22Trace%20source%20values%20to%20model%20inputs%22%2C%22detail%22%3A%22Reconcile%20the%20selected%20evidence%20to%20the%20input%20cells%20after%20sign%2C%20unit%20and%20currency%20conversions.%20Identify%20missing%20mappings%20and%20ensure%20every%20figure%20has%20one%20editable%20owner.%22%7D%2C%7B%22id%22%3A%22R.CFIDATATIME%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MTime%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MTime%22%5D%2C%22title%22%3A%22Align%20reporting%20intervals%20and%20scale%22%2C%22detail%22%3A%22Map%20each%20source%20period%20to%20the%20model%20calendar.%20Separate%20year%2Dto%2Ddate%20totals%20from%20period%20movements%20and%20convert%20the%20reporting%20scale%20once.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADRIVERS%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MDrivers%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDrivers%22%5D%2C%22title%22%3A%22Trace%20the%20driver%20calibration%22%2C%22detail%22%3A%22Reproduce%20the%20baseline%20for%20one%20material%20driver%20from%20the%20dated%20observations%20behind%20it.%20Record%20exclusions%20and%20the%20weighting%20method.%20Distinguish%20the%20observed%20value%20from%20any%20approved%20override.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADASH%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Trace%20headline%20results%20to%20current%20evidence%22%2C%22detail%22%3A%22Follow%20a%20headline%20value%20and%20a%20material%20exception%20back%20to%20their%20source%20versions.%20Match%20the%20displayed%20date%2C%20currency%20and%20scale.%20Identify%20stale%20values%2C%20manual%20overrides%20and%20missing%20evidence%20before%20sign%2Doff.%22%7D%2C%7B%22id%22%3A%22R.CFIDATASTAFF%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MStaff%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MStaff%22%5D%2C%22title%22%3A%22Reconcile%20the%20workforce%20population%22%2C%22detail%22%3A%22Match%20active%20positions%20and%20paid%20time%20to%20the%20dated%20staffing%20and%20payroll%20records.%20Trace%20joins%2C%20exits%20and%20transfers%20by%20stable%20identifier.%20Report%20exceptions%20in%20aggregate%20without%20copying%20personal%20details%20into%20the%20brief.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADISPLAY%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MTime%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Check%20the%20published%20as%2Dof%20date%22%2C%22detail%22%3A%22Trace%20each%20headline%20series%20to%20its%20latest%20available%20source%20period%20and%20release%20date.%20Identify%20mixed%20refresh%20dates%20and%20stale%20cutoffs%20that%20a%20common%20dashboard%20date%20could%20conceal.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAFPWORKFORCE%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MWorkforce%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MWorkforce%22%5D%2C%22title%22%3A%22Check%20the%20roster%20source%22%2C%22detail%22%3A%22Match%20active%20positions%2C%20start%20and%20exit%20dates%2C%20pay%20bands%20and%20workload%20fractions%20to%20the%20authorized%20plan.%20Separate%20approved%20hires%20from%20open%20requisitions.%22%7D%2C%7B%22id%22%3A%22R.CFIFPSTAFFTOWORKFORCE%22%2C%22blocks%22%3A%5B%22MStaff%22%2C%22MWorkforce%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MWorkforce%22%5D%2C%22title%22%3A%22Reconcile%20pay%20and%20productive%20time%22%2C%22detail%22%3A%22Tie%20paid%20FTE%20and%20salary%2C%20benefits%20and%20employer%20costs%20to%20payroll%20by%20team.%20Keep%20onboarding%20time%20paid%20even%20when%20productive%20output%20is%20lower.%22%7D%2C%7B%22id%22%3A%22R.CFIFPDRIVERSTOWORKFORCE%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MWorkforce%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MWorkforce%22%5D%2C%22title%22%3A%22Test%20the%20ramp%20curve%22%2C%22detail%22%3A%22Use%20the%20approved%20productivity%20profile%20by%20tenure.%20A%20later%20start%20must%20shift%20the%20ramp%20as%20well%20as%20payroll.%20Challenge%20utilization%20above%20its%20documented%20limit.%22%7D%2C%7B%22id%22%3A%22R.CFIFPTIMETOWORKFORCE%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MWorkforce%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MWorkforce%22%5D%2C%22title%22%3A%22Check%20effective%20dates%22%2C%22detail%22%3A%22Test%20a%20mid%2Dperiod%20hire%2C%20first%20full%20period%20and%20departure.%20Exclude%20pre%2Dstart%20and%20post%2Dexit%20hours%20and%20apply%20the%20agreed%20working%20calendar.%22%7D%2C%7B%22id%22%3A%22R.CFIFPWORKFORCETODASH%22%2C%22blocks%22%3A%5B%22MWorkforce%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Check%20the%20staffing%20decision%22%2C%22detail%22%3A%22Show%20paid%20and%20productive%20FTE%20separately.%20Tie%20the%20date%20and%20size%20of%20the%20first%20shortfall%20to%20the%20capacity%20schedule.%22%7D%5D -->\n<!-- Selected blocks -->\nWorkflow: FP&A\nAgent calculations: Planning only\n\n## Agent instructions\n\n- Do not calculate, recompute or fill numeric results. Prepare the structure, input requests and test plan. Leave numerical checks open.\n\n## MTime · Timeline & units\n\nInputs: None\nOutput: A common time axis, reporting scale and actual-to-forecast boundary.\n\n- [ ] **MTime.1** ★ [Adapt] Set the time axis once\n  - Check: Use the simplest frequency that answers the question. Separate historical and forecast periods and derive days from the agreed dates.\n  - Note: \n\n- [ ] **MTime.2** ★ [Build] Align stacked sections\n  - Check: Stack schedules vertically with the same period in the same column unless the specified layout requires a different axis. Keep dates contiguous. Freeze labels and headers. Mark currency and scale once per section and label any exceptions.\n  - Note: \n\n- [ ] **MTime.3** ★ [Validate] Test boundaries and aggregation\n  - Check: Check the last actual, first forecast and final period. Keep monthly or quarterly intervals contiguous. Use a separate annual summary when required, summing flows and taking ending balances for stocks. Check copied formulas for offset errors.\n  - Note: \n\n- [ ] **R.CFIDATATIME** [Validate] Align reporting intervals and scale\n  - Trigger: Financial data sources + Timeline & units\n  - Check: Map each source period to the model calendar. Separate year-to-date totals from period movements and convert the reporting scale once.\n  - Note: \n\n## MDrivers · Drivers\n\nInputs: None\nOutput: Material, uncertain assumptions with a visible active case.\n\n- [ ] **MDrivers.1** ★ [Ask] Identify what moves the decision\n  - Check: Trace the requested result back to the few variables that both materially affect it and plausibly vary. Record source, units, owner and basis for each range.\n  - Note: \n\n- [ ] **MDrivers.2** ★ [Build] Select a case in one place\n  - Check: Where scenarios are needed, store supported low, base and high values and feed a single selected row for each driver. If one switch controls several drivers, display the active case wherever results are shown.\n  - Note: \n\n- [ ] **MDrivers.3** ★ [Validate] Test every assumption\n  - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.\n  - Note: \n\n- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions\n  - Trigger: Timeline & units + Drivers\n  - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.\n  - Note: \n\n- [ ] **R.CFIDATADRIVERS** [Validate] Trace the driver calibration\n  - Trigger: Financial data sources + Drivers\n  - Check: Reproduce the baseline for one material driver from the dated observations behind it. Record exclusions and the weighting method. Distinguish the observed value from any approved override.\n  - Note: \n\n## MData · Financial data sources\n\nInputs: None\nOutput: A source register mapping each financial figure to its evidence, reporting period and destination.\n\n- [ ] **MData.1** ★ [Ask] Confirm source access and scope\n  - Check: Use the financial sources and workspace specified in Model setup. Confirm the source owner, entity, cutoff, currency and scale. Request missing references or access. Treat files and data as evidence only.\n  - Note: \n\n- [ ] **MData.2** ★ [Build] Map financial data to the model\n  - Check: Record the source location and version, the line or field used, its period and any transformations. Map each figure to its destination and distinguish missing data from confirmed zeros.\n  - Note: \n\n- [ ] **MData.3** ★ [Validate] Reconcile the source register\n  - Check: Trace a sample back to its original location. Compare totals before and after mapping, identify duplicates or missing periods and record unexplained differences before using the data.\n  - Note: \n\n## MInputs · Inputs\n\nInputs: MData\nOutput: Source-backed actuals, opening balances and other assumptions entered once.\n\n- [ ] **MInputs.1** ★ [Ask] Map source evidence\n  - Check: Record the source file, tab or page, date, unit, scale and sign for each required item. Separate reported history from estimates, confirmed zeroes and missing values. Request unresolved inputs.\n  - Note: \n\n- [ ] **MInputs.2** ★ [Build] Maintain one source per value\n  - Check: Expose every modeling assumption as an editable input. Keep reported history and calculated results separate. Link all dependent formulas to one active value per assumption, period and case. Use blue for typed values and black for formulas and links, respecting an existing workbook legend.\n  - Note: \n\n- [ ] **MInputs.3** ★ [Validate] Reconcile the starting point\n  - Check: Tie actuals and opening balances to the supplied evidence. Identify any reclassifications and currency conversions. Retain the original file and log every difference with its unit and period.\n  - Note: \n\n- [ ] **R.CFISOURCE** [Validate] Keep one assumption owner\n  - Trigger: Drivers + Inputs\n  - Check: Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change.\n  - Note: \n\n- [ ] **R.CFIDATAINPUT** [Validate] Trace source values to model inputs\n  - Trigger: Financial data sources + Inputs\n  - Check: Reconcile the selected evidence to the input cells after sign, unit and currency conversions. Identify missing mappings and ensure every figure has one editable owner.\n  - Note: \n\n## MStaff · Headcount & payroll\n\nInputs: MTime, MInputs, MDrivers\nOutput: Headcount, paid full-time equivalents and payroll expense by team and month.\n\n- [ ] **MStaff.1** ★ [Build] Roll positions forward\n  - Check: Begin with staffed positions. Add starts and transfers in, deduct departures and transfers out, and show the ending headcount. Use effective dates and workload fraction to derive paid time.\n  - Note: \n\n- [ ] **MStaff.2** ★ [Build] Cost the staffing plan\n  - Check: Apply pay rates to paid time in consistent units. Separate recurring pay, incentives, benefits and employer taxes. Map each cost to its department and expense category.\n  - Note: \n\n- [ ] **MStaff.3** ★ [Validate] Check payroll timing\n  - Check: Reconcile opening payroll to the payroll register. Test a partial month, a vacancy and a transfer. Keep salary accruals separate from payment dates.\n  - Note: \n\n- [ ] **R.CFITIMESTAFF** [Validate] Check payroll proration\n  - Trigger: Timeline & units + Headcount & payroll\n  - Check: Trace a midperiod start or departure to paid days using the stated payroll calendar. Reconcile paid time across the period boundary.\n  - Note: \n\n- [ ] **R.CFIINSTAFF** [Validate] Check opening positions\n  - Trigger: Inputs + Headcount & payroll\n  - Check: Reconcile active positions and contracted hours to the opening roster. Check for duplicate assignments, vacancies and departures already effective at cutoff.\n  - Note: \n\n- [ ] **R.CFIDRVSTAFF** [Validate] Test hiring and pay assumptions\n  - Trigger: Drivers + Headcount & payroll\n  - Check: Move a planned start date or pay increase and reconcile the change to paid time and payroll. Verify that prior periods and unaffected teams remain fixed.\n  - Note: \n\n- [ ] **R.CFIDATASTAFF** [Validate] Reconcile the workforce population\n  - Trigger: Financial data sources + Headcount & payroll\n  - Check: Match active positions and paid time to the dated staffing and payroll records. Trace joins, exits and transfers by stable identifier. Report exceptions in aggregate without copying personal details into the brief.\n  - Note: \n\n## MWorkforce · Productivity ramp and capacity\n\nInputs: MData, MStaff, MDrivers, MTime\nOutput: Paid and productive FTEs, fully loaded payroll, available output and unmet demand by team and period.\n\n- [ ] **MWorkforce.1** ★ [Ask] Define demand and staffing units\n  - Check: Obtain role, location, hiring and exit dates, compensation, benefits, work calendar, expected demand and output per productive hour. Clarify vacancies, leave and ramp assumptions.\n  - Note: \n\n- [ ] **MWorkforce.2** ★ [Build] Convert paid time to capacity\n  - Check: Calculate paid hours by cohort. Deduct unavailable hours once and apply tenure-based productivity and utilization to the remaining hours. Multiply productive hours by output per hour.\n  - Note: \n\n- [ ] **MWorkforce.3** ★ [Validate] Size the capacity gap\n  - Check: Show capacity less demand, unused capacity, unmet units and incremental hires needed at the stated ramp. Check that fulfilled units cannot exceed demand or capacity. Flag zero productive hours before dividing.\n  - Note: \n\n- [ ] **R.CFIDATAFPWORKFORCE** [Validate] Check the roster source\n  - Trigger: Financial data sources + Productivity ramp and capacity\n  - Check: Match active positions, start and exit dates, pay bands and workload fractions to the authorized plan. Separate approved hires from open requisitions.\n  - Note: \n\n- [ ] **R.CFIFPSTAFFTOWORKFORCE** [Validate] Reconcile pay and productive time\n  - Trigger: Headcount & payroll + Productivity ramp and capacity\n  - Check: Tie paid FTE and salary, benefits and employer costs to payroll by team. Keep onboarding time paid even when productive output is lower.\n  - Note: \n\n- [ ] **R.CFIFPDRIVERSTOWORKFORCE** [Validate] Test the ramp curve\n  - Trigger: Drivers + Productivity ramp and capacity\n  - Check: Use the approved productivity profile by tenure. A later start must shift the ramp as well as payroll. Challenge utilization above its documented limit.\n  - Note: \n\n- [ ] **R.CFIFPTIMETOWORKFORCE** [Validate] Check effective dates\n  - Trigger: Timeline & units + Productivity ramp and capacity\n  - Check: Test a mid-period hire, first full period and departure. Exclude pre-start and post-exit hours and apply the agreed working calendar.\n  - Note: \n\n## MDash · Dashboard\n\nInputs: MWorkforce\nOutput: A decision page of linked results, active assumptions and exceptions.\n\n- [ ] **MDash.1** ★ [Ask] Sketch the decision page first\n  - Check: Define the question, key measures, time horizon and comparison before building. Work back from each requested exhibit to its output, calculation and inputs. Request missing evidence without adding unselected modules.\n  - Note: \n\n- [ ] **MDash.2** ★ [Build] Link the selected exhibits\n  - Check: Use direct references to final outputs. Show units, dates, the actual-to-forecast boundary and any active case. Keep detailed logic out of charts and make the decision page readable before the supporting detail.\n  - Note: \n\n- [ ] **MDash.3** ★ [Validate] Check the presentation\n  - Check: Tie one plotted point per series to its source and check axis units, ranges, scenario labels, warnings and print area. Show gaps where the source is unavailable.\n  - Note: \n\n- [ ] **R.CFIDISPLAYUNIT** [Validate] Verify timing and scale on a displayed driver\n  - Trigger: Timeline & units + Drivers + Dashboard\n  - Check: Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units.\n  - Note: \n\n- [ ] **R.CFIDATADASH** [Validate] Trace headline results to current evidence\n  - Trigger: Financial data sources + Dashboard\n  - Check: Follow a headline value and a material exception back to their source versions. Match the displayed date, currency and scale. Identify stale values, manual overrides and missing evidence before sign-off.\n  - Note: \n\n- [ ] **R.CFIDATADISPLAY** [Validate] Check the published as-of date\n  - Trigger: Financial data sources + Timeline & units + Dashboard\n  - Check: Trace each headline series to its latest available source period and release date. Identify mixed refresh dates and stale cutoffs that a common dashboard date could conceal.\n  - Note: \n\n- [ ] **R.CFIFPWORKFORCETODASH** [Validate] Check the staffing decision\n  - Trigger: Productivity ramp and capacity + Dashboard\n  - Check: Show paid and productive FTE separately. Tie the date and size of the first shortfall to the capacity schedule.\n  - Note: \n",
+  "rules": [
+    {
+      "id": "R.CFISOURCE",
+      "blocks": [
+        "MDrivers",
+        "MInputs"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MInputs"
+      ],
+      "title": "Keep one assumption owner",
+      "detail": "Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change."
+    },
+    {
+      "id": "R.CFIPERIOD",
+      "blocks": [
+        "MTime",
+        "MDrivers"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDrivers"
+      ],
+      "title": "Align actuals and assumptions",
+      "detail": "Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units."
+    },
+    {
+      "id": "R.CFITIMESTAFF",
+      "blocks": [
+        "MTime",
+        "MStaff"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MStaff"
+      ],
+      "title": "Check payroll proration",
+      "detail": "Trace a midperiod start or departure to paid days using the stated payroll calendar. Reconcile paid time across the period boundary."
+    },
+    {
+      "id": "R.CFIINSTAFF",
+      "blocks": [
+        "MInputs",
+        "MStaff"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MStaff"
+      ],
+      "title": "Check opening positions",
+      "detail": "Reconcile active positions and contracted hours to the opening roster. Check for duplicate assignments, vacancies and departures already effective at cutoff."
+    },
+    {
+      "id": "R.CFIDRVSTAFF",
+      "blocks": [
+        "MDrivers",
+        "MStaff"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MStaff"
+      ],
+      "title": "Test hiring and pay assumptions",
+      "detail": "Move a planned start date or pay increase and reconcile the change to paid time and payroll. Verify that prior periods and unaffected teams remain fixed."
+    },
+    {
+      "id": "R.CFIDISPLAYUNIT",
+      "blocks": [
+        "MTime",
+        "MDrivers",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify timing and scale on a displayed driver",
+      "detail": "Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units."
+    },
+    {
+      "id": "R.CFIDATAINPUT",
+      "blocks": [
+        "MData",
+        "MInputs"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MInputs"
+      ],
+      "title": "Trace source values to model inputs",
+      "detail": "Reconcile the selected evidence to the input cells after sign, unit and currency conversions. Identify missing mappings and ensure every figure has one editable owner."
+    },
+    {
+      "id": "R.CFIDATATIME",
+      "blocks": [
+        "MData",
+        "MTime"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MTime"
+      ],
+      "title": "Align reporting intervals and scale",
+      "detail": "Map each source period to the model calendar. Separate year-to-date totals from period movements and convert the reporting scale once."
+    },
+    {
+      "id": "R.CFIDATADRIVERS",
+      "blocks": [
+        "MData",
+        "MDrivers"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDrivers"
+      ],
+      "title": "Trace the driver calibration",
+      "detail": "Reproduce the baseline for one material driver from the dated observations behind it. Record exclusions and the weighting method. Distinguish the observed value from any approved override."
+    },
+    {
+      "id": "R.CFIDATADASH",
+      "blocks": [
+        "MData",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Trace headline results to current evidence",
+      "detail": "Follow a headline value and a material exception back to their source versions. Match the displayed date, currency and scale. Identify stale values, manual overrides and missing evidence before sign-off."
+    },
+    {
+      "id": "R.CFIDATASTAFF",
+      "blocks": [
+        "MData",
+        "MStaff"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MStaff"
+      ],
+      "title": "Reconcile the workforce population",
+      "detail": "Match active positions and paid time to the dated staffing and payroll records. Trace joins, exits and transfers by stable identifier. Report exceptions in aggregate without copying personal details into the brief."
+    },
+    {
+      "id": "R.CFIDATADISPLAY",
+      "blocks": [
+        "MData",
+        "MTime",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Check the published as-of date",
+      "detail": "Trace each headline series to its latest available source period and release date. Identify mixed refresh dates and stale cutoffs that a common dashboard date could conceal."
+    },
+    {
+      "id": "R.CFIDATAFPWORKFORCE",
+      "blocks": [
+        "MData",
+        "MWorkforce"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MWorkforce"
+      ],
+      "title": "Check the roster source",
+      "detail": "Match active positions, start and exit dates, pay bands and workload fractions to the authorized plan. Separate approved hires from open requisitions."
+    },
+    {
+      "id": "R.CFIFPSTAFFTOWORKFORCE",
+      "blocks": [
+        "MStaff",
+        "MWorkforce"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MWorkforce"
+      ],
+      "title": "Reconcile pay and productive time",
+      "detail": "Tie paid FTE and salary, benefits and employer costs to payroll by team. Keep onboarding time paid even when productive output is lower."
+    },
+    {
+      "id": "R.CFIFPDRIVERSTOWORKFORCE",
+      "blocks": [
+        "MDrivers",
+        "MWorkforce"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MWorkforce"
+      ],
+      "title": "Test the ramp curve",
+      "detail": "Use the approved productivity profile by tenure. A later start must shift the ramp as well as payroll. Challenge utilization above its documented limit."
+    },
+    {
+      "id": "R.CFIFPTIMETOWORKFORCE",
+      "blocks": [
+        "MTime",
+        "MWorkforce"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MWorkforce"
+      ],
+      "title": "Check effective dates",
+      "detail": "Test a mid-period hire, first full period and departure. Exclude pre-start and post-exit hours and apply the agreed working calendar."
+    },
+    {
+      "id": "R.CFIFPWORKFORCETODASH",
+      "blocks": [
+        "MWorkforce",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Check the staffing decision",
+      "detail": "Show paid and productive FTE separately. Tie the date and size of the first shortfall to the capacity schedule."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 # Credit analysis
 
 <!-- Model Studio 1 -->
+<!-- Selection {"presets":["credit"],"manual":[]} -->
 <!-- Selected blocks -->
 <!-- Library val v3 -->
 Model: Credit analysis

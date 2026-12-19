@@ -1,12 +1,13 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {modelPacks,presetProject,modelIndex,modelRules,blockLibrary,blankProject,setBlocks,markdown,parseMarkdown,packDesign,unpackDesign,allTasks,ordered,matchesFor,applyRules,catalog,suggestModel,fresh}=require('../Source/build.cjs')();
+const {modelPacks,fpaSections,presetProject,modelIndex,modelRules,blockLibrary,blankProject,setBlocks,markdown,parseMarkdown,packDesign,unpackDesign,allTasks,ordered,matchesFor,applyRules,catalog,suggestModel,fresh}=require('../Source/build.cjs')();
 const library=blockLibrary(),keys=[...modelIndex].map(([,row])=>row.key);
 const count=xs=>new Set(xs).size;
 const stageFor=new Map(library.map(row=>[row.key,row.block.id]));
 const packIds=modelPacks.map(p=>p.id);
 const groups={
- fpa:['three','budget','forecast','drivers','liquidity','scenarios','variance','capital','trend'],
+ fpa:['three','budgetForecast','scenarios','zbb','aop','pricing','capacity','allocation','automation'],
+ legacy:['budget','forecast','drivers','liquidity','scenarioLegacy','variance','capital','trend'],
  val:['dcf','lbo','credit','merger'],
  examples:['intro','cash','retail']
 };
@@ -14,6 +15,12 @@ assert.equal(packIds.length,count(packIds));
 assert.deepEqual([...packIds].sort(),Object.values(groups).flat().sort(),'All models and examples accounted for');
 for(const [group,ids] of Object.entries(groups)){
  assert.deepEqual(modelPacks.filter(p=>p.group===group).map(p=>p.id),ids,'Ordered '+group+' group');
+}
+assert.deepEqual(fpaSections.core,['three','budgetForecast','dcf','scenarios','zbb']);
+assert.deepEqual(fpaSections.projects,['aop','pricing','capacity','allocation','automation']);
+for(const id of Object.values(fpaSections).flat()){
+ const pack=modelPacks.find(candidate=>candidate.id===id);
+ assert.equal(suggestModel(pack.title+'.xlsx',[]),id,'Workbook recognition for '+id);
 }
 assert.equal(presetProject('trend').wf,'fpa');
 assert.equal(presetProject('merger').wf,'val');

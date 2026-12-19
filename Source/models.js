@@ -2,21 +2,22 @@
 // Links describe the build order. The workbook can present the same sections in another order.
 const modelPacks=[
  {id:'three',group:'fpa',title:modelText('Three-statement model','Modelo de três demonstrações'),description:modelText('Link the statements to project profitability, liquidity and solvency.','DRE, DFC e balanço patrimonial com verificações de consistência.'),keys:['MIs','MCf','MBs']},
- {id:'budget',group:'fpa',title:modelText('Budgeting','Orçamento'),description:modelText('Allocate annual or multi-year targets and spending by department.','Distribua metas anuais ou plurianuais e gastos por departamento.'),
+ {id:'budget',group:'legacy',title:modelText('Budgeting','Orçamento'),description:modelText('Allocate annual or multi-year targets and spending by department.','Distribua metas anuais ou plurianuais e gastos por departamento.'),
   keys:['MTime','MDrivers','MInputs','MRevenue','MStaff','MCosts','MDep','MBudget','MDash']},
- {id:'forecast',group:'fpa',title:modelText('Rolling forecast','Previsão contínua'),description:modelText('Roll actuals forward with new revenue, staffing and pipeline assumptions.','Atualize as projeções de receita, equipe e funil com os dados realizados.'),
+ {id:'forecast',group:'legacy',title:modelText('Rolling forecast','Previsão contínua'),description:modelText('Roll actuals forward with new revenue, staffing and pipeline assumptions.','Atualize as projeções de receita, equipe e funil com os dados realizados.'),
   keys:['MTime','MDrivers','MInputs','MActuals','MPipeline','MStaff','MRevenue','MCosts','MForecast','MRevision','MDash']},
- {id:'drivers',group:'fpa',title:modelText('Driver-based model','Modelo por direcionadores'),description:modelText('Trace price, churn, conversion and staffing through to financial outputs.','Relacione preço, cancelamentos, conversão e capacidade aos resultados financeiros.'),
+ {id:'drivers',group:'legacy',title:modelText('Driver-based model','Modelo por direcionadores'),description:modelText('Trace price, churn, conversion and staffing through to financial outputs.','Relacione preço, cancelamentos, conversão e capacidade aos resultados financeiros.'),
   keys:['MTime','MDrivers','MInputs','MPipeline','MStaff','MOperating','MRevenue','MCosts','MDash']},
- {id:'liquidity',group:'fpa',title:modelText('Cash flow & working capital','Fluxo de caixa e capital de giro'),description:modelText('Track collections, inventory, supplier payments and funding gaps.','Acompanhe recebimentos, estoques, pagamentos e necessidades de financiamento.'),
+ {id:'liquidity',group:'legacy',title:modelText('Cash flow & working capital','Fluxo de caixa e capital de giro'),description:modelText('Track collections, inventory, supplier payments and funding gaps.','Acompanhe recebimentos, estoques, pagamentos e necessidades de financiamento.'),
   keys:['MTime','MInputs','MActuals','MWC','MReceipts','MPayments','MCashPlan','MCapitalNeed','MDash']},
- {id:'scenarios',group:'fpa',title:modelText('Scenario & sensitivity','Cenários e sensibilidade'),description:modelText('Compare base, upside and downside cases and isolate individual assumptions.','Compare cenários base, otimista e pessimista e isole premissas individuais.'),
+ {id:'scenarioLegacy',group:'legacy',title:modelText('Scenario & sensitivity','Cenários e sensibilidade'),description:modelText('Compare base, upside and downside cases and isolate individual assumptions.','Compare cenários base, otimista e pessimista e isole premissas individuais.'),
   keys:['MTime','MInputs','MDrivers','MScenario','MSensitivity','MDash']},
- {id:'variance',group:'fpa',title:modelText('Variance analysis','Análise de desvios'),description:modelText('Explain actual performance against a locked budget or earlier forecast.','Explique desvios entre o realizado e o orçamento ou a previsão anterior.'),
+ {id:'variance',group:'legacy',title:modelText('Variance analysis','Análise de desvios'),description:modelText('Explain actual performance against a locked budget or earlier forecast.','Explique desvios entre o realizado e o orçamento ou a previsão anterior.'),
   keys:['MTime','MInputs','MActuals','MVariance','MDash']},
- {id:'capital',group:'fpa',title:modelText('Capital budgeting / DCF','Orçamento de capital / FCD'),description:modelText('Evaluate a project with payback, NPV, IRR and ROI.','Avalie projetos por payback, VPL, TIR e ROI.'),
+ {id:'capital',group:'legacy',title:modelText('Capital budgeting / DCF','Orçamento de capital / FCD'),description:modelText('Evaluate a project with payback, NPV, IRR and ROI.','Avalie projetos por payback, VPL, TIR e ROI.'),
   keys:['MTime','MInputs','MDrivers','MInvestment','MProjectReturn','MSensitivity','MDash']},
- {id:'trend',group:'fpa',title:modelText('Trend analysis','Análise de tendências'),description:modelText('Five ratio families, period averages and trend charts.','Cinco grupos de indicadores, médias e gráficos de tendência.'),keys:['MProfit','MUtil','MLeverage','MLiquidity','MGrowth','MTrend']},
+ {id:'trend',group:'legacy',title:modelText('Trend analysis','Análise de tendências'),description:modelText('Five ratio families, period averages and trend charts.','Cinco grupos de indicadores, médias e gráficos de tendência.'),keys:['MProfit','MUtil','MLeverage','MLiquidity','MGrowth','MTrend']},
+ ...fpaPacks,
  {id:'dcf',group:'val',title:modelText('DCF','FCD'),description:modelText('Link editable assumptions, supporting schedules and all three statements to free cash flow, discounted value, equity value and scenario comparisons.','Vincule premissas editáveis, quadros de apoio e as três demonstrações ao fluxo de caixa livre, ao valor presente, ao valor do patrimônio e à comparação de cenários.'),
   keys:['MCover','MTime','MDrivers','MData','MInputs','MRevenue','MCosts','MDep','MAssets','MDebt','MTax','MWC','MIs','MEquity','MCf','MBs','MFcf','MScenario','MDiscount','MTerminal','dcf','MValue','MSensitivity','MDash','MFormat']},
  {id:'lbo',group:'val',title:modelText('LBO','LBO'),description:modelText('Model buyout funding, debt repayment, exit and sponsor returns.','Modele uma aquisição alavancada, amortização, saída e retorno do investidor.'),
@@ -94,7 +95,7 @@ moduleRow('MWC','schedules','swap','Working capital','Operating balances and the
  ['Build','Translate movements into cash','An increase in an operating asset consumes cash and an increase in an operating liability releases cash. List each effect separately and sum them below. Keep financing and cash outside operating working capital.'],
  ['Validate','Tie opening and closing movements','Reconcile each change to consecutive balances after excluding noncash movements. If income tax payable is included, show it separately and count the cash effect once.']
 ]);
-moduleRow('MIs','statements','bars','Income Statement','Revenue through gross profit, operating profit, pretax income, tax and net income.','MRevenue MCosts MDep MDebt MTax','CFI pp. 69–71 · Intro Model 31–51','DRE demonstração de resultado profit loss P&L IS three statement 3-statement',[
+moduleRow('MIs','statements','bars','Income Statement','Revenue through gross profit, operating profit, pretax income, tax and net income.','MRevenue MCosts MDep MDebt MTax MActuals MBudget MForecast','CFI pp. 69–71 · Intro Model 31–51','DRE demonstração de resultado profit loss P&L IS three statement 3-statement',[
  ['Build','Link revenues and operating expenses','Link each reported line directly to its source. Subtract cost of sales from revenue for gross profit. Follow the reporting signs and deduct each applicable operating cost, including depreciation, once to reach EBIT. Keep complex calculations in their source schedules. If a source is outside scope, request its total and evidence.'],
  ['Build','Bridge EBIT to net income','Show interest and other nonoperating items separately, subtotal earnings before taxes and deduct the tax expense. If common dividends are shown, keep them below net income.'],
  ['Validate','Reconcile earnings by period','Tie the reported base period to its source. Check gross profit, EBIT, pretax profit and net income independently. Record unresolved differences by period.']
@@ -114,7 +115,7 @@ moduleRow('MBs','statements','balance','Balance Sheet','Assets, liabilities and 
  ['Build','Link liabilities and equity','Separate operating payables, taxes payable, interest-bearing debt and other obligations. Link contributed capital and retained earnings to their closing amounts. Show total liabilities, total equity and their combined total.'],
  ['Validate','Prove the balance sheet balances','For every historical and forecast period, compute total assets minus total liabilities minus equity. Require zero within stated precision. Flag the first break and trace its source. Never plug cash, debt or equity.']
 ]);
-moduleRow('MFcf','schedules','money','Free cash flow','A bridge from operating performance to cash available to the chosen capital providers.','MIs MTax MWC MAssets MDep','CFI p. 10, fig. 06','FCFF FCFE fluxo de caixa livre unlevered',[
+moduleRow('MFcf','schedules','money','Free cash flow','A bridge from operating performance to cash available to the chosen capital providers.','MIs MTax MWC MAssets MDep MForecast','CFI p. 10, fig. 06','FCFF FCFE fluxo de caixa livre unlevered',[
  ['Adapt','Choose the claim on cash','State whether the requested measure belongs to the firm or equity holders. Document the tax basis, financing treatment, units and timing of each flow.'],
  ['Build','Make reinvestment visible','For firm cash flow, begin with after-tax operating profit. Add noncash operating charges and deduct cash investment and the increase in operating working capital. For an equity measure, start with net income, adjust for noncash charges and reinvestment, and include net borrowing.'],
  ['Validate','Audit the cash bridge','Reconcile the source and sign of each adjustment. Identify financing, nonrecurring items and any tax payable already included elsewhere so no movement is counted twice.']
@@ -172,6 +173,7 @@ moduleRow('MFormat','setup','list','Workbook layout & review','A navigable, prin
 registerPlanningBlocks();
 registerTransactionBlocks();
 registerAnalysisBlocks();
+registerFpaBlocks();
 const modelIndex=new Map(modelingRows.map(row=>[row.block.id,row]));
 const modelRules=[];
 function whenTogether(key,ids,title,detail){
@@ -228,6 +230,7 @@ for(const id of registerInteractionChecks())checkIntroduced.set(id,3);
 const currentLibraryVersion=9;
 registerDataChecks();
 registerSourceLinks();
+registerFpaChecks();
 registerSourceContext();
 registerSetupChecks();
 registerSetupInteractions();
@@ -331,7 +334,7 @@ function modelLabel(p){
  const ids=new Set(p.stages.map(s=>s.id));
  const exact=exactModel(p.stages);
  if(exact)return exact.title;
- const matches=modelPacks.filter(pack=>pack.group!=='examples'&&pack.id!=='three'&&
+ const matches=modelPacks.filter(pack=>pack.group!=='examples'&&(pack.id!=='three'||p.owners?.presets.includes('three'))&&
   (pack.id==='dcf'?originalDcfStages:pack.keys).every(id=>ids.has(id)));
  const labels=matches.filter(pack=>!matches.some(other=>other!==pack&&pack.keys.every(key=>other.keys.includes(key)))).map(pack=>pack.title);
  if(labels.length)return labels.join(' + ');
@@ -349,10 +352,15 @@ function modelReference(){
 }
 function catalogBlocks(){
  const out=['## Financial modeling blocks','','Based on CFI, Financial Modeling Guidelines (Full Document). Page numbers refer to the supplied PDF. The glossary defines the schedule terms. The workbooks illustrate particular layouts.','','### Model presets',''];
- for(const group of ['fpa','val','examples']){
-  out.push('','#### '+(group==='examples'?modelText('Optional template files','Arquivos de modelo opcionais'):modeName(group)),'');
-  for(const p of modelPacks.filter(pack=>pack.group===group))out.push('- **'+p.title+'** — '+p.description,'  - '+p.keys.map(k=>modelIndex.get(k==='dcf'?'Bdcf':k).block.title).join(' · '));
- }
+ const section=(title,packs)=>{
+  out.push('','#### '+title,'');
+  for(const p of packs)out.push('- **'+p.title+'** — '+p.description,'  - '+p.keys.map(k=>modelIndex.get(k==='dcf'?'Bdcf':k).block.title).join(' · '));
+ };
+ const selected=ids=>ids.map(id=>modelPacks.find(pack=>pack.id===id));
+ section(modelText('FP&A · Core models','FP&A · Modelos principais'),selected(fpaSections.core));
+ section(modelText('Common FP&A projects','Projetos comuns de FP&A'),selected(fpaSections.projects));
+ section(modeName('val'),modelPacks.filter(pack=>pack.group==='val'));
+ section(modelText('Optional template files','Arquivos de modelo opcionais'),modelPacks.filter(pack=>pack.group==='examples'));
  for(const {block:s,ref} of modelingRows){
   out.push('','### '+s.id+' · '+s.title,'',s.output,'',ref,'');
   for(const t of s.tasks)out.push('- **'+t.id+'** '+t.title+' — '+t.detail);
@@ -396,6 +404,13 @@ function suggestModel(name,sheets){
  if(/trend analysis/.test(n)||['profitability','utilization','leverage','growth'].every(s=>tabs.includes(s)))return 'trend';
  const hint=[n,...tabs.map(s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' '))].join(' ');
  const specific=[
+  ['zbb',/\b(zbb|zero based budget(?:ing)?|obz|orcamento (?:de )?base zero)\b/],
+  ['aop',/\b(aop|annual operating plan|plano operacional anual)\b/],
+  ['pricing',/\b(pricing (?:and )?margin|margin optimization|otimizacao de precos)\b/],
+  ['capacity',/\b(headcount (?:and )?capacity|capacity planning|planejamento de equipe e capacidade)\b/],
+  ['allocation',/\b(capital allocation|alocacao de capital)\b/],
+  ['automation',/\b(fp a (?:tool implementation|automation)|automacao de fp a|epm implementation)\b/],
+  ['budgetForecast',/\b(budget(?:ing)? (?:and )?forecast(?:ing)?|orcamento e projecoes)\b/],
   ['credit',/\b(credit analysis|credit risk|analise de credito|debt service coverage)\b/],
   ['capital',/\b(capital budgeting|project dcf|orcamento de capital)\b/],
   ['drivers',/\b(driver based|modelo por direcionadores)\b/],

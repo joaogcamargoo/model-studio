@@ -44,6 +44,20 @@ function registerSetupChecks(){
  const create='Create new model',update='Update existing model';
  const blank='Blank template',partial='Partly filled',filled='Filled model';
 
+ group({calculations:build},[
+  ['FPACLOSE','MPlanCycle','Test a close in a disposable copy','Close a partial quarter, rerun and restore. Confirm the frozen budget stays fixed and quarterly actuals advance only once.'],
+  ['FPACASE','MCaseImpact','Change the case without overwriting the baseline','Exercise each supported case with one selector. After restoration compare the driver cells and all result deltas to the original base.'],
+  ['FPAPACKAGE','MZeroBase','Test a funding request','On a copy change the minimum service requirement. Only the relevant package cost should move. The approval must remain independent.'],
+  ['FPASPLIT','MSpendPlan','Test a partial approval','Phase a supported partial award. Compare the funded and deferred totals to the request and restore the prior approval.'],
+  ['FPACONSOL','MAop','Test a department replacement','Replace a draft submission in a copy. Require the original to drop out of the rollup and unrelated departments to remain fixed.'],
+  ['FPAPRICE','MPricing','Test a single price adjustment','Change a segment discount in a copy. Recompute net unit price and group contribution, then restore the base discount.'],
+  ['FPAHIRE','MWorkforce','Test a postponed hire','Delay a start to the next period and restore it. Verify paid and productive hours separately through the end of the ramp.'],
+  ['FPAPORT','MAllocation','Test the capital limit','On a copy vary the capital ceiling across a documented commitment. Verify the shortfall and keep approvals unchanged.'],
+  ['FPAMAP','MMapping','Test an unmapped key offline','On a disposable extract isolate one unmatched code. Preserve its original amount in the exception total and restore the mapping.'],
+  ['FPALOAD','MRefresh','Simulate a refresh failure offline','On a copy interrupt one input. Preserve the last good dataset and verify that rerunning the same batch cannot duplicate it.'],
+  ['FPAREPORT','MParallel','Simulate an out-of-tolerance report','Test an offsetting pair on an offline copy. Both exceptions must remain visible despite a zero total difference. Restore the original inputs.']
+ ]);
+
  // Starting point. Map evidence and formulas before relying on existing results.
  group({model:'No model yet'},[
   ['NEWINPUT','MInputs','Establish the opening input list','Distinguish opening balances supported by records from new assumptions. For each missing opening value, identify the evidence needed before the first projected period can run.'],

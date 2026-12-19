@@ -8,11 +8,17 @@ In five minutes you can create a three-statement plan, test which checks belong 
 
 Open `ModelStudio.html`. If you already have a project open, choose **New project → Blank canvas**, select **FP&A**, enter a name such as **FY27 operating plan** and select **Create project**. On a fresh install you can use the existing blank canvas and rename it in **Model setup**.
 
+For a preselected plan, use **FP&A model or project** in **New project**. Choose from five core models and five common FP&A projects. Leave **Blank canvas** selected for this walkthrough.
+
 Choose **Three-statement model**. This shortcut selects three blocks in the picker. You can also choose **Models & blocks** and select blocks individually. Click a checked model again to remove it. Clicking a partially selected model adds its missing blocks. Review the preview before choosing **Apply selection**.
+
+**Included** means another selection already supplies the blocks. Click that preset once to keep it independently. For example, select **Three-statement model** alongside **DCF** if you want the three statements to remain when you remove DCF. Use **Keep** to retain an individual block. You can still remove it directly in the selection pane.
 
 ## 2. Watch the checks change
 
 Open **Preview READ.md** in the selection pane. Look at **Additional checks** to see what triggered each one. With the default setup you should see nine tasks for the statements plus four additional checks.
+
+If the canvas flags a **Disconnected required input**, choose **Edit inputs** on the warning and restore the missing connection. If the block itself was removed, choose **Choose blocks** and restore it. The brief lists affected links and asks the agent to keep unresolved results open.
 
 ![The picker with the selected statements, extra checks and live Markdown preview](images/picker.png)
 
@@ -71,7 +77,7 @@ To borrow another project’s layout, open **Model setup → Design reference**.
 - **Import project → Choose financial files** reopens a saved Model Studio `READ.md`. Review **Carry over progress, evidence and project notes** and choose **Create project**. Check the calculation scope before handing off a copy.
 - **Templates → Save as template** keeps a reusable design. To try a [supplied template](../Templates), download its JSON file, choose **Templates → Import template**, then **Use template**. Set new paths, design references and agent permissions for each project.
 
-[Storage and recovery](install.md#storage-and-backups) explains where the app saves your work. [The model catalog](models.md) covers all 16 presets and project deletion.
+[Storage and recovery](install.md#storage-and-backups) explains where the app saves your work. [The model catalog](models.md) covers current presets, earlier templates and project deletion.
 
 ## Ask a second agent to review a model
 

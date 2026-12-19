@@ -1,0 +1,476 @@
+{
+  "type": "ModelStudio.template",
+  "version": 1,
+  "design": "# Scenario & Sensitivity Analysis\n\n<!-- Model Studio 1 -->\n<!-- Selection {\"presets\":[\"scenarios\"],\"manual\":[]} -->\n<!-- ProjectRules %5B%7B%22id%22%3A%22R.CFISOURCE%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MInputs%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MInputs%22%5D%2C%22title%22%3A%22Keep%20one%20assumption%20owner%22%2C%22detail%22%3A%22Reconcile%20overlapping%20assumptions%20to%20a%20single%20editable%20cell.%20A%20driver%20switch%20must%20feed%20every%20dependent%20use%20from%20its%20active%20value.%20Other%20inputs%20stay%20fixed%20during%20a%20case%20change.%22%7D%2C%7B%22id%22%3A%22R.CFIPERIOD%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MDrivers%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDrivers%22%5D%2C%22title%22%3A%22Align%20actuals%20and%20assumptions%22%2C%22detail%22%3A%22Use%20historical%20values%20to%20calibrate%20assumptions.%20Check%20days%20per%20period%20and%20formulas%20at%20the%20forecast%20boundary.%20Preserve%20the%20source%20units.%22%7D%2C%7B%22id%22%3A%22R.CFIGROSS%22%2C%22blocks%22%3A%5B%22MRevenue%22%2C%22MCosts%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCosts%22%5D%2C%22title%22%3A%22Reconcile%20the%20gross%20profit%20bridge%22%2C%22detail%22%3A%22Use%20the%20same%20net%20sales%20and%20volume%20basis.%20Recompute%20the%20margin%20from%20revenue%20and%20cost%20of%20sales%20and%20match%20the%20selected%20cost%20driver.%20Explain%20any%20mix%20effect.%22%7D%2C%7B%22id%22%3A%22R.CFIOPS%22%2C%22blocks%22%3A%5B%22MOperating%22%2C%22MRevenue%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MRevenue%22%5D%2C%22title%22%3A%22Rebuild%20the%20sales%20forecast%22%2C%22detail%22%3A%22Match%20supported%20billable%20units%20multiplied%20by%20realized%20price%20to%20sales%20and%20explain%20any%20mix%20or%20timing%20difference.%22%7D%2C%7B%22id%22%3A%22R.CFIUNIT%22%2C%22blocks%22%3A%5B%22MOperating%22%2C%22MCosts%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCosts%22%5D%2C%22title%22%3A%22Check%20cost%20behavior%22%2C%22detail%22%3A%22Reconcile%20unit%20activity%20to%20variable%20expense%20and%20test%20the%20threshold%20where%20another%20fixed%20cost%20is%20required.%22%7D%2C%7B%22id%22%3A%22R.CFISTRESSGRID%22%2C%22blocks%22%3A%5B%22MScenario%22%2C%22MSensitivity%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSensitivity%22%5D%2C%22title%22%3A%22Separate%20one%2Dinput%20tests%20from%20cases%22%2C%22detail%22%3A%22Match%20the%20base%20values%20in%20both%20views.%20Explain%20how%20a%20single%2Dinput%20movement%20differs%20from%20the%20combined%20effect%20of%20the%20scenario%20assumptions.%22%7D%2C%7B%22id%22%3A%22R.CFICASEVIEW%22%2C%22blocks%22%3A%5B%22MScenario%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Tie%20all%20exhibits%20to%20the%20selected%20case%22%2C%22detail%22%3A%22Switch%20cases%20and%20confirm%20labels%2C%20assumptions%20and%20reported%20outputs%20change%20together.%20Verify%20the%20displayed%20baseline%20after%20restoring%20the%20original%20selection.%22%7D%2C%7B%22id%22%3A%22R.CFISCENOPS%22%2C%22blocks%22%3A%5B%22MScenario%22%2C%22MOperating%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MOperating%22%5D%2C%22title%22%3A%22Validate%20operational%20feasibility%22%2C%22detail%22%3A%22Trace%20each%20case%20through%20demand%2C%20conversion%2C%20available%20capacity%20and%20realized%20units.%20Flag%20incompatible%20assumptions%20or%20volumes%20that%20exceed%20the%20stated%20constraint.%22%7D%2C%7B%22id%22%3A%22R.CFITIMECASE%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MScenario%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MScenario%22%5D%2C%22title%22%3A%22Align%20shock%20dates%22%2C%22detail%22%3A%22Trace%20the%20start%2C%20duration%20and%20recovery%20of%20each%20shock%20across%20the%20same%20dated%20intervals.%20Verify%20that%20periods%20before%20the%20shock%20remain%20unchanged.%22%7D%2C%7B%22id%22%3A%22R.CFIINSAL%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MRevenue%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MRevenue%22%5D%2C%22title%22%3A%22Reconcile%20opening%20revenue%22%2C%22detail%22%3A%22Tie%20the%20starting%20sales%20base%20to%20source%20totals%20by%20product%20or%20customer.%20Bridge%20gross%20amounts%20to%20net%20sales%20and%20check%20the%20currency%20scale%20before%20applying%20growth.%22%7D%2C%7B%22id%22%3A%22R.CFIINCOST%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MCosts%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCosts%22%5D%2C%22title%22%3A%22Test%20the%20source%20cost%20mapping%22%2C%22detail%22%3A%22Trace%20expense%20accounts%20to%20cost%20of%20sales%20or%20operating%20expenses.%20Reconcile%20mapped%20plus%20unmapped%20totals%20to%20the%20source%20and%20identify%20overlapping%20allocations.%22%7D%2C%7B%22id%22%3A%22R.CFIINOPS%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MOperating%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MOperating%22%5D%2C%22title%22%3A%22Verify%20the%20operational%20starting%20point%22%2C%22detail%22%3A%22Match%20opening%20customers%2C%20productive%20hours%20or%20other%20chosen%20activity%20units%20to%20the%20source%20population.%20Reconcile%20exclusions%20before%20applying%20a%20conversion%20or%20retention%20rate.%22%7D%2C%7B%22id%22%3A%22R.CFIINGRID%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MSensitivity%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSensitivity%22%5D%2C%22title%22%3A%22Validate%20the%20tested%20range%22%2C%22detail%22%3A%22Trace%20the%20baseline%20and%20bounds%20to%20the%20source%20evidence.%20Check%20percentage%20points%20versus%20relative%20changes%20and%20flag%20unsupported%20extrapolation%20outside%20observed%20ranges.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVSAL%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MRevenue%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MRevenue%22%5D%2C%22title%22%3A%22Test%20sales%20driver%20selection%22%2C%22detail%22%3A%22Trace%20the%20selected%20growth%20or%20price%20and%20volume%20assumptions%20into%20net%20sales.%20Check%20that%20an%20inactive%20method%20cannot%20compound%20the%20same%20increase%20a%20second%20time.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVCOST%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MCosts%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCosts%22%5D%2C%22title%22%3A%22Test%20the%20cost%20response%22%2C%22detail%22%3A%22Change%20one%20volume%20or%20cost%2Drate%20assumption.%20Verify%20the%20expected%20variable%20cost%20movement%20and%20confirm%20fixed%20costs%20stay%20flat%20until%20a%20documented%20threshold.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVOPS%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MOperating%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MOperating%22%5D%2C%22title%22%3A%22Follow%20an%20active%20driver%20to%20operating%20volume%22%2C%22detail%22%3A%22Change%20a%20supported%20assumption%20and%20trace%20the%20unit%20conversion%20and%20timing%20through%20the%20operating%20calculation.%20Verify%20the%20response%20at%20a%20capacity%20limit%20and%20restore%20the%20original%20input.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVCASE%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MScenario%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MScenario%22%5D%2C%22title%22%3A%22Verify%20the%20active%20case%20selector%22%2C%22detail%22%3A%22Map%20each%20case%20to%20a%20complete%20set%20of%20driver%20values.%20Check%20one%20changed%20and%20one%20unchanged%20assumption%20after%20switching%2C%20then%20confirm%20that%20restoring%20the%20base%20case%20restores%20the%20original%20values.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVGRID%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MSensitivity%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSensitivity%22%5D%2C%22title%22%3A%22Check%20the%20sensitivity%20input%20links%22%2C%22detail%22%3A%22Match%20each%20grid%20axis%20to%20the%20editable%20driver%20in%20its%20native%20units.%20Vary%20one%20input%20at%20a%20time%2C%20confirm%20that%20other%20drivers%20stay%20fixed%20and%20restore%20the%20active%20assumptions.%22%7D%2C%7B%22id%22%3A%22R.CFICASEIN%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MScenario%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MScenario%22%5D%2C%22title%22%3A%22Reconcile%20the%20reference%20case%22%2C%22detail%22%3A%22Tie%20base%20values%20to%20the%20dated%20input%20sources.%20Identify%20authorized%20scenario%20overrides%20and%20verify%20that%20a%20case%20change%20leaves%20source%20values%20intact.%22%7D%2C%7B%22id%22%3A%22R.CFIVIEWOPS%22%2C%22blocks%22%3A%5B%22MOperating%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Trace%20the%20operating%20indicators%22%2C%22detail%22%3A%22Match%20displayed%20volumes%2C%20rates%20and%20capacity%20measures%20to%20the%20same%20operating%20period.%20Recompute%20ratios%20from%20the%20totals%20and%20check%20that%20units%20match%20the%20labels.%22%7D%2C%7B%22id%22%3A%22R.CFIVIEWGRID%22%2C%22blocks%22%3A%5B%22MSensitivity%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20the%20range%20and%20key%20drivers%22%2C%22detail%22%3A%22Trace%20the%20displayed%20low%2C%20base%20and%20high%20outcomes%20to%20valid%20grid%20cells.%20Tie%20each%20endpoint%20to%20its%20actual%20input%20assumptions%20and%20retain%20the%20correct%20units.%22%7D%2C%7B%22id%22%3A%22R.CFIUNITMARGIN%22%2C%22blocks%22%3A%5B%22MOperating%22%2C%22MRevenue%22%2C%22MCosts%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCosts%22%5D%2C%22title%22%3A%22Check%20contribution%20per%20delivered%20unit%22%2C%22detail%22%3A%22Multiply%20delivered%20units%20by%20realized%20price%20less%20variable%20cost%20per%20unit%20for%20each%20segment.%20Reconcile%20the%20sum%20to%20sales%20less%20variable%20expense%2C%20with%20fixed%20costs%20and%20mix%20shown%20separately.%22%7D%2C%7B%22id%22%3A%22R.CFICASEINTERACTION%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MScenario%22%2C%22MSensitivity%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSensitivity%22%5D%2C%22title%22%3A%22Measure%20the%20interaction%20between%20assumptions%22%2C%22detail%22%3A%22For%20the%20same%20output%20and%20baseline%2C%20compare%20the%20combined%20case%20change%20with%20the%20sum%20of%20isolated%20driver%20changes%20at%20the%20same%20input%20levels.%20Quantify%20the%20interaction%20and%20trace%20any%20remaining%20gap%20to%20changes%20in%20timing%20or%20other%20assumptions.%22%7D%2C%7B%22id%22%3A%22R.CFICASEGRIDVIEW%22%2C%22blocks%22%3A%5B%22MScenario%22%2C%22MSensitivity%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20the%20reported%20range%20of%20outcomes%22%2C%22detail%22%3A%22Trace%20the%20displayed%20range%20and%20selected%20case%20to%20their%20originating%20runs.%20Distinguish%20a%20single%2Dinput%20extreme%20from%20a%20joint%20case%20and%20explain%20any%20case%20outside%20the%20sensitivity%20range.%20Check%20the%20displayed%20result%20after%20restoring%20the%20base.%22%7D%2C%7B%22id%22%3A%22R.CFISCENARIODATES%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MInputs%22%2C%22MDrivers%22%2C%22MScenario%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MScenario%22%5D%2C%22title%22%3A%22Rebuild%20a%20dated%20scenario%20change%22%2C%22detail%22%3A%22Trace%20one%20source%20assumption%20into%20the%20active%20driver%20before%2C%20during%20and%20after%20a%20shock.%20Reconcile%20any%20partial%2Dperiod%20weighting%2C%20verify%20that%20the%20shock%20is%20applied%20once%20and%20confirm%20the%20stored%20baseline%20stays%20unchanged.%22%7D%2C%7B%22id%22%3A%22R.CFIDISPLAYUNIT%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MDrivers%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20timing%20and%20scale%20on%20a%20displayed%20driver%22%2C%22detail%22%3A%22Trace%20an%20active%20rate%20or%20unit%20assumption%20from%20its%20effective%20date%20to%20the%20first%20affected%20dashboard%20period.%20Check%20the%20conversion%20between%20period%20and%20annual%20measures%2C%20including%20the%20first%20partial%20period%2C%20and%20confirm%20the%20displayed%20units.%22%7D%2C%7B%22id%22%3A%22R.CFIFPSCENARIOTOCASEIMPACT%22%2C%22blocks%22%3A%5B%22MScenario%22%2C%22MCaseImpact%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCaseImpact%22%5D%2C%22title%22%3A%22Check%20the%20case%20switch%22%2C%22detail%22%3A%22Switch%20one%20case%20at%20a%20time%20under%20the%20permitted%20test%20scope.%20Require%20the%20complete%20driver%20set%20for%20that%20case%20and%20restore%20the%20exact%20base%20results.%22%7D%2C%7B%22id%22%3A%22R.CFIFPOPERATINGTOCASEIMPACT%22%2C%22blocks%22%3A%5B%22MOperating%22%2C%22MCaseImpact%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCaseImpact%22%5D%2C%22title%22%3A%22Apply%20each%20shock%20once%22%2C%22detail%22%3A%22Trace%20opening%20units%2C%20additions%20and%20churn%20to%20billable%20units%20where%20applicable.%20Check%20that%20a%20driver%20already%20net%20of%20attrition%20is%20not%20reduced%20again.%22%7D%2C%7B%22id%22%3A%22R.CFIFPREVENUETOCASEIMPACT%22%2C%22blocks%22%3A%5B%22MRevenue%22%2C%22MCaseImpact%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCaseImpact%22%5D%2C%22title%22%3A%22Rebuild%20scenario%20sales%22%2C%22detail%22%3A%22Reconcile%20realized%20unit%20price%20times%20sold%20volume%20by%20segment%20to%20each%20case.%20Check%20effective%20dates%20and%20discounts%20in%20the%20first%20changed%20period.%22%7D%2C%7B%22id%22%3A%22R.CFIFPCOSTSTOCASEIMPACT%22%2C%22blocks%22%3A%5B%22MCosts%22%2C%22MCaseImpact%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCaseImpact%22%5D%2C%22title%22%3A%22Rebuild%20scenario%20costs%22%2C%22detail%22%3A%22Apply%20inflation%20to%20eligible%20unit%20costs%20from%20the%20effective%20date.%20Separate%20fixed%20and%20volume%20effects.%20Compare%20the%20case%20subtotal%20to%20its%20cost%20schedule.%22%7D%2C%7B%22id%22%3A%22R.CFIFPCASEIMPACTTOSENSITIVITY%22%2C%22blocks%22%3A%5B%22MCaseImpact%22%2C%22MSensitivity%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSensitivity%22%5D%2C%22title%22%3A%22Reproduce%20the%20base%20point%22%2C%22detail%22%3A%22A%20one%2Ddriver%20grid%20at%20the%20selected%20base%20value%20must%20equal%20the%20corresponding%20case%20output.%20Keep%20all%20other%20drivers%20fixed%20and%20label%20the%20case%20used.%22%7D%2C%7B%22id%22%3A%22R.CFIFPCASEIMPACTTODASH%22%2C%22blocks%22%3A%5B%22MCaseImpact%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20scenario%20comparisons%22%2C%22detail%22%3A%22Trace%20each%20result%20and%20delta%20to%20its%20own%20named%20case.%20The%20displayed%20base%20must%20match%20after%20restoring%20the%20selector.%22%7D%2C%7B%22id%22%3A%22R.CFIFPCASES%22%2C%22blocks%22%3A%5B%22MCaseImpact%22%2C%22MScenario%22%2C%22MSensitivity%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MSensitivity%22%5D%2C%22title%22%3A%22Separate%20joint%20and%20isolated%20shocks%22%2C%22detail%22%3A%22Compare%20a%20multi%2Ddriver%20case%20with%20each%20shock%20applied%20alone%20from%20the%20same%20base.%20Explain%20the%20interaction%20residual%20and%20restore%20all%20drivers.%22%7D%5D -->\n<!-- Selected blocks -->\nWorkflow: FP&A\nAgent calculations: Planning only\n\n## Agent instructions\n\n- Do not calculate, recompute or fill numeric results. Prepare the structure, input requests and test plan. Leave numerical checks open.\n\n## MTime · Timeline & units\n\nInputs: None\nOutput: A common time axis, reporting scale and actual-to-forecast boundary.\n\n- [ ] **MTime.1** ★ [Adapt] Set the time axis once\n  - Check: Use the simplest frequency that answers the question. Separate historical and forecast periods and derive days from the agreed dates.\n  - Note: \n\n- [ ] **MTime.2** ★ [Build] Align stacked sections\n  - Check: Stack schedules vertically with the same period in the same column unless the specified layout requires a different axis. Keep dates contiguous. Freeze labels and headers. Mark currency and scale once per section and label any exceptions.\n  - Note: \n\n- [ ] **MTime.3** ★ [Validate] Test boundaries and aggregation\n  - Check: Check the last actual, first forecast and final period. Keep monthly or quarterly intervals contiguous. Use a separate annual summary when required, summing flows and taking ending balances for stocks. Check copied formulas for offset errors.\n  - Note: \n\n## MDrivers · Drivers\n\nInputs: None\nOutput: Material, uncertain assumptions with a visible active case.\n\n- [ ] **MDrivers.1** ★ [Ask] Identify what moves the decision\n  - Check: Trace the requested result back to the few variables that both materially affect it and plausibly vary. Record source, units, owner and basis for each range.\n  - Note: \n\n- [ ] **MDrivers.2** ★ [Build] Select a case in one place\n  - Check: Where scenarios are needed, store supported low, base and high values and feed a single selected row for each driver. If one switch controls several drivers, display the active case wherever results are shown.\n  - Note: \n\n- [ ] **MDrivers.3** ★ [Validate] Test every assumption\n  - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.\n  - Note: \n\n- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions\n  - Trigger: Timeline & units + Drivers\n  - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.\n  - Note: \n\n## MInputs · Inputs\n\nInputs: None\nOutput: Source-backed actuals, opening balances and other assumptions entered once.\n\n- [ ] **MInputs.1** ★ [Ask] Map source evidence\n  - Check: Record the source file, tab or page, date, unit, scale and sign for each required item. Separate reported history from estimates, confirmed zeroes and missing values. Request unresolved inputs.\n  - Note: \n\n- [ ] **MInputs.2** ★ [Build] Maintain one source per value\n  - Check: Expose every modeling assumption as an editable input. Keep reported history and calculated results separate. Link all dependent formulas to one active value per assumption, period and case. Use blue for typed values and black for formulas and links, respecting an existing workbook legend.\n  - Note: \n\n- [ ] **MInputs.3** ★ [Validate] Reconcile the starting point\n  - Check: Tie actuals and opening balances to the supplied evidence. Identify any reclassifications and currency conversions. Retain the original file and log every difference with its unit and period.\n  - Note: \n\n- [ ] **R.CFISOURCE** [Validate] Keep one assumption owner\n  - Trigger: Drivers + Inputs\n  - Check: Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change.\n  - Note: \n\n## MOperating · Operating drivers\n\nInputs: MDrivers, MInputs\nOutput: A traceable relationship between operating activity, revenue and spending.\n\n- [ ] **MOperating.1** ★ [Ask] Choose the operational levers\n  - Check: Identify the measurable activity behind each output, its unit, owner, source and lag. Choose only applicable drivers such as price, conversion, churn, productive hours and staffing.\n  - Note: \n\n- [ ] **MOperating.2** ★ [Build] Translate activity into results\n  - Check: For a recurring base, roll opening customers plus additions less churn into closing customers. Apply realized price to billable units. For a service business, constrain demand by productive capacity. Show the matching cost per unit or fixed step.\n  - Note: \n\n- [ ] **MOperating.3** ★ [Validate] Trace one change end to end\n  - Check: Change one supported driver at a time when authorized. Reconcile volume, timing and unit economics to the affected output. Confirm downstream results update once and restore the original assumption.\n  - Note: \n\n- [ ] **R.CFISCENOPS** [Validate] Validate operational feasibility\n  - Trigger: Scenario cases + Operating drivers\n  - Check: Trace each case through demand, conversion, available capacity and realized units. Flag incompatible assumptions or volumes that exceed the stated constraint.\n  - Note: \n\n- [ ] **R.CFIINOPS** [Validate] Verify the operational starting point\n  - Trigger: Inputs + Operating drivers\n  - Check: Match opening customers, productive hours or other chosen activity units to the source population. Reconcile exclusions before applying a conversion or retention rate.\n  - Note: \n\n- [ ] **R.CFIDRVOPS** [Validate] Follow an active driver to operating volume\n  - Trigger: Drivers + Operating drivers\n  - Check: Change a supported assumption and trace the unit conversion and timing through the operating calculation. Verify the response at a capacity limit and restore the original input.\n  - Note: \n\n## MRevenue · Revenue\n\nInputs: MDrivers, MInputs, MOperating\nOutput: Revenue by period with a traceable bridge from the operating assumptions.\n\n- [ ] **MRevenue.1** ★ [Build] Choose the supported sales basis\n  - Check: Place demand, pricing or growth inputs above the calculation. For a growth projection use prior revenue × (1 + sales growth). For an operating build use units sold × net price by segment. Use one governing method.\n  - Note: \n\n- [ ] **MRevenue.2** ★ [Build] Roll up the revenue schedule\n  - Check: Show intermediate price, volume, mix or growth effects where material. Sum the segments once, net of documented discounts and returns. Place the total at the foot of the schedule.\n  - Note: \n\n- [ ] **MRevenue.3** ★ [Validate] Test the revenue bridge\n  - Check: Reconcile the base period to reported sales and explain the change to the first forecast. Check units, capacity constraints, duplicate volume and the treatment of partial periods.\n  - Note: \n\n- [ ] **R.CFIOPS** [Validate] Rebuild the sales forecast\n  - Trigger: Operating drivers + Revenue\n  - Check: Match supported billable units multiplied by realized price to sales and explain any mix or timing difference.\n  - Note: \n\n- [ ] **R.CFIINSAL** [Validate] Reconcile opening revenue\n  - Trigger: Inputs + Revenue\n  - Check: Tie the starting sales base to source totals by product or customer. Bridge gross amounts to net sales and check the currency scale before applying growth.\n  - Note: \n\n- [ ] **R.CFIDRVSAL** [Validate] Test sales driver selection\n  - Trigger: Drivers + Revenue\n  - Check: Trace the selected growth or price and volume assumptions into net sales. Check that an inactive method cannot compound the same increase a second time.\n  - Note: \n\n## MCosts · Costs\n\nInputs: MRevenue, MDrivers, MInputs, MOperating\nOutput: Cost of goods sold, gross profit and operating cost totals by period.\n\n- [ ] **MCosts.1** ★ [Build] Separate production costs and overhead\n  - Check: Use the agreed cost basis. For a margin forecast derive the magnitude of COGS from sales × (1 − gross margin). For unit economics use quantity × cost per unit. Identify the expense base for each remaining category.\n  - Note: \n\n- [ ] **MCosts.2** ★ [Build] Show cost components and totals\n  - Check: Group fixed and variable expenses, document the sign convention and show each calculation before the subtotal. Keep noncash costs distinct from cash operating costs.\n  - Note: \n\n- [ ] **MCosts.3** ★ [Validate] Rebuild gross profit\n  - Check: Check that sales less the positive cost of sales equals gross profit. Reconcile the implied margin and explain any change in fixed or variable cost behavior.\n  - Note: \n\n- [ ] **R.CFIGROSS** [Validate] Reconcile the gross profit bridge\n  - Trigger: Revenue + Costs\n  - Check: Use the same net sales and volume basis. Recompute the margin from revenue and cost of sales and match the selected cost driver. Explain any mix effect.\n  - Note: \n\n- [ ] **R.CFIUNIT** [Validate] Check cost behavior\n  - Trigger: Operating drivers + Costs\n  - Check: Reconcile unit activity to variable expense and test the threshold where another fixed cost is required.\n  - Note: \n\n- [ ] **R.CFIINCOST** [Validate] Test the source cost mapping\n  - Trigger: Inputs + Costs\n  - Check: Trace expense accounts to cost of sales or operating expenses. Reconcile mapped plus unmapped totals to the source and identify overlapping allocations.\n  - Note: \n\n- [ ] **R.CFIDRVCOST** [Validate] Test the cost response\n  - Trigger: Drivers + Costs\n  - Check: Change one volume or cost-rate assumption. Verify the expected variable cost movement and confirm fixed costs stay flat until a documented threshold.\n  - Note: \n\n- [ ] **R.CFIUNITMARGIN** [Validate] Check contribution per delivered unit\n  - Trigger: Operating drivers + Revenue + Costs\n  - Check: Multiply delivered units by realized price less variable cost per unit for each segment. Reconcile the sum to sales less variable expense, with fixed costs and mix shown separately.\n  - Note: \n\n## MScenario · Scenario cases\n\nInputs: MTime, MDrivers, MInputs\nOutput: Coherent base, upside and downside cases on one reporting basis.\n\n- [ ] **MScenario.1** ★ [Build] Construct coherent cases\n  - Check: Define a base case and documented upside and downside assumptions. Specify correlated changes, timing, operational constraints and the rationale for each macroeconomic or operating shock.\n  - Note: \n\n- [ ] **MScenario.2** ★ [Validate] Compare cases on one basis\n  - Check: Use a single selector and the same formulas for all cases. Show each requested output and its change from base. Identify the first threshold breach and verify returning to base restores the original values.\n  - Note: \n\n- [ ] **R.CFITIMECASE** [Validate] Align shock dates\n  - Trigger: Timeline & units + Scenario cases\n  - Check: Trace the start, duration and recovery of each shock across the same dated intervals. Verify that periods before the shock remain unchanged.\n  - Note: \n\n- [ ] **R.CFIDRVCASE** [Validate] Verify the active case selector\n  - Trigger: Drivers + Scenario cases\n  - Check: Map each case to a complete set of driver values. Check one changed and one unchanged assumption after switching, then confirm that restoring the base case restores the original values.\n  - Note: \n\n- [ ] **R.CFICASEIN** [Validate] Reconcile the reference case\n  - Trigger: Inputs + Scenario cases\n  - Check: Tie base values to the dated input sources. Identify authorized scenario overrides and verify that a case change leaves source values intact.\n  - Note: \n\n- [ ] **R.CFISCENARIODATES** [Validate] Rebuild a dated scenario change\n  - Trigger: Timeline & units + Inputs + Drivers + Scenario cases\n  - Check: Trace one source assumption into the active driver before, during and after a shock. Reconcile any partial-period weighting, verify that the shock is applied once and confirm the stored baseline stays unchanged.\n  - Note: \n\n## MCaseImpact · Operating impact by scenario\n\nInputs: MScenario, MOperating, MRevenue, MCosts\nOutput: A side-by-side operating comparison and a bridge from the base case to the upside and downside.\n\n- [ ] **MCaseImpact.1** ★ [Ask] Choose the metric and shocks\n  - Check: Confirm the target result, base values, units, timing and supported ranges for relevant drivers such as price, churn and inflation. Record which changes move together.\n  - Note: \n\n- [ ] **MCaseImpact.2** ★ [Build] Compare three complete cases\n  - Check: Use one calculation path for base, upside and downside. Show assumptions, volume, net revenue, cost of sales, gross profit and margin for each period and case. Show changes from base in currency and percentage points.\n  - Note: \n\n- [ ] **MCaseImpact.3** ★ [Validate] Explain the movement from base\n  - Check: Bridge price, volume, mix and cost effects to the change in profit. Assign interaction effects once. With no shocks all cases must match. Flag negative quantities and rates outside their valid domains.\n  - Note: \n\n- [ ] **R.CFIFPSCENARIOTOCASEIMPACT** [Validate] Check the case switch\n  - Trigger: Scenario cases + Operating impact by scenario\n  - Check: Switch one case at a time under the permitted test scope. Require the complete driver set for that case and restore the exact base results.\n  - Note: \n\n- [ ] **R.CFIFPOPERATINGTOCASEIMPACT** [Validate] Apply each shock once\n  - Trigger: Operating drivers + Operating impact by scenario\n  - Check: Trace opening units, additions and churn to billable units where applicable. Check that a driver already net of attrition is not reduced again.\n  - Note: \n\n- [ ] **R.CFIFPREVENUETOCASEIMPACT** [Validate] Rebuild scenario sales\n  - Trigger: Revenue + Operating impact by scenario\n  - Check: Reconcile realized unit price times sold volume by segment to each case. Check effective dates and discounts in the first changed period.\n  - Note: \n\n- [ ] **R.CFIFPCOSTSTOCASEIMPACT** [Validate] Rebuild scenario costs\n  - Trigger: Costs + Operating impact by scenario\n  - Check: Apply inflation to eligible unit costs from the effective date. Separate fixed and volume effects. Compare the case subtotal to its cost schedule.\n  - Note: \n\n## MSensitivity · Sensitivity tables\n\nInputs: MDrivers, MInputs, MScenario, MCaseImpact\nOutput: Output ranges, break-even points and the assumptions with the greatest influence.\n\n- [ ] **MSensitivity.1** ★ [Build] Isolate the input effects\n  - Check: Choose one output and a supported range for each input. Vary one input at a time while holding the rest fixed. Add a two-input grid only for a decision-relevant interaction.\n  - Note: \n\n- [ ] **MSensitivity.2** ★ [Validate] Check the base cell and bounds\n  - Check: The baseline intersection must match the original result. Check direction, units, bounds and decision thresholds. Flag infeasible combinations and report the most influential variables.\n  - Note: \n\n- [ ] **R.CFISTRESSGRID** [Validate] Separate one-input tests from cases\n  - Trigger: Scenario cases + Sensitivity tables\n  - Check: Match the base values in both views. Explain how a single-input movement differs from the combined effect of the scenario assumptions.\n  - Note: \n\n- [ ] **R.CFIINGRID** [Validate] Validate the tested range\n  - Trigger: Inputs + Sensitivity tables\n  - Check: Trace the baseline and bounds to the source evidence. Check percentage points versus relative changes and flag unsupported extrapolation outside observed ranges.\n  - Note: \n\n- [ ] **R.CFIDRVGRID** [Validate] Check the sensitivity input links\n  - Trigger: Drivers + Sensitivity tables\n  - Check: Match each grid axis to the editable driver in its native units. Vary one input at a time, confirm that other drivers stay fixed and restore the active assumptions.\n  - Note: \n\n- [ ] **R.CFICASEINTERACTION** [Validate] Measure the interaction between assumptions\n  - Trigger: Drivers + Scenario cases + Sensitivity tables\n  - Check: For the same output and baseline, compare the combined case change with the sum of isolated driver changes at the same input levels. Quantify the interaction and trace any remaining gap to changes in timing or other assumptions.\n  - Note: \n\n- [ ] **R.CFIFPCASEIMPACTTOSENSITIVITY** [Validate] Reproduce the base point\n  - Trigger: Operating impact by scenario + Sensitivity tables\n  - Check: A one-driver grid at the selected base value must equal the corresponding case output. Keep all other drivers fixed and label the case used.\n  - Note: \n\n- [ ] **R.CFIFPCASES** [Validate] Separate joint and isolated shocks\n  - Trigger: Operating impact by scenario + Scenario cases + Sensitivity tables\n  - Check: Compare a multi-driver case with each shock applied alone from the same base. Explain the interaction residual and restore all drivers.\n  - Note: \n\n## MDash · Dashboard\n\nInputs: MOperating, MScenario, MSensitivity, MCaseImpact\nOutput: A decision page of linked results, active assumptions and exceptions.\n\n- [ ] **MDash.1** ★ [Ask] Sketch the decision page first\n  - Check: Define the question, key measures, time horizon and comparison before building. Work back from each requested exhibit to its output, calculation and inputs. Request missing evidence without adding unselected modules.\n  - Note: \n\n- [ ] **MDash.2** ★ [Build] Link the selected exhibits\n  - Check: Use direct references to final outputs. Show units, dates, the actual-to-forecast boundary and any active case. Keep detailed logic out of charts and make the decision page readable before the supporting detail.\n  - Note: \n\n- [ ] **MDash.3** ★ [Validate] Check the presentation\n  - Check: Tie one plotted point per series to its source and check axis units, ranges, scenario labels, warnings and print area. Show gaps where the source is unavailable.\n  - Note: \n\n- [ ] **R.CFICASEVIEW** [Validate] Tie all exhibits to the selected case\n  - Trigger: Scenario cases + Dashboard\n  - Check: Switch cases and confirm labels, assumptions and reported outputs change together. Verify the displayed baseline after restoring the original selection.\n  - Note: \n\n- [ ] **R.CFIVIEWOPS** [Validate] Trace the operating indicators\n  - Trigger: Operating drivers + Dashboard\n  - Check: Match displayed volumes, rates and capacity measures to the same operating period. Recompute ratios from the totals and check that units match the labels.\n  - Note: \n\n- [ ] **R.CFIVIEWGRID** [Validate] Verify the range and key drivers\n  - Trigger: Sensitivity tables + Dashboard\n  - Check: Trace the displayed low, base and high outcomes to valid grid cells. Tie each endpoint to its actual input assumptions and retain the correct units.\n  - Note: \n\n- [ ] **R.CFICASEGRIDVIEW** [Validate] Verify the reported range of outcomes\n  - Trigger: Scenario cases + Sensitivity tables + Dashboard\n  - Check: Trace the displayed range and selected case to their originating runs. Distinguish a single-input extreme from a joint case and explain any case outside the sensitivity range. Check the displayed result after restoring the base.\n  - Note: \n\n- [ ] **R.CFIDISPLAYUNIT** [Validate] Verify timing and scale on a displayed driver\n  - Trigger: Timeline & units + Drivers + Dashboard\n  - Check: Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units.\n  - Note: \n\n- [ ] **R.CFIFPCASEIMPACTTODASH** [Validate] Verify scenario comparisons\n  - Trigger: Operating impact by scenario + Dashboard\n  - Check: Trace each result and delta to its own named case. The displayed base must match after restoring the selector.\n  - Note: \n",
+  "rules": [
+    {
+      "id": "R.CFISOURCE",
+      "blocks": [
+        "MDrivers",
+        "MInputs"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MInputs"
+      ],
+      "title": "Keep one assumption owner",
+      "detail": "Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change."
+    },
+    {
+      "id": "R.CFIPERIOD",
+      "blocks": [
+        "MTime",
+        "MDrivers"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDrivers"
+      ],
+      "title": "Align actuals and assumptions",
+      "detail": "Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units."
+    },
+    {
+      "id": "R.CFIGROSS",
+      "blocks": [
+        "MRevenue",
+        "MCosts"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCosts"
+      ],
+      "title": "Reconcile the gross profit bridge",
+      "detail": "Use the same net sales and volume basis. Recompute the margin from revenue and cost of sales and match the selected cost driver. Explain any mix effect."
+    },
+    {
+      "id": "R.CFIOPS",
+      "blocks": [
+        "MOperating",
+        "MRevenue"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MRevenue"
+      ],
+      "title": "Rebuild the sales forecast",
+      "detail": "Match supported billable units multiplied by realized price to sales and explain any mix or timing difference."
+    },
+    {
+      "id": "R.CFIUNIT",
+      "blocks": [
+        "MOperating",
+        "MCosts"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCosts"
+      ],
+      "title": "Check cost behavior",
+      "detail": "Reconcile unit activity to variable expense and test the threshold where another fixed cost is required."
+    },
+    {
+      "id": "R.CFISTRESSGRID",
+      "blocks": [
+        "MScenario",
+        "MSensitivity"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSensitivity"
+      ],
+      "title": "Separate one-input tests from cases",
+      "detail": "Match the base values in both views. Explain how a single-input movement differs from the combined effect of the scenario assumptions."
+    },
+    {
+      "id": "R.CFICASEVIEW",
+      "blocks": [
+        "MScenario",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Tie all exhibits to the selected case",
+      "detail": "Switch cases and confirm labels, assumptions and reported outputs change together. Verify the displayed baseline after restoring the original selection."
+    },
+    {
+      "id": "R.CFISCENOPS",
+      "blocks": [
+        "MScenario",
+        "MOperating"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MOperating"
+      ],
+      "title": "Validate operational feasibility",
+      "detail": "Trace each case through demand, conversion, available capacity and realized units. Flag incompatible assumptions or volumes that exceed the stated constraint."
+    },
+    {
+      "id": "R.CFITIMECASE",
+      "blocks": [
+        "MTime",
+        "MScenario"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MScenario"
+      ],
+      "title": "Align shock dates",
+      "detail": "Trace the start, duration and recovery of each shock across the same dated intervals. Verify that periods before the shock remain unchanged."
+    },
+    {
+      "id": "R.CFIINSAL",
+      "blocks": [
+        "MInputs",
+        "MRevenue"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MRevenue"
+      ],
+      "title": "Reconcile opening revenue",
+      "detail": "Tie the starting sales base to source totals by product or customer. Bridge gross amounts to net sales and check the currency scale before applying growth."
+    },
+    {
+      "id": "R.CFIINCOST",
+      "blocks": [
+        "MInputs",
+        "MCosts"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCosts"
+      ],
+      "title": "Test the source cost mapping",
+      "detail": "Trace expense accounts to cost of sales or operating expenses. Reconcile mapped plus unmapped totals to the source and identify overlapping allocations."
+    },
+    {
+      "id": "R.CFIINOPS",
+      "blocks": [
+        "MInputs",
+        "MOperating"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MOperating"
+      ],
+      "title": "Verify the operational starting point",
+      "detail": "Match opening customers, productive hours or other chosen activity units to the source population. Reconcile exclusions before applying a conversion or retention rate."
+    },
+    {
+      "id": "R.CFIINGRID",
+      "blocks": [
+        "MInputs",
+        "MSensitivity"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSensitivity"
+      ],
+      "title": "Validate the tested range",
+      "detail": "Trace the baseline and bounds to the source evidence. Check percentage points versus relative changes and flag unsupported extrapolation outside observed ranges."
+    },
+    {
+      "id": "R.CFIDRVSAL",
+      "blocks": [
+        "MDrivers",
+        "MRevenue"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MRevenue"
+      ],
+      "title": "Test sales driver selection",
+      "detail": "Trace the selected growth or price and volume assumptions into net sales. Check that an inactive method cannot compound the same increase a second time."
+    },
+    {
+      "id": "R.CFIDRVCOST",
+      "blocks": [
+        "MDrivers",
+        "MCosts"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCosts"
+      ],
+      "title": "Test the cost response",
+      "detail": "Change one volume or cost-rate assumption. Verify the expected variable cost movement and confirm fixed costs stay flat until a documented threshold."
+    },
+    {
+      "id": "R.CFIDRVOPS",
+      "blocks": [
+        "MDrivers",
+        "MOperating"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MOperating"
+      ],
+      "title": "Follow an active driver to operating volume",
+      "detail": "Change a supported assumption and trace the unit conversion and timing through the operating calculation. Verify the response at a capacity limit and restore the original input."
+    },
+    {
+      "id": "R.CFIDRVCASE",
+      "blocks": [
+        "MDrivers",
+        "MScenario"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MScenario"
+      ],
+      "title": "Verify the active case selector",
+      "detail": "Map each case to a complete set of driver values. Check one changed and one unchanged assumption after switching, then confirm that restoring the base case restores the original values."
+    },
+    {
+      "id": "R.CFIDRVGRID",
+      "blocks": [
+        "MDrivers",
+        "MSensitivity"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSensitivity"
+      ],
+      "title": "Check the sensitivity input links",
+      "detail": "Match each grid axis to the editable driver in its native units. Vary one input at a time, confirm that other drivers stay fixed and restore the active assumptions."
+    },
+    {
+      "id": "R.CFICASEIN",
+      "blocks": [
+        "MInputs",
+        "MScenario"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MScenario"
+      ],
+      "title": "Reconcile the reference case",
+      "detail": "Tie base values to the dated input sources. Identify authorized scenario overrides and verify that a case change leaves source values intact."
+    },
+    {
+      "id": "R.CFIVIEWOPS",
+      "blocks": [
+        "MOperating",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Trace the operating indicators",
+      "detail": "Match displayed volumes, rates and capacity measures to the same operating period. Recompute ratios from the totals and check that units match the labels."
+    },
+    {
+      "id": "R.CFIVIEWGRID",
+      "blocks": [
+        "MSensitivity",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify the range and key drivers",
+      "detail": "Trace the displayed low, base and high outcomes to valid grid cells. Tie each endpoint to its actual input assumptions and retain the correct units."
+    },
+    {
+      "id": "R.CFIUNITMARGIN",
+      "blocks": [
+        "MOperating",
+        "MRevenue",
+        "MCosts"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCosts"
+      ],
+      "title": "Check contribution per delivered unit",
+      "detail": "Multiply delivered units by realized price less variable cost per unit for each segment. Reconcile the sum to sales less variable expense, with fixed costs and mix shown separately."
+    },
+    {
+      "id": "R.CFICASEINTERACTION",
+      "blocks": [
+        "MDrivers",
+        "MScenario",
+        "MSensitivity"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSensitivity"
+      ],
+      "title": "Measure the interaction between assumptions",
+      "detail": "For the same output and baseline, compare the combined case change with the sum of isolated driver changes at the same input levels. Quantify the interaction and trace any remaining gap to changes in timing or other assumptions."
+    },
+    {
+      "id": "R.CFICASEGRIDVIEW",
+      "blocks": [
+        "MScenario",
+        "MSensitivity",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify the reported range of outcomes",
+      "detail": "Trace the displayed range and selected case to their originating runs. Distinguish a single-input extreme from a joint case and explain any case outside the sensitivity range. Check the displayed result after restoring the base."
+    },
+    {
+      "id": "R.CFISCENARIODATES",
+      "blocks": [
+        "MTime",
+        "MInputs",
+        "MDrivers",
+        "MScenario"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MScenario"
+      ],
+      "title": "Rebuild a dated scenario change",
+      "detail": "Trace one source assumption into the active driver before, during and after a shock. Reconcile any partial-period weighting, verify that the shock is applied once and confirm the stored baseline stays unchanged."
+    },
+    {
+      "id": "R.CFIDISPLAYUNIT",
+      "blocks": [
+        "MTime",
+        "MDrivers",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify timing and scale on a displayed driver",
+      "detail": "Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units."
+    },
+    {
+      "id": "R.CFIFPSCENARIOTOCASEIMPACT",
+      "blocks": [
+        "MScenario",
+        "MCaseImpact"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCaseImpact"
+      ],
+      "title": "Check the case switch",
+      "detail": "Switch one case at a time under the permitted test scope. Require the complete driver set for that case and restore the exact base results."
+    },
+    {
+      "id": "R.CFIFPOPERATINGTOCASEIMPACT",
+      "blocks": [
+        "MOperating",
+        "MCaseImpact"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCaseImpact"
+      ],
+      "title": "Apply each shock once",
+      "detail": "Trace opening units, additions and churn to billable units where applicable. Check that a driver already net of attrition is not reduced again."
+    },
+    {
+      "id": "R.CFIFPREVENUETOCASEIMPACT",
+      "blocks": [
+        "MRevenue",
+        "MCaseImpact"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCaseImpact"
+      ],
+      "title": "Rebuild scenario sales",
+      "detail": "Reconcile realized unit price times sold volume by segment to each case. Check effective dates and discounts in the first changed period."
+    },
+    {
+      "id": "R.CFIFPCOSTSTOCASEIMPACT",
+      "blocks": [
+        "MCosts",
+        "MCaseImpact"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCaseImpact"
+      ],
+      "title": "Rebuild scenario costs",
+      "detail": "Apply inflation to eligible unit costs from the effective date. Separate fixed and volume effects. Compare the case subtotal to its cost schedule."
+    },
+    {
+      "id": "R.CFIFPCASEIMPACTTOSENSITIVITY",
+      "blocks": [
+        "MCaseImpact",
+        "MSensitivity"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSensitivity"
+      ],
+      "title": "Reproduce the base point",
+      "detail": "A one-driver grid at the selected base value must equal the corresponding case output. Keep all other drivers fixed and label the case used."
+    },
+    {
+      "id": "R.CFIFPCASEIMPACTTODASH",
+      "blocks": [
+        "MCaseImpact",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify scenario comparisons",
+      "detail": "Trace each result and delta to its own named case. The displayed base must match after restoring the selector."
+    },
+    {
+      "id": "R.CFIFPCASES",
+      "blocks": [
+        "MCaseImpact",
+        "MScenario",
+        "MSensitivity"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MSensitivity"
+      ],
+      "title": "Separate joint and isolated shocks",
+      "detail": "Compare a multi-driver case with each shock applied alone from the same base. Explain the interaction residual and restore all drivers."
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 // The picker is a draft. Presets add their members to the same selection as individual blocks.
 let pickedMaps=new Set(),pickerEntries=[],picked=new Set(),pickerGroup='statements',proposed=null;
+let pickedOwners,ownerProject;
 const pickerTabs=['statements','schedules','setup','analysis','selected'];
 const pickerMore=['focus','val','fpa','extras'];
 const pickerLabels={
@@ -7,79 +8,128 @@ const pickerLabels={
   title:'Choose models & blocks',statements:'Statements',schedules:'Schedules',setup:'Setup & dashboard',analysis:'Analysis',selected:'Selected',
   focus:'Quick blocks',val:'Valuation',fpa:'FP&A',extras:'Other schedules',more:'More',section:'Block categories',
   search:'Search all blocks, models and checks',scope:'Selected scope',custom:'Custom block',cancel:'Cancel',apply:'Apply selection',
-  presets:'Models',previous:'Previous models',next:'Next models',done:'Selected',of:'of',block:'block',blocks:'blocks',task:'task',tasks:'tasks',
+  presets:'Models & projects',previous:'Previous models',next:'Next models',done:'Selected',of:'of',block:'block',blocks:'blocks',task:'task',tasks:'tasks',
+  core:'Core models',projects:'Common FP&A projects',fpaDcf:'Discounted Cash Flow (DCF) Model',
+  start:'FP&A model or project',blank:'Blank canvas',blankNote:'Select individual blocks or a preset on the canvas.',
   view:'View checks',ref:'Reference',empty:'No matching blocks.',none:'Select a block to see what your agent will receive.',
   deselect:'Deselect',manual:'Custom',checks:'Additional checks',noChecks:'Checks appear here when a combination matches.',
   tip:'Try Discounted cash flow and Peer multiples together.',remove:'Deselected blocks and their notes will leave this project. You can undo the change.',
   confirm:n=>'Remove '+n+' checks with progress or notes? They will also leave READ.md.',removeChecks:'Remove checks',
   shortcut:'Three-statement model',shortcutNote:'Review the income statement, cash flow statement and balance sheet.',
   first:'Choose your first block',intro:'will include only the blocks you select and the extra checks they trigger.',add:'Models & blocks',notes:'Project notes',
-  preview:'Preview READ.md',single:'Choose individual blocks or add a model.',unselect:'Click again to remove it.',packs:{trend:'Trend Analysis'}
+  preview:'Preview READ.md',single:'Choose individual blocks or add a model.',unselect:'Click again to remove it.'
  },
  pt:{
   title:'Escolher modelos e blocos',statements:'Demonstrações',schedules:'Quadros',setup:'Configuração e painel',analysis:'Análises',selected:'Seleção',
   focus:'Blocos rápidos',val:'Valuation',fpa:'FP&A',extras:'Outros quadros',more:'Mais',section:'Categorias de blocos',
   search:'Buscar blocos, modelos e verificações',scope:'Escopo selecionado',custom:'Bloco personalizado',cancel:'Cancelar',apply:'Aplicar seleção',
-  presets:'Modelos',previous:'Modelos anteriores',next:'Próximos modelos',done:'Selecionado',of:'de',block:'bloco',blocks:'blocos',task:'tarefa',tasks:'tarefas',
+  presets:'Modelos e projetos',previous:'Modelos anteriores',next:'Próximos modelos',done:'Selecionado',of:'de',block:'bloco',blocks:'blocos',task:'tarefa',tasks:'tarefas',
+  core:'Modelos principais',projects:'Projetos comuns de FP&A',fpaDcf:'Fluxo de caixa descontado (FCD)',
+  start:'Modelo ou projeto de FP&A',blank:'Tela em branco',blankNote:'Escolha blocos individuais ou um modelo na tela.',
   view:'Ver verificações',ref:'Referência',empty:'Nenhum bloco encontrado.',none:'Selecione um bloco para ver o que o agente receberá.',
   deselect:'Desmarcar',manual:'Personalizado',checks:'Verificações adicionais',noChecks:'As verificações aparecem aqui quando a combinação se aplica.',
   tip:'Experimente combinar fluxo de caixa descontado e múltiplos de empresas comparáveis.',remove:'Os blocos desmarcados e as anotações deles sairão do projeto. Você pode desfazer a alteração.',
   confirm:n=>'Remover '+n+' verificações com progresso ou anotações? Elas também sairão do READ.md.',removeChecks:'Remover verificações',
   shortcut:'Modelo de três demonstrações',shortcutNote:'Revise a DRE, o fluxo de caixa e o balanço patrimonial.',
   first:'Escolha o primeiro bloco',intro:'incluirá apenas os blocos que você selecionar e as verificações adicionais geradas pela seleção.',add:'Modelos e blocos',notes:'Notas do projeto',
-  preview:'Visualizar READ.md',single:'Escolha blocos individuais ou adicione um modelo.',unselect:'Clique novamente para remover.',
-  packs:{three:'Modelo de três demonstrações',trend:'Análise de tendências'}
+  preview:'Visualizar READ.md',single:'Escolha blocos individuais ou adicione um modelo.',unselect:'Clique novamente para remover.'
  }
 };
 const pickerText=()=>pickerLabels[document.documentElement.lang.split('-')[0]]||pickerLabels.en;
 const presetIcons={
- three:'layers',budget:'target',forecast:'trend',drivers:'sliders',liquidity:'clock',scenarios:'fork',variance:'compare',capital:'bars',
- dcf:'money',lbo:'balance',credit:'percent',trend:'trend',merger:'fork'
+ three:'layers',budgetForecast:'trend',scenarios:'fork',zbb:'sliders',
+ aop:'target',pricing:'percent',capacity:'clock',allocation:'bars',automation:'data',
+ dcf:'money',lbo:'balance',credit:'percent',merger:'fork'
 };
-const presetGroups=['fpa','val'];
+// Each section is one page on narrow screens. Both DCF buttons use the same pack.
+const pickerSections={fpa:fpaSections,val:{val:modelPacks.filter(p=>p.group==='val').map(p=>p.id)}};
+const presetGroups=Object.keys(pickerSections);
 const pickerPacks=modelPacks.filter(p=>presetGroups.includes(p.group));
-const packsFor=group=>pickerPacks.filter(p=>p.group===group);
-// Narrow windows page within a category. The desktop rail shows both groups.
-const modelsPerPage=4;
+const pickerPack=id=>pickerPacks.find(p=>p.id===id);
+const presetName=(id,group)=>id==='dcf'&&group==='fpa'?pickerText().fpaDcf:pickerPack(id).title;
+function fpaPresetField(value){
+ const t=pickerText();
+ const groups=Object.entries(fpaSections).map(([key,ids])=>
+  `<optgroup label="${esc(t[key])}">${options(ids.map(id=>[id,presetName(id,'fpa')]),value)}</optgroup>`
+ ).join('');
+ return `<label class="field" for="fpaPreset">${esc(t.start)}
+ <select id="fpaPreset" aria-describedby="fpaPresetNote">${options([['',t.blank]],value)}${groups}</select>
+ <small id="fpaPresetNote">${esc(pickerPack(value)?.description||t.blankNote)}</small></label>`;
+}
+function initPicked(p){
+ ownerProject=p;
+ pickedMaps=new Set();
+ pickedOwners=selectionOwners(p);
+ picked=new Set(p.stages.map(s=>selectionKey(s.id)));
+}
+function pickBlock(k,on){
+ if(on){
+  picked.add(k);
+  if(!pickedOwners.manual.includes(k))pickedOwners.manual.push(k);
+ }else{
+  picked.delete(k);
+  pickedOwners.manual=pickedOwners.manual.filter(x=>x!==k);
+  pickedOwners.presets=pickedOwners.presets.filter(id=>pickerPack(id).keys.some(key=>picked.has(key)));
+ }
+}
 function addPreset(id){
- const pack=pickerPacks.find(p=>p.id===id);
+ const pack=pickerPack(id);
  if(!pack)return;
+ if(!pickedOwners.presets.includes(id))pickedOwners.presets.push(id);
  if(modelMaps[id])pickedMaps.add(id);
  for(const key of pack.keys)picked.add(key);
  pickerGroup=id==='three'?'statements':'selected';
 }
-// A second tap on a fully selected model removes it. Blocks shared with another
-// fully selected model stay, unless one model contains the other.
+// Preserve user-supplied links, including custom blocks that depend on other
+// custom blocks. Catalog links between optional schedules exist only in scope.
+function keepOwnedBlocks(){
+ const keep=new Set([...pickedOwners.manual,...pickedOwners.presets.flatMap(id=>pickerPack(id).keys)]);
+ const stages=new Map(ownerProject.stages.map(s=>[selectionKey(s.id),s]));
+ for(const [key,s] of stages)if(!modelIndex.has(s.id)&&!pickerEntries.some(r=>r.key===key))keep.add(key);
+ for(const key of keep){
+  const s=stages.get(key);
+  if(!s||!picked.has(key))continue;
+  const defaults=modelIndex.get(s.id)?.block.inputs||[];
+  for(const input of s.inputs)if(!defaults.includes(input))keep.add(selectionKey(input));
+ }
+ picked=new Set([...picked].filter(k=>keep.has(k)));
+}
 function togglePreset(id){
- const pack=pickerPacks.find(p=>p.id===id);
+ const pack=pickerPack(id);
  if(!pack)return;
- if(!pack.keys.every(k=>picked.has(k))){addPreset(id);return}
- const own=new Set(pack.keys),nested=o=>o.keys.every(k=>own.has(k))||pack.keys.every(k=>o.keys.includes(k));
- const kept=new Set(pickerPacks.filter(o=>o.id!==id&&o.keys.every(k=>picked.has(k))&&!nested(o)).flatMap(o=>o.keys));
- for(const key of pack.keys)if(!kept.has(key))picked.delete(key);
+ if(!pickedOwners.presets.includes(id)||!pack.keys.every(k=>picked.has(k))){addPreset(id);return}
+ pickedOwners.presets=pickedOwners.presets.filter(x=>x!==id);
+ keepOwnedBlocks();
  pickedMaps.delete(id);
+ if(!picked.size)pickerGroup='statements';
 }
 function renderPresetGroup(group){
  const t=pickerText();
- const buttons=packsFor(group).map(pack=>{
-  const name=t.packs[pack.id]||pack.title;
-  return `<button class="pick-preset" type="button" data-pack="${esc(pack.id)}" title="${esc(pack.description)}" aria-label="${esc(name)}">
-   ${icon(presetIcons[pack.id]||'block')}
+ function button(id){
+  const name=presetName(id,group);
+  return `<button class="pick-preset" type="button" data-pack="${esc(id)}" aria-label="${esc(name)}">
+   ${icon(presetIcons[id]||'block')}
    <strong class="stretch">${esc(name)}</strong><small class="preset-status"></small>
    <span class="preset-mark"></span>
   </button>`;
- }).join('');
+ }
+ const sections=Object.entries(pickerSections[group]).map(([key,ids])=>`
+  <div class="preset-section" data-section="${key}">
+   ${key===group?'':'<h4 class="preset-subtitle">'+esc(t[key])+'</h4>'}
+   <div class="preset-grid">${ids.map(button).join('')}</div>
+  </div>`).join('');
  return `<section class="preset-group" data-collection="${group}" aria-label="${esc(t[group])}">
- <h3 class="preset-group-title">${esc(t[group])}</h3><div class="preset-grid">${buttons}</div></section>`;
+ <h3 class="preset-group-title">${esc(t[group])}</h3>${sections}</section>`;
 }
 function refreshPresets(){
  const t=pickerText();
  $('pickPresets').querySelectorAll('.pick-preset').forEach(button=>{
-  const {keys,description}=pickerPacks.find(p=>p.id===button.dataset.pack);
-  const n=keys.length,total=keys.filter(k=>picked.has(k)).length,complete=total===n;
+  const {keys,description}=pickerPack(button.dataset.pack);
+  const n=keys.length,total=keys.filter(k=>picked.has(k)).length;
+  const complete=total===n&&pickedOwners.presets.includes(button.dataset.pack),covered=total===n&&!complete;
   button.classList.toggle('complete',complete);
-  const note=(complete?t.done+' · ':total?total+' '+t.of+' ':'')+n+' '+(n===1?t.block:t.blocks);
-  button.querySelector('.preset-status').textContent=total&&!complete?total+'/'+n:n;
+  const note=covered?modelText('Blocks already included. Click to keep this preset independently.','Blocos já incluídos. Clique para manter este modelo de forma independente.'):(complete?t.done+' · ':total?total+' '+t.of+' ':'')+n+' '+(n===1?t.block:t.blocks);
+  button.querySelector('.preset-status').textContent=covered?modelText('Included','Incluído'):total&&!complete?total+'/'+n:n;
   button.querySelector('.preset-mark').innerHTML=icon(complete?'check':'plus');
   button.title=note+'. '+(complete?(t.unselect||'')+' ':'')+description;
   button.setAttribute('aria-pressed',String(complete));
@@ -88,21 +138,20 @@ function refreshPresets(){
 }
 function openPicker(packID=''){
  const t=pickerText();
- pickedMaps=new Set();pickerEntries=blockLibrary();
+ initPicked(P);pickerEntries=blockLibrary();
  for(const row of pickerEntries){
   const existing=stage(row.block.id);
   if(existing)row.block=existing;
  }
- picked=new Set(pickerEntries.filter(r=>stage(r.block.id)).map(r=>r.key));
  pickerGroup=pickerEntries.some(row=>row.group==='statements')?'statements':'focus';
  if(packID)addPreset(packID);
  const tabButton=key=>btn('blockGroup:'+key,t[key],'','sub');
  modal('blocks',t.title,P.name,
  `<div class="pick-layout">
  <div class="preset-panel" role="group" aria-label="${t.presets}">
- <div class="split preset-title"><strong>${t.presets} <small>${pickerPacks.length}</small></strong>
- <small class="preset-unit">${t.blocks}</small>
+ <div class="split preset-title">
  <div class="preset-groups">${presetGroups.map(g=>`<button type="button" data-model-group="${g}">${esc(t[g])}</button>`).join('')}</div>
+ <small class="preset-unit">${t.blocks}</small>
  <div class="preset-nav">
  <button type="button" id="prevModels" aria-label="${t.previous}">${icon('left')}</button>
  <small id="modelPage" role="status"></small>
@@ -124,51 +173,72 @@ function openPicker(packID=''){
  btn('customBlock',t.custom,'edit','light')+'<div class="stretch"></div>'+btn('close',t.cancel)+btn('applyBlocks',t.apply,'check','btn prime'),'picker');
  const brief=$('scopeLive').querySelector('.pick-brief');
  brief.open=window.matchMedia('(min-width: 1050px) and (min-height: 720px)').matches;
- const initial=pickerPacks.find(p=>p.id===packID)||exactModel(P.stages);
+ const initial=pickerPack(packID)||exactModel(P.stages);
  let group=presetGroups.includes(initial?.group)?initial.group:initial?.wf||P.wf||'fpa',page=0;
  const rail=$('pickPresets'),tabs=$('dialogbody').querySelectorAll('[data-model-group]');
+ const pageFor=(g,id)=>Object.values(pickerSections[g]).findIndex(ids=>ids.includes(id));
+ const activeRail=()=>rail.querySelector('[data-collection="'+group+'"]');
+ function revealModel(id){
+  if(rail.scrollHeight<=rail.clientHeight)return;
+  const section=activeRail(),button=id&&section.querySelector('[data-pack="'+id+'"]');
+  if(button)button.scrollIntoView({block:'nearest'});
+  else rail.scrollTop+=section.getBoundingClientRect().top-rail.getBoundingClientRect().top;
+ }
  function showModelPage(nextGroup,nextPage=0){
   group=nextGroup;page=nextPage;
-  const pages=Math.ceil(packsFor(group).length/modelsPerPage);
+  const pages=Object.keys(pickerSections[group]).length;
   for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.modelGroup===group));
   for(const section of rail.querySelectorAll('.preset-group')){
    section.classList.toggle('off-group',section.dataset.collection!==group);
-   section.querySelectorAll('[data-pack]').forEach((button,i)=>button.classList.toggle('off-page',Math.floor(i/modelsPerPage)!==page));
+   section.querySelectorAll('.preset-section').forEach((part,i)=>part.classList.toggle('off-page',i!==page));
   }
   $('modelPage').textContent=(page+1)+' / '+pages;
   $('prevModels').disabled=page===0;
   $('nextModels').disabled=page>=pages-1;
  }
- showModelPage(group,Math.floor(Math.max(0,packsFor(group).indexOf(initial))/modelsPerPage));
- for(const tab of tabs)tab.onclick=()=>showModelPage(tab.dataset.modelGroup);
+ showModelPage(group,Math.max(0,pageFor(group,initial?.id)));
+ for(const tab of tabs)tab.onclick=event=>{
+  showModelPage(tab.dataset.modelGroup);
+  revealModel();
+  if(!event.detail)activeRail().querySelector('[data-pack]').focus({preventScroll:true});
+ };
  $('prevModels').onclick=()=>showModelPage(group,page-1);
  $('nextModels').onclick=()=>showModelPage(group,page+1);
  $('findBlock').addEventListener('input',()=>{
   const q=searchable(val('findBlock'));
-  const match=pickerPacks.find(p=>searchable([p.id,p.title,t.packs[p.id]].join(' ')).includes(q));
+  const match=q&&pickerPacks.find(p=>searchable([p.id,p.title,presetName(p.id,'fpa')].join(' ')).includes(q));
   if(match){
-   showModelPage(match.group,Math.floor(packsFor(match.group).indexOf(match)/modelsPerPage));
-   if(rail.scrollHeight>rail.clientHeight)rail.querySelector('[data-pack="'+match.id+'"]').scrollIntoView({block:'nearest'});
+   const g=pageFor(group,match.id)!==-1?group:match.group;
+   showModelPage(g,pageFor(g,match.id));
+   revealModel(match.id);
   }
   listBlocks();
  });
- $('pickPresets').addEventListener('click',e=>{
+ function followPreset(button){
+  const g=button.closest('[data-collection]').dataset.collection;
+  showModelPage(g,pageFor(g,button.dataset.pack));
+ }
+ rail.addEventListener('focusin',e=>{
+  if(e.target.dataset.pack)followPreset(e.target);
+ });
+ rail.addEventListener('click',e=>{
   const button=e.target.closest('[data-pack]');
   if(!button)return;
+  followPreset(button);
   togglePreset(button.dataset.pack);
   $('findBlock').value='';listBlocks();previewSelection();
  });
  $('blockList').addEventListener('change',e=>{
   if(!e.target.dataset.block)return;
   const k=e.target.dataset.block;
-  if(e.target.checked)picked.add(k);else picked.delete(k);
+  pickBlock(k,e.target.checked);
   if(pickerGroup==='selected'&&!val('findBlock'))listBlocks();
   previewSelection();
  });
  $('dialogbody').addEventListener('click',e=>{
   if(!e.target.closest('#pickerMore'))$('pickerMore').open=false;
  });
- listBlocks();previewSelection();
+ listBlocks();previewSelection();revealModel(initial?.id);
 }
 function pickerChecks(row){
  const block=copy(row.block);
@@ -194,7 +264,7 @@ function listBlocks(){
  const rows=pickerEntries.filter(row=>{
   if(!q)return pickerGroup==='selected'?picked.has(row.key):row.group===pickerGroup;
   const s=row.block;
-  const packs=pickerPacks.filter(p=>p.keys.includes(row.key)).flatMap(p=>[p.id,p.title,t.packs[p.id]]);
+  const packs=pickerPacks.filter(p=>p.keys.includes(row.key)).flatMap(p=>[p.id,p.title,presetName(p.id,'fpa')]);
   const fields=[s.id,s.title,s.output,row.aliases,row.ref,...packs,...pickerChecks(row).flatMap(x=>[x.title,x.detail])];
   return searchable(fields.join(' ')).includes(q);
  });
@@ -214,12 +284,15 @@ function listBlocks(){
 }
 function previewSelection(){
  const t=pickerText();
- const p=setBlocks(copy(P),[...picked],pickedMaps);proposed=p;
+ const p=setBlocks(copy(P),[...picked],pickedMaps,pickedOwners);proposed=p;
  refreshPresets();
  const extra=activeChecks(p);
  const rows=p.stages.map(s=>{
   const entry=pickerEntries.find(e=>e.block.id===s.id);
-  return `<div class="picked-item"><span>${esc(s.title)}</span>${entry?ico('unpick:'+entry.key,'close',t.deselect+' '+s.title):'<small>'+t.manual+'</small>'}</div>`;
+  const shared=entry&&pickedOwners.presets.some(id=>pickerPack(id).keys.includes(entry.key));
+  const keep=shared&&pickedOwners.manual.includes(entry.key);
+  const pin=shared?btn('keepBlock:'+entry.key,keep?modelText('Kept','Mantido'):modelText('Keep','Manter'),'','light',keep?modelText('Keep only while a preset uses this block','Manter apenas enquanto um modelo usar este bloco'):modelText('Keep this block when removing presets','Manter este bloco ao remover modelos')):'';
+  return `<div class="picked-item"><span class="stretch">${esc(s.title)}</span>${pin}${entry?ico('unpick:'+entry.key,'close',t.deselect+' '+s.title):'<small>'+t.manual+'</small>'}</div>`;
  });
  const count=allTasks(p).length;
  const scope=$('scopeLive'),brief=scope.querySelector('.pick-brief'),preview=brief.querySelector('pre');
@@ -229,7 +302,7 @@ function previewSelection(){
  const position=preview.scrollTop;
  preview.textContent=rows.length?revisionText(p):'';
  preview.scrollTop=position;
- $('pickSummary').innerHTML=`${rows.length?`<div class="picked-list">${rows.join('')}</div>`:'<p class="hint">'+t.none+'</p>'}
+ $('pickSummary').innerHTML=`${connectionWarning(p)}${rows.length?`<div class="picked-list">${rows.join('')}</div>`:'<p class="hint">'+t.none+'</p>'}
  <div class="pick-rules"><strong>${t.checks}${extra.length?' · '+extra.length:''}</strong>
  ${extra.map(r=>`<p><small>${esc(r.reason)}</small>${esc(scopedTask(p,r).title)}</p>`).join('')||'<p class="hint">'+t.noChecks+'</p>'}</div>
  ${!count&&pickerGroup==='focus'?'<div class="pair-tip">'+t.tip+'</div>':''}

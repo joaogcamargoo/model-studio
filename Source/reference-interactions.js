@@ -9,6 +9,13 @@ function registerReferenceInteractions(){
  const horizontal='Horizontal',vertical='Vertical',hybrid='Hybrid';
  const top='Top-down',bottom='Bottom-up',summary='Top to bottom',detail='Bottom to top';
 
+ group('method',{calculations:build,outputAction:create},[
+  ['FPAPERIOD','MPlanCycle/MAop','Reconcile the planning calendar','Map the example’s close boundary and fiscal rollup to the selected plan. Keep the target year, approved versions and actuals independent of example data.'],
+  ['FPADRIVER','MCaseImpact/MPricing/MWorkforce','Verify the driver definitions','Match the unit, timing, population and calculation of each borrowed driver to the target. Rebuild one effect using the target inputs and identify any changed denominator.'],
+  ['FPALIMIT','MZeroBase/MSpendPlan/MAllocation','Keep decisions separate from the example','Trace how the example handles eligibility, funding and approvals. Retain only the method and reconcile to the actual decisions and limits for this project.'],
+  ['FPALOAD','MMapping/MRefresh/MParallel','Separate the example from the reporting process','Map the example reporting logic to the target field definitions. Exclude example connections and schedules. Verify with a frozen offline comparison.']
+ ]);
+
  // A new design, a protected master and a populated baseline have different constraints.
  group('structure',{model:none,calculations:plan,outputAction:create},[
   ['FIRST','MFormat/MInputs/F3','Define the first build independently of the example','For each retained section, distinguish what the new model needs from what the example already had. List any missing source, initialization step and sign-off needed before the section can be built. Leave the file uncreated.']
