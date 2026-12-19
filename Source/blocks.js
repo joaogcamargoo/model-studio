@@ -55,7 +55,7 @@ function disconnectedInputs(p){
  // statement or a custom scope never implicitly selects the rest of a pack.
  const selected=id=>p.owners?.presets.includes(id);
  function missing(from,to){
-  if(!ids.has(from)&&ids.has(to))issues.push({from,to,absent:true});
+  if(!ids.has(from)&&ids.has(to)&&!issues.some(g=>g.from===from&&g.to===to))issues.push({from,to,absent:true});
  }
  if(selected('three')||selected('dcf')){
   missing('MIs','MCf');missing('MIs','MBs');missing('MCf','MBs');
@@ -66,6 +66,17 @@ function disconnectedInputs(p){
  }
  if(selected('dcf')||ids.has('MForecast')){
   missing('MFcf','Bdcf');missing('MDiscount','Bdcf');
+ }
+ if(hasValuationBlocks(p.stages)){
+  for(const [key,chain] of Object.entries(valuationChains)){
+   if(!selectedValuationMethod(p,ids,key))continue;
+   const pack=valuationPacks.find(pack=>valuationApproaches[pack.id].includes(key));
+   if(!selected(key)&&!ids.has(pack.basis)&&!ids.has('MField'))continue;
+   for(const to of chain){
+    for(const from of modelIndex.get(to).block.inputs)if(chain.includes(from))missing(from,to);
+   }
+   missing(valuationResult(key),'MField');
+  }
  }
  return issues;
 }
@@ -158,14 +169,17 @@ function setBlocks(p,keys,maps=[],owners=null){
  if(!p.stages.length&&!p.customRules.length){
   const preset=exactModel(next);
   if(preset)p.wf=preset.wf||(preset.group==='val'?'val':'fpa');
+  else if(hasValuationBlocks(next)&&owners.presets.every(id=>selectionPacks.get(id)?.group==='val'))p.wf='val';
  }
  for(const pack of maps)for(const s of next)includeMap(s,pack);
  // Propose links only when at least one endpoint is new. A user-removed
  // connection between retained stages must remain removed.
  const newIDs=new Set(added.map(s=>s.id));
+ // Remove every obsolete edge before testing new ones. A stale dependency
+ // on a later stage would otherwise make every earlier link fail the sort.
+ for(const s of keep)s.inputs=s.inputs.filter(id=>requested.has(id)||existing.has(id));
  for(const s of keep){
-  s.inputs=s.inputs.filter(id=>requested.has(id)||existing.has(id));
-  for(const dep of catalog.get(s.id)?.inputs||[]){
+  for(const dep of catalog.get(selectionKey(s.id))?.inputs||[]){
    if(!newIDs.has(dep))continue;
    s.inputs.push(dep);
    try{topological({stages:next.slice()})}catch{s.inputs.pop()}

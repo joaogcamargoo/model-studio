@@ -35,7 +35,7 @@ const {presetProject,allTasks,markdown}=require('../Source/build.cjs')();
   assert.equal(await evidence.locator('strong').textContent(),'Open '+(tasks.length-2)+' · Done 1 · N/A 1');
   assert((await evidence.innerText()).includes(tasks[6].id+' <img src=x> Unresolved'));
   assert.equal(await evidence.locator('img').count(),0);
-  assert.match(await evidence.innerText(),/Independent review is tracked separately/);
+  assert.match(await evidence.innerText(),/Check the supporting evidence/);
   const gaps=evidence.locator('details').filter({hasText:'Missing notes'});
   const conflicts=evidence.locator('details').filter({hasText:'Reopen tasks'});
   assert.match(await gaps.locator('summary').innerText(),/· 2$/);

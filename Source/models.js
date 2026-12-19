@@ -18,6 +18,7 @@ const modelPacks=[
   keys:['MTime','MInputs','MDrivers','MInvestment','MProjectReturn','MSensitivity','MDash']},
  {id:'trend',group:'legacy',title:modelText('Trend analysis','Análise de tendências'),description:modelText('Five ratio families, period averages and trend charts.','Cinco grupos de indicadores, médias e gráficos de tendência.'),keys:['MProfit','MUtil','MLeverage','MLiquidity','MGrowth','MTrend']},
  ...fpaPacks,
+ ...valuationPacks,
  {id:'dcf',group:'val',title:modelText('DCF','FCD'),description:modelText('Link editable assumptions, supporting schedules and all three statements to free cash flow, discounted value, equity value and scenario comparisons.','Vincule premissas editáveis, quadros de apoio e as três demonstrações ao fluxo de caixa livre, ao valor presente, ao valor do patrimônio e à comparação de cenários.'),
   keys:['MCover','MTime','MDrivers','MData','MInputs','MRevenue','MCosts','MDep','MAssets','MDebt','MTax','MWC','MIs','MEquity','MCf','MBs','MFcf','MScenario','MDiscount','MTerminal','dcf','MValue','MSensitivity','MDash','MFormat']},
  {id:'lbo',group:'val',title:modelText('LBO','LBO'),description:modelText('Model buyout funding, debt repayment, exit and sponsor returns.','Modele uma aquisição alavancada, amortização, saída e retorno do investidor.'),
@@ -174,6 +175,7 @@ registerPlanningBlocks();
 registerTransactionBlocks();
 registerAnalysisBlocks();
 registerFpaBlocks();
+registerValuationBlocks();
 const modelIndex=new Map(modelingRows.map(row=>[row.block.id,row]));
 const modelRules=[];
 function whenTogether(key,ids,title,detail){
@@ -231,6 +233,7 @@ const currentLibraryVersion=9;
 registerDataChecks();
 registerSourceLinks();
 registerFpaChecks();
+registerValuationChecks();
 registerSourceContext();
 registerSetupChecks();
 registerSetupInteractions();
@@ -334,6 +337,13 @@ function modelLabel(p){
  const ids=new Set(p.stages.map(s=>s.id));
  const exact=exactModel(p.stages);
  if(exact)return exact.title;
+ // A partial valuation can contain the entire block set of an older FP&A
+ // template by coincidence. Keep the selected approaches in the title.
+ if(hasValuationBlocks(p.stages)){
+  const choices=modelPacks.filter(pack=>p.owners?.presets.includes(pack.id));
+  if(choices.length)return choices.map(pack=>pack.title).join(' + ');
+  if(p.wf==='val')return modeName('val');
+ }
  const matches=modelPacks.filter(pack=>pack.group!=='examples'&&(pack.id!=='three'||p.owners?.presets.includes('three'))&&
   (pack.id==='dcf'?originalDcfStages:pack.keys).every(id=>ids.has(id)));
  const labels=matches.filter(pack=>!matches.some(other=>other!==pack&&pack.keys.every(key=>other.keys.includes(key)))).map(pack=>pack.title);
@@ -359,7 +369,13 @@ function catalogBlocks(){
  const selected=ids=>ids.map(id=>modelPacks.find(pack=>pack.id===id));
  section(modelText('FP&A · Core models','FP&A · Modelos principais'),selected(fpaSections.core));
  section(modelText('Common FP&A projects','Projetos comuns de FP&A'),selected(fpaSections.projects));
- section(modeName('val'),modelPacks.filter(pack=>pack.group==='val'));
+ section(modelText('Valuation approaches','Abordagens de valuation'),valuationPacks);
+ for(const pack of valuationPacks){
+  const methods=valuationApproaches[pack.id].map(k=>modelIndex.get(k)?.block.title||selected([k])[0].title);
+  out.push('- **'+pack.title+'** · '+modelText('Optional methods','Métodos opcionais')+' — '+methods.join(' · '));
+ }
+ out.push('',modelText('Add the football field separately to compare supported ranges on a common basis.','Adicione o gráfico de faixas separadamente para comparar valores fundamentados na mesma base.'));
+ section(modelText('Standalone valuation models','Modelos individuais de valuation'),modelPacks.filter(pack=>pack.group==='val'&&!valuationApproaches[pack.id]));
  section(modelText('Optional template files','Arquivos de modelo opcionais'),modelPacks.filter(pack=>pack.group==='examples'));
  for(const {block:s,ref} of modelingRows){
   out.push('','### '+s.id+' · '+s.title,'',s.output,'',ref,'');

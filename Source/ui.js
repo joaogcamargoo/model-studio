@@ -222,7 +222,7 @@ function newProject(info={},sel=''){
  function choiceMode(k,label,ic,on){return btn('start:'+k,label,ic,'sub '+(on?'on':''))}
  const opts=['val','fpa'].map(k=>{
   const z=has&&k===wf?info.existing:fresh(k,'Blank');
-  return choice('choose:'+k,modeName(k),blank&&!has?(k==='val'?modelText('DCF, LBO and credit analysis','FCD, LBO e análise de crédito'):modelText('Core models and projects for planning, pricing, staffing and automation','Modelos e projetos de planejamento, preços, equipe e automação')):z.stages.length+' stages · '+allTasks(z).length+' tasks · '+allTasks(z).filter(t=>t.essential).length+' essential',wf===k)
+  return choice('choose:'+k,modeName(k),blank&&!has?(k==='val'?modelText('Income, market, assets, deals and options','Renda, mercado, ativos, transações e opções'):modelText('Core models and projects for planning, pricing, staffing and automation','Modelos e projetos de planejamento, preços, equipe e automação')):z.stages.length+' stages · '+allTasks(z).length+' tasks · '+allTasks(z).filter(t=>t.essential).length+' essential',wf===k)
  }).join('');
  const suggestions=(blank?[]:info.suggest||[]).map(i=>box('extra-'+i,REF.extras[i][0],info.chosen?info.chosen.includes(i):true)).join('');
  const supp=info.source?`<div class="mini"><strong>${esc(info.source)}</strong><p>${esc(info.why)}</p><small>${info.inventory.length} source items indexed</small>${suggestions?'<p>Suggested stages from file and tab names</p>'+suggestions:''}</div>`:'';
@@ -230,15 +230,23 @@ function newProject(info={},sel=''){
  const values=info.draft||{...defaults(),...base,calculations:'Planning only',destination:info.restore?base.destination||'':'',source:info.restore?base.source||'':info.source||'',modelFile:info.modelFile||'',inventory:info.inventory||[]};
  values.customRules=has?(base.customRules||[]):[];values.wf=wf;values.blank=blank;values.topics=(values.topics||[]).filter(key=>Object.hasOwn(topics[wf],key));
  sourceDraft=[...values.inventory];
+ const presetId=wf+'Preset';
  modal('new',info.template?'New project from template':'New project',info.template?info.existing.name:'Choose a workflow',startMode+supp+`<div class="pair project-start">${info.template?'<strong>'+esc(modelLabel(info.existing))+' · '+info.existing.stages.length+' blocks</strong>':opts}</div><input type="hidden" id="wf"  value="${wf}">
- ${blank&&!info.existing&&wf==='fpa'?fpaPresetField(info.fpaPreset):''}
  ${field('name','Project name',info.name||'',wf==='val'?'Company · Valuation':'Company · Operating plan')}
+ ${blank&&!info.existing?presetField(wf,info[presetId],info.valMethods):''}
  ${info.template?'':has?box('keep','Carry over progress, evidence and project notes',info.keep??!!info.restore):info.existing?'<p class="hint">Switching workflows starts a fresh checklist.</p>':''}
  ${has?'<p class="hint">Review permissions for this copy. Calculations start in planning mode.</p>':''}
- ${blank&&!has?(wf==='fpa'?'':'<p class="hint">'+pickerText().blankNote+'</p>')+'<details class="start-options"><summary>Model setup and sources</summary>'+setupFields(values)+'</details>':setupFields(values)}`,finish('create','Create project'),'wide');
- if($('fpaPreset'))$('fpaPreset').onchange=()=>{
-  newInfo.fpaPreset=val('fpaPreset');
-  $('fpaPresetNote').textContent=pickerPack(newInfo.fpaPreset)?.description||pickerText().blankNote;
+ ${blank&&!has?'<details class="start-options"><summary>Model setup and sources</summary>'+setupFields(values)+'</details>':setupFields(values)}`,finish('create','Create project'),'wide');
+ if($(presetId))$(presetId).onchange=()=>{
+  newInfo[presetId]=val(presetId);
+  $(presetId+'Note').textContent=pickerPack(newInfo[presetId])?.description||pickerText().blankNote;
+  if(wf==='val'){
+   newInfo.valMethods=[];
+   $('valMethods').innerHTML=projectMethods(newInfo.valPreset);
+  }
+ };
+ if($('valMethods'))$('valMethods').onchange=()=>{
+  newInfo.valMethods=Array.from($('valMethods').querySelectorAll('[data-method]:checked'),el=>el.dataset.method);
  };
  startReference(values.designReference,false);updateSourceView();$('name').focus({preventScroll:true})
 }
@@ -367,7 +375,7 @@ function briefEvidence(p){
  ${ids(modelText('[-] Explain why this does not apply','[-] Explique por que não se aplica'),reasons)}</details>`:''}
  ${reopen.length?`<details><summary>${modelText('Reopen tasks marked BLOCKED or DEVIATION','Reabra as tarefas marcadas como BLOCKED ou DEVIATION')} · ${reopen.length}</summary>
  ${ids(modelText('Task IDs','IDs das tarefas'),reopen)}</details>`:''}
- <p>${modelText('Progress counts documented tasks. Independent review is tracked separately.','O progresso conta tarefas documentadas. A revisão independente é registrada separadamente.')}</p></div>`;
+ <p>${modelText('Progress counts documented tasks. Check the supporting evidence before accepting completion.','O progresso conta tarefas documentadas. Confira as evidências antes de aceitar a conclusão.')}</p></div>`;
 }
 function showBrief(){
  const extra=activeChecks(P);
@@ -482,8 +490,8 @@ async function action(code){
    if(newInfo.existing.source&&design.source===newInfo.source)design.source=newInfo.existing.source;
   }
   Object.assign(q,design);
-  const preset=pickerPack(val('fpaPreset'));
-  if(preset)setBlocks(q,preset.keys,[preset.id]);
+  const preset=pickerPack(val(val('wf')+'Preset'));
+  if(preset)projectPreset(q,preset,newInfo.valMethods);
   else if(q.blank)syncSelection(q);else{addSuggestions(q);applyRules(q)}
   const prior=newInfo.existing;
   if(newInfo.restore&&prior?.projectId&&$('keep')?.checked&&prior.wf===q.wf){
@@ -519,8 +527,6 @@ async function action(code){
  case 'applyReturn':applyReturn();break;
  case 'reopenEvidence':changeProgress(task(k),' ');showBrief();break;
  case 'copyText':await copyText(markdown(P));break;
- case 'copyReviewer':await copyText($('reviewerPrompt').textContent);break;
- case 'downloadReviewer':await saveFile(reviewerFile,$('reviewerPrompt').textContent);break;
  case 'copyPrompt':await copyText($('prompt').textContent);break;
  case 'copyRequest':await copyText(BOOK[P.wf].request);break;
  case 'download':await saveFile('READ.md',markdown(P));break;

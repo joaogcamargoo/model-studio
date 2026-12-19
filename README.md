@@ -19,7 +19,7 @@ Save the HTML file and open it in a desktop browser. It works offline without a 
 
 ## What you can do
 
-- Start with a blank canvas, one of ten FP&A models and projects, or a Valuation preset. Both catalogs share the same DCF.
+- Start with a blank canvas, one of ten FP&A models and projects, or one of four [valuation approaches](docs/models.md#valuation). Choose the methods to include and optionally compare their ranges in a football field chart. Both catalogs share the same DCF.
 - Specify the starting workbook, target platform, period axis, forecast method and build sequence.
 - Identify source documents and datasets, or use a separate project as a design reference.
 - See why a check appears, track evidence, and save a reusable template.

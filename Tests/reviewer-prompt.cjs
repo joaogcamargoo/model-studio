@@ -1,7 +1,11 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {modelPacks,presetProject,blankProject,agentGuide,agentPrompt,reviewerPrompt,applyRules,allTasks,markdown,parseMarkdown,compareReturn,packDesign}=require('../Source/build.cjs')();
+const {modelPacks,presetProject,blankProject,agentGuide,agentPrompt,applyRules,allTasks,markdown,parseMarkdown,compareReturn,packDesign}=require('../Source/build.cjs')();
 
+// The dedicated control has been retired. Test the actual handoff embedded in READ.md.
+function reviewInstructions(p){
+ return markdown(p).split('\n').filter(line=>line.startsWith('> ')).map(line=>line.slice(2)).join('\n');
+}
 const setup={projectId:'test-review-19',revision:19,calculations:'Calculate and build',platform:'Google Sheets',
  workspace:'./Input',destination:'./Output',outputAction:'Create new model',method:'Bottom-up',orientation:'Horizontal'};
 function fixture(changes={}){
@@ -12,11 +16,11 @@ function fixture(changes={}){
 const p=fixture({context:'Confidential notes',inventory:['File · Sensitive.csv'],dataSources:'PDF',pdfRef:'Unshared.pdf'});
 const first=allTasks(p)[0];
 first.note='Private evidence 7319';
-const before=JSON.stringify(p),md=markdown(p),copy=reviewerPrompt(p);
+const before=JSON.stringify(p),md=markdown(p),copy=reviewInstructions(p);
 assert.equal(JSON.stringify(p),before);
 assert(!/Confidential notes|Sensitive.csv|Unshared.pdf|Private evidence|7319/.test(copy));
-assert.equal(reviewerPrompt(parseMarkdown(md)),copy);
-assert.equal(reviewerPrompt(blankProject('fpa')),'');
+assert.equal(reviewInstructions(parseMarkdown(md)),copy);
+assert.equal(reviewInstructions(blankProject('fpa')),'');
 assert(!packDesign(p,'Reusable').includes('Reviewer Prompt.md'));
 for(const text of [md,agentGuide(),agentPrompt(p,'READ.md')]){
  assert(text.includes('READ - For Reviewer.md')&&text.includes('Reviewer Prompt.md'));
@@ -26,14 +30,14 @@ for(const text of [copy,md]){
   assert(text.includes(phrase),phrase);
  }
 }
-for(const phrase of ['test-review-19','revision · 19','./Input','./Output','Google Sheets','Horizontal','Bottom-up','PDF'])assert(copy.includes(phrase));
+for(const phrase of ['test-review-19','Export revision: 19','./Input','./Output','Google Sheets','Horizontal','Bottom-up','PDF'])assert(md.includes(phrase));
 assert(!copy.includes('final Excel workbook'));
-assert(!reviewerPrompt(fixture({outputAction:'Update existing model',modelFile:'Model.xlsx',model:'Filled model',destination:'Private update scope'})).includes('Private update scope'));
-const blocked=reviewerPrompt(fixture({outputAction:'Update existing model',modelFile:''}));
+assert(!reviewInstructions(fixture({outputAction:'Update existing model',modelFile:'Model.xlsx',model:'Filled model',destination:'Private update scope'})).includes('Private update scope'));
+const blocked=reviewInstructions(fixture({outputAction:'Update existing model',modelFile:''}));
 assert(blocked.includes('target is unresolved')&&!blocked.includes('isolated copy'));
-const plan=reviewerPrompt(fixture({calculations:'Planning only'}));
+const plan=reviewInstructions(fixture({calculations:'Planning only'}));
 assert(plan.includes('Planning only')&&!/Independently recompute|isolated copy|live formulas/.test(plan));
-const verify=reviewerPrompt(fixture({calculations:'Verify only'}));
+const verify=reviewInstructions(fixture({calculations:'Verify only'}));
 assert(verify.includes('Verify only')&&verify.includes('Independently recompute')&&!verify.includes('isolated copy'));
 // The rule follows both agents across permissions, without imposing a question quota.
 const ask='Ask the user focused questions whenever you are unsure. Never invent financial data.';
@@ -46,7 +50,7 @@ for(const q of [p,fixture({calculations:'Planning only'}),fixture({calculations:
  const brief=markdown(q);
  assert.equal(brief.split('\n').filter(l=>l===gap).length,1);
  assert.equal(brief.split('\n').filter(l=>l==='> '+gap).length,1);
- assert(reviewerPrompt(q).includes(gap));
+ assert(reviewInstructions(q).includes(gap));
  assert(agentPrompt(q,'READ.md').includes(ask));
  assert(!brief.includes('Ask about a missing input only if'));
 }
@@ -62,16 +66,17 @@ assert.equal(compareReturn(p,updated,issued).changes.length,1);
 assert(!compareReturn(p,updated,md).ok);
 assert(!compareReturn(p,updated.replace(previous,'- Guess when unsure.'),issued).ok);
 assert(!compareReturn(p,md.replace('> '+gap,''),md).ok);
-const internal=reviewerPrompt(fixture({platform:'Excel',evidenceScope:'Internal records'}));
+const internal=reviewInstructions(fixture({platform:'Excel',evidenceScope:'Internal records'}));
 assert(internal.includes('final Excel workbook')&&internal.includes('authorized internal records')&&!internal.includes('public disclosure boundary'));
-const pub=reviewerPrompt(fixture({evidenceScope:'Public disclosures'}));
+const pub=reviewInstructions(fixture({evidenceScope:'Public disclosures'}));
 assert(pub.includes('public disclosure boundary')&&!pub.includes('authorized internal records'));
 for(const pack of modelPacks){
  const q=Object.assign(presetProject(pack.id),setup);
  applyRules(q);
- const brief=markdown(q),prompt=reviewerPrompt(q);
+ const brief=markdown(q),prompt=reviewInstructions(q);
  assert.equal(markdown(parseMarkdown(brief)),brief);
- assert(prompt.includes(allTasks(q).length+' tasks including'));
+ assert(brief.includes(allTasks(q).length+' tasks including'));
+ assert(prompt.includes('### Independent review instructions'));
  for(const line of prompt.split('### Independent review instructions\n')[1].split('\n').filter(Boolean))assert(brief.includes('> '+line),pack.id);
  const old=brief.replace(/### Independent review handoff[\s\S]*?(?=\n(?:### |## ))/,'');
  assert(!old.includes('Reviewer Prompt.md'));

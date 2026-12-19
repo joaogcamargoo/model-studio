@@ -7,10 +7,6 @@
 .review-panel .review-id{margin:2px 0 12px;font:11px/1.6 ui-monospace,monospace}
 .review-panel code{color:var(--ink)}
 .review-tools{margin-bottom:12px}
-.review-handoff{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.review-handoff>strong{font-size:14px}
-.review-handoff details{margin-bottom:0}
-#reviewerPrompt{max-height: min(42vh,380px);margin:0;padding:12px;border-top:1px solid var(--line);white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;font-size:12px;line-height:1.55;user-select:text}
 .review-count,.review-file,#returnReview{border-top:1px solid var(--line);padding-top:12px;margin:12px 0 8px}
 .review-count{font-weight:600}
 .review-file{color:var(--teal)}

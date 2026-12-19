@@ -79,10 +79,16 @@ To borrow another project’s layout, open **Model setup → Design reference**.
 
 [Storage and recovery](install.md#storage-and-backups) explains where the app saves your work. [The model catalog](models.md) covers current presets, earlier templates and project deletion.
 
+## Choose valuation methods
+
+Choose **New project → Blank canvas → Valuation**. Select an [approach](models.md#valuation) and check the methods you want. For example, choose **Market approach** and select **Comparable companies (trading comps)**. Leave **Precedent transactions** unchecked to omit its tasks.
+
+To add a second method later, open **Add blocks → Methods** and select it. Choose **Football field comparison** if you want the brief to request a chart of comparable ranges. Check **Preview READ.md** and choose **Apply selection**.
+
 ## Ask a second agent to review a model
 
 1. Save the original `READ.md` before the build. Ask the builder to deliver the final model, verification logs, `READ - For Reviewer.md` and `Reviewer Prompt.md` in the authorized output folder or as attachments. The first Markdown file records what the builder claims to have checked. The second tells another agent how to verify the work.
-2. Start a fresh conversation with an agent that can open the original inputs and inspect the final model in its native application. Paste the builder’s `Reviewer Prompt.md`. If you have an older handoff, open **Agent brief → Return review → Copy reviewer prompt** in Model Studio or download **Reviewer Prompt.md**. Preview the paths first and identify the exact model and logs to review.
+2. Start a fresh conversation with an agent that can open the original inputs and inspect the final model in its native application. Paste the builder’s `Reviewer Prompt.md`. The original `READ.md` includes the quoted review instructions. Preview the paths first and identify the exact model and logs to review.
 3. Provide the issued brief, the returned checklist, authorized source files, approved design reference, model and logs. A path does not give an agent access. Remove sensitive information that the reviewer does not need.
 4. Read the separate `Independent Review.md`. Look for evidence by task ID, independent calculations, differences, visual checks and missing access. An agent that can read saved numbers alone cannot verify live formulas or recalculation. Keep the original files unchanged.
 
@@ -95,7 +101,7 @@ For a new company valuation, choose **Models & blocks → Valuation → DCF**. T
 1. Ask for the saved workbook and the updated `READ.md`. Every assumption must be editable in a visible, unlocked cell on **Inputs**. Check its units, period, source and default value. Where an override applies, show how to enter it and restore the default. Changing an input must automatically recalculate the dependent formulas on **Model** and results on **Outputs**. Approved templates may use different tab names.
 2. The agent must test each assumption individually on a copy. For each test, record the cell address, original and trial values, affected formulas and results before and after the change. Explain any unexpected result. Restore the original value and confirm the baseline and historical figures before the next test.
 3. In **Agent brief → Compare READ.md**, choose the returned brief. Review changed tasks before applying their status and notes. A different project ID, an older revision, or edited requirements prevent a merge. You can still import an older untracked brief as a separate project.
-4. Choose **Check workbook** and select the saved `.xlsx` or `.xlsm`. Cite ranges as `'Cash Flow'!C8:D8`. Use `Inputs!C5 = 15%` to compare an exact value. The app checks saved cells locally and flags missing references, blanks, errors and conflicting values. Use Excel to recalculate formulas and verify the method. Reviewer confirmations apply to the current session and file. Reopen tasks with unresolved evidence.
+4. Choose **Check workbook** and select the saved `.xlsx` or `.xlsm`. Cite ranges as `'Cash Flow'!C8:D8`. Use `Inputs!C5 = 15%` to compare an exact value. The app checks saved cells locally and flags missing references, blanks, errors and conflicting values. Use Excel to recalculate formulas and verify the method. Your confirmations apply to the current session and file. Reopen tasks with unresolved evidence.
 
 ## Suggest a missing check
 

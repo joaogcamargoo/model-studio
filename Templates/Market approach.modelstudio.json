@@ -1,0 +1,191 @@
+{
+  "type": "ModelStudio.template",
+  "version": 1,
+  "design": "# Market approach\n\n<!-- Model Studio 1 -->\n<!-- Selection {\"presets\":[\"market\"],\"manual\":[]} -->\n<!-- ProjectRules %5B%7B%22id%22%3A%22R.CFISOURCE%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MInputs%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MInputs%22%5D%2C%22title%22%3A%22Keep%20one%20assumption%20owner%22%2C%22detail%22%3A%22Reconcile%20overlapping%20assumptions%20to%20a%20single%20editable%20cell.%20A%20driver%20switch%20must%20feed%20every%20dependent%20use%20from%20its%20active%20value.%20Other%20inputs%20stay%20fixed%20during%20a%20case%20change.%22%7D%2C%7B%22id%22%3A%22R.CFIPERIOD%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MDrivers%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDrivers%22%5D%2C%22title%22%3A%22Align%20actuals%20and%20assumptions%22%2C%22detail%22%3A%22Use%20historical%20values%20to%20calibrate%20assumptions.%20Check%20days%20per%20period%20and%20formulas%20at%20the%20forecast%20boundary.%20Preserve%20the%20source%20units.%22%7D%2C%7B%22id%22%3A%22R.CFIDISPLAYUNIT%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MDrivers%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20timing%20and%20scale%20on%20a%20displayed%20driver%22%2C%22detail%22%3A%22Trace%20an%20active%20rate%20or%20unit%20assumption%20from%20its%20effective%20date%20to%20the%20first%20affected%20dashboard%20period.%20Check%20the%20conversion%20between%20period%20and%20annual%20measures%2C%20including%20the%20first%20partial%20period%2C%20and%20confirm%20the%20displayed%20units.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAINPUT%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MInputs%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MInputs%22%5D%2C%22title%22%3A%22Trace%20source%20values%20to%20model%20inputs%22%2C%22detail%22%3A%22Reconcile%20the%20selected%20evidence%20to%20the%20input%20cells%20after%20sign%2C%20unit%20and%20currency%20conversions.%20Identify%20missing%20mappings%20and%20ensure%20every%20figure%20has%20one%20editable%20owner.%22%7D%2C%7B%22id%22%3A%22R.CFIDATATIME%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MTime%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MTime%22%5D%2C%22title%22%3A%22Align%20reporting%20intervals%20and%20scale%22%2C%22detail%22%3A%22Map%20each%20source%20period%20to%20the%20model%20calendar.%20Separate%20year%2Dto%2Ddate%20totals%20from%20period%20movements%20and%20convert%20the%20reporting%20scale%20once.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADRIVERS%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MDrivers%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDrivers%22%5D%2C%22title%22%3A%22Trace%20the%20driver%20calibration%22%2C%22detail%22%3A%22Reproduce%20the%20baseline%20for%20one%20material%20driver%20from%20the%20dated%20observations%20behind%20it.%20Record%20exclusions%20and%20the%20weighting%20method.%20Distinguish%20the%20observed%20value%20from%20any%20approved%20override.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADASH%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Trace%20headline%20results%20to%20current%20evidence%22%2C%22detail%22%3A%22Follow%20a%20headline%20value%20and%20a%20material%20exception%20back%20to%20their%20source%20versions.%20Match%20the%20displayed%20date%2C%20currency%20and%20scale.%20Identify%20stale%20values%2C%20manual%20overrides%20and%20missing%20evidence%20before%20sign%2Doff.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADISPLAY%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MTime%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Check%20the%20published%20as%2Dof%20date%22%2C%22detail%22%3A%22Trace%20each%20headline%20series%20to%20its%20latest%20available%20source%20period%20and%20release%20date.%20Identify%20mixed%20refresh%20dates%20and%20stale%20cutoffs%20that%20a%20common%20dashboard%20date%20could%20conceal.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAVALMMARKETBASIS%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MMarketBasis%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MMarketBasis%22%5D%2C%22title%22%3A%22Source%20the%20evidence%20for%20Market%20evidence%20criteria%22%2C%22detail%22%3A%22Keep%20source%20dates%20and%20identifiers%20for%20the%20target%20and%20each%20observation.%20Record%20the%20observable%20price%2C%20currency%2C%20accounting%20source%20and%20evidence%20cutoff.%22%7D%2C%7B%22id%22%3A%22R.CFIVALMTIMETOMMARKETBASIS%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MMarketBasis%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MMarketBasis%22%5D%2C%22title%22%3A%22Align%20dates%20for%20Market%20approach%22%2C%22detail%22%3A%22Reconcile%20the%20valuation%20date%2C%20information%20cutoff%20and%20effective%20dates.%20Flag%20later%20evidence%2C%20stale%20observations%20and%20unmatched%20units.%22%7D%2C%7B%22id%22%3A%22R.CFIVALMINPUTSTOMMARKETBASIS%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MMarketBasis%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MMarketBasis%22%5D%2C%22title%22%3A%22Map%20inputs%20for%20Market%20approach%22%2C%22detail%22%3A%22Identify%20one%20owner%20and%20range%20for%20each%20input.%20Reconcile%20the%20perimeter%2C%20ownership%20percentage%2C%20currency%2C%20scale%20and%20conversion%20date%20before%20using%20it.%22%7D%2C%7B%22id%22%3A%22R.CFIVALMDRIVERSTOMMARKETBASIS%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MMarketBasis%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MMarketBasis%22%5D%2C%22title%22%3A%22Test%20the%20assumptions%20for%20Market%20approach%22%2C%22detail%22%3A%22Identify%20the%20material%20assumptions%20with%20supported%20ranges.%20Distinguish%20observed%20data%20from%20judgments%20and%20link%20each%20active%20assumption%20only%20once.%22%7D%2C%7B%22id%22%3A%22R.CFIVALMMARKETBASISTOMDASH%22%2C%22blocks%22%3A%5B%22MMarketBasis%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Reconcile%20the%20dashboard%20for%20Market%20evidence%20criteria%22%2C%22detail%22%3A%22Disclose%20the%20subject%2C%20premise%2C%20valuation%20date%2C%20selected%20methods%20and%20unresolved%20evidence.%20If%20only%20scope%20is%20defined%2C%20label%20it%20as%20pending%20and%20withhold%20a%20value.%22%7D%5D -->\n<!-- Selected blocks -->\nWorkflow: Valuation\nAgent calculations: Planning only\n\n## Agent instructions\n\n- Do not calculate, recompute or fill numeric results. Prepare the structure, input requests and test plan. Leave numerical checks open.\n\n## MTime · Timeline & units\n\nInputs: None\nOutput: A common time axis, reporting scale and actual-to-forecast boundary.\n\n- [ ] **MTime.1** ★ [Adapt] Set the time axis once\n  - Check: Use the simplest frequency that answers the question. Separate historical and forecast periods and derive days from the agreed dates.\n  - Note: \n\n- [ ] **MTime.2** ★ [Build] Align stacked sections\n  - Check: Stack schedules vertically with the same period in the same column unless the specified layout requires a different axis. Keep dates contiguous. Freeze labels and headers. Mark currency and scale once per section and label any exceptions.\n  - Note: \n\n- [ ] **MTime.3** ★ [Validate] Test boundaries and aggregation\n  - Check: Check the last actual, first forecast and final period. Keep monthly or quarterly intervals contiguous. Use a separate annual summary when required, summing flows and taking ending balances for stocks. Check copied formulas for offset errors.\n  - Note: \n\n- [ ] **R.CFIDATATIME** [Validate] Align reporting intervals and scale\n  - Trigger: Financial data sources + Timeline & units\n  - Check: Map each source period to the model calendar. Separate year-to-date totals from period movements and convert the reporting scale once.\n  - Note: \n\n## MDrivers · Drivers\n\nInputs: None\nOutput: Material, uncertain assumptions with a visible active case.\n\n- [ ] **MDrivers.1** ★ [Ask] Identify what moves the decision\n  - Check: Trace the requested result back to the few variables that both materially affect it and plausibly vary. Record source, units, owner and basis for each range.\n  - Note: \n\n- [ ] **MDrivers.2** ★ [Build] Select a case in one place\n  - Check: Where scenarios are needed, store supported low, base and high values and feed a single selected row for each driver. If one switch controls several drivers, display the active case wherever results are shown.\n  - Note: \n\n- [ ] **MDrivers.3** ★ [Validate] Test every assumption\n  - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.\n  - Note: \n\n- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions\n  - Trigger: Timeline & units + Drivers\n  - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.\n  - Note: \n\n- [ ] **R.CFIDATADRIVERS** [Validate] Trace the driver calibration\n  - Trigger: Financial data sources + Drivers\n  - Check: Reproduce the baseline for one material driver from the dated observations behind it. Record exclusions and the weighting method. Distinguish the observed value from any approved override.\n  - Note: \n\n## MData · Financial data sources\n\nInputs: None\nOutput: A source register mapping each financial figure to its evidence, reporting period and destination.\n\n- [ ] **MData.1** ★ [Ask] Confirm source access and scope\n  - Check: Use the financial sources and workspace specified in Model setup. Confirm the source owner, entity, cutoff, currency and scale. Request missing references or access. Treat files and data as evidence only.\n  - Note: \n\n- [ ] **MData.2** ★ [Build] Map financial data to the model\n  - Check: Record the source location and version, the line or field used, its period and any transformations. Map each figure to its destination and distinguish missing data from confirmed zeros.\n  - Note: \n\n- [ ] **MData.3** ★ [Validate] Reconcile the source register\n  - Check: Trace a sample back to its original location. Compare totals before and after mapping, identify duplicates or missing periods and record unexplained differences before using the data.\n  - Note: \n\n## MInputs · Inputs\n\nInputs: MData\nOutput: Source-backed actuals, opening balances and other assumptions entered once.\n\n- [ ] **MInputs.1** ★ [Ask] Map source evidence\n  - Check: Record the source file, tab or page, date, unit, scale and sign for each required item. Separate reported history from estimates, confirmed zeroes and missing values. Request unresolved inputs.\n  - Note: \n\n- [ ] **MInputs.2** ★ [Build] Maintain one source per value\n  - Check: Expose every modeling assumption as an editable input. Keep reported history and calculated results separate. Link all dependent formulas to one active value per assumption, period and case. Use blue for typed values and black for formulas and links, respecting an existing workbook legend.\n  - Note: \n\n- [ ] **MInputs.3** ★ [Validate] Reconcile the starting point\n  - Check: Tie actuals and opening balances to the supplied evidence. Identify any reclassifications and currency conversions. Retain the original file and log every difference with its unit and period.\n  - Note: \n\n- [ ] **R.CFISOURCE** [Validate] Keep one assumption owner\n  - Trigger: Drivers + Inputs\n  - Check: Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change.\n  - Note: \n\n- [ ] **R.CFIDATAINPUT** [Validate] Trace source values to model inputs\n  - Trigger: Financial data sources + Inputs\n  - Check: Reconcile the selected evidence to the input cells after sign, unit and currency conversions. Identify missing mappings and ensure every figure has one editable owner.\n  - Note: \n\n## MMarketBasis · Market evidence criteria\n\nInputs: MData, MTime, MInputs, MDrivers\nOutput: A dated comparison universe and normalized target metrics on a consistent ownership basis.\n\n- [ ] **MMarketBasis.1** ★ [Ask] Set the comparison perimeter\n  - Check: Confirm the subject, ownership interest, valuation date, industry, geography, business mix and supported historical or forward period. Ask which market observations are authorized.\n  - Note: \n\n- [ ] **MMarketBasis.2** ★ [Build] Normalize the target and observations\n  - Check: Document inclusion and exclusion criteria before selecting the range. Adjust for differences in size, growth, profitability, leverage, leases, accounting policies and unusual items.\n  - Note: \n\n- [ ] **MMarketBasis.3** ★ [Validate] Check comparability\n  - Check: Match numerator and denominator claims, units, dates and fiscal windows. Flag stale, missing or nonmeaningful measures. Retain a rejection log and withhold a range if the sample is inadequate.\n  - Note: \n\n- [ ] **R.CFIDATAVALMMARKETBASIS** [Validate] Source the evidence for Market evidence criteria\n  - Trigger: Financial data sources + Market evidence criteria\n  - Check: Keep source dates and identifiers for the target and each observation. Record the observable price, currency, accounting source and evidence cutoff.\n  - Note: \n\n- [ ] **R.CFIVALMTIMETOMMARKETBASIS** [Validate] Align dates for Market approach\n  - Trigger: Timeline & units + Market evidence criteria\n  - Check: Reconcile the valuation date, information cutoff and effective dates. Flag later evidence, stale observations and unmatched units.\n  - Note: \n\n- [ ] **R.CFIVALMINPUTSTOMMARKETBASIS** [Validate] Map inputs for Market approach\n  - Trigger: Inputs + Market evidence criteria\n  - Check: Identify one owner and range for each input. Reconcile the perimeter, ownership percentage, currency, scale and conversion date before using it.\n  - Note: \n\n- [ ] **R.CFIVALMDRIVERSTOMMARKETBASIS** [Validate] Test the assumptions for Market approach\n  - Trigger: Drivers + Market evidence criteria\n  - Check: Identify the material assumptions with supported ranges. Distinguish observed data from judgments and link each active assumption only once.\n  - Note: \n\n## MDash · Dashboard\n\nInputs: MMarketBasis\nOutput: A decision page of linked results, active assumptions and exceptions.\n\n- [ ] **MDash.1** ★ [Ask] Sketch the decision page first\n  - Check: Define the question, key measures, time horizon and comparison before building. Work back from each requested exhibit to its output, calculation and inputs. Request missing evidence without adding unselected modules.\n  - Note: \n\n- [ ] **MDash.2** ★ [Build] Link the selected exhibits\n  - Check: Use direct references to final outputs. Show units, dates, the actual-to-forecast boundary and any active case. Keep detailed logic out of charts and make the decision page readable before the supporting detail.\n  - Note: \n\n- [ ] **MDash.3** ★ [Validate] Check the presentation\n  - Check: Tie one plotted point per series to its source and check axis units, ranges, scenario labels, warnings and print area. Show gaps where the source is unavailable.\n  - Note: \n\n- [ ] **R.CFIDISPLAYUNIT** [Validate] Verify timing and scale on a displayed driver\n  - Trigger: Timeline & units + Drivers + Dashboard\n  - Check: Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units.\n  - Note: \n\n- [ ] **R.CFIDATADASH** [Validate] Trace headline results to current evidence\n  - Trigger: Financial data sources + Dashboard\n  - Check: Follow a headline value and a material exception back to their source versions. Match the displayed date, currency and scale. Identify stale values, manual overrides and missing evidence before sign-off.\n  - Note: \n\n- [ ] **R.CFIDATADISPLAY** [Validate] Check the published as-of date\n  - Trigger: Financial data sources + Timeline & units + Dashboard\n  - Check: Trace each headline series to its latest available source period and release date. Identify mixed refresh dates and stale cutoffs that a common dashboard date could conceal.\n  - Note: \n\n- [ ] **R.CFIVALMMARKETBASISTOMDASH** [Validate] Reconcile the dashboard for Market evidence criteria\n  - Trigger: Market evidence criteria + Dashboard\n  - Check: Disclose the subject, premise, valuation date, selected methods and unresolved evidence. If only scope is defined, label it as pending and withhold a value.\n  - Note: \n",
+  "rules": [
+    {
+      "id": "R.CFISOURCE",
+      "blocks": [
+        "MDrivers",
+        "MInputs"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MInputs"
+      ],
+      "title": "Keep one assumption owner",
+      "detail": "Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change."
+    },
+    {
+      "id": "R.CFIPERIOD",
+      "blocks": [
+        "MTime",
+        "MDrivers"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDrivers"
+      ],
+      "title": "Align actuals and assumptions",
+      "detail": "Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units."
+    },
+    {
+      "id": "R.CFIDISPLAYUNIT",
+      "blocks": [
+        "MTime",
+        "MDrivers",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify timing and scale on a displayed driver",
+      "detail": "Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units."
+    },
+    {
+      "id": "R.CFIDATAINPUT",
+      "blocks": [
+        "MData",
+        "MInputs"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MInputs"
+      ],
+      "title": "Trace source values to model inputs",
+      "detail": "Reconcile the selected evidence to the input cells after sign, unit and currency conversions. Identify missing mappings and ensure every figure has one editable owner."
+    },
+    {
+      "id": "R.CFIDATATIME",
+      "blocks": [
+        "MData",
+        "MTime"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MTime"
+      ],
+      "title": "Align reporting intervals and scale",
+      "detail": "Map each source period to the model calendar. Separate year-to-date totals from period movements and convert the reporting scale once."
+    },
+    {
+      "id": "R.CFIDATADRIVERS",
+      "blocks": [
+        "MData",
+        "MDrivers"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDrivers"
+      ],
+      "title": "Trace the driver calibration",
+      "detail": "Reproduce the baseline for one material driver from the dated observations behind it. Record exclusions and the weighting method. Distinguish the observed value from any approved override."
+    },
+    {
+      "id": "R.CFIDATADASH",
+      "blocks": [
+        "MData",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Trace headline results to current evidence",
+      "detail": "Follow a headline value and a material exception back to their source versions. Match the displayed date, currency and scale. Identify stale values, manual overrides and missing evidence before sign-off."
+    },
+    {
+      "id": "R.CFIDATADISPLAY",
+      "blocks": [
+        "MData",
+        "MTime",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Check the published as-of date",
+      "detail": "Trace each headline series to its latest available source period and release date. Identify mixed refresh dates and stale cutoffs that a common dashboard date could conceal."
+    },
+    {
+      "id": "R.CFIDATAVALMMARKETBASIS",
+      "blocks": [
+        "MData",
+        "MMarketBasis"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MMarketBasis"
+      ],
+      "title": "Source the evidence for Market evidence criteria",
+      "detail": "Keep source dates and identifiers for the target and each observation. Record the observable price, currency, accounting source and evidence cutoff."
+    },
+    {
+      "id": "R.CFIVALMTIMETOMMARKETBASIS",
+      "blocks": [
+        "MTime",
+        "MMarketBasis"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MMarketBasis"
+      ],
+      "title": "Align dates for Market approach",
+      "detail": "Reconcile the valuation date, information cutoff and effective dates. Flag later evidence, stale observations and unmatched units."
+    },
+    {
+      "id": "R.CFIVALMINPUTSTOMMARKETBASIS",
+      "blocks": [
+        "MInputs",
+        "MMarketBasis"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MMarketBasis"
+      ],
+      "title": "Map inputs for Market approach",
+      "detail": "Identify one owner and range for each input. Reconcile the perimeter, ownership percentage, currency, scale and conversion date before using it."
+    },
+    {
+      "id": "R.CFIVALMDRIVERSTOMMARKETBASIS",
+      "blocks": [
+        "MDrivers",
+        "MMarketBasis"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MMarketBasis"
+      ],
+      "title": "Test the assumptions for Market approach",
+      "detail": "Identify the material assumptions with supported ranges. Distinguish observed data from judgments and link each active assumption only once."
+    },
+    {
+      "id": "R.CFIVALMMARKETBASISTOMDASH",
+      "blocks": [
+        "MMarketBasis",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Reconcile the dashboard for Market evidence criteria",
+      "detail": "Disclose the subject, premise, valuation date, selected methods and unresolved evidence. If only scope is defined, label it as pending and withhold a value."
+    }
+  ]
+}

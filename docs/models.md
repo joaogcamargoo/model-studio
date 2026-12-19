@@ -4,7 +4,7 @@
 
 Each block serves a specific purpose. Decide what the user needs to see, then work back to supporting outputs, calculations and inputs. A preset selects editable blocks. A task describes work within a block. A check can span blocks.
 
-The library has 72 reusable financial blocks. The counts below use the default settings. Each brief contains only the selected blocks and the checks triggered by those blocks and settings.
+The library has 88 reusable financial blocks. The counts below use the default settings. Each brief contains only the selected blocks and the checks triggered by those blocks and settings.
 
 ## FP&A
 
@@ -41,6 +41,25 @@ With a rolling forecast and free cash flow selected, the forecast also feeds the
 Canvas links describe work for the agent. The workbook still needs source ranges, version choices, formulas and evidence. If you open an older design without saved preset choices, Model Studio treats its existing blocks as individually selected. It preserves custom links and flags missing required connections for review. Reapply the selection to refresh the checklist.
 
 ## Valuation
+
+Choose **New project → Blank canvas → Valuation**. Under **Valuation approach or model**, pick an approach and check the methods you want. Each approach starts with **six blocks and 13 triggered checks** covering the timeline, sources, inputs, drivers, scope and dashboard. No method is preselected. You can save the scope first and choose methods later.
+
+| Approach | Optional methods | Files |
+|---|---|---|
+| Income approach | DCF, dividend discount (DDM), capitalization of earnings or cash flow, relief from royalty, multi-period excess earnings (MPEEM), economic profit (EVA) | [READ.md](../Examples/Income%20approach/READ.md) · [Template](../Templates/Income%20approach.modelstudio.json) |
+| Market approach | Comparable companies, precedent transactions | [READ.md](../Examples/Market%20approach/READ.md) · [Template](../Templates/Market%20approach.modelstudio.json) |
+| Asset-based approach | Book value and adjusted NAV, replacement or reproduction cost, liquidation value | [READ.md](../Examples/Asset-based%20approach/READ.md) · [Template](../Templates/Asset-based%20approach.modelstudio.json) |
+| Deals & options | LBO, contingent claims and real options | [READ.md](../Examples/Deals%20%26%20options/READ.md) · [Template](../Templates/Deals%20%26%20options.modelstudio.json) |
+
+In an existing project, open **Add blocks → Valuation**. Select another approach to combine it with the first, then use **Methods** to change the selection. DCF and LBO reuse their full sets of blocks. Removing an approach leaves independently selected methods in place. Uncheck a method to remove it.
+
+**Football field comparison** is optional. Select it to request a range chart in the brief. The canvas and `READ.md` flag comparisons with fewer than two linked results. A broken input link or a missing step in the DCF or LBO calculation excludes that result from the count. The agent must check that the ranges refer to the same subject, date, units and ownership basis before comparing them.
+
+For background on the comparison, see [CFI’s valuation methods guide](https://corporatefinanceinstitute.com/resources/valuation/valuation-methods/). Method references include [CFA Institute on discounted dividends](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/discounted-dividend-valuation), [IVS 210 on intangible assets](https://ivsc.org/wp-content/uploads/2024/01/IVS-effective-31-January-2025.pdf#page=81) and NYU Stern’s notes on [economic value added](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/eva.html) and [real options](https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/realopt.pdf).
+
+### Standalone models
+
+For a ready-made selection, choose one of the four shortcuts below. On narrow screens, use the arrow above the Valuation presets to reach **Standalone models**.
 
 | Model | Purpose | Blocks | Triggered checks | Files |
 |---|---|---:|---:|---|
@@ -86,7 +105,7 @@ Saved projects keep their blocks, notes and progress. Use the following files to
 
 Choose **Budgeting & Forecasting** and **Annual Operating Plan (AOP)** together. The two share a single operating budget. Click the checked AOP again to remove its consolidation block and checks. The budget and rolling forecast remain. Selecting AOP again restores its missing blocks.
 
-A preset shows a checkmark whenever all its blocks are present. For example, **DCF** includes **Three-statement model**. Clicking the checked three-statement preset removes just the statements and their checks. Clicking the partially selected **DCF** restores them.
+**Included** means all the blocks are present through other selections. For example, after choosing **DCF**, click **Three-statement model** once to keep it independently. It now shows a checkmark. Removing DCF leaves all three statements and their shared checks in place. Use **Keep** to retain an individual block when removing a preset. Clicking a partially selected preset restores its missing blocks.
 
 ## Financial sources and delivery
 
