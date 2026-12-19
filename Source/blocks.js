@@ -17,6 +17,58 @@ function blankProject(wf,name){
  p.stages=[];p.blank=true;
  return p;
 }
+// Picker keys differ from stage IDs for quick blocks (notably dcf / Bdcf).
+const selectionPacks=new Map(modelPacks.filter(m=>['fpa','val'].includes(m.group)).map(m=>[m.id,m]));
+function selectionKey(id){
+ return modelIndex.get(id)?.key||(id.startsWith('B')&&Object.hasOwn(allTopics,id.slice(1))?id.slice(1):id);
+}
+function selectionOwners(p,owners=p.owners){
+ const keys=new Set(p.stages.map(s=>selectionKey(s.id)));
+ const presets=[...selectionPacks.keys()].filter(id=>owners?.presets.includes(id)&&selectionPacks.get(id).keys.some(k=>keys.has(k)));
+ // Old briefs have no record of the user's intent. Never infer a removable
+ // preset from a coincidental collection of blocks.
+ const manual=[...keys].filter(k=>owners?owners.manual.includes(k):true).sort();
+ return {presets,manual};
+}
+function keepEditedBlock(p,s){
+ if(!p.blank||!p.owners||!s)return;
+ const key=selectionKey(s.id);
+ if(!p.owners.manual.includes(key))p.owners.manual.push(key);
+}
+function readOwners(raw){
+ const value=JSON.parse(raw);
+ const valid=list=>Array.isArray(list)&&list.every(x=>typeof x==='string'&&/^[a-zA-Z][\w-]*$/.test(x))&&new Set(list).size===list.length;
+ if(!valid(value?.presets)||!valid(value.manual)||!value.presets.every(id=>selectionPacks.has(id)))throw Error(modelText('Invalid preset selection.','Seleção de modelos inválida.'));
+ return {presets:value.presets,manual:value.manual};
+}
+// Order validation only sees existing edges. Compare the actual diagram with
+// the catalog separately so a deliberate unlink is preserved and made visible.
+function disconnectedInputs(p){
+ if(!p.blank)return [];
+ const ids=new Set(p.stages.map(s=>s.id)),issues=[];
+ for(const s of p.stages){
+  for(const input of modelIndex.get(s.id)?.block.inputs||[]){
+   if(ids.has(input)&&!s.inputs.includes(input))issues.push({from:input,to:s.id});
+  }
+ }
+ // A partial preset can still depend on a removed block. A standalone
+ // statement or a custom scope never implicitly selects the rest of a pack.
+ const selected=id=>p.owners?.presets.includes(id);
+ function missing(from,to){
+  if(!ids.has(from)&&ids.has(to))issues.push({from,to,absent:true});
+ }
+ if(selected('three')||selected('dcf')){
+  missing('MIs','MCf');missing('MIs','MBs');missing('MCf','MBs');
+ }
+ if(selected('budgetForecast')){
+  missing('MActuals','MForecast');missing('MForecast','MIs');missing('MBudget','MIs');
+  missing('MForecast','MFcf');missing('MForecast','MPlanCycle');
+ }
+ if(selected('dcf')||ids.has('MForecast')){
+  missing('MFcf','Bdcf');missing('MDiscount','Bdcf');
+ }
+ return issues;
+}
 function blockLibrary(){
  const catalog=copy(modelingRows);
  for(const [wf,labels] of Object.entries(topics)){
@@ -73,6 +125,7 @@ function selectionMatches(p,subset){
 function syncSelection(p){
  const ids=new Set(p.stages.map(s=>s.id));
  p.topics=blockTopics(p.stages);
+ if(p.owners)p.owners=selectionOwners(p);
  for(const s of p.stages)s.inputs=s.inputs.filter(id=>ids.has(id));
  if(p.layout){
   for(const key of Object.keys(p.layout))if(!ids.has(key)&&key!=='folder'&&!(key==='memo'&&p.context))delete p.layout[key];
@@ -80,7 +133,13 @@ function syncSelection(p){
  }
  applyRules(p);
 }
-function setBlocks(p,keys,maps=[]){
+function setBlocks(p,keys,maps=[],owners=null){
+ if(!owners){
+  owners=selectionOwners(p);
+  for(const id of maps)if(selectionPacks.has(id)&&!owners.presets.includes(id))owners.presets.push(id);
+  const covered=new Set(owners.presets.flatMap(id=>selectionPacks.get(id).keys));
+  for(const k of keys)if(!covered.has(k)&&!owners.manual.includes(k))owners.manual.push(k);
+ }
  const entries=blockLibrary(),catalog=new Map(entries.map(r=>[r.key,r.block]));
  const known=new Set(entries.map(r=>r.block.id));
  const requested=new Set(keys.map(k=>{
@@ -112,7 +171,7 @@ function setBlocks(p,keys,maps=[]){
    try{topological({stages:next.slice()})}catch{s.inputs.pop()}
   }
  }
- p.blank=true;p.stages=next;
+ p.blank=true;p.stages=next;p.owners=selectionOwners(p,owners);
  if(added.length)topological(p);
  syncSelection(p);
  return p;

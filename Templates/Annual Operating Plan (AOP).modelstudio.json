@@ -1,0 +1,574 @@
+{
+  "type": "ModelStudio.template",
+  "version": 1,
+  "design": "# Annual Operating Plan (AOP)\n\n<!-- Model Studio 1 -->\n<!-- Selection {\"presets\":[\"aop\"],\"manual\":[]} -->\n<!-- ProjectRules %5B%7B%22id%22%3A%22R.CFISOURCE%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MInputs%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MInputs%22%5D%2C%22title%22%3A%22Keep%20one%20assumption%20owner%22%2C%22detail%22%3A%22Reconcile%20overlapping%20assumptions%20to%20a%20single%20editable%20cell.%20A%20driver%20switch%20must%20feed%20every%20dependent%20use%20from%20its%20active%20value.%20Other%20inputs%20stay%20fixed%20during%20a%20case%20change.%22%7D%2C%7B%22id%22%3A%22R.CFIPERIOD%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MDrivers%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDrivers%22%5D%2C%22title%22%3A%22Align%20actuals%20and%20assumptions%22%2C%22detail%22%3A%22Use%20historical%20values%20to%20calibrate%20assumptions.%20Check%20days%20per%20period%20and%20formulas%20at%20the%20forecast%20boundary.%20Preserve%20the%20source%20units.%22%7D%2C%7B%22id%22%3A%22R.CFIGROSS%22%2C%22blocks%22%3A%5B%22MRevenue%22%2C%22MCosts%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCosts%22%5D%2C%22title%22%3A%22Reconcile%20the%20gross%20profit%20bridge%22%2C%22detail%22%3A%22Use%20the%20same%20net%20sales%20and%20volume%20basis.%20Recompute%20the%20margin%20from%20revenue%20and%20cost%20of%20sales%20and%20match%20the%20selected%20cost%20driver.%20Explain%20any%20mix%20effect.%22%7D%2C%7B%22id%22%3A%22R.CFISTAFFCOST%22%2C%22blocks%22%3A%5B%22MStaff%22%2C%22MCosts%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCosts%22%5D%2C%22title%22%3A%22Trace%20payroll%20into%20expenses%22%2C%22detail%22%3A%22Tie%20production%20payroll%20and%20overhead%20payroll%20separately%20to%20the%20cost%20totals.%20Eliminate%20any%20duplicate%20allowance%20built%20into%20unit%20costs.%22%7D%2C%7B%22id%22%3A%22R.CFIBUDGETSALES%22%2C%22blocks%22%3A%5B%22MRevenue%22%2C%22MBudget%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MBudget%22%5D%2C%22title%22%3A%22Reconcile%20the%20sales%20budget%22%2C%22detail%22%3A%22Tie%20the%20phased%20revenue%20plan%20to%20product%20or%20department%20totals.%20Explain%20volume%2C%20price%20and%20mix%20differences%20from%20the%20annual%20target.%22%7D%2C%7B%22id%22%3A%22R.CFIBUDGETCOST%22%2C%22blocks%22%3A%5B%22MCosts%22%2C%22MBudget%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MBudget%22%5D%2C%22title%22%3A%22Check%20the%20cost%20budget%22%2C%22detail%22%3A%22Match%20direct%20costs%20and%20overhead%20by%20month.%20Reconcile%20variable%20costs%20to%20activity%20levels%20and%20fixed%20expenses%20to%20commitments.%22%7D%2C%7B%22id%22%3A%22R.CFIBUDGETDEP%22%2C%22blocks%22%3A%5B%22MDep%22%2C%22MBudget%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MBudget%22%5D%2C%22title%22%3A%22Check%20the%20EBITDA%20to%20EBIT%20bridge%22%2C%22detail%22%3A%22Match%20the%20planned%20charge%20to%20the%20operating%20budget%20in%20each%20month.%20Explain%20other%20amortization%20separately.%22%7D%2C%7B%22id%22%3A%22R.CFIPLANDASH%22%2C%22blocks%22%3A%5B%22MBudget%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Check%20the%20budget%20summary%22%2C%22detail%22%3A%22Match%20annual%20targets%20and%20monthly%20phasing%20to%20the%20approved%20operating%20plan.%20Identify%20the%20approval%20date%20and%20version.%22%7D%2C%7B%22id%22%3A%22R.CFISALESDEP%22%2C%22blocks%22%3A%5B%22MRevenue%22%2C%22MDep%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDep%22%5D%2C%22title%22%3A%22Verify%20the%20depreciation%20basis%22%2C%22detail%22%3A%22If%20the%20charge%20uses%20a%20percentage%20of%20sales%2C%20reproduce%20it%20from%20the%20linked%20sales%20period%20and%20approved%20rate.%20For%20an%20asset%2Dbased%20charge%2C%20confirm%20that%20changing%20sales%20alone%20leaves%20existing%20asset%20lives%20unchanged.%22%7D%2C%7B%22id%22%3A%22R.CFISTAFFBUDGET%22%2C%22blocks%22%3A%5B%22MStaff%22%2C%22MBudget%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MBudget%22%5D%2C%22title%22%3A%22Reconcile%20payroll%20by%20budget%20owner%22%2C%22detail%22%3A%22Match%20paid%20time%2C%20compensation%20and%20employer%20costs%20by%20department%20to%20budgeted%20payroll.%20Trace%20a%20midyear%20hire%20and%20check%20that%20allocated%20costs%20appear%20once%20in%20the%20total.%22%7D%2C%7B%22id%22%3A%22R.CFIBUDGETTIME%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MBudget%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MBudget%22%5D%2C%22title%22%3A%22Check%20the%20budget%20year%22%2C%22detail%22%3A%22Match%20the%20first%20and%20last%20monthly%20allocations%20to%20the%20approved%20fiscal%20calendar.%20Confirm%20that%20the%20annual%20target%20excludes%20months%20from%20adjacent%20plan%20years.%22%7D%2C%7B%22id%22%3A%22R.CFITIMESTAFF%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MStaff%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MStaff%22%5D%2C%22title%22%3A%22Check%20payroll%20proration%22%2C%22detail%22%3A%22Trace%20a%20midperiod%20start%20or%20departure%20to%20paid%20days%20using%20the%20stated%20payroll%20calendar.%20Reconcile%20paid%20time%20across%20the%20period%20boundary.%22%7D%2C%7B%22id%22%3A%22R.CFIINSAL%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MRevenue%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MRevenue%22%5D%2C%22title%22%3A%22Reconcile%20opening%20revenue%22%2C%22detail%22%3A%22Tie%20the%20starting%20sales%20base%20to%20source%20totals%20by%20product%20or%20customer.%20Bridge%20gross%20amounts%20to%20net%20sales%20and%20check%20the%20currency%20scale%20before%20applying%20growth.%22%7D%2C%7B%22id%22%3A%22R.CFIINCOST%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MCosts%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCosts%22%5D%2C%22title%22%3A%22Test%20the%20source%20cost%20mapping%22%2C%22detail%22%3A%22Trace%20expense%20accounts%20to%20cost%20of%20sales%20or%20operating%20expenses.%20Reconcile%20mapped%20plus%20unmapped%20totals%20to%20the%20source%20and%20identify%20overlapping%20allocations.%22%7D%2C%7B%22id%22%3A%22R.CFIINDEP%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MDep%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDep%22%5D%2C%22title%22%3A%22Verify%20the%20depreciation%20inputs%22%2C%22detail%22%3A%22For%20an%20asset%20schedule%2C%20trace%20an%20in%2Dservice%20date%2C%20depreciable%20amount%20and%20remaining%20life%20to%20the%20register.%20For%20a%20sales%2Dbased%20method%2C%20verify%20the%20rate%20against%20the%20approved%20source%20period.%22%7D%2C%7B%22id%22%3A%22R.CFIINSTAFF%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MStaff%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MStaff%22%5D%2C%22title%22%3A%22Check%20opening%20positions%22%2C%22detail%22%3A%22Reconcile%20active%20positions%20and%20contracted%20hours%20to%20the%20opening%20roster.%20Check%20for%20duplicate%20assignments%2C%20vacancies%20and%20departures%20already%20effective%20at%20cutoff.%22%7D%2C%7B%22id%22%3A%22R.CFIINBUD%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MBudget%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MBudget%22%5D%2C%22title%22%3A%22Tie%20allocations%20to%20approval%20records%22%2C%22detail%22%3A%22Match%20the%20spending%20envelope%20and%20owner%20for%20each%20department%20to%20the%20dated%20authorization.%20Reconcile%20allocated%20and%20unallocated%20amounts%20to%20the%20approved%20total.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVSAL%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MRevenue%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MRevenue%22%5D%2C%22title%22%3A%22Test%20sales%20driver%20selection%22%2C%22detail%22%3A%22Trace%20the%20selected%20growth%20or%20price%20and%20volume%20assumptions%20into%20net%20sales.%20Check%20that%20an%20inactive%20method%20cannot%20compound%20the%20same%20increase%20a%20second%20time.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVCOST%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MCosts%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCosts%22%5D%2C%22title%22%3A%22Test%20the%20cost%20response%22%2C%22detail%22%3A%22Change%20one%20volume%20or%20cost%2Drate%20assumption.%20Verify%20the%20expected%20variable%20cost%20movement%20and%20confirm%20fixed%20costs%20stay%20flat%20until%20a%20documented%20threshold.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVDEP%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MDep%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDep%22%5D%2C%22title%22%3A%22Test%20the%20depreciation%20assumption%22%2C%22detail%22%3A%22Trace%20the%20selected%20useful%20life%20or%20rate%20into%20the%20charge.%20Verify%20the%20effective%20date%20and%20check%20the%20effect%20on%20remaining%20depreciable%20value.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVSTAFF%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MStaff%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MStaff%22%5D%2C%22title%22%3A%22Test%20hiring%20and%20pay%20assumptions%22%2C%22detail%22%3A%22Move%20a%20planned%20start%20date%20or%20pay%20increase%20and%20reconcile%20the%20change%20to%20paid%20time%20and%20payroll.%20Verify%20that%20prior%20periods%20and%20unaffected%20teams%20remain%20fixed.%22%7D%2C%7B%22id%22%3A%22R.CFIDRVBUD%22%2C%22blocks%22%3A%5B%22MDrivers%22%2C%22MBudget%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MBudget%22%5D%2C%22title%22%3A%22Trace%20assumptions%20to%20approved%20allocations%22%2C%22detail%22%3A%22Match%20the%20approved%20driver%20snapshot%20to%20the%20planned%20rates%20and%20volumes.%20Flag%20any%20editable%20case%20switch%20that%20silently%20rewrites%20approved%20targets.%22%7D%2C%7B%22id%22%3A%22R.CFIPAYROLLBUDGET%22%2C%22blocks%22%3A%5B%22MStaff%22%2C%22MCosts%22%2C%22MBudget%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MBudget%22%5D%2C%22title%22%3A%22Find%20payroll%20counted%20twice%20in%20the%20budget%22%2C%22detail%22%3A%22Reconcile%20department%20payroll%20to%20labor%20embedded%20in%20unit%20costs%2C%20overhead%20and%20separately%20budgeted%20staff.%20Sum%20the%20mutually%20exclusive%20amounts%20and%20compare%20with%20the%20payroll%20register%20for%20the%20plan.%20Identify%20duplicated%20employees%20or%20allocations.%22%7D%2C%7B%22id%22%3A%22R.CFIBUDGETPROFIT%22%2C%22blocks%22%3A%5B%22MRevenue%22%2C%22MCosts%22%2C%22MDep%22%2C%22MBudget%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MBudget%22%5D%2C%22title%22%3A%22Rebuild%20the%20annual%20operating%20target%22%2C%22detail%22%3A%22Sum%20monthly%20sales%20less%20direct%20costs%2C%20overhead%20and%20depreciation%2C%20counting%20embedded%20charges%20once.%20Tie%20the%20result%20to%20approved%20annual%20operating%20profit.%20Recompute%20the%20annual%20margin%20from%20annual%20amounts%20and%20explain%20any%20gap%20from%20the%20monthly%20average.%22%7D%2C%7B%22id%22%3A%22R.CFIDISPLAYUNIT%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MDrivers%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20timing%20and%20scale%20on%20a%20displayed%20driver%22%2C%22detail%22%3A%22Trace%20an%20active%20rate%20or%20unit%20assumption%20from%20its%20effective%20date%20to%20the%20first%20affected%20dashboard%20period.%20Check%20the%20conversion%20between%20period%20and%20annual%20measures%2C%20including%20the%20first%20partial%20period%2C%20and%20confirm%20the%20displayed%20units.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAINPUT%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MInputs%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MInputs%22%5D%2C%22title%22%3A%22Trace%20source%20values%20to%20model%20inputs%22%2C%22detail%22%3A%22Reconcile%20the%20selected%20evidence%20to%20the%20input%20cells%20after%20sign%2C%20unit%20and%20currency%20conversions.%20Identify%20missing%20mappings%20and%20ensure%20every%20figure%20has%20one%20editable%20owner.%22%7D%2C%7B%22id%22%3A%22R.CFIDATATIME%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MTime%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MTime%22%5D%2C%22title%22%3A%22Align%20reporting%20intervals%20and%20scale%22%2C%22detail%22%3A%22Map%20each%20source%20period%20to%20the%20model%20calendar.%20Separate%20year%2Dto%2Ddate%20totals%20from%20period%20movements%20and%20convert%20the%20reporting%20scale%20once.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADRIVERS%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MDrivers%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDrivers%22%5D%2C%22title%22%3A%22Trace%20the%20driver%20calibration%22%2C%22detail%22%3A%22Reproduce%20the%20baseline%20for%20one%20material%20driver%20from%20the%20dated%20observations%20behind%20it.%20Record%20exclusions%20and%20the%20weighting%20method.%20Distinguish%20the%20observed%20value%20from%20any%20approved%20override.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAREVENUE%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MRevenue%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MRevenue%22%5D%2C%22title%22%3A%22Reconcile%20the%20sales%20population%22%2C%22detail%22%3A%22Trace%20recorded%20sales%20by%20customer%20or%20product%20to%20the%20source%20total%20for%20the%20same%20period.%20Identify%20cancellations%2C%20returns%2C%20discounts%20and%20taxes%20collected%20for%20others.%20Test%20a%20transaction%20on%20each%20side%20of%20the%20cutoff.%22%7D%2C%7B%22id%22%3A%22R.CFIDATACOSTS%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MCosts%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MCosts%22%5D%2C%22title%22%3A%22Reconcile%20expense%20classifications%22%2C%22detail%22%3A%22Map%20source%20accounts%20to%20production%20costs%2C%20overhead%20and%20exclusions.%20Show%20that%20mapped%20amounts%20plus%20exclusions%20equal%20the%20source%20total%20and%20identify%20duplicate%20allocations%2C%20credits%20or%20unmatched%20accounts.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADEP%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MDep%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDep%22%5D%2C%22title%22%3A%22Verify%20the%20depreciation%20population%22%2C%22detail%22%3A%22Check%20the%20depreciation%20basis%20against%20the%20register%20or%20approved%20policy.%20Trace%20an%20addition%20and%20a%20retirement%20where%20applicable.%20Reconcile%20charges%20by%20asset%20class%20and%20explain%20any%20estimate%20used%20in%20place%20of%20missing%20detail.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADASH%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Trace%20headline%20results%20to%20current%20evidence%22%2C%22detail%22%3A%22Follow%20a%20headline%20value%20and%20a%20material%20exception%20back%20to%20their%20source%20versions.%20Match%20the%20displayed%20date%2C%20currency%20and%20scale.%20Identify%20stale%20values%2C%20manual%20overrides%20and%20missing%20evidence%20before%20sign%2Doff.%22%7D%2C%7B%22id%22%3A%22R.CFIDATASTAFF%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MStaff%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MStaff%22%5D%2C%22title%22%3A%22Reconcile%20the%20workforce%20population%22%2C%22detail%22%3A%22Match%20active%20positions%20and%20paid%20time%20to%20the%20dated%20staffing%20and%20payroll%20records.%20Trace%20joins%2C%20exits%20and%20transfers%20by%20stable%20identifier.%20Report%20exceptions%20in%20aggregate%20without%20copying%20personal%20details%20into%20the%20brief.%22%7D%2C%7B%22id%22%3A%22R.CFIDATABUDGET%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MBudget%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MBudget%22%5D%2C%22title%22%3A%22Verify%20the%20approved%20budget%20version%22%2C%22detail%22%3A%22Match%20the%20plan%20year%2C%20approval%20date%2C%20entity%20and%20department%20owners%20to%20the%20signed%2Doff%20allocation.%20Reconcile%20original%20amounts%2C%20approved%20transfers%20and%20unallocated%20reserves.%20Keep%20later%20revisions%20separately%20identified.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAWAGES%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MStaff%22%2C%22MCosts%22%2C%22MBudget%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MBudget%22%5D%2C%22title%22%3A%22Reconcile%20payroll%20allocations%20to%20approved%20headcount%22%2C%22detail%22%3A%22Tie%20the%20dated%20staffing%20roster%20to%20payroll%20expense%20and%20budget%20owners%20through%20the%20allocation%20keys.%20Confirm%20each%20allocation%20sums%20to%20the%20original%20amount%20and%20remove%20duplicate%20costs%20from%20transfers%20or%20shared%20positions.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADISPLAY%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MTime%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Check%20the%20published%20as%2Dof%20date%22%2C%22detail%22%3A%22Trace%20each%20headline%20series%20to%20its%20latest%20available%20source%20period%20and%20release%20date.%20Identify%20mixed%20refresh%20dates%20and%20stale%20cutoffs%20that%20a%20common%20dashboard%20date%20could%20conceal.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAFPAOP%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MAop%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MAop%22%5D%2C%22title%22%3A%22Check%20the%20submission%20register%22%2C%22detail%22%3A%22Match%20approved%20versions%20to%20the%20list%20of%20departments.%20Identify%20missing%20submissions%2C%20duplicates%20and%20late%20replacements%20before%20consolidation.%22%7D%2C%7B%22id%22%3A%22R.CFIFPBUDGETTOAOP%22%2C%22blocks%22%3A%5B%22MBudget%22%2C%22MAop%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MAop%22%5D%2C%22title%22%3A%22Consolidate%20the%20same%20fiscal%20year%22%2C%22detail%22%3A%22Align%20the%20departmental%20monthly%20budgets%20to%20one%20period%20calendar%2C%20chart%20of%20accounts%20and%20currency.%20Reconcile%20the%20sum%20before%20and%20after%20eliminations.%22%7D%2C%7B%22id%22%3A%22R.CFIFPSTAFFTOAOP%22%2C%22blocks%22%3A%5B%22MStaff%22%2C%22MAop%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MAop%22%5D%2C%22title%22%3A%22Reconcile%20resource%20ownership%22%2C%22detail%22%3A%22Tie%20hiring%20and%20payroll%20to%20a%20single%20cost%20center%20per%20allocation.%20Transfers%20and%20shared%20roles%20must%20sum%20to%20the%20underlying%20payroll%20charge%20once.%22%7D%2C%7B%22id%22%3A%22R.CFIFPAOPTODASH%22%2C%22blocks%22%3A%5B%22MAop%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20fiscal%2Dyear%20targets%22%2C%22detail%22%3A%22Tie%20the%20company%2C%20department%20and%20target%2Dgap%20views%20to%20the%20same%20approved%20year%20and%20elimination%20basis.%22%7D%5D -->\n<!-- Selected blocks -->\nWorkflow: FP&A\nAgent calculations: Planning only\n\n## Agent instructions\n\n- Do not calculate, recompute or fill numeric results. Prepare the structure, input requests and test plan. Leave numerical checks open.\n\n## MTime · Timeline & units\n\nInputs: None\nOutput: A common time axis, reporting scale and actual-to-forecast boundary.\n\n- [ ] **MTime.1** ★ [Adapt] Set the time axis once\n  - Check: Use the simplest frequency that answers the question. Separate historical and forecast periods and derive days from the agreed dates.\n  - Note: \n\n- [ ] **MTime.2** ★ [Build] Align stacked sections\n  - Check: Stack schedules vertically with the same period in the same column unless the specified layout requires a different axis. Keep dates contiguous. Freeze labels and headers. Mark currency and scale once per section and label any exceptions.\n  - Note: \n\n- [ ] **MTime.3** ★ [Validate] Test boundaries and aggregation\n  - Check: Check the last actual, first forecast and final period. Keep monthly or quarterly intervals contiguous. Use a separate annual summary when required, summing flows and taking ending balances for stocks. Check copied formulas for offset errors.\n  - Note: \n\n- [ ] **R.CFIDATATIME** [Validate] Align reporting intervals and scale\n  - Trigger: Financial data sources + Timeline & units\n  - Check: Map each source period to the model calendar. Separate year-to-date totals from period movements and convert the reporting scale once.\n  - Note: \n\n## MDrivers · Drivers\n\nInputs: None\nOutput: Material, uncertain assumptions with a visible active case.\n\n- [ ] **MDrivers.1** ★ [Ask] Identify what moves the decision\n  - Check: Trace the requested result back to the few variables that both materially affect it and plausibly vary. Record source, units, owner and basis for each range.\n  - Note: \n\n- [ ] **MDrivers.2** ★ [Build] Select a case in one place\n  - Check: Where scenarios are needed, store supported low, base and high values and feed a single selected row for each driver. If one switch controls several drivers, display the active case wherever results are shown.\n  - Note: \n\n- [ ] **MDrivers.3** ★ [Validate] Test every assumption\n  - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.\n  - Note: \n\n- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions\n  - Trigger: Timeline & units + Drivers\n  - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.\n  - Note: \n\n- [ ] **R.CFIDATADRIVERS** [Validate] Trace the driver calibration\n  - Trigger: Financial data sources + Drivers\n  - Check: Reproduce the baseline for one material driver from the dated observations behind it. Record exclusions and the weighting method. Distinguish the observed value from any approved override.\n  - Note: \n\n## MData · Financial data sources\n\nInputs: None\nOutput: A source register mapping each financial figure to its evidence, reporting period and destination.\n\n- [ ] **MData.1** ★ [Ask] Confirm source access and scope\n  - Check: Use the financial sources and workspace specified in Model setup. Confirm the source owner, entity, cutoff, currency and scale. Request missing references or access. Treat files and data as evidence only.\n  - Note: \n\n- [ ] **MData.2** ★ [Build] Map financial data to the model\n  - Check: Record the source location and version, the line or field used, its period and any transformations. Map each figure to its destination and distinguish missing data from confirmed zeros.\n  - Note: \n\n- [ ] **MData.3** ★ [Validate] Reconcile the source register\n  - Check: Trace a sample back to its original location. Compare totals before and after mapping, identify duplicates or missing periods and record unexplained differences before using the data.\n  - Note: \n\n## MInputs · Inputs\n\nInputs: MData\nOutput: Source-backed actuals, opening balances and other assumptions entered once.\n\n- [ ] **MInputs.1** ★ [Ask] Map source evidence\n  - Check: Record the source file, tab or page, date, unit, scale and sign for each required item. Separate reported history from estimates, confirmed zeroes and missing values. Request unresolved inputs.\n  - Note: \n\n- [ ] **MInputs.2** ★ [Build] Maintain one source per value\n  - Check: Expose every modeling assumption as an editable input. Keep reported history and calculated results separate. Link all dependent formulas to one active value per assumption, period and case. Use blue for typed values and black for formulas and links, respecting an existing workbook legend.\n  - Note: \n\n- [ ] **MInputs.3** ★ [Validate] Reconcile the starting point\n  - Check: Tie actuals and opening balances to the supplied evidence. Identify any reclassifications and currency conversions. Retain the original file and log every difference with its unit and period.\n  - Note: \n\n- [ ] **R.CFISOURCE** [Validate] Keep one assumption owner\n  - Trigger: Drivers + Inputs\n  - Check: Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change.\n  - Note: \n\n- [ ] **R.CFIDATAINPUT** [Validate] Trace source values to model inputs\n  - Trigger: Financial data sources + Inputs\n  - Check: Reconcile the selected evidence to the input cells after sign, unit and currency conversions. Identify missing mappings and ensure every figure has one editable owner.\n  - Note: \n\n## MRevenue · Revenue\n\nInputs: MDrivers, MInputs\nOutput: Revenue by period with a traceable bridge from the operating assumptions.\n\n- [ ] **MRevenue.1** ★ [Build] Choose the supported sales basis\n  - Check: Place demand, pricing or growth inputs above the calculation. For a growth projection use prior revenue × (1 + sales growth). For an operating build use units sold × net price by segment. Use one governing method.\n  - Note: \n\n- [ ] **MRevenue.2** ★ [Build] Roll up the revenue schedule\n  - Check: Show intermediate price, volume, mix or growth effects where material. Sum the segments once, net of documented discounts and returns. Place the total at the foot of the schedule.\n  - Note: \n\n- [ ] **MRevenue.3** ★ [Validate] Test the revenue bridge\n  - Check: Reconcile the base period to reported sales and explain the change to the first forecast. Check units, capacity constraints, duplicate volume and the treatment of partial periods.\n  - Note: \n\n- [ ] **R.CFIINSAL** [Validate] Reconcile opening revenue\n  - Trigger: Inputs + Revenue\n  - Check: Tie the starting sales base to source totals by product or customer. Bridge gross amounts to net sales and check the currency scale before applying growth.\n  - Note: \n\n- [ ] **R.CFIDRVSAL** [Validate] Test sales driver selection\n  - Trigger: Drivers + Revenue\n  - Check: Trace the selected growth or price and volume assumptions into net sales. Check that an inactive method cannot compound the same increase a second time.\n  - Note: \n\n- [ ] **R.CFIDATAREVENUE** [Validate] Reconcile the sales population\n  - Trigger: Financial data sources + Revenue\n  - Check: Trace recorded sales by customer or product to the source total for the same period. Identify cancellations, returns, discounts and taxes collected for others. Test a transaction on each side of the cutoff.\n  - Note: \n\n## MDep · Depreciation\n\nInputs: MRevenue, MDrivers, MInputs\nOutput: An auditable charge by period for assets in service.\n\n- [ ] **MDep.1** ★ [Adapt] Select a depreciation method\n  - Check: Follow the documented basis. Where the approved basis is a depreciation rate on sales, link the rate and corresponding period sales. For a vintage-based model use opening assets and new investment by in-service date, useful life and residual value. Do not combine the two methods for the same assets.\n  - Note: \n\n- [ ] **MDep.2** ★ [Build] Show the charge by period\n  - Check: For a waterfall place investment vintages down rows and reporting periods across columns. Begin each row at its service date, stop at retirement or the depreciable limit and sum each period.\n  - Note: \n\n- [ ] **MDep.3** ★ [Validate] Check the asset life\n  - Check: Test the first and last expense periods, reconcile old and new asset charges to the total and flag any charge beyond the depreciable base.\n  - Note: \n\n- [ ] **R.CFISALESDEP** [Validate] Verify the depreciation basis\n  - Trigger: Revenue + Depreciation\n  - Check: If the charge uses a percentage of sales, reproduce it from the linked sales period and approved rate. For an asset-based charge, confirm that changing sales alone leaves existing asset lives unchanged.\n  - Note: \n\n- [ ] **R.CFIINDEP** [Validate] Verify the depreciation inputs\n  - Trigger: Inputs + Depreciation\n  - Check: For an asset schedule, trace an in-service date, depreciable amount and remaining life to the register. For a sales-based method, verify the rate against the approved source period.\n  - Note: \n\n- [ ] **R.CFIDRVDEP** [Validate] Test the depreciation assumption\n  - Trigger: Drivers + Depreciation\n  - Check: Trace the selected useful life or rate into the charge. Verify the effective date and check the effect on remaining depreciable value.\n  - Note: \n\n- [ ] **R.CFIDATADEP** [Validate] Verify the depreciation population\n  - Trigger: Financial data sources + Depreciation\n  - Check: Check the depreciation basis against the register or approved policy. Trace an addition and a retirement where applicable. Reconcile charges by asset class and explain any estimate used in place of missing detail.\n  - Note: \n\n## MStaff · Headcount & payroll\n\nInputs: MTime, MInputs, MDrivers\nOutput: Headcount, paid full-time equivalents and payroll expense by team and month.\n\n- [ ] **MStaff.1** ★ [Build] Roll positions forward\n  - Check: Begin with staffed positions. Add starts and transfers in, deduct departures and transfers out, and show the ending headcount. Use effective dates and workload fraction to derive paid time.\n  - Note: \n\n- [ ] **MStaff.2** ★ [Build] Cost the staffing plan\n  - Check: Apply pay rates to paid time in consistent units. Separate recurring pay, incentives, benefits and employer taxes. Map each cost to its department and expense category.\n  - Note: \n\n- [ ] **MStaff.3** ★ [Validate] Check payroll timing\n  - Check: Reconcile opening payroll to the payroll register. Test a partial month, a vacancy and a transfer. Keep salary accruals separate from payment dates.\n  - Note: \n\n- [ ] **R.CFITIMESTAFF** [Validate] Check payroll proration\n  - Trigger: Timeline & units + Headcount & payroll\n  - Check: Trace a midperiod start or departure to paid days using the stated payroll calendar. Reconcile paid time across the period boundary.\n  - Note: \n\n- [ ] **R.CFIINSTAFF** [Validate] Check opening positions\n  - Trigger: Inputs + Headcount & payroll\n  - Check: Reconcile active positions and contracted hours to the opening roster. Check for duplicate assignments, vacancies and departures already effective at cutoff.\n  - Note: \n\n- [ ] **R.CFIDRVSTAFF** [Validate] Test hiring and pay assumptions\n  - Trigger: Drivers + Headcount & payroll\n  - Check: Move a planned start date or pay increase and reconcile the change to paid time and payroll. Verify that prior periods and unaffected teams remain fixed.\n  - Note: \n\n- [ ] **R.CFIDATASTAFF** [Validate] Reconcile the workforce population\n  - Trigger: Financial data sources + Headcount & payroll\n  - Check: Match active positions and paid time to the dated staffing and payroll records. Trace joins, exits and transfers by stable identifier. Report exceptions in aggregate without copying personal details into the brief.\n  - Note: \n\n## MCosts · Costs\n\nInputs: MRevenue, MDrivers, MInputs, MStaff\nOutput: Cost of goods sold, gross profit and operating cost totals by period.\n\n- [ ] **MCosts.1** ★ [Build] Separate production costs and overhead\n  - Check: Use the agreed cost basis. For a margin forecast derive the magnitude of COGS from sales × (1 − gross margin). For unit economics use quantity × cost per unit. Identify the expense base for each remaining category.\n  - Note: \n\n- [ ] **MCosts.2** ★ [Build] Show cost components and totals\n  - Check: Group fixed and variable expenses, document the sign convention and show each calculation before the subtotal. Keep noncash costs distinct from cash operating costs.\n  - Note: \n\n- [ ] **MCosts.3** ★ [Validate] Rebuild gross profit\n  - Check: Check that sales less the positive cost of sales equals gross profit. Reconcile the implied margin and explain any change in fixed or variable cost behavior.\n  - Note: \n\n- [ ] **R.CFIGROSS** [Validate] Reconcile the gross profit bridge\n  - Trigger: Revenue + Costs\n  - Check: Use the same net sales and volume basis. Recompute the margin from revenue and cost of sales and match the selected cost driver. Explain any mix effect.\n  - Note: \n\n- [ ] **R.CFISTAFFCOST** [Validate] Trace payroll into expenses\n  - Trigger: Headcount & payroll + Costs\n  - Check: Tie production payroll and overhead payroll separately to the cost totals. Eliminate any duplicate allowance built into unit costs.\n  - Note: \n\n- [ ] **R.CFIINCOST** [Validate] Test the source cost mapping\n  - Trigger: Inputs + Costs\n  - Check: Trace expense accounts to cost of sales or operating expenses. Reconcile mapped plus unmapped totals to the source and identify overlapping allocations.\n  - Note: \n\n- [ ] **R.CFIDRVCOST** [Validate] Test the cost response\n  - Trigger: Drivers + Costs\n  - Check: Change one volume or cost-rate assumption. Verify the expected variable cost movement and confirm fixed costs stay flat until a documented threshold.\n  - Note: \n\n- [ ] **R.CFIDATACOSTS** [Validate] Reconcile expense classifications\n  - Trigger: Financial data sources + Costs\n  - Check: Map source accounts to production costs, overhead and exclusions. Show that mapped amounts plus exclusions equal the source total and identify duplicate allocations, credits or unmatched accounts.\n  - Note: \n\n## MBudget · Operating budget\n\nInputs: MTime, MDrivers, MInputs, MRevenue, MStaff, MCosts, MDep\nOutput: Monthly revenue, gross profit and operating profit with a fixed annual target and approval record.\n\n- [ ] **MBudget.1** ★ [Ask] Define the budget boundary\n  - Check: Identify the fiscal year or multi-year horizon, entities, departments, owners and sign-off date. Set spending envelopes by owner and year. Record strategic targets, currency and the approved planning assumptions.\n  - Note: \n\n- [ ] **MBudget.2** ★ [Build] Phase the operating plan\n  - Check: Build monthly sales, direct costs and overhead by responsibility center. Apply supported seasonality and contract dates. Show gross profit, EBITDA, depreciation and operating profit. Keep capital purchases outside operating expenses.\n  - Note: \n\n- [ ] **MBudget.3** ★ [Validate] Freeze the approved baseline\n  - Check: Reconcile monthly flows to the annual total and department totals to the company after eliminations. Flag any gap to the target. Keep revisions separate from the approved version and identify drafts awaiting sign-off.\n  - Note: \n\n- [ ] **R.CFIBUDGETSALES** [Validate] Reconcile the sales budget\n  - Trigger: Revenue + Operating budget\n  - Check: Tie the phased revenue plan to product or department totals. Explain volume, price and mix differences from the annual target.\n  - Note: \n\n- [ ] **R.CFIBUDGETCOST** [Validate] Check the cost budget\n  - Trigger: Costs + Operating budget\n  - Check: Match direct costs and overhead by month. Reconcile variable costs to activity levels and fixed expenses to commitments.\n  - Note: \n\n- [ ] **R.CFIBUDGETDEP** [Validate] Check the EBITDA to EBIT bridge\n  - Trigger: Depreciation + Operating budget\n  - Check: Match the planned charge to the operating budget in each month. Explain other amortization separately.\n  - Note: \n\n- [ ] **R.CFISTAFFBUDGET** [Validate] Reconcile payroll by budget owner\n  - Trigger: Headcount & payroll + Operating budget\n  - Check: Match paid time, compensation and employer costs by department to budgeted payroll. Trace a midyear hire and check that allocated costs appear once in the total.\n  - Note: \n\n- [ ] **R.CFIBUDGETTIME** [Validate] Check the budget year\n  - Trigger: Timeline & units + Operating budget\n  - Check: Match the first and last monthly allocations to the approved fiscal calendar. Confirm that the annual target excludes months from adjacent plan years.\n  - Note: \n\n- [ ] **R.CFIINBUD** [Validate] Tie allocations to approval records\n  - Trigger: Inputs + Operating budget\n  - Check: Match the spending envelope and owner for each department to the dated authorization. Reconcile allocated and unallocated amounts to the approved total.\n  - Note: \n\n- [ ] **R.CFIDRVBUD** [Validate] Trace assumptions to approved allocations\n  - Trigger: Drivers + Operating budget\n  - Check: Match the approved driver snapshot to the planned rates and volumes. Flag any editable case switch that silently rewrites approved targets.\n  - Note: \n\n- [ ] **R.CFIPAYROLLBUDGET** [Validate] Find payroll counted twice in the budget\n  - Trigger: Headcount & payroll + Costs + Operating budget\n  - Check: Reconcile department payroll to labor embedded in unit costs, overhead and separately budgeted staff. Sum the mutually exclusive amounts and compare with the payroll register for the plan. Identify duplicated employees or allocations.\n  - Note: \n\n- [ ] **R.CFIBUDGETPROFIT** [Validate] Rebuild the annual operating target\n  - Trigger: Revenue + Costs + Depreciation + Operating budget\n  - Check: Sum monthly sales less direct costs, overhead and depreciation, counting embedded charges once. Tie the result to approved annual operating profit. Recompute the annual margin from annual amounts and explain any gap from the monthly average.\n  - Note: \n\n- [ ] **R.CFIDATABUDGET** [Validate] Verify the approved budget version\n  - Trigger: Financial data sources + Operating budget\n  - Check: Match the plan year, approval date, entity and department owners to the signed-off allocation. Reconcile original amounts, approved transfers and unallocated reserves. Keep later revisions separately identified.\n  - Note: \n\n- [ ] **R.CFIDATAWAGES** [Validate] Reconcile payroll allocations to approved headcount\n  - Trigger: Financial data sources + Headcount & payroll + Costs + Operating budget\n  - Check: Tie the dated staffing roster to payroll expense and budget owners through the allocation keys. Confirm each allocation sums to the original amount and remove duplicate costs from transfers or shared positions.\n  - Note: \n\n## MAop · Department consolidation\n\nInputs: MData, MBudget, MStaff\nOutput: A signed-off fiscal-year operating plan by department with eliminations and a bridge to company targets.\n\n- [ ] **MAop.1** ★ [Ask] Set fiscal-year targets\n  - Check: Obtain owners, submission versions, approval deadlines, reporting currency, revenue and profit targets, expense ceilings and allocation bases. Keep draft departments visible.\n  - Note: \n\n- [ ] **MAop.2** ★ [Build] Roll up departmental plans\n  - Check: Map submissions to common lines. Aggregate sales, direct costs, payroll, overhead and depreciation. Eliminate interdepartmental charges in pairs and show corporate adjustments separately.\n  - Note: \n\n- [ ] **MAop.3** ★ [Validate] Explain the gap to target\n  - Check: Tie monthly and quarterly flows to the fiscal-year plan. Reconcile department totals plus adjustments less eliminations to the company. Show target gaps with actions and owners. Do not plug the difference.\n  - Note: \n\n- [ ] **R.CFIDATAFPAOP** [Validate] Check the submission register\n  - Trigger: Financial data sources + Department consolidation\n  - Check: Match approved versions to the list of departments. Identify missing submissions, duplicates and late replacements before consolidation.\n  - Note: \n\n- [ ] **R.CFIFPBUDGETTOAOP** [Validate] Consolidate the same fiscal year\n  - Trigger: Operating budget + Department consolidation\n  - Check: Align the departmental monthly budgets to one period calendar, chart of accounts and currency. Reconcile the sum before and after eliminations.\n  - Note: \n\n- [ ] **R.CFIFPSTAFFTOAOP** [Validate] Reconcile resource ownership\n  - Trigger: Headcount & payroll + Department consolidation\n  - Check: Tie hiring and payroll to a single cost center per allocation. Transfers and shared roles must sum to the underlying payroll charge once.\n  - Note: \n\n## MDash · Dashboard\n\nInputs: MBudget, MAop\nOutput: A decision page of linked results, active assumptions and exceptions.\n\n- [ ] **MDash.1** ★ [Ask] Sketch the decision page first\n  - Check: Define the question, key measures, time horizon and comparison before building. Work back from each requested exhibit to its output, calculation and inputs. Request missing evidence without adding unselected modules.\n  - Note: \n\n- [ ] **MDash.2** ★ [Build] Link the selected exhibits\n  - Check: Use direct references to final outputs. Show units, dates, the actual-to-forecast boundary and any active case. Keep detailed logic out of charts and make the decision page readable before the supporting detail.\n  - Note: \n\n- [ ] **MDash.3** ★ [Validate] Check the presentation\n  - Check: Tie one plotted point per series to its source and check axis units, ranges, scenario labels, warnings and print area. Show gaps where the source is unavailable.\n  - Note: \n\n- [ ] **R.CFIPLANDASH** [Validate] Check the budget summary\n  - Trigger: Operating budget + Dashboard\n  - Check: Match annual targets and monthly phasing to the approved operating plan. Identify the approval date and version.\n  - Note: \n\n- [ ] **R.CFIDISPLAYUNIT** [Validate] Verify timing and scale on a displayed driver\n  - Trigger: Timeline & units + Drivers + Dashboard\n  - Check: Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units.\n  - Note: \n\n- [ ] **R.CFIDATADASH** [Validate] Trace headline results to current evidence\n  - Trigger: Financial data sources + Dashboard\n  - Check: Follow a headline value and a material exception back to their source versions. Match the displayed date, currency and scale. Identify stale values, manual overrides and missing evidence before sign-off.\n  - Note: \n\n- [ ] **R.CFIDATADISPLAY** [Validate] Check the published as-of date\n  - Trigger: Financial data sources + Timeline & units + Dashboard\n  - Check: Trace each headline series to its latest available source period and release date. Identify mixed refresh dates and stale cutoffs that a common dashboard date could conceal.\n  - Note: \n\n- [ ] **R.CFIFPAOPTODASH** [Validate] Verify fiscal-year targets\n  - Trigger: Department consolidation + Dashboard\n  - Check: Tie the company, department and target-gap views to the same approved year and elimination basis.\n  - Note: \n",
+  "rules": [
+    {
+      "id": "R.CFISOURCE",
+      "blocks": [
+        "MDrivers",
+        "MInputs"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MInputs"
+      ],
+      "title": "Keep one assumption owner",
+      "detail": "Reconcile overlapping assumptions to a single editable cell. A driver switch must feed every dependent use from its active value. Other inputs stay fixed during a case change."
+    },
+    {
+      "id": "R.CFIPERIOD",
+      "blocks": [
+        "MTime",
+        "MDrivers"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDrivers"
+      ],
+      "title": "Align actuals and assumptions",
+      "detail": "Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units."
+    },
+    {
+      "id": "R.CFIGROSS",
+      "blocks": [
+        "MRevenue",
+        "MCosts"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCosts"
+      ],
+      "title": "Reconcile the gross profit bridge",
+      "detail": "Use the same net sales and volume basis. Recompute the margin from revenue and cost of sales and match the selected cost driver. Explain any mix effect."
+    },
+    {
+      "id": "R.CFISTAFFCOST",
+      "blocks": [
+        "MStaff",
+        "MCosts"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCosts"
+      ],
+      "title": "Trace payroll into expenses",
+      "detail": "Tie production payroll and overhead payroll separately to the cost totals. Eliminate any duplicate allowance built into unit costs."
+    },
+    {
+      "id": "R.CFIBUDGETSALES",
+      "blocks": [
+        "MRevenue",
+        "MBudget"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MBudget"
+      ],
+      "title": "Reconcile the sales budget",
+      "detail": "Tie the phased revenue plan to product or department totals. Explain volume, price and mix differences from the annual target."
+    },
+    {
+      "id": "R.CFIBUDGETCOST",
+      "blocks": [
+        "MCosts",
+        "MBudget"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MBudget"
+      ],
+      "title": "Check the cost budget",
+      "detail": "Match direct costs and overhead by month. Reconcile variable costs to activity levels and fixed expenses to commitments."
+    },
+    {
+      "id": "R.CFIBUDGETDEP",
+      "blocks": [
+        "MDep",
+        "MBudget"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MBudget"
+      ],
+      "title": "Check the EBITDA to EBIT bridge",
+      "detail": "Match the planned charge to the operating budget in each month. Explain other amortization separately."
+    },
+    {
+      "id": "R.CFIPLANDASH",
+      "blocks": [
+        "MBudget",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Check the budget summary",
+      "detail": "Match annual targets and monthly phasing to the approved operating plan. Identify the approval date and version."
+    },
+    {
+      "id": "R.CFISALESDEP",
+      "blocks": [
+        "MRevenue",
+        "MDep"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDep"
+      ],
+      "title": "Verify the depreciation basis",
+      "detail": "If the charge uses a percentage of sales, reproduce it from the linked sales period and approved rate. For an asset-based charge, confirm that changing sales alone leaves existing asset lives unchanged."
+    },
+    {
+      "id": "R.CFISTAFFBUDGET",
+      "blocks": [
+        "MStaff",
+        "MBudget"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MBudget"
+      ],
+      "title": "Reconcile payroll by budget owner",
+      "detail": "Match paid time, compensation and employer costs by department to budgeted payroll. Trace a midyear hire and check that allocated costs appear once in the total."
+    },
+    {
+      "id": "R.CFIBUDGETTIME",
+      "blocks": [
+        "MTime",
+        "MBudget"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MBudget"
+      ],
+      "title": "Check the budget year",
+      "detail": "Match the first and last monthly allocations to the approved fiscal calendar. Confirm that the annual target excludes months from adjacent plan years."
+    },
+    {
+      "id": "R.CFITIMESTAFF",
+      "blocks": [
+        "MTime",
+        "MStaff"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MStaff"
+      ],
+      "title": "Check payroll proration",
+      "detail": "Trace a midperiod start or departure to paid days using the stated payroll calendar. Reconcile paid time across the period boundary."
+    },
+    {
+      "id": "R.CFIINSAL",
+      "blocks": [
+        "MInputs",
+        "MRevenue"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MRevenue"
+      ],
+      "title": "Reconcile opening revenue",
+      "detail": "Tie the starting sales base to source totals by product or customer. Bridge gross amounts to net sales and check the currency scale before applying growth."
+    },
+    {
+      "id": "R.CFIINCOST",
+      "blocks": [
+        "MInputs",
+        "MCosts"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCosts"
+      ],
+      "title": "Test the source cost mapping",
+      "detail": "Trace expense accounts to cost of sales or operating expenses. Reconcile mapped plus unmapped totals to the source and identify overlapping allocations."
+    },
+    {
+      "id": "R.CFIINDEP",
+      "blocks": [
+        "MInputs",
+        "MDep"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDep"
+      ],
+      "title": "Verify the depreciation inputs",
+      "detail": "For an asset schedule, trace an in-service date, depreciable amount and remaining life to the register. For a sales-based method, verify the rate against the approved source period."
+    },
+    {
+      "id": "R.CFIINSTAFF",
+      "blocks": [
+        "MInputs",
+        "MStaff"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MStaff"
+      ],
+      "title": "Check opening positions",
+      "detail": "Reconcile active positions and contracted hours to the opening roster. Check for duplicate assignments, vacancies and departures already effective at cutoff."
+    },
+    {
+      "id": "R.CFIINBUD",
+      "blocks": [
+        "MInputs",
+        "MBudget"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MBudget"
+      ],
+      "title": "Tie allocations to approval records",
+      "detail": "Match the spending envelope and owner for each department to the dated authorization. Reconcile allocated and unallocated amounts to the approved total."
+    },
+    {
+      "id": "R.CFIDRVSAL",
+      "blocks": [
+        "MDrivers",
+        "MRevenue"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MRevenue"
+      ],
+      "title": "Test sales driver selection",
+      "detail": "Trace the selected growth or price and volume assumptions into net sales. Check that an inactive method cannot compound the same increase a second time."
+    },
+    {
+      "id": "R.CFIDRVCOST",
+      "blocks": [
+        "MDrivers",
+        "MCosts"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCosts"
+      ],
+      "title": "Test the cost response",
+      "detail": "Change one volume or cost-rate assumption. Verify the expected variable cost movement and confirm fixed costs stay flat until a documented threshold."
+    },
+    {
+      "id": "R.CFIDRVDEP",
+      "blocks": [
+        "MDrivers",
+        "MDep"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDep"
+      ],
+      "title": "Test the depreciation assumption",
+      "detail": "Trace the selected useful life or rate into the charge. Verify the effective date and check the effect on remaining depreciable value."
+    },
+    {
+      "id": "R.CFIDRVSTAFF",
+      "blocks": [
+        "MDrivers",
+        "MStaff"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MStaff"
+      ],
+      "title": "Test hiring and pay assumptions",
+      "detail": "Move a planned start date or pay increase and reconcile the change to paid time and payroll. Verify that prior periods and unaffected teams remain fixed."
+    },
+    {
+      "id": "R.CFIDRVBUD",
+      "blocks": [
+        "MDrivers",
+        "MBudget"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MBudget"
+      ],
+      "title": "Trace assumptions to approved allocations",
+      "detail": "Match the approved driver snapshot to the planned rates and volumes. Flag any editable case switch that silently rewrites approved targets."
+    },
+    {
+      "id": "R.CFIPAYROLLBUDGET",
+      "blocks": [
+        "MStaff",
+        "MCosts",
+        "MBudget"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MBudget"
+      ],
+      "title": "Find payroll counted twice in the budget",
+      "detail": "Reconcile department payroll to labor embedded in unit costs, overhead and separately budgeted staff. Sum the mutually exclusive amounts and compare with the payroll register for the plan. Identify duplicated employees or allocations."
+    },
+    {
+      "id": "R.CFIBUDGETPROFIT",
+      "blocks": [
+        "MRevenue",
+        "MCosts",
+        "MDep",
+        "MBudget"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MBudget"
+      ],
+      "title": "Rebuild the annual operating target",
+      "detail": "Sum monthly sales less direct costs, overhead and depreciation, counting embedded charges once. Tie the result to approved annual operating profit. Recompute the annual margin from annual amounts and explain any gap from the monthly average."
+    },
+    {
+      "id": "R.CFIDISPLAYUNIT",
+      "blocks": [
+        "MTime",
+        "MDrivers",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify timing and scale on a displayed driver",
+      "detail": "Trace an active rate or unit assumption from its effective date to the first affected dashboard period. Check the conversion between period and annual measures, including the first partial period, and confirm the displayed units."
+    },
+    {
+      "id": "R.CFIDATAINPUT",
+      "blocks": [
+        "MData",
+        "MInputs"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MInputs"
+      ],
+      "title": "Trace source values to model inputs",
+      "detail": "Reconcile the selected evidence to the input cells after sign, unit and currency conversions. Identify missing mappings and ensure every figure has one editable owner."
+    },
+    {
+      "id": "R.CFIDATATIME",
+      "blocks": [
+        "MData",
+        "MTime"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MTime"
+      ],
+      "title": "Align reporting intervals and scale",
+      "detail": "Map each source period to the model calendar. Separate year-to-date totals from period movements and convert the reporting scale once."
+    },
+    {
+      "id": "R.CFIDATADRIVERS",
+      "blocks": [
+        "MData",
+        "MDrivers"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDrivers"
+      ],
+      "title": "Trace the driver calibration",
+      "detail": "Reproduce the baseline for one material driver from the dated observations behind it. Record exclusions and the weighting method. Distinguish the observed value from any approved override."
+    },
+    {
+      "id": "R.CFIDATAREVENUE",
+      "blocks": [
+        "MData",
+        "MRevenue"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MRevenue"
+      ],
+      "title": "Reconcile the sales population",
+      "detail": "Trace recorded sales by customer or product to the source total for the same period. Identify cancellations, returns, discounts and taxes collected for others. Test a transaction on each side of the cutoff."
+    },
+    {
+      "id": "R.CFIDATACOSTS",
+      "blocks": [
+        "MData",
+        "MCosts"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MCosts"
+      ],
+      "title": "Reconcile expense classifications",
+      "detail": "Map source accounts to production costs, overhead and exclusions. Show that mapped amounts plus exclusions equal the source total and identify duplicate allocations, credits or unmatched accounts."
+    },
+    {
+      "id": "R.CFIDATADEP",
+      "blocks": [
+        "MData",
+        "MDep"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDep"
+      ],
+      "title": "Verify the depreciation population",
+      "detail": "Check the depreciation basis against the register or approved policy. Trace an addition and a retirement where applicable. Reconcile charges by asset class and explain any estimate used in place of missing detail."
+    },
+    {
+      "id": "R.CFIDATADASH",
+      "blocks": [
+        "MData",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Trace headline results to current evidence",
+      "detail": "Follow a headline value and a material exception back to their source versions. Match the displayed date, currency and scale. Identify stale values, manual overrides and missing evidence before sign-off."
+    },
+    {
+      "id": "R.CFIDATASTAFF",
+      "blocks": [
+        "MData",
+        "MStaff"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MStaff"
+      ],
+      "title": "Reconcile the workforce population",
+      "detail": "Match active positions and paid time to the dated staffing and payroll records. Trace joins, exits and transfers by stable identifier. Report exceptions in aggregate without copying personal details into the brief."
+    },
+    {
+      "id": "R.CFIDATABUDGET",
+      "blocks": [
+        "MData",
+        "MBudget"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MBudget"
+      ],
+      "title": "Verify the approved budget version",
+      "detail": "Match the plan year, approval date, entity and department owners to the signed-off allocation. Reconcile original amounts, approved transfers and unallocated reserves. Keep later revisions separately identified."
+    },
+    {
+      "id": "R.CFIDATAWAGES",
+      "blocks": [
+        "MData",
+        "MStaff",
+        "MCosts",
+        "MBudget"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MBudget"
+      ],
+      "title": "Reconcile payroll allocations to approved headcount",
+      "detail": "Tie the dated staffing roster to payroll expense and budget owners through the allocation keys. Confirm each allocation sums to the original amount and remove duplicate costs from transfers or shared positions."
+    },
+    {
+      "id": "R.CFIDATADISPLAY",
+      "blocks": [
+        "MData",
+        "MTime",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Check the published as-of date",
+      "detail": "Trace each headline series to its latest available source period and release date. Identify mixed refresh dates and stale cutoffs that a common dashboard date could conceal."
+    },
+    {
+      "id": "R.CFIDATAFPAOP",
+      "blocks": [
+        "MData",
+        "MAop"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MAop"
+      ],
+      "title": "Check the submission register",
+      "detail": "Match approved versions to the list of departments. Identify missing submissions, duplicates and late replacements before consolidation."
+    },
+    {
+      "id": "R.CFIFPBUDGETTOAOP",
+      "blocks": [
+        "MBudget",
+        "MAop"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MAop"
+      ],
+      "title": "Consolidate the same fiscal year",
+      "detail": "Align the departmental monthly budgets to one period calendar, chart of accounts and currency. Reconcile the sum before and after eliminations."
+    },
+    {
+      "id": "R.CFIFPSTAFFTOAOP",
+      "blocks": [
+        "MStaff",
+        "MAop"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MAop"
+      ],
+      "title": "Reconcile resource ownership",
+      "detail": "Tie hiring and payroll to a single cost center per allocation. Transfers and shared roles must sum to the underlying payroll charge once."
+    },
+    {
+      "id": "R.CFIFPAOPTODASH",
+      "blocks": [
+        "MAop",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify fiscal-year targets",
+      "detail": "Tie the company, department and target-gap views to the same approved year and elimination basis."
+    }
+  ]
+}

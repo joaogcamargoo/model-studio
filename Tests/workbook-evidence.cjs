@@ -93,7 +93,7 @@ const parts={
   await page.goto(require('node:url').pathToFileURL(path.resolve(__dirname,'../ModelStudio.html')).href);
   const el=s=>page.locator(s),click=a=>el('[data-a="'+a+'"]:visible').first().click();
   await click('blocks');
-  await el('#pickPresets [data-pack=dcf]').click();
+  await el('#pickPresets [data-collection=val] [data-pack=dcf]').click();
   await click('applyBlocks');
   await click('profile');
   await el('#evidenceScope').selectOption('Public disclosures');

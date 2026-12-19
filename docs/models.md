@@ -4,21 +4,41 @@
 
 Each block serves a specific purpose. Decide what the user needs to see, then work back to supporting outputs, calculations and inputs. A preset selects editable blocks. A task describes work within a block. A check can span blocks.
 
-The library includes 61 reusable financial blocks across 13 models and three example templates. Counts below use the default settings. Each brief contains the selected work, its output and the checks triggered by the selection. Combining **Budgeting** and **Rolling forecast** adds a comparison against the approved plan. Removing the budget block removes that comparison.
+The library has 72 reusable financial blocks. The counts below use the default settings. Each brief contains only the selected blocks and the checks triggered by those blocks and settings.
 
 ## FP&A
+
+Choose **New project → Blank canvas → FP&A** and use **FP&A model or project** to start with a preset or leave the canvas blank. In an existing project, open **Models & blocks → FP&A**. Use the arrows on smaller screens to switch between core models and projects.
+
+### Core models
 
 | Model | Purpose | Blocks | Triggered checks | Files |
 |---|---|---:|---:|---|
 | Three-statement model | Link the statements to project profitability, liquidity and solvency. | 3 | 4 | [READ.md](../Examples/Three-statement%20model/READ.md) · [Template](../Templates/Three-statement%20model.modelstudio.json) |
-| Budgeting | Allocate annual or multi-year targets and spending by department. | 9 | 25 | [READ.md](../Examples/Budgeting/READ.md) · [Template](../Templates/Budgeting.modelstudio.json) |
-| Rolling forecast | Roll actuals forward with new revenue, staffing and pipeline assumptions. | 11 | 33 | [READ.md](../Examples/Rolling%20forecast/READ.md) · [Template](../Templates/Rolling%20forecast.modelstudio.json) |
-| Driver-based model | Trace price, churn, conversion and staffing through to financial outputs. | 9 | 26 | [READ.md](../Examples/Driver-based%20model/READ.md) · [Template](../Templates/Driver-based%20model.modelstudio.json) |
-| Cash flow & working capital | Track collections, inventory, supplier payments and funding gaps. | 9 | 23 | [READ.md](../Examples/Cash%20flow%20and%20working%20capital/READ.md) · [Template](../Templates/Cash%20flow%20and%20working%20capital.modelstudio.json) |
-| Scenario & sensitivity | Compare base, upside and downside cases and isolate individual assumptions. | 6 | 14 | [READ.md](../Examples/Scenario%20%26%20sensitivity/READ.md) · [Template](../Templates/Scenario%20%26%20sensitivity.modelstudio.json) |
-| Variance analysis | Explain actual performance against a locked budget or earlier forecast. | 5 | 7 | [READ.md](../Examples/Variance%20analysis/READ.md) · [Template](../Templates/Variance%20analysis.modelstudio.json) |
-| Capital budgeting / DCF | Evaluate a project with payback, NPV, IRR and ROI. | 7 | 16 | [READ.md](../Examples/Capital%20budgeting%20and%20DCF/READ.md) · [Template](../Templates/Capital%20budgeting%20and%20DCF.modelstudio.json) |
-| Trend Analysis | Five ratio families, period averages and trend charts. | 6 | 7 | [READ.md](../Examples/Trend%20Analysis/READ.md) · [Template](../Templates/Trend%20Analysis.modelstudio.json) |
+| Budgeting & Forecasting | Compare monthly and quarterly actuals with the approved budget, explain variances and roll the forecast forward. | 15 | 83 | [READ.md](../Examples/Budgeting%20%26%20Forecasting/READ.md) · [Template](../Templates/Budgeting%20%26%20Forecasting.modelstudio.json) |
+| Discounted Cash Flow (DCF) | Trace editable assumptions through the three statements, free cash flow, discounted value and equity value across scenarios. | 25 | 162 | [READ.md](../Examples/DCF/READ.md) · [Template](../Templates/DCF.modelstudio.json) |
+| Scenario & Sensitivity Analysis | Compare base, upside and downside operating results and isolate the effect of individual drivers. | 10 | 33 | [READ.md](../Examples/Scenario%20%26%20Sensitivity%20Analysis/READ.md) · [Template](../Templates/Scenario%20%26%20Sensitivity%20Analysis.modelstudio.json) |
+| Zero-Based Budgeting (ZBB) | Justify each expense from business needs, rank spending requests and phase only approved funding. | 7 | 15 | [READ.md](../Examples/Zero-Based%20Budgeting%20%28ZBB%29/READ.md) · [Template](../Templates/Zero-Based%20Budgeting%20%28ZBB%29.modelstudio.json) |
+
+### Common FP&A projects
+
+| Model | Purpose | Blocks | Triggered checks | Files |
+|---|---|---:|---:|---|
+| Annual Operating Plan (AOP) | Roll departmental budgets into a fiscal-year operating plan and reconcile it to company targets. | 11 | 40 | [READ.md](../Examples/Annual%20Operating%20Plan%20%28AOP%29/READ.md) · [Template](../Templates/Annual%20Operating%20Plan%20%28AOP%29.modelstudio.json) |
+| Pricing & Margin Optimization | Compare price options using unit economics, cost of goods sold and margin by customer or segment. | 10 | 33 | [READ.md](../Examples/Pricing%20%26%20Margin%20Optimization/READ.md) · [Template](../Templates/Pricing%20%26%20Margin%20Optimization.modelstudio.json) |
+| Headcount & Capacity Planning | Connect hiring dates, pay and benefits to the productivity ramp, demand and available capacity. | 7 | 17 | [READ.md](../Examples/Headcount%20%26%20Capacity%20Planning/READ.md) · [Template](../Templates/Headcount%20%26%20Capacity%20Planning.modelstudio.json) |
+| Capital Allocation & ROI Analysis | Compare CapEx, launch or expansion proposals using incremental cash flows, payback, IRR and available capital. | 9 | 30 | [READ.md](../Examples/Capital%20Allocation%20%26%20ROI%20Analysis/READ.md) · [Template](../Templates/Capital%20Allocation%20%26%20ROI%20Analysis.modelstudio.json) |
+| FP&A Tool Implementation & Automation | Map spreadsheets to EPM or BI, specify refresh controls and reconcile a parallel reporting run before cutover. | 8 | 20 | [READ.md](../Examples/FP%26A%20Tool%20Implementation%20%26%20Automation/READ.md) · [Template](../Templates/FP%26A%20Tool%20Implementation%20%26%20Automation.modelstudio.json) |
+
+DCF uses the same blocks in FP&A and Valuation. For a project or portfolio decision, choose **Capital Allocation & ROI Analysis**. The automation project specifies mapping, refresh tests and a parallel reporting run using offline evidence. It does not connect to vendors, deploy workflows or distribute reports.
+
+### Combining forecasts, statements and valuation
+
+With Budgeting & Forecasting and the three statements selected, the income statement takes the approved actuals, operating budget and rolling forecast as separate inputs. The brief asks for one mapping by account, period, version, currency, units and sign. Closed actuals plus open forecast periods form the outlook. The approved budget stays fixed for comparison. The tie-outs cover the variance bridge, net income, cash and the balance sheet.
+
+With a rolling forecast and free cash flow selected, the forecast also feeds the cash flow bridge. For an enterprise DCF, reconcile after-tax operating profit, noncash charges, cash investment and working capital movements to FCFF. Discount the eligible future flows at WACC. Raw operating cash flow cannot substitute for FCFF.
+
+Canvas links describe work for the agent. The workbook still needs source ranges, version choices, formulas and evidence. If you open an older design without saved preset choices, Model Studio treats its existing blocks as individually selected. It preserves custom links and flags missing required connections for review. Reapply the selection to refresh the checklist.
 
 ## Valuation
 
@@ -47,15 +67,26 @@ Opening an older DCF keeps its original blocks. To expand it, open **Add blocks 
 
 Each statement has three tasks. Selecting a pair adds its link check for net income, retained earnings or cash. Selecting all three also adds a test of the entire flow. Deselecting a block removes the checks that require it. These checks translate the guide and workbook examples into project instructions. The task counts are Model Studio design choices.
 
+### Earlier FP&A templates
+
+Saved projects keep their blocks, notes and progress. Use the following files to start a new project with an earlier selection. For example, importing the older six-block scenario design keeps its original scope until you select **Scenario & Sensitivity Analysis**.
+
+| Model | Purpose | Blocks | Triggered checks | Files |
+|---|---|---:|---:|---|
+| Budgeting | Allocate annual or multi-year targets and spending by department. | 9 | 25 | [READ.md](../Examples/Budgeting/READ.md) · [Template](../Templates/Budgeting.modelstudio.json) |
+| Rolling forecast | Roll actuals forward with new revenue, staffing and pipeline assumptions. | 11 | 33 | [READ.md](../Examples/Rolling%20forecast/READ.md) · [Template](../Templates/Rolling%20forecast.modelstudio.json) |
+| Driver-based model | Trace price, churn, conversion and staffing through to financial outputs. | 9 | 26 | [READ.md](../Examples/Driver-based%20model/READ.md) · [Template](../Templates/Driver-based%20model.modelstudio.json) |
+| Cash flow & working capital | Track collections, inventory, supplier payments and funding gaps. | 9 | 23 | [READ.md](../Examples/Cash%20flow%20and%20working%20capital/READ.md) · [Template](../Templates/Cash%20flow%20and%20working%20capital.modelstudio.json) |
+| Scenario & sensitivity | Compare base, upside and downside cases and isolate individual assumptions. | 6 | 14 | [READ.md](../Examples/Scenario%20%26%20sensitivity/READ.md) · [Template](../Templates/Scenario%20%26%20sensitivity.modelstudio.json) |
+| Variance analysis | Explain actual performance against a locked budget or earlier forecast. | 5 | 7 | [READ.md](../Examples/Variance%20analysis/READ.md) · [Template](../Templates/Variance%20analysis.modelstudio.json) |
+| Capital budgeting / DCF | Evaluate a project with payback, NPV, IRR and ROI. | 7 | 16 | [READ.md](../Examples/Capital%20budgeting%20and%20DCF/READ.md) · [Template](../Templates/Capital%20budgeting%20and%20DCF.modelstudio.json) |
+| Trend Analysis | Five ratio families, period averages and trend charts. | 6 | 7 | [READ.md](../Examples/Trend%20Analysis/READ.md) · [Template](../Templates/Trend%20Analysis.modelstudio.json) |
+
 ## Combining presets
 
-Choosing another preset adds its blocks to the selection. For example, adding **Budgeting** to the three statements keeps those statements and adds the budget schedules. Overlapping blocks appear once.
+Choose **Budgeting & Forecasting** and **Annual Operating Plan (AOP)** together. The two share a single operating budget. Click the checked AOP again to remove its consolidation block and checks. The budget and rolling forecast remain. Selecting AOP again restores its missing blocks.
 
-Click a checked preset again to remove it. With **Budgeting** and **Rolling forecast** selected, removing **Budgeting** keeps the blocks shared with **Rolling forecast**. Clicking **Budgeting** again restores its missing blocks.
-
-A preset gets a checkmark whenever all its blocks are present, even if you added them separately. **DCF** includes both **Three-statement model** and **Scenario & sensitivity**. With DCF alone selected, clicking the checked **Three-statement model** removes just the statements. Clicking the now partial **DCF** restores them. Clicking the checked **DCF** removes the whole preset.
-
-![Budgeting combined with the three statements on the same canvas](images/budget.png)
+A preset shows a checkmark whenever all its blocks are present. For example, **DCF** includes **Three-statement model**. Clicking the checked three-statement preset removes just the statements and their checks. Clicking the partially selected **DCF** restores them.
 
 ## Financial sources and delivery
 

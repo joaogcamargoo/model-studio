@@ -222,7 +222,7 @@ function newProject(info={},sel=''){
  function choiceMode(k,label,ic,on){return btn('start:'+k,label,ic,'sub '+(on?'on':''))}
  const opts=['val','fpa'].map(k=>{
   const z=has&&k===wf?info.existing:fresh(k,'Blank');
-  return choice('choose:'+k,modeName(k),blank&&!has?(k==='val'?modelText('DCF, LBO and credit analysis','FCD, LBO e análise de crédito'):modelText('Three statements, budgeting, forecasts and project analysis','Demonstrações, orçamento, previsões e análise de projetos')):z.stages.length+' stages · '+allTasks(z).length+' tasks · '+allTasks(z).filter(t=>t.essential).length+' essential',wf===k)
+  return choice('choose:'+k,modeName(k),blank&&!has?(k==='val'?modelText('DCF, LBO and credit analysis','FCD, LBO e análise de crédito'):modelText('Core models and projects for planning, pricing, staffing and automation','Modelos e projetos de planejamento, preços, equipe e automação')):z.stages.length+' stages · '+allTasks(z).length+' tasks · '+allTasks(z).filter(t=>t.essential).length+' essential',wf===k)
  }).join('');
  const suggestions=(blank?[]:info.suggest||[]).map(i=>box('extra-'+i,REF.extras[i][0],info.chosen?info.chosen.includes(i):true)).join('');
  const supp=info.source?`<div class="mini"><strong>${esc(info.source)}</strong><p>${esc(info.why)}</p><small>${info.inventory.length} source items indexed</small>${suggestions?'<p>Suggested stages from file and tab names</p>'+suggestions:''}</div>`:'';
@@ -230,11 +230,16 @@ function newProject(info={},sel=''){
  const values=info.draft||{...defaults(),...base,calculations:'Planning only',destination:info.restore?base.destination||'':'',source:info.restore?base.source||'':info.source||'',modelFile:info.modelFile||'',inventory:info.inventory||[]};
  values.customRules=has?(base.customRules||[]):[];values.wf=wf;values.blank=blank;values.topics=(values.topics||[]).filter(key=>Object.hasOwn(topics[wf],key));
  sourceDraft=[...values.inventory];
- modal('new',info.template?'New project from template':'New project',info.template?info.existing.name:'Choose a workflow',startMode+supp+`<div class="pair">${info.template?'<strong>'+esc(modelLabel(info.existing))+' · '+info.existing.stages.length+' blocks</strong>':opts}</div><input type="hidden" id="wf"  value="${wf}">
+ modal('new',info.template?'New project from template':'New project',info.template?info.existing.name:'Choose a workflow',startMode+supp+`<div class="pair project-start">${info.template?'<strong>'+esc(modelLabel(info.existing))+' · '+info.existing.stages.length+' blocks</strong>':opts}</div><input type="hidden" id="wf"  value="${wf}">
+ ${blank&&!info.existing&&wf==='fpa'?fpaPresetField(info.fpaPreset):''}
  ${field('name','Project name',info.name||'',wf==='val'?'Company · Valuation':'Company · Operating plan')}
  ${info.template?'':has?box('keep','Carry over progress, evidence and project notes',info.keep??!!info.restore):info.existing?'<p class="hint">Switching workflows starts a fresh checklist.</p>':''}
  ${has?'<p class="hint">Review permissions for this copy. Calculations start in planning mode.</p>':''}
- ${blank&&!has?'<p class="hint">Choose the reference library. You can add individual blocks or a model from either group on the canvas.</p><details class="start-options"><summary>Model setup and sources</summary>'+setupFields(values)+'</details>':setupFields(values)}`,finish('create','Create project'),'wide');
+ ${blank&&!has?(wf==='fpa'?'':'<p class="hint">'+pickerText().blankNote+'</p>')+'<details class="start-options"><summary>Model setup and sources</summary>'+setupFields(values)+'</details>':setupFields(values)}`,finish('create','Create project'),'wide');
+ if($('fpaPreset'))$('fpaPreset').onchange=()=>{
+  newInfo.fpaPreset=val('fpaPreset');
+  $('fpaPresetNote').textContent=pickerPack(newInfo.fpaPreset)?.description||pickerText().blankNote;
+ };
  startReference(values.designReference,false);updateSourceView();$('name').focus({preventScroll:true})
 }
 function profile(draft=P){
@@ -291,7 +296,9 @@ function saveStage(){
  if(editing)changed[changed.findIndex(x=>x.id===editing)]=s;
  else changed.splice(P.stages.findIndex(x=>x.id===val('after'))+1,0,s);
  topological({stages:changed.slice()});
- checkpoint();P.stages=changed;if(P.blank)syncSelection(P);selected=s.id;if(!editing)camera=null;commit();stageView(s.id);
+ checkpoint();
+ if(editing&&(stage(editing).title!==s.title||stage(editing).output!==s.output))keepEditedBlock(P,s);
+ P.stages=changed;if(P.blank)syncSelection(P);selected=s.id;if(!editing)camera=null;commit();stageView(s.id);
 }
 function editTask(t,sid){
  if(t)t={...t,...scopedTask(P,t)};
@@ -309,10 +316,11 @@ function saveTask(){
  checkpoint();
  if(editing){
   const t=task(editing),parent=P.stages.find(a=>a.tasks.includes(t));
-  if(parent!==s){parent.tasks=parent.tasks.filter(x=>x!==t);s.tasks.push(t)}
+  if(parent!==s){keepEditedBlock(P,parent);parent.tasks=parent.tasks.filter(x=>x!==t);s.tasks.push(t)}
   const shown=scopedTask(P,t);
   Object.assign(t,{title:title===shown.title?t.title:title,detail:detail===shown.detail?t.detail:detail,kind,essential:star});
  }else addTask(s,title,detail,kind,star);
+ keepEditedBlock(P,s);
  commit();
  if(drawer||tab==='map'){stageView(s.id);if(!editing)$('dialogbody').scrollTop=$('dialogbody').scrollHeight}else{closeDialog();toast('Task saved')}
 }
@@ -369,7 +377,7 @@ function showBrief(){
  modal('brief','Agent brief','READ.md · '+modelLabel(P),
  `<div class="mini"><div class="path">${esc(path)}</div><p><strong>${briefControls(P)}</strong></p><p>${esc(instructionsFor(P)[1])}</p>
  ${briefEvidence(P)}${ordered(P).length?'<p>Check stage order before handoff.</p>':''}</div>
- ${reviewPanel(P)}
+ ${connectionWarning(P)}${reviewPanel(P)}
  <p class="hint">${linkedDirectory?'This artifact and your agent share this Markdown file. External progress changes appear when you return to the main view.':modelText('Send the downloaded brief to the agent. Compare the returned file here to update this project.','Envie o documento baixado ao agente. Compare aqui o arquivo devolvido para atualizar o projeto.')}</p>
  ${extra.length?'<details class="reasons"><summary>Why these extra checks appear</summary>'+rulePreview(P,extra)+'</details>':''}
  <div class="tools">${btn('copyPrompt','Copy agent prompt','copy')+btn('copyText','Copy Markdown','agent')+btn('catalog','WORKFLOWS.md','import')+btn('rules','AGENTS.md','import')}</div>
@@ -473,7 +481,10 @@ async function action(code){
    design.inventory=[...new Set([...q.inventory,...design.inventory])];
    if(newInfo.existing.source&&design.source===newInfo.source)design.source=newInfo.existing.source;
   }
-  Object.assign(q,design);if(q.blank)syncSelection(q);else{addSuggestions(q);applyRules(q)}
+  Object.assign(q,design);
+  const preset=pickerPack(val('fpaPreset'));
+  if(preset)setBlocks(q,preset.keys,[preset.id]);
+  else if(q.blank)syncSelection(q);else{addSuggestions(q);applyRules(q)}
   const prior=newInfo.existing;
   if(newInfo.restore&&prior?.projectId&&$('keep')?.checked&&prior.wf===q.wf){
    q.projectId=prior.projectId;q.revision=prior.revision;
@@ -523,7 +534,8 @@ async function action(code){
  case 'saveTask':saveTask();break;
  case 'removeTask':{
   if(!await askConfirm('Remove this task and its note from this project?','Remove task',true))break;
-  checkpoint();for(const st of P.stages)st.tasks=st.tasks.filter(t=>t.id!==editing);commit();if(drawer)stageView(drawer);else closeDialog();break
+  checkpoint();keepEditedBlock(P,P.stages.find(st=>st.tasks.some(t=>t.id===editing)));
+  for(const st of P.stages)st.tasks=st.tasks.filter(t=>t.id!==editing);commit();if(drawer)stageView(drawer);else closeDialog();break
  }
  case 'trace':selected=k||(stage(selected)?selected:P.stages.find(x=>x.inputs.length>1)?.id||P.stages[0].id);tab='trace';closeDialog();render();break;
  case 'sequence':tab='map';render();break;
@@ -544,7 +556,11 @@ async function action(code){
  case 'three':openPicker('three');break;
  case 'blocks':openPicker();break;
  case 'blockGroup':pickerGroup=k;$('findBlock').value='';listBlocks();previewSelection();break;
- case 'unpick':picked.delete(k);listBlocks();previewSelection();break;
+ case 'unpick':pickBlock(k,false);listBlocks();previewSelection();break;
+ case 'keepBlock':
+  if(pickedOwners.manual.includes(k))pickedOwners.manual=pickedOwners.manual.filter(key=>key!==k);
+  else pickBlock(k,true);
+  previewSelection();break;
  case 'applyBlocks':await applySelection();break;
  case 'customBlock':{
   if(popup==='blocks'&&proposed&&markdown(proposed)!==markdown(P)){

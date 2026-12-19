@@ -16,7 +16,7 @@ function scopeBody(text){
   if(line==='## Project notes')break;
   if(note&&line.startsWith('    '))continue;
   note=line.startsWith('  - Note:');
-  if(note||!line.trim()||/^(?:<!-- Canvas |Project ID: |Export revision: )/.test(line))continue;
+  if(note||!line.trim()||/^(?:<!-- (?:Canvas|Selection) |Project ID: |Export revision: )/.test(line))continue;
   body.push(line.trimEnd().replace(/^- \[[ xX-]\] \*\*/,'- [ ] **'));
  }
  return body.join('\n');

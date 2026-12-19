@@ -37,6 +37,19 @@ Os nomes dos botões abaixo seguem a interface em inglês.
 
 Em **Models & blocks**, clique novamente em um modelo marcado para removê-lo. Se o modelo estiver parcialmente selecionado, o clique adiciona os blocos que faltam. Confira o resultado em **Preview READ.md** antes de clicar em **Apply selection**.
 
+## Como escolher um modelo de FP&A
+
+O indicador **Incluído** significa que os blocos já estão na seleção. Clique no modelo para mantê-lo de forma independente. Por exemplo, selecione o modelo de três demonstrações junto com o DCF para conservar as demonstrações ao remover o DCF. Use **Manter** para conservar um bloco individual. Em projetos antigos sem registro das escolhas, os blocos existentes são tratados como escolhas individuais.
+
+Ao combinar orçamento e projeções com as demonstrações, o realizado até o fechamento e a projeção dos períodos em aberto formam a estimativa atual. O orçamento aprovado permanece separado para comparação. No DCF, o agente deve conciliar o fluxo de caixa livre da firma (FCFF) antes de descontá-lo pelo WACC. Se faltar uma entrada, revise o alerta na tela e mantenha a verificação em aberto até confirmar a ligação e os dados de origem.
+
+Em **New project → Blank canvas → FP&A**, abra **FP&A model or project** ou mantenha a tela em branco. Para combinar opções em um projeto aberto, use **Models & blocks → FP&A**. Em telas pequenas, use as setas para alternar entre os dois grupos.
+
+- **Modelos principais** incluem três demonstrações, orçamento e projeções, fluxo de caixa descontado (DCF), análise de cenários e sensibilidade e orçamento base zero.
+- **Projetos** incluem plano operacional anual, preços e margens, equipe e capacidade, alocação de capital e ROI e automação de FP&A.
+
+O DCF usa os mesmos blocos em FP&A e Valuation. O projeto de automação descreve o mapeamento, os controles de atualização e a conciliação em paralelo. O HTML não conecta sistemas nem publica relatórios. Projetos antigos preservam as seleções e o progresso. Os [modelos anteriores](models.md#earlier-fpa-templates) continuam disponíveis para importação.
+
 ## Como pedir uma revisão independente
 
 1. Guarde o `READ.md` original. Peça ao agente que montou o modelo para entregar a planilha final, os registros de testes, o `READ - For Reviewer.md` e o `Reviewer Prompt.md` na pasta de saída autorizada ou como anexos. O primeiro arquivo Markdown registra as verificações declaradas pelo agente. O segundo orienta a revisão.

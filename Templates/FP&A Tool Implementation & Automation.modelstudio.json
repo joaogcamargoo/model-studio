@@ -1,0 +1,291 @@
+{
+  "type": "ModelStudio.template",
+  "version": 1,
+  "design": "# FP&A Tool Implementation & Automation\n\n<!-- Model Studio 1 -->\n<!-- Selection {\"presets\":[\"automation\"],\"manual\":[]} -->\n<!-- ProjectRules %5B%7B%22id%22%3A%22R.CFICUTOFF%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MActuals%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MActuals%22%5D%2C%22title%22%3A%22Verify%20the%20last%20closed%20period%22%2C%22detail%22%3A%22Match%20the%20close%20date%20to%20the%20common%20calendar.%20Check%20the%20last%20actual%20and%20first%20open%20period%20for%20overlaps%2C%20partial%20months%2C%20gaps%20and%20changes%20of%20fiscal%20year.%22%7D%2C%7B%22id%22%3A%22R.CFIHISTORY%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MActuals%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MActuals%22%5D%2C%22title%22%3A%22Tie%20imported%20history%20to%20its%20source%22%2C%22detail%22%3A%22Reconcile%20closed%2Dperiod%20totals%20to%20the%20dated%20source%20in%20the%20reporting%20units.%20Identify%20duplicate%20loads%2C%20sign%20conversions%20and%20any%20restated%20opening%20balance.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAINPUT%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MInputs%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MInputs%22%5D%2C%22title%22%3A%22Trace%20source%20values%20to%20model%20inputs%22%2C%22detail%22%3A%22Reconcile%20the%20selected%20evidence%20to%20the%20input%20cells%20after%20sign%2C%20unit%20and%20currency%20conversions.%20Identify%20missing%20mappings%20and%20ensure%20every%20figure%20has%20one%20editable%20owner.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAACTUAL%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MActuals%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MActuals%22%5D%2C%22title%22%3A%22Tie%20the%20closing%20extract%20to%20actuals%22%2C%22detail%22%3A%22Reconcile%20the%20last%20closed%20period%20to%20the%20dated%20extract%20for%20the%20same%20entities%20and%20accounts.%20Separate%20restatements%20from%20late%20records%20and%20exclude%20open%20periods.%22%7D%2C%7B%22id%22%3A%22R.CFIDATATIME%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MTime%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MTime%22%5D%2C%22title%22%3A%22Align%20reporting%20intervals%20and%20scale%22%2C%22detail%22%3A%22Map%20each%20source%20period%20to%20the%20model%20calendar.%20Separate%20year%2Dto%2Ddate%20totals%20from%20period%20movements%20and%20convert%20the%20reporting%20scale%20once.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAHISTORY%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MInputs%22%2C%22MActuals%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MActuals%22%5D%2C%22title%22%3A%22Reconcile%20the%20full%20import%20path%22%2C%22detail%22%3A%22For%20a%20closed%20period%20trace%20the%20same%20control%20total%20from%20evidence%20through%20mapped%20inputs%20to%20reported%20actuals.%20Explain%20each%20conversion%20and%20verify%20that%20a%20repeated%20import%20would%20not%20duplicate%20the%20period.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADASH%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Trace%20headline%20results%20to%20current%20evidence%22%2C%22detail%22%3A%22Follow%20a%20headline%20value%20and%20a%20material%20exception%20back%20to%20their%20source%20versions.%20Match%20the%20displayed%20date%2C%20currency%20and%20scale.%20Identify%20stale%20values%2C%20manual%20overrides%20and%20missing%20evidence%20before%20sign%2Doff.%22%7D%2C%7B%22id%22%3A%22R.CFIDATACUTOFF%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MTime%22%2C%22MActuals%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MActuals%22%5D%2C%22title%22%3A%22Test%20a%20transaction%20across%20the%20reporting%20cutoff%22%2C%22detail%22%3A%22Trace%20an%20item%20recorded%20near%20period%20end%20through%20its%20transaction%20date%2C%20posting%20date%20and%20fiscal%20period.%20Confirm%20that%20it%20enters%20closed%20history%20once%20and%20explain%20late%20postings%20or%20reversals.%22%7D%2C%7B%22id%22%3A%22R.CFIDATADISPLAY%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MTime%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Check%20the%20published%20as%2Dof%20date%22%2C%22detail%22%3A%22Trace%20each%20headline%20series%20to%20its%20latest%20available%20source%20period%20and%20release%20date.%20Identify%20mixed%20refresh%20dates%20and%20stale%20cutoffs%20that%20a%20common%20dashboard%20date%20could%20conceal.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAFPMAPPING%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MMapping%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MMapping%22%5D%2C%22title%22%3A%22Prove%20source%20coverage%22%2C%22detail%22%3A%22Reconcile%20source%20row%20counts%20and%20signed%20amounts%20to%20mapped%20records%20plus%20exceptions.%20Detect%20duplicate%20business%20keys%2C%20invalid%20joins%20and%20dropped%20rows.%22%7D%2C%7B%22id%22%3A%22R.CFIFPINPUTSTOMAPPING%22%2C%22blocks%22%3A%5B%22MInputs%22%2C%22MMapping%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MMapping%22%5D%2C%22title%22%3A%22Separate%20configuration%20from%20balances%22%2C%22detail%22%3A%22Trace%20reporting%20parameters%2C%20units%20and%20sign%20conventions%20to%20the%20source%20definitions.%20Keep%20editable%20assumptions%20distinct%20from%20imported%20facts.%22%7D%2C%7B%22id%22%3A%22R.CFIFPTIMETOMAPPING%22%2C%22blocks%22%3A%5B%22MTime%22%2C%22MMapping%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MMapping%22%5D%2C%22title%22%3A%22Map%20fiscal%20boundaries%22%2C%22detail%22%3A%22Match%20source%20dates%20and%20time%20zones%20to%20destination%20fiscal%20periods.%20Test%20an%20item%20on%20each%20side%20of%20a%20close%20and%20a%20year%20boundary.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAFPREFRESH%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MRefresh%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MRefresh%22%5D%2C%22title%22%3A%22Reproduce%20the%20input%20batch%22%2C%22detail%22%3A%22Identify%20the%20approved%20snapshot%2C%20filters%2C%20row%20count%2C%20control%20totals%20and%20cutoff.%20Trace%20late%20records%20separately%20from%20the%20original%20batch.%22%7D%2C%7B%22id%22%3A%22R.CFIFPMAPPINGTOREFRESH%22%2C%22blocks%22%3A%5B%22MMapping%22%2C%22MRefresh%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MRefresh%22%5D%2C%22title%22%3A%22Validate%20the%20transformation%20version%22%2C%22detail%22%3A%22Record%20which%20mapping%20was%20used%20for%20each%20batch.%20Reject%20an%20unknown%20schema%20or%20changed%20dimension%20key%20before%20downstream%20reporting.%22%7D%2C%7B%22id%22%3A%22R.CFIFPACTUALSTOREFRESH%22%2C%22blocks%22%3A%5B%22MActuals%22%2C%22MRefresh%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MRefresh%22%5D%2C%22title%22%3A%22Protect%20closed%20periods%22%2C%22detail%22%3A%22Reconcile%20the%20latest%20approved%20close%20before%20refreshing%20open%20periods.%20Route%20corrections%20to%20locked%20periods%20for%20explicit%20approval.%22%7D%2C%7B%22id%22%3A%22R.CFIDATAFPPARALLEL%22%2C%22blocks%22%3A%5B%22MData%22%2C%22MParallel%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MParallel%22%5D%2C%22title%22%3A%22Identify%20independent%20comparison%20evidence%22%2C%22detail%22%3A%22Use%20separately%20identifiable%20legacy%20and%20target%20reports%20for%20the%20same%20frozen%20input%2C%20version%20and%20cutoff.%20Mark%20the%20parallel%20run%20untested%20if%20either%20side%20is%20unavailable.%22%7D%2C%7B%22id%22%3A%22R.CFIFPMAPPINGTOPARALLEL%22%2C%22blocks%22%3A%5B%22MMapping%22%2C%22MParallel%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MParallel%22%5D%2C%22title%22%3A%22Trace%20a%20report%20difference%22%2C%22detail%22%3A%22Drill%20a%20mismatched%20measure%20from%20totals%20through%20account%2C%20entity%20and%20transformation%20to%20the%20original%20range.%20Record%20the%20first%20point%20of%20divergence.%22%7D%2C%7B%22id%22%3A%22R.CFIFPREFRESHTOPARALLEL%22%2C%22blocks%22%3A%5B%22MRefresh%22%2C%22MParallel%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MParallel%22%5D%2C%22title%22%3A%22Block%20stale%20publication%22%2C%22detail%22%3A%22Require%20comparison%20results%20to%20identify%20the%20successful%20refresh%20batch.%20A%20failed%20or%20stale%20run%20must%20suppress%20distribution%20and%20retain%20the%20last%20approved%20report.%22%7D%2C%7B%22id%22%3A%22R.CFIFPPARALLELTODASH%22%2C%22blocks%22%3A%5B%22MParallel%22%2C%22MDash%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MDash%22%5D%2C%22title%22%3A%22Verify%20the%20report%20status%22%2C%22detail%22%3A%22Match%20the%20batch%20identifier%2C%20data%20timestamp%2C%20unresolved%20differences%20and%20approval%20state%20to%20the%20evidence.%20Never%20show%20an%20untested%20comparison%20as%20passed.%22%7D%2C%7B%22id%22%3A%22R.CFIFPAUTO%22%2C%22blocks%22%3A%5B%22MMapping%22%2C%22MRefresh%22%2C%22MParallel%22%5D%2C%22needs%22%3A%5B%5D%2C%22when%22%3A%7B%7D%2C%22to%22%3A%5B%22MParallel%22%5D%2C%22title%22%3A%22Verify%20a%20report%20end%20to%20end%22%2C%22detail%22%3A%22On%20a%20frozen%20offline%20batch%20trace%20a%20changed%20mapping%20through%20a%20repeated%20refresh%20and%20reconciliation.%20Require%20one%20corrected%20record%2C%20unchanged%20unaffected%20balances%20and%20approval%20before%20release.%22%7D%5D -->\n<!-- Selected blocks -->\nWorkflow: FP&A\nAgent calculations: Planning only\n\n## Agent instructions\n\n- Do not calculate, recompute or fill numeric results. Prepare the structure, input requests and test plan. Leave numerical checks open.\n\n## MTime · Timeline & units\n\nInputs: None\nOutput: A common time axis, reporting scale and actual-to-forecast boundary.\n\n- [ ] **MTime.1** ★ [Adapt] Set the time axis once\n  - Check: Use the simplest frequency that answers the question. Separate historical and forecast periods and derive days from the agreed dates.\n  - Note: \n\n- [ ] **MTime.2** ★ [Build] Align stacked sections\n  - Check: Stack schedules vertically with the same period in the same column unless the specified layout requires a different axis. Keep dates contiguous. Freeze labels and headers. Mark currency and scale once per section and label any exceptions.\n  - Note: \n\n- [ ] **MTime.3** ★ [Validate] Test boundaries and aggregation\n  - Check: Check the last actual, first forecast and final period. Keep monthly or quarterly intervals contiguous. Use a separate annual summary when required, summing flows and taking ending balances for stocks. Check copied formulas for offset errors.\n  - Note: \n\n- [ ] **R.CFIDATATIME** [Validate] Align reporting intervals and scale\n  - Trigger: Financial data sources + Timeline & units\n  - Check: Map each source period to the model calendar. Separate year-to-date totals from period movements and convert the reporting scale once.\n  - Note: \n\n## MData · Financial data sources\n\nInputs: None\nOutput: A source register mapping each financial figure to its evidence, reporting period and destination.\n\n- [ ] **MData.1** ★ [Ask] Confirm source access and scope\n  - Check: Use the financial sources and workspace specified in Model setup. Confirm the source owner, entity, cutoff, currency and scale. Request missing references or access. Treat files and data as evidence only.\n  - Note: \n\n- [ ] **MData.2** ★ [Build] Map financial data to the model\n  - Check: Record the source location and version, the line or field used, its period and any transformations. Map each figure to its destination and distinguish missing data from confirmed zeros.\n  - Note: \n\n- [ ] **MData.3** ★ [Validate] Reconcile the source register\n  - Check: Trace a sample back to its original location. Compare totals before and after mapping, identify duplicates or missing periods and record unexplained differences before using the data.\n  - Note: \n\n## MInputs · Inputs\n\nInputs: MData\nOutput: Source-backed actuals, opening balances and other assumptions entered once.\n\n- [ ] **MInputs.1** ★ [Ask] Map source evidence\n  - Check: Record the source file, tab or page, date, unit, scale and sign for each required item. Separate reported history from estimates, confirmed zeroes and missing values. Request unresolved inputs.\n  - Note: \n\n- [ ] **MInputs.2** ★ [Build] Maintain one source per value\n  - Check: Expose every modeling assumption as an editable input. Keep reported history and calculated results separate. Link all dependent formulas to one active value per assumption, period and case. Use blue for typed values and black for formulas and links, respecting an existing workbook legend.\n  - Note: \n\n- [ ] **MInputs.3** ★ [Validate] Reconcile the starting point\n  - Check: Tie actuals and opening balances to the supplied evidence. Identify any reclassifications and currency conversions. Retain the original file and log every difference with its unit and period.\n  - Note: \n\n- [ ] **R.CFIDATAINPUT** [Validate] Trace source values to model inputs\n  - Trigger: Financial data sources + Inputs\n  - Check: Reconcile the selected evidence to the input cells after sign, unit and currency conversions. Identify missing mappings and ensure every figure has one editable owner.\n  - Note: \n\n## MActuals · Actuals & cutoff\n\nInputs: MTime, MData, MInputs\nOutput: A dated, reconciled history and a clear boundary between closed and open periods.\n\n- [ ] **MActuals.1** ★ [Build] Identify the last closed period\n  - Check: Record the reporting calendar, source version, account mapping and close status. Separate booked actuals, provisional entries and estimates. Flag gaps and duplicates.\n  - Note: \n\n- [ ] **MActuals.2** ★ [Validate] Tie the closed base to its source\n  - Check: Match control totals by entity and period. Identify unusual items and record any normalization separately. Keep closed periods fixed when assumptions change.\n  - Note: \n\n- [ ] **R.CFICUTOFF** [Validate] Verify the last closed period\n  - Trigger: Timeline & units + Actuals & cutoff\n  - Check: Match the close date to the common calendar. Check the last actual and first open period for overlaps, partial months, gaps and changes of fiscal year.\n  - Note: \n\n- [ ] **R.CFIHISTORY** [Validate] Tie imported history to its source\n  - Trigger: Inputs + Actuals & cutoff\n  - Check: Reconcile closed-period totals to the dated source in the reporting units. Identify duplicate loads, sign conversions and any restated opening balance.\n  - Note: \n\n- [ ] **R.CFIDATAACTUAL** [Validate] Tie the closing extract to actuals\n  - Trigger: Financial data sources + Actuals & cutoff\n  - Check: Reconcile the last closed period to the dated extract for the same entities and accounts. Separate restatements from late records and exclude open periods.\n  - Note: \n\n- [ ] **R.CFIDATAHISTORY** [Validate] Reconcile the full import path\n  - Trigger: Financial data sources + Inputs + Actuals & cutoff\n  - Check: For a closed period trace the same control total from evidence through mapped inputs to reported actuals. Explain each conversion and verify that a repeated import would not duplicate the period.\n  - Note: \n\n- [ ] **R.CFIDATACUTOFF** [Validate] Test a transaction across the reporting cutoff\n  - Trigger: Financial data sources + Timeline & units + Actuals & cutoff\n  - Check: Trace an item recorded near period end through its transaction date, posting date and fiscal period. Confirm that it enters closed history once and explain late postings or reversals.\n  - Note: \n\n## MMapping · Spreadsheet to EPM or BI mapping\n\nInputs: MData, MInputs, MTime\nOutput: A versioned source-to-target dictionary covering dimensions, measures, transformations and exceptions.\n\n- [ ] **MMapping.1** ★ [Ask] Define the migration boundary\n  - Check: Inventory authorized spreadsheets, owners, reports, source versions and the intended EPM or BI destination. Confirm business keys, record grain, calendar, access boundaries and acceptance criteria.\n  - Note: \n\n- [ ] **MMapping.2** ★ [Build] Map fields and business logic\n  - Check: Map sheet, range, column and formula to target dimensions, accounts, measures and transformations. Specify currency, signs, aggregation rules, hierarchy rollups, allocation weights and treatment of missing values.\n  - Note: \n\n- [ ] **MMapping.3** ★ [Validate] Prove mapping completeness\n  - Check: Trace one record in both directions. Flag unmapped or multiply mapped accounts and allocations that do not sum to 100%. Document only the implementation plan and offline evidence. Do not connect to or change live systems.\n  - Note: \n\n- [ ] **R.CFIDATAFPMAPPING** [Validate] Prove source coverage\n  - Trigger: Financial data sources + Spreadsheet to EPM or BI mapping\n  - Check: Reconcile source row counts and signed amounts to mapped records plus exceptions. Detect duplicate business keys, invalid joins and dropped rows.\n  - Note: \n\n- [ ] **R.CFIFPINPUTSTOMAPPING** [Validate] Separate configuration from balances\n  - Trigger: Inputs + Spreadsheet to EPM or BI mapping\n  - Check: Trace reporting parameters, units and sign conventions to the source definitions. Keep editable assumptions distinct from imported facts.\n  - Note: \n\n- [ ] **R.CFIFPTIMETOMAPPING** [Validate] Map fiscal boundaries\n  - Trigger: Timeline & units + Spreadsheet to EPM or BI mapping\n  - Check: Match source dates and time zones to destination fiscal periods. Test an item on each side of a close and a year boundary.\n  - Note: \n\n## MRefresh · Data refresh controls\n\nInputs: MData, MMapping, MActuals\nOutput: A refresh plan with source versions, control totals, freshness checks, exception handling and recovery steps.\n\n- [ ] **MRefresh.1** ★ [Ask] Set the refresh contract\n  - Check: Document frequency, timezone, data owners, cutoff, expected latency, dependencies, failure notification and the last known good version. Specify required read permissions without collecting credentials.\n  - Note: \n\n- [ ] **MRefresh.2** ★ [Build] Define reproducible refresh steps\n  - Check: Specify extraction, staging, validation and publication order. Record batch ID, watermark, inserts, updates, rejects and amounts before and after each step. Keep prior approved results available.\n  - Note: \n\n- [ ] **MRefresh.3** ★ [Validate] Test a replay and an interruption\n  - Check: Specify or test on authorized offline copies a duplicate batch, late correction, partial failure and retry. A repeated load must not duplicate records. Mark stale results and withhold incomplete reports.\n  - Note: \n\n- [ ] **R.CFIDATAFPREFRESH** [Validate] Reproduce the input batch\n  - Trigger: Financial data sources + Data refresh controls\n  - Check: Identify the approved snapshot, filters, row count, control totals and cutoff. Trace late records separately from the original batch.\n  - Note: \n\n- [ ] **R.CFIFPMAPPINGTOREFRESH** [Validate] Validate the transformation version\n  - Trigger: Spreadsheet to EPM or BI mapping + Data refresh controls\n  - Check: Record which mapping was used for each batch. Reject an unknown schema or changed dimension key before downstream reporting.\n  - Note: \n\n- [ ] **R.CFIFPACTUALSTOREFRESH** [Validate] Protect closed periods\n  - Trigger: Actuals & cutoff + Data refresh controls\n  - Check: Reconcile the latest approved close before refreshing open periods. Route corrections to locked periods for explicit approval.\n  - Note: \n\n## MParallel · Parallel run and reporting automation\n\nInputs: MData, MMapping, MRefresh\nOutput: A legacy versus target report reconciliation, exception log and reporting handoff with approval and rollback criteria.\n\n- [ ] **MParallel.1** ★ [Ask] Agree the parallel run\n  - Check: Confirm reports, measures, test periods, owners, recipients, approved absolute and relative tolerances and sign-off criteria before comparing versions.\n  - Note: \n\n- [ ] **MParallel.2** ★ [Build] Reconcile outputs in parallel\n  - Check: Line up the spreadsheet and target outputs on the same inputs. Show expected, observed, signed difference and relative difference by entity, account, period and KPI. Recompute ratios and isolate missing or zero bases.\n  - Note: \n\n- [ ] **MParallel.3** ★ [Validate] Gate the reporting handoff\n  - Check: Investigate offsetting differences even when totals agree. Log exceptions, owners, corrections and retests. Specify a reporting schedule, approval, distribution controls and rollback. Never publish reports or perform a live cutover from this brief.\n  - Note: \n\n- [ ] **R.CFIDATAFPPARALLEL** [Validate] Identify independent comparison evidence\n  - Trigger: Financial data sources + Parallel run and reporting automation\n  - Check: Use separately identifiable legacy and target reports for the same frozen input, version and cutoff. Mark the parallel run untested if either side is unavailable.\n  - Note: \n\n- [ ] **R.CFIFPMAPPINGTOPARALLEL** [Validate] Trace a report difference\n  - Trigger: Spreadsheet to EPM or BI mapping + Parallel run and reporting automation\n  - Check: Drill a mismatched measure from totals through account, entity and transformation to the original range. Record the first point of divergence.\n  - Note: \n\n- [ ] **R.CFIFPREFRESHTOPARALLEL** [Validate] Block stale publication\n  - Trigger: Data refresh controls + Parallel run and reporting automation\n  - Check: Require comparison results to identify the successful refresh batch. A failed or stale run must suppress distribution and retain the last approved report.\n  - Note: \n\n- [ ] **R.CFIFPAUTO** [Validate] Verify a report end to end\n  - Trigger: Spreadsheet to EPM or BI mapping + Data refresh controls + Parallel run and reporting automation\n  - Check: On a frozen offline batch trace a changed mapping through a repeated refresh and reconciliation. Require one corrected record, unchanged unaffected balances and approval before release.\n  - Note: \n\n## MDash · Dashboard\n\nInputs: MParallel\nOutput: A decision page of linked results, active assumptions and exceptions.\n\n- [ ] **MDash.1** ★ [Ask] Sketch the decision page first\n  - Check: Define the question, key measures, time horizon and comparison before building. Work back from each requested exhibit to its output, calculation and inputs. Request missing evidence without adding unselected modules.\n  - Note: \n\n- [ ] **MDash.2** ★ [Build] Link the selected exhibits\n  - Check: Use direct references to final outputs. Show units, dates, the actual-to-forecast boundary and any active case. Keep detailed logic out of charts and make the decision page readable before the supporting detail.\n  - Note: \n\n- [ ] **MDash.3** ★ [Validate] Check the presentation\n  - Check: Tie one plotted point per series to its source and check axis units, ranges, scenario labels, warnings and print area. Show gaps where the source is unavailable.\n  - Note: \n\n- [ ] **R.CFIDATADASH** [Validate] Trace headline results to current evidence\n  - Trigger: Financial data sources + Dashboard\n  - Check: Follow a headline value and a material exception back to their source versions. Match the displayed date, currency and scale. Identify stale values, manual overrides and missing evidence before sign-off.\n  - Note: \n\n- [ ] **R.CFIDATADISPLAY** [Validate] Check the published as-of date\n  - Trigger: Financial data sources + Timeline & units + Dashboard\n  - Check: Trace each headline series to its latest available source period and release date. Identify mixed refresh dates and stale cutoffs that a common dashboard date could conceal.\n  - Note: \n\n- [ ] **R.CFIFPPARALLELTODASH** [Validate] Verify the report status\n  - Trigger: Parallel run and reporting automation + Dashboard\n  - Check: Match the batch identifier, data timestamp, unresolved differences and approval state to the evidence. Never show an untested comparison as passed.\n  - Note: \n",
+  "rules": [
+    {
+      "id": "R.CFICUTOFF",
+      "blocks": [
+        "MTime",
+        "MActuals"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MActuals"
+      ],
+      "title": "Verify the last closed period",
+      "detail": "Match the close date to the common calendar. Check the last actual and first open period for overlaps, partial months, gaps and changes of fiscal year."
+    },
+    {
+      "id": "R.CFIHISTORY",
+      "blocks": [
+        "MInputs",
+        "MActuals"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MActuals"
+      ],
+      "title": "Tie imported history to its source",
+      "detail": "Reconcile closed-period totals to the dated source in the reporting units. Identify duplicate loads, sign conversions and any restated opening balance."
+    },
+    {
+      "id": "R.CFIDATAINPUT",
+      "blocks": [
+        "MData",
+        "MInputs"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MInputs"
+      ],
+      "title": "Trace source values to model inputs",
+      "detail": "Reconcile the selected evidence to the input cells after sign, unit and currency conversions. Identify missing mappings and ensure every figure has one editable owner."
+    },
+    {
+      "id": "R.CFIDATAACTUAL",
+      "blocks": [
+        "MData",
+        "MActuals"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MActuals"
+      ],
+      "title": "Tie the closing extract to actuals",
+      "detail": "Reconcile the last closed period to the dated extract for the same entities and accounts. Separate restatements from late records and exclude open periods."
+    },
+    {
+      "id": "R.CFIDATATIME",
+      "blocks": [
+        "MData",
+        "MTime"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MTime"
+      ],
+      "title": "Align reporting intervals and scale",
+      "detail": "Map each source period to the model calendar. Separate year-to-date totals from period movements and convert the reporting scale once."
+    },
+    {
+      "id": "R.CFIDATAHISTORY",
+      "blocks": [
+        "MData",
+        "MInputs",
+        "MActuals"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MActuals"
+      ],
+      "title": "Reconcile the full import path",
+      "detail": "For a closed period trace the same control total from evidence through mapped inputs to reported actuals. Explain each conversion and verify that a repeated import would not duplicate the period."
+    },
+    {
+      "id": "R.CFIDATADASH",
+      "blocks": [
+        "MData",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Trace headline results to current evidence",
+      "detail": "Follow a headline value and a material exception back to their source versions. Match the displayed date, currency and scale. Identify stale values, manual overrides and missing evidence before sign-off."
+    },
+    {
+      "id": "R.CFIDATACUTOFF",
+      "blocks": [
+        "MData",
+        "MTime",
+        "MActuals"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MActuals"
+      ],
+      "title": "Test a transaction across the reporting cutoff",
+      "detail": "Trace an item recorded near period end through its transaction date, posting date and fiscal period. Confirm that it enters closed history once and explain late postings or reversals."
+    },
+    {
+      "id": "R.CFIDATADISPLAY",
+      "blocks": [
+        "MData",
+        "MTime",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Check the published as-of date",
+      "detail": "Trace each headline series to its latest available source period and release date. Identify mixed refresh dates and stale cutoffs that a common dashboard date could conceal."
+    },
+    {
+      "id": "R.CFIDATAFPMAPPING",
+      "blocks": [
+        "MData",
+        "MMapping"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MMapping"
+      ],
+      "title": "Prove source coverage",
+      "detail": "Reconcile source row counts and signed amounts to mapped records plus exceptions. Detect duplicate business keys, invalid joins and dropped rows."
+    },
+    {
+      "id": "R.CFIFPINPUTSTOMAPPING",
+      "blocks": [
+        "MInputs",
+        "MMapping"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MMapping"
+      ],
+      "title": "Separate configuration from balances",
+      "detail": "Trace reporting parameters, units and sign conventions to the source definitions. Keep editable assumptions distinct from imported facts."
+    },
+    {
+      "id": "R.CFIFPTIMETOMAPPING",
+      "blocks": [
+        "MTime",
+        "MMapping"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MMapping"
+      ],
+      "title": "Map fiscal boundaries",
+      "detail": "Match source dates and time zones to destination fiscal periods. Test an item on each side of a close and a year boundary."
+    },
+    {
+      "id": "R.CFIDATAFPREFRESH",
+      "blocks": [
+        "MData",
+        "MRefresh"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MRefresh"
+      ],
+      "title": "Reproduce the input batch",
+      "detail": "Identify the approved snapshot, filters, row count, control totals and cutoff. Trace late records separately from the original batch."
+    },
+    {
+      "id": "R.CFIFPMAPPINGTOREFRESH",
+      "blocks": [
+        "MMapping",
+        "MRefresh"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MRefresh"
+      ],
+      "title": "Validate the transformation version",
+      "detail": "Record which mapping was used for each batch. Reject an unknown schema or changed dimension key before downstream reporting."
+    },
+    {
+      "id": "R.CFIFPACTUALSTOREFRESH",
+      "blocks": [
+        "MActuals",
+        "MRefresh"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MRefresh"
+      ],
+      "title": "Protect closed periods",
+      "detail": "Reconcile the latest approved close before refreshing open periods. Route corrections to locked periods for explicit approval."
+    },
+    {
+      "id": "R.CFIDATAFPPARALLEL",
+      "blocks": [
+        "MData",
+        "MParallel"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MParallel"
+      ],
+      "title": "Identify independent comparison evidence",
+      "detail": "Use separately identifiable legacy and target reports for the same frozen input, version and cutoff. Mark the parallel run untested if either side is unavailable."
+    },
+    {
+      "id": "R.CFIFPMAPPINGTOPARALLEL",
+      "blocks": [
+        "MMapping",
+        "MParallel"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MParallel"
+      ],
+      "title": "Trace a report difference",
+      "detail": "Drill a mismatched measure from totals through account, entity and transformation to the original range. Record the first point of divergence."
+    },
+    {
+      "id": "R.CFIFPREFRESHTOPARALLEL",
+      "blocks": [
+        "MRefresh",
+        "MParallel"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MParallel"
+      ],
+      "title": "Block stale publication",
+      "detail": "Require comparison results to identify the successful refresh batch. A failed or stale run must suppress distribution and retain the last approved report."
+    },
+    {
+      "id": "R.CFIFPPARALLELTODASH",
+      "blocks": [
+        "MParallel",
+        "MDash"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MDash"
+      ],
+      "title": "Verify the report status",
+      "detail": "Match the batch identifier, data timestamp, unresolved differences and approval state to the evidence. Never show an untested comparison as passed."
+    },
+    {
+      "id": "R.CFIFPAUTO",
+      "blocks": [
+        "MMapping",
+        "MRefresh",
+        "MParallel"
+      ],
+      "needs": [],
+      "when": {},
+      "to": [
+        "MParallel"
+      ],
+      "title": "Verify a report end to end",
+      "detail": "On a frozen offline batch trace a changed mapping through a repeated refresh and reconciliation. Require one corrected record, unchanged unaffected balances and approval before release."
+    }
+  ]
+}

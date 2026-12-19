@@ -15,12 +15,20 @@ const stageFor=new Map(blockLibrary().map(row=>[row.key,row.block.id]));
 const packs=Object.fromEntries(modelPacks.map(p=>[p.id,p.keys]));
 const exampleFiles={intro:'Intro to 3-Statement Modeling',cash:'CFI Figure 06 - Cash flow and DCF',retail:'Small Retailer Financial Analysis'};
 const examples=Object.keys(exampleFiles);
-const removals={budget:'MBudget',forecast:'MForecast',variance:'MVariance',lbo:'MReturns',dcf:'MTerminal',credit:'MCovenant',merger:'MPurchase'};
-const extended=Object.keys(removals);
+const groups={
+ fpa:['three','budgetForecast','dcf','scenarios','zbb','aop','pricing','capacity','allocation','automation'],
+ val:['dcf','lbo','credit','merger']
+};
+const visible=[...new Set([...groups.fpa,...groups.val])];
+const removals={
+ budgetForecast:'MPlanCycle',scenarios:'MCaseImpact',zbb:'MZeroBase',aop:'MAop',pricing:'MPricing',
+ capacity:'MWorkforce',allocation:'MAllocation',automation:'MParallel',
+ lbo:'MReturns',dcf:'MTerminal',credit:'MCovenant',merger:'MPurchase'
+};
+const extended=['budgetForecast','lbo','dcf','credit','merger'];
 const known={
  three,
- intro:'MCover MTime MDrivers MInputs MRevenue MCosts MWC MDep MAssets MDebt MTax MIs MEquity MCf MBs MDash'.split(' '),
- trend:'MProfit MUtil MLeverage MLiquidity MGrowth MTrend'.split(' ')
+ intro:'MCover MTime MDrivers MInputs MRevenue MCosts MWC MDep MAssets MDebt MTax MIs MEquity MCf MBs MDash'.split(' ')
 };
 const triggers={
  'R.CFIPROFIT':['MIs','MCf'],'R.CFIEARNINGS':['MIs','MBs'],
@@ -51,7 +59,7 @@ async function run(){
   const click=(key,scope='#overlay')=>el(scope+' [data-a="'+key+'"]:visible').first().click();
   const pick=id=>el('#blockList [data-block="'+id+'"]');
   const selected=()=>el('#scopeLive [data-a^="unpick:"]').evaluateAll(nodes=>nodes.map(n=>n.dataset.a.slice(7)).sort());
-  const preset=key=>el('#overlay [data-pack="'+key+'"]');
+  const preset=key=>el('#overlay [data-collection="'+(groups.val.includes(key)?'val':'fpa')+'"] [data-pack="'+key+'"]');
   const pack=key=>preset(key).click();
   const settled=()=>el('#overlay .dialog').waitFor({state:'detached'});
   const open=()=>click('blocks','#page');
@@ -118,20 +126,19 @@ async function run(){
   assert.deepEqual(await selected(),sorted(three),'The shortcut preselects exactly three statements');
   const sections=el('#pickPresets .preset-group');
   assert.deepEqual(await sections.evaluateAll(ns=>ns.map(n=>n.dataset.collection)),['fpa','val'],'Model picker sections');
-  assert.equal(await el('#pickPresets [data-pack]').count(),13);
+  assert.equal(await el('#pickPresets [data-pack]').count(),14);
   for(const group of ['fpa','val']){
    const section=el('#pickPresets [data-collection="'+group+'"]');
    assert(await section.locator('.preset-group-title').isVisible());
    const buttons=await section.locator('[data-pack]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.pack));
-   assert.deepEqual(buttons,modelPacks.filter(p=>p.group===group).map(p=>p.id),group+' model buttons');
-   assert.equal(buttons.at(-1),group==='fpa'?'trend':'merger');
+   assert.deepEqual(buttons,groups[group],group+' model buttons');
    assert(!buttons.some(key=>examples.includes(key)));
   }
   await pack('dcf');await pack('merger');
   assert.deepEqual(await selected(),sorted(new Set([...three,...packs.dcf,...packs.merger])),'Selections persist across desktop groups');
   await pack('dcf');
-  const remaining=sorted(packs.merger);
-  assert.deepEqual(await selected(),remaining,'Removing DCF clears nested statements but preserves all M&A blocks');
+  const remaining=sorted(new Set([...three,...packs.merger]));
+  assert.deepEqual(await selected(),remaining,'Removing DCF preserves the explicit Three shortcut and M&A');
   assert.equal(await preset('dcf').getAttribute('aria-pressed'),'false');
   assert.equal(await preset('merger').getAttribute('aria-pressed'),'true');
   checkDraft(await el('#scopeLive .pick-brief pre').textContent(),remaining);
@@ -139,16 +146,24 @@ async function run(){
   await page.setViewportSize({width:960,height:800});
   await open();
   assert.deepEqual(await el('[data-model-group]').evaluateAll(ns=>ns.map(n=>n.dataset.modelGroup)),['fpa','val']);
-  await el('#nextModels').click();await pack('capital');
-  await el('#nextModels').click();await pack('trend');
+  const visiblePage=()=>el('#pickPresets [data-pack]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.pack));
+  assert.deepEqual(await visiblePage(),groups.fpa.slice(0,5));
+  await pack('scenarios');await el('#nextModels').click();
+  assert.deepEqual(await visiblePage(),groups.fpa.slice(5));
+  await pack('allocation');
   await el('[data-model-group="val"]').click();await pack('credit');await pack('merger');
-  const mixedKeys=sorted(new Set([...packs.capital,...packs.trend,...packs.credit,...packs.merger]));
+  assert.deepEqual(await visiblePage(),groups.val);
+  const mixedKeys=sorted(new Set([...packs.scenarios,...packs.allocation,...packs.credit,...packs.merger]));
   assert.deepEqual(await selected(),mixedKeys,'Selections persist across model groups and pages');
   checkDraft(await el('#scopeLive .pick-brief pre').textContent(),mixedKeys);
+  await el('#findBlock').fill('automation');
+  assert.deepEqual(await visiblePage(),groups.fpa.slice(5),'Search opens the matching FP&A project page');
+  assert(await pick('MParallel').isVisible());
+  assert.deepEqual(await selected(),mixedKeys,'Search keeps the pending scope');
   await close();await page.setViewportSize({width:1366,height:860});
   for(const id of extended)assert(packs[id],'Missing '+id+' preset');
-  for(const [key,keys] of Object.entries(packs)){
-   if(examples.includes(key))continue;
+  for(const key of visible){
+   const keys=packs[key];
    await open();
    assert.deepEqual(await selected(),[],'Cancelled draft leaked into '+key);
    await pack(key);
@@ -165,7 +180,7 @@ async function run(){
    assert.equal(await el('#pickSummary .pick-rules > p:not(.hint)').count(),count,key+' preview shows every exported trigger');
    if(key==='dcf')assert.equal(await el('#pickSummary .pick-rules strong').textContent(),'Additional checks · '+count);
    assert.equal(await preset(key).getAttribute('aria-pressed'),'true');
-   if(extended.includes(key)){
+   if(removals[key]){
     const drop=removals[key];
     assert(keys.includes(drop),key+' has its own selectable block');
     await click('unpick:'+drop);
@@ -178,18 +193,17 @@ async function run(){
     assert.equal(await preset(key).getAttribute('aria-pressed'),'true');
     assert.equal(await preview.textContent(),complete,'Reapplying '+key+' restores the same draft');
    }
-   for(const nested of key==='dcf'?['three','scenarios']:key==='credit'?['three']:[]){
-    assert.equal(await preset(nested).getAttribute('aria-pressed'),'true');
-    await pack(nested);
-    const rest=keys.filter(k=>!packs[nested].includes(k));
-    assert.deepEqual(await selected(),sorted(rest));
-    checkDraft(await preview.textContent(),rest);
-    await pack(key);
+   if(key==='dcf')assert.equal(await preset('scenarios').getAttribute('aria-pressed'),'false','DCF alone does not include the operating scenario model');
+   if(key==='dcf'||key==='credit'){
+    assert.equal(await preset('three').getAttribute('aria-pressed'),'false','Included blocks do not select another preset');
+    await pack('three');
+    assert.deepEqual(await selected(),sorted(keys));
+    assert.equal(await preset('three').getAttribute('aria-pressed'),'true');
+    checkDraft(await preview.textContent(),keys);
+    await pack('three');
     assert.equal(await preview.textContent(),complete);
-   }
-   if(key==='credit'||key==='dcf'){
     await pack(key);
-    assert.deepEqual(await selected(),[],'Removing '+key+' clears its nested presets');
+    assert.deepEqual(await selected(),[],'Removing the only remaining preset clears its blocks');
     assert.equal(await preview.textContent(),'');
     assert(await preview.isHidden());
    }
@@ -364,7 +378,7 @@ async function run(){
   assert.match(upgraded,/^Model: DCF$/m);
   assert(upgraded.includes('Verified revenue source'),'Completing an old DCF preserves evidence');
   assert.deepEqual(errors,[]);
-  console.log('Passed statement combinations,',modelPacks.length,'packs, live READ.md previews, downloads, template reuse and deletion, removals and short-viewport theme checks.');
+  console.log('Passed statement combinations,',visible.length,'distinct picker models, live READ.md previews, downloads, template reuse and deletion, removals and short-viewport theme checks.');
  }finally{await browser.close()}
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

@@ -1,6 +1,7 @@
 # Three-statement model
 
 <!-- Model Studio 1 -->
+<!-- Selection {"presets":["three"],"manual":[]} -->
 <!-- Selected blocks -->
 <!-- Library fpa v3 -->
 Model: Three-statement model

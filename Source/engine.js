@@ -107,6 +107,7 @@ function markdown(p,portable=false){
  const includedRules=(portable?portableRules(p):p.customRules).filter(r=>!p.blank||reasons.has(r.id));
  if(includedRules.length)lines.splice(3,0,'<!-- ProjectRules '+encodeURIComponent(JSON.stringify(includedRules)).replace(/-/g,'%2D')+' -->');
  if(p.layout)lines.splice(3,0,'<!-- Canvas '+JSON.stringify(p.layout)+' -->');
+ if(p.blank&&p.owners?.presets.length)lines.splice(3,0,'<!-- Selection '+JSON.stringify(selectionOwners(p))+' -->');
  if(!portable&&p.designReference)lines.push(...referenceLines(p.designReference));
  for(const s of p.stages){
   lines.push('## '+s.id+' · '+flat(s.title),'','Inputs: '+(s.inputs.join(', ')||'None'),'Output: '+flat(s.output),'');
@@ -167,6 +168,9 @@ function parseMarkdown(text){
    }
    if(l==='<!-- Model Studio 1 -->')continue;
    if(l==='<!-- Selected blocks -->'){p.blank=true;continue}
+   if(!p.owners&&l.startsWith('<!-- Selection ')&&l.endsWith(' -->')){
+    p.owners=readOwners(l.slice('<!-- Selection '.length,-4));continue
+   }
    if((m=l.match(/^<!-- Library (fpa|val)(?: v([23456789]))? -->$/))&&(p.blank||p.wf===m[1])){p.wf=m[1];libraryVersion=Number(m[2]||1);continue}
    if(p.blank&&p.wf&&(l.startsWith('Model: ')||l.startsWith('Purpose: ')))continue;
    if(l.startsWith('<!-- ProjectRules ')&&l.endsWith(' -->')){
@@ -211,6 +215,7 @@ function parseMarkdown(text){
  validateDataChoice(p);
  Object.assign(p,selectedDataFields(p));
  if(p.blank)p.topics=blockTopics(p.stages);
+ if(p.owners)p.owners=selectionOwners(p);
  const matches=matchesFor(p);
  const reasons=new Map(matches.map(r=>[r.id,r.reason]));
  if(triggers.some(([id,line])=>!reasons.has(id)||line!=='  - Trigger: '+reasons.get(id)))throw Error('A trigger does not match the project. Change rules in Model setup.');
@@ -301,7 +306,7 @@ function fromPick(info,name,wf,keep){
  return p;
 }
 function catalog(){
- let m=['# Model Studio · Financial modeling workflows','','## Model specification','','Choose source types, workspace folder, starting model, output action, calculation permission, platform, layout, forecast method and build sequence under Model setup. Each project file records the selection and delivery location. A missing permission means planning only.','',...Object.values(specs).map(([label,rules])=>'- **'+label+'** — '+Object.keys(rules).join(' / ')),'','Choose **FP&A** for a budget, business plan or rolling forecast. Choose **Valuation** for the value of a non-financial business or an ownership interest. To run both, reconcile the operating forecast before using it in valuation.','','This is the reusable template. Track each engagement in its own Projects/project-name/READ.md. Preserve original task IDs when moving a stage. ★ flags essential checks. Complete other applicable tasks too. Follow the displayed sequence. IDs preserve the original references even when a task moves. Use Ask for evidence, Build for schedules, Adapt for project choices, Detail for exceptions and Validate for tests.','','## Execution order','','FP&A starts with the decision. Reconcile actuals before rolling a forecast, compare against the frozen budget, then review the release. In valuation, screen peers before estimating beta, use approved forecasts when available and choose discount timing before terminal value. Confirm the peer range after the DCF. Record independent review before publication.'];
+ let m=['# Model Studio · Financial modeling workflows','','## Model specification','','Choose source types, workspace folder, starting model, output action, calculation permission, platform, layout, forecast method and build sequence under Model setup. Each project file records the selection and delivery location. A missing permission means planning only.','',...Object.values(specs).map(([label,rules])=>'- **'+label+'** — '+Object.keys(rules).join(' / ')),'','Choose an **FP&A** model or project for planning, operating decisions or reporting controls. **Valuation** includes the same corporate DCF as FP&A. Use Capital Allocation & ROI Analysis for individual investments and portfolios.','','This is the reusable template. Track each engagement in its own Projects/project-name/READ.md. Preserve original task IDs when moving a stage. ★ flags essential checks. Complete other applicable tasks too. Follow the displayed sequence. IDs preserve the original references even when a task moves. Use Ask for evidence, Build for schedules, Adapt for project choices, Detail for exceptions and Validate for tests.','','## Execution order','','Follow the selected inputs, outputs and checks in READ.md. For a rolling forecast, reconcile the close and compare actuals with the approved baseline. For reporting automation, document the source mapping and validate a frozen parallel run before proposing a handoff. In valuation, screen peers before estimating beta, use approved forecasts when available and choose discount timing before terminal value. Confirm the peer range after the DCF. Record independent review before publication.'];
  m.splice(2,0,...catalogBlocks(),'','## Financial data sources','',...dataKinds.map(k=>'- **'+k.name+'** — '+k.direction),'',dataDirections.overlap,'');
  for(const wf of ['fpa','val']){
   const b=BOOK[wf],p=fresh(wf,'Template');

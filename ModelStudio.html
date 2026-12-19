@@ -350,27 +350,33 @@ summary{cursor:pointer;color:var(--teal)}
 .picker .dialog-header{padding-block:16px}
 .picker .dialog-foot{padding-block:12px}
 .picker .pick-layout{
- grid-template-columns:clamp(233px,21%,260px) minmax(0,1.48fr) minmax(0,1fr);
+ grid-template-columns:clamp(242px,23%,282px) minmax(0,1.48fr) minmax(0,1fr);
  grid-template-rows:minmax(0,1fr);height:min(70dvh,690px);
 }
 .preset-panel{
  display:flex;flex-direction:column;min-width:0;min-height:0;
  background:var(--base);border-right:1px solid var(--line);
 }
-.preset-title{padding:15px 14px 10px;border-bottom:1px solid var(--line)}
-.preset-title strong,.scope-head strong{font-size:13px;font-weight:600}
+.preset-title{padding:8px 10px;border-bottom:1px solid var(--line)}
+.scope-head strong{font-size:13px;font-weight:600}
 .preset-title small{font-size:12px;font-weight:470;margin-left:4px}
 .preset-unit{margin-right:13px;text-transform:capitalize}
-.preset-nav,.preset-groups{display:none}
+.preset-nav{display:none}
+.preset-groups{display:flex;align-items:center;gap:3px}
+.preset-groups button{font-size:12px;padding:6px 8px;border-radius:6px;color:var(--sub);transition:none}
+.preset-groups button:hover{background:var(--chrome)}
+.preset-groups button[aria-pressed=true]{background:var(--tint);color:var(--teal);font-weight:600}
 #pickPresets{
  overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;
  padding:0 10px 12px;scroll-padding-block:6px;
 }
 .preset-group-title{
- display:flex;align-items:center;gap:8px;font-size:12px;font-weight:615;
- line-height:1.3;margin:0;color:var(--sub);padding:13px 4px 7px;
+ display:flex;align-items:center;gap:8px;font-size:13px;font-weight:615;
+ line-height:1.3;margin:0;color:var(--ink);padding:13px 4px 7px;
 }
 .preset-group-title::after{content:'';height:1px;flex:1;background:var(--line)}
+.preset-subtitle{font-size:12px;font-weight:550;color:var(--sub);line-height:1.35;margin:0;padding:0 4px 6px}
+.preset-section+.preset-section .preset-subtitle{padding-top:13px}
 .preset-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .pick-preset{
  display:flex;align-items:center;min-width:0;gap:7px;min-height:33px;padding:7px 8px;
@@ -379,7 +385,7 @@ summary{cursor:pointer;color:var(--teal)}
 .pick-preset:hover{border-color:var(--teal)}
 .pick-preset.complete{background:var(--tint);border-color:color-mix(in srgb,var(--teal) 65%,var(--line))}
 .pick-preset svg{width:16px;height:16px;color:var(--teal)}
-.pick-preset strong{display:block;font-weight:570;font-size:12.5px;line-height:1.3;overflow-wrap:anywhere}
+.pick-preset strong{display:block;font-weight:570;font-size:12.5px;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
 .pick-preset .preset-status{font-size:11.5px;color:var(--muted);font-weight:470;font-variant-numeric:tabular-nums}
 .pick-preset .preset-mark svg{width:14px;height:14px}
 .pick-preset.complete .preset-status{color:var(--teal)}
@@ -439,7 +445,7 @@ summary{cursor:pointer;color:var(--teal)}
  #pickSummary{padding-inline:14px}
 }
 @media(min-width:1031px) and (max-height:800px){
- .preset-title{padding-block:10px 7px}
+ .preset-title{padding-block:5px}
  .preset-group-title{padding-block:8px 5px}
  .preset-grid{gap:3px}
  .pick-preset{padding-block:5px;min-height:31px}
@@ -448,17 +454,17 @@ summary{cursor:pointer;color:var(--teal)}
  .picker .pick-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
  .preset-panel{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
  .preset-title{padding:5px 12px 2px;border:0;gap:4px}
- .preset-title>strong,.preset-unit,.preset-group-title,.preset-group.off-group,.pick-preset.off-page{display:none}
- .preset-groups,.preset-nav{display:flex;align-items:center;gap:3px}
- .preset-groups button{font-size:12px;padding:6px 8px;border-radius:6px;color:var(--sub)}
- .preset-groups button:hover{background:var(--chrome)}
- .preset-groups button[aria-pressed=true]{background:var(--tint);color:var(--teal);font-weight:600}
+ .preset-unit,.preset-group-title,.preset-group.off-group,.preset-section.off-page{display:none}
+ .preset-section+.preset-section .preset-subtitle{padding-top:0}
+ .preset-nav{display:flex;align-items:center;gap:3px}
  .preset-nav button{width:30px;height:27px;border-radius:6px;color:var(--teal)}
  .preset-nav button:hover{background:var(--chrome)}
  .preset-nav small{margin:0;font-variant-numeric:tabular-nums}
  #pickPresets{padding:3px 14px 9px}
  .preset-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- .pick-preset{padding:7px 9px;gap:7px}
+ [data-collection="fpa"] .preset-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .pick-preset{padding:7px;gap:5px}
+ .pick-preset>svg,.pick-preset .preset-status{display:none}
  .pick-brief pre{max-height:26dvh}
 }
 @media(max-width:780px){
@@ -482,12 +488,12 @@ summary{cursor:pointer;color:var(--teal)}
  .picker .pick-main #findBlock{font-size:13px;padding-block:7px}
  #pickPresets{padding:2px 12px 8px}
  .pick-preset{padding:8px;gap:5px}
- .pick-preset>svg,.pick-preset .preset-status{display:none}
  .pick-preset strong{font-size:12px}
  .pick-side .picked-item{font-size:12px}
 }
 @media(max-width:640px){
- .preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .preset-grid,[data-collection="fpa"] .preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pick-preset:last-child:nth-child(odd){grid-column:1/-1}
  .pick-preset{padding:6px 8px;min-height:34px}
 }
 @media(max-width:385px){
@@ -2821,6 +2827,20 @@ function registerSetupChecks(){
  const create='Create new model',update='Update existing model';
  const blank='Blank template',partial='Partly filled',filled='Filled model';
 
+ group({calculations:build},[
+  ['FPACLOSE','MPlanCycle','Test a close in a disposable copy','Close a partial quarter, rerun and restore. Confirm the frozen budget stays fixed and quarterly actuals advance only once.'],
+  ['FPACASE','MCaseImpact','Change the case without overwriting the baseline','Exercise each supported case with one selector. After restoration compare the driver cells and all result deltas to the original base.'],
+  ['FPAPACKAGE','MZeroBase','Test a funding request','On a copy change the minimum service requirement. Only the relevant package cost should move. The approval must remain independent.'],
+  ['FPASPLIT','MSpendPlan','Test a partial approval','Phase a supported partial award. Compare the funded and deferred totals to the request and restore the prior approval.'],
+  ['FPACONSOL','MAop','Test a department replacement','Replace a draft submission in a copy. Require the original to drop out of the rollup and unrelated departments to remain fixed.'],
+  ['FPAPRICE','MPricing','Test a single price adjustment','Change a segment discount in a copy. Recompute net unit price and group contribution, then restore the base discount.'],
+  ['FPAHIRE','MWorkforce','Test a postponed hire','Delay a start to the next period and restore it. Verify paid and productive hours separately through the end of the ramp.'],
+  ['FPAPORT','MAllocation','Test the capital limit','On a copy vary the capital ceiling across a documented commitment. Verify the shortfall and keep approvals unchanged.'],
+  ['FPAMAP','MMapping','Test an unmapped key offline','On a disposable extract isolate one unmatched code. Preserve its original amount in the exception total and restore the mapping.'],
+  ['FPALOAD','MRefresh','Simulate a refresh failure offline','On a copy interrupt one input. Preserve the last good dataset and verify that rerunning the same batch cannot duplicate it.'],
+  ['FPAREPORT','MParallel','Simulate an out-of-tolerance report','Test an offsetting pair on an offline copy. Both exceptions must remain visible despite a zero total difference. Restore the original inputs.']
+ ]);
+
  // Starting point. Map evidence and formulas before relying on existing results.
  group({model:'No model yet'},[
   ['NEWINPUT','MInputs','Establish the opening input list','Distinguish opening balances supported by records from new assumptions. For each missing opening value, identify the evidence needed before the first projected period can run.'],
@@ -4079,6 +4099,7 @@ function markdown(p,portable=false){
  const includedRules=(portable?portableRules(p):p.customRules).filter(r=>!p.blank||reasons.has(r.id));
  if(includedRules.length)lines.splice(3,0,'<!-- ProjectRules '+encodeURIComponent(JSON.stringify(includedRules)).replace(/-/g,'%2D')+' -->');
  if(p.layout)lines.splice(3,0,'<!-- Canvas '+JSON.stringify(p.layout)+' -->');
+ if(p.blank&&p.owners?.presets.length)lines.splice(3,0,'<!-- Selection '+JSON.stringify(selectionOwners(p))+' -->');
  if(!portable&&p.designReference)lines.push(...referenceLines(p.designReference));
  for(const s of p.stages){
   lines.push('## '+s.id+' · '+flat(s.title),'','Inputs: '+(s.inputs.join(', ')||'None'),'Output: '+flat(s.output),'');
@@ -4139,6 +4160,9 @@ function parseMarkdown(text){
    }
    if(l==='<!-- Model Studio 1 -->')continue;
    if(l==='<!-- Selected blocks -->'){p.blank=true;continue}
+   if(!p.owners&&l.startsWith('<!-- Selection ')&&l.endsWith(' -->')){
+    p.owners=readOwners(l.slice('<!-- Selection '.length,-4));continue
+   }
    if((m=l.match(/^<!-- Library (fpa|val)(?: v([23456789]))? -->$/))&&(p.blank||p.wf===m[1])){p.wf=m[1];libraryVersion=Number(m[2]||1);continue}
    if(p.blank&&p.wf&&(l.startsWith('Model: ')||l.startsWith('Purpose: ')))continue;
    if(l.startsWith('<!-- ProjectRules ')&&l.endsWith(' -->')){
@@ -4183,6 +4207,7 @@ function parseMarkdown(text){
  validateDataChoice(p);
  Object.assign(p,selectedDataFields(p));
  if(p.blank)p.topics=blockTopics(p.stages);
+ if(p.owners)p.owners=selectionOwners(p);
  const matches=matchesFor(p);
  const reasons=new Map(matches.map(r=>[r.id,r.reason]));
  if(triggers.some(([id,line])=>!reasons.has(id)||line!=='  - Trigger: '+reasons.get(id)))throw Error('A trigger does not match the project. Change rules in Model setup.');
@@ -4273,7 +4298,7 @@ function fromPick(info,name,wf,keep){
  return p;
 }
 function catalog(){
- let m=['# Model Studio · Financial modeling workflows','','## Model specification','','Choose source types, workspace folder, starting model, output action, calculation permission, platform, layout, forecast method and build sequence under Model setup. Each project file records the selection and delivery location. A missing permission means planning only.','',...Object.values(specs).map(([label,rules])=>'- **'+label+'** — '+Object.keys(rules).join(' / ')),'','Choose **FP&A** for a budget, business plan or rolling forecast. Choose **Valuation** for the value of a non-financial business or an ownership interest. To run both, reconcile the operating forecast before using it in valuation.','','This is the reusable template. Track each engagement in its own Projects/project-name/READ.md. Preserve original task IDs when moving a stage. ★ flags essential checks. Complete other applicable tasks too. Follow the displayed sequence. IDs preserve the original references even when a task moves. Use Ask for evidence, Build for schedules, Adapt for project choices, Detail for exceptions and Validate for tests.','','## Execution order','','FP&A starts with the decision. Reconcile actuals before rolling a forecast, compare against the frozen budget, then review the release. In valuation, screen peers before estimating beta, use approved forecasts when available and choose discount timing before terminal value. Confirm the peer range after the DCF. Record independent review before publication.'];
+ let m=['# Model Studio · Financial modeling workflows','','## Model specification','','Choose source types, workspace folder, starting model, output action, calculation permission, platform, layout, forecast method and build sequence under Model setup. Each project file records the selection and delivery location. A missing permission means planning only.','',...Object.values(specs).map(([label,rules])=>'- **'+label+'** — '+Object.keys(rules).join(' / ')),'','Choose an **FP&A** model or project for planning, operating decisions or reporting controls. **Valuation** includes the same corporate DCF as FP&A. Use Capital Allocation & ROI Analysis for individual investments and portfolios.','','This is the reusable template. Track each engagement in its own Projects/project-name/READ.md. Preserve original task IDs when moving a stage. ★ flags essential checks. Complete other applicable tasks too. Follow the displayed sequence. IDs preserve the original references even when a task moves. Use Ask for evidence, Build for schedules, Adapt for project choices, Detail for exceptions and Validate for tests.','','## Execution order','','Follow the selected inputs, outputs and checks in READ.md. For a rolling forecast, reconcile the close and compare actuals with the approved baseline. For reporting automation, document the source mapping and validate a frozen parallel run before proposing a handoff. In valuation, screen peers before estimating beta, use approved forecasts when available and choose discount timing before terminal value. Confirm the peer range after the DCF. Record independent review before publication.'];
  m.splice(2,0,...catalogBlocks(),'','## Financial data sources','',...dataKinds.map(k=>'- **'+k.name+'** — '+k.direction),'',dataDirections.overlap,'');
  for(const wf of ['fpa','val']){
   const b=BOOK[wf],p=fresh(wf,'Template');
@@ -4770,6 +4795,13 @@ function registerReferenceInteractions(){
  const excel='Excel',sheets='Google Sheets',numbers='Numbers',python='Python';
  const horizontal='Horizontal',vertical='Vertical',hybrid='Hybrid';
  const top='Top-down',bottom='Bottom-up',summary='Top to bottom',detail='Bottom to top';
+
+ group('method',{calculations:build,outputAction:create},[
+  ['FPAPERIOD','MPlanCycle/MAop','Reconcile the planning calendar','Map the example’s close boundary and fiscal rollup to the selected plan. Keep the target year, approved versions and actuals independent of example data.'],
+  ['FPADRIVER','MCaseImpact/MPricing/MWorkforce','Verify the driver definitions','Match the unit, timing, population and calculation of each borrowed driver to the target. Rebuild one effect using the target inputs and identify any changed denominator.'],
+  ['FPALIMIT','MZeroBase/MSpendPlan/MAllocation','Keep decisions separate from the example','Trace how the example handles eligibility, funding and approvals. Retain only the method and reconcile to the actual decisions and limits for this project.'],
+  ['FPALOAD','MMapping/MRefresh/MParallel','Separate the example from the reporting process','Map the example reporting logic to the target field definitions. Exclude example connections and schedules. Verify with a frozen offline comparison.']
+ ]);
 
  // A new design, a protected master and a populated baseline have different constraints.
  group('structure',{model:none,calculations:plan,outputAction:create},[
@@ -5681,25 +5713,248 @@ function registerInteractionChecks(){
  return new Set(rows.map(row=>whenTogether(...row)));
 }
 
+// Each picker entry resolves to one canonical preset, including the shared Valuation DCF.
+const fpaSections={
+ core:['three','budgetForecast','dcf','scenarios','zbb'],
+ projects:['aop','pricing','capacity','allocation','automation']
+};
+function fpaPack(id,en,pt,description,descricao,keys){
+ return {id,group:'fpa',title:modelText(en,pt),description:modelText(description,descricao),keys:keys.split(' ')};
+}
+const fpaPacks=[
+ fpaPack('budgetForecast','Budgeting & Forecasting','Orçamento e projeções',
+  'Compare monthly and quarterly actuals with the approved budget, explain variances and roll the forecast forward.',
+  'Compare o realizado mensal e trimestral com o orçamento aprovado, explique desvios e atualize a previsão contínua.',
+  'MTime MData MInputs MDrivers MActuals MStaff MRevenue MCosts MDep MBudget MForecast MVariance MRevision MPlanCycle MDash'),
+ fpaPack('scenarios','Scenario & Sensitivity Analysis','Análise de cenários e sensibilidade',
+  'Compare base, upside and downside operating results and isolate the effect of individual drivers.',
+  'Compare os resultados nos cenários base, otimista e pessimista e isole o efeito de cada variável.',
+  'MTime MDrivers MInputs MScenario MOperating MRevenue MCosts MCaseImpact MSensitivity MDash'),
+ fpaPack('zbb','Zero-Based Budgeting (ZBB)','Orçamento base zero (OBZ)',
+  'Justify each expense from business needs, rank spending requests and phase only approved funding.',
+  'Justifique cada despesa pela necessidade do negócio, priorize solicitações e distribua apenas os gastos aprovados.',
+  'MTime MData MInputs MDrivers MZeroBase MSpendPlan MDash'),
+ fpaPack('aop','Annual Operating Plan (AOP)','Plano operacional anual (AOP)',
+  'Roll departmental budgets into a fiscal-year operating plan and reconcile it to company targets.',
+  'Consolide orçamentos departamentais no plano do exercício e concilie os resultados com as metas da empresa.',
+  'MTime MData MInputs MDrivers MStaff MRevenue MCosts MDep MBudget MAop MDash'),
+ fpaPack('pricing','Pricing & Margin Optimization','Otimização de preços e margens',
+  'Compare price options using unit economics, cost of goods sold and margin by customer or segment.',
+  'Compare preços com base na economia unitária, no custo das vendas e na margem por cliente ou segmento.',
+  'MTime MData MInputs MDrivers MOperating MRevenue MCosts MPricing MSensitivity MDash'),
+ fpaPack('capacity','Headcount & Capacity Planning','Planejamento de equipe e capacidade',
+  'Connect hiring dates, pay and benefits to the productivity ramp, demand and available capacity.',
+  'Relacione datas de contratação, salários e benefícios à evolução da produtividade, à demanda e à capacidade disponível.',
+  'MTime MData MInputs MDrivers MStaff MWorkforce MDash'),
+ fpaPack('allocation','Capital Allocation & ROI Analysis','Alocação de capital e análise de ROI',
+  'Compare CapEx, launch or expansion proposals using incremental cash flows, payback, IRR and available capital.',
+  'Compare investimentos, lançamentos e expansões por fluxos incrementais, prazo de retorno, TIR e capital disponível.',
+  'MTime MData MInputs MDrivers MInvestment MProjectReturn MAllocation MSensitivity MDash'),
+ fpaPack('automation','FP&A Tool Implementation & Automation','Implantação de ferramentas e automação de FP&A',
+  'Map spreadsheets to EPM or BI, specify refresh controls and reconcile a parallel reporting run before cutover.',
+  'Mapeie planilhas para EPM ou BI, defina controles de atualização e concilie relatórios em paralelo antes da transição.',
+  'MTime MData MInputs MActuals MMapping MRefresh MParallel MDash')
+];
+
+// Direct links are declared with their individual tie-outs. Selection intersects them
+// with the chosen stages, so a standalone block never silently expands the scope.
+const fpaLinks=[];
+function registerFpaBlocks(){
+ function add(id,group,icon,en,pt,output,aliases,links,tasks){
+  moduleRow(id,group,icon,modelText(en,pt),output,Object.keys(links).join(' '),'FP&A · '+modelText(en,pt),aliases,tasks);
+  for(const [input,[title,detail]] of Object.entries(links))fpaLinks.push([input,id,title,detail]);
+ }
+ add('MPlanCycle','analysis','compare','Budget and forecast comparison','Comparação entre orçamento e previsão',
+  'Monthly, quarterly and year-to-date actual versus budget, plus a current fiscal-year outlook and rolling horizon.',
+  'budgeting forecasting actuals budget variance rolling forecast orçamento realizado trimestre', {
+   MData:['Identify comparable releases','Check the source entity, account, currency, fiscal calendar, version and close flag before joining actuals, budget and outlook. Report unmatched keys.'],
+   MActuals:['Respect the close boundary','Use posted actuals only through the approved close. A missing closed result stays flagged. Never fill it from a forecast or treat an open month as zero.'],
+   MBudget:['Protect the comparison baseline','Match each month to the approved budget vintage. Reforecasting must leave its values, version and approval date unchanged.'],
+   MVariance:['Rebuild the quarterly variance','Sum the signed monthly effects and residual for closed months and tie them to actual less budget for those same months. Recompute percentages from totals.'],
+   MForecast:['Keep the fiscal outlook separate','Tie the fiscal-year outlook to closed actuals plus the remaining open months. Keep appended months outside the year in the rolling view only.'],
+   MRevision:['Separate variance from revision','Explain changes against the last forecast separately from misses against the approved budget. Never add the two bridges.']
+  },[
+   ['Ask','Identify the approved versions','Record the fiscal calendar, account and department keys, last close, locked budget, previous forecast and update cadence. Ask which version governs any conflicting period.'],
+   ['Build','Show monthly and quarterly performance','Align actual, budget and current forecast by account and period. Calculate actual less budget, percentage variance on a meaningful nonzero base and favorable or adverse impact. Label partial quarters and compare only matching months.'],
+   ['Validate','Repeat the close','For one newly closed month, replace its forecast once and add one month at the far end. Repeating the same close must leave history, horizon and year-to-date results unchanged. Sum flows, use ending balances and recompute rates from their components.']
+  ]);
+ add('MCaseImpact','analysis','fork','Operating impact by scenario','Impacto operacional por cenário',
+  'A side-by-side operating comparison and a bridge from the base case to the upside and downside.',
+  'scenario sensitivity price churn inflation cenário preço cancelamento inflação',{
+   MData:['Check the case evidence','Match each base driver to its dated source and separate supported ranges from management targets and analyst estimates.'],
+   MScenario:['Check the case switch','Switch one case at a time under the permitted test scope. Require the complete driver set for that case and restore the exact base results.'],
+   MOperating:['Apply each shock once','Trace opening units, additions and churn to billable units where applicable. Check that a driver already net of attrition is not reduced again.'],
+   MRevenue:['Rebuild scenario sales','Reconcile realized unit price times sold volume by segment to each case. Check effective dates and discounts in the first changed period.'],
+   MCosts:['Rebuild scenario costs','Apply inflation to eligible unit costs from the effective date. Separate fixed and volume effects. Compare the case subtotal to its cost schedule.']
+  },[
+   ['Ask','Choose the metric and shocks','Confirm the target result, base values, units, timing and supported ranges for relevant drivers such as price, churn and inflation. Record which changes move together.'],
+   ['Build','Compare three complete cases','Use one calculation path for base, upside and downside. Show assumptions, volume, net revenue, cost of sales, gross profit and margin for each period and case. Show changes from base in currency and percentage points.'],
+   ['Validate','Explain the movement from base','Bridge price, volume, mix and cost effects to the change in profit. Assign interaction effects once. With no shocks all cases must match. Flag negative quantities and rates outside their valid domains.']
+  ]);
+ add('MZeroBase','schedules','list','Zero-based spending requests','Solicitações de gastos em base zero',
+  'A ranked register of decision packages with cost, owner, business need, alternatives and approval status.',
+  'ZBB zero based budgeting OBZ justificativa pacotes de decisão',{
+   MData:['Verify supporting documents','Trace minimum service requirements, contractual obligations and rate quotes to dated records. Keep unsupported amounts separate from approvals.'],
+   MInputs:['Reprice a spending request','Recompute one request from its supported quantity, rate, frequency and effective dates. Reconcile one-time and recurring components.'],
+   MDrivers:['Test service levels','Compare the minimum and proposed service levels using the same driver definitions. Avoid charging both a full package and its incremental upgrade.']
+  },[
+   ['Ask','Start each request at zero','Identify the business need, responsible owner, minimum service, expected benefit, consequences of no funding and alternatives. Document unavoidable commitments. Prior spend is comparison evidence only.'],
+   ['Build','Cost decision packages','Give each request a unique ID, department and account. Build cost from required activities, quantities and rates. Separate committed and discretionary amounts, one-time costs and recurring run rate.'],
+   ['Validate','Challenge inherited spending','Reject prior budget plus growth as a justification. Identify duplicate benefits, overlapping requests, exclusive options and unsupported quantities. Record priority, approval and the approved amount separately.']
+  ]);
+ add('MSpendPlan','analysis','target','Approved spending plan','Plano de gastos aprovado',
+  'Approved spend by month, account and owner, unfunded needs and remaining spending authority.',
+  'ZBB funding envelope spend priority limite orçamento aprovado',{
+   MData:['Verify funding authority','Match the spending ceiling and approval status to the dated authorization. Flag changes after sign-off.'],
+   MZeroBase:['Trace approved IDs','Match phased amounts to the approved amount of each package. Exclude rejected, pending and superseded requests from funded totals. Flag partial approvals.'],
+   MTime:['Check phasing','Reconcile active months and one-time payments to the fiscal calendar. Prorate only where the agreement requires it.']
+  },[
+   ['Build','Allocate the approved envelope','Rank requests under the approved criteria. Phase funded amounts by service date, account and owner. Show rejected or deferred needs, constraints and unused authority by period.'],
+   ['Validate','Reconcile the funding limit','Approved allocations plus remaining authority must equal the approved ceiling. Show any overrun explicitly. Reconcile the owner, account and period totals to one register.']
+  ]);
+ add('MAop','analysis','layers','Department consolidation','Consolidação departamental',
+  'A signed-off fiscal-year operating plan by department with eliminations and a bridge to company targets.',
+  'AOP annual operating plan fiscal year rollup planejamento anual departamento',{
+   MData:['Check the submission register','Match approved versions to the list of departments. Identify missing submissions, duplicates and late replacements before consolidation.'],
+   MBudget:['Consolidate the same fiscal year','Align the departmental monthly budgets to one period calendar, chart of accounts and currency. Reconcile the sum before and after eliminations.'],
+   MStaff:['Reconcile resource ownership','Tie hiring and payroll to a single cost center per allocation. Transfers and shared roles must sum to the underlying payroll charge once.']
+  },[
+   ['Ask','Set fiscal-year targets','Obtain owners, submission versions, approval deadlines, reporting currency, revenue and profit targets, expense ceilings and allocation bases. Keep draft departments visible.'],
+   ['Build','Roll up departmental plans','Map submissions to common lines. Aggregate sales, direct costs, payroll, overhead and depreciation. Eliminate interdepartmental charges in pairs and show corporate adjustments separately.'],
+   ['Validate','Explain the gap to target','Tie monthly and quarterly flows to the fiscal-year plan. Reconcile department totals plus adjustments less eliminations to the company. Show target gaps with actions and owners. Do not plug the difference.']
+  ]);
+ add('MPricing','analysis','percent','Unit economics and segment margin','Economia unitária e margem por segmento',
+  'A price waterfall and customer or segment profitability table with price alternatives and required volumes.',
+  'pricing price waterfall unit margin optimization contribution COGS cliente preço margem descontos',{
+   MData:['Match transactions to customers','Tie invoice lines, returns and rebates to product and customer keys in the same period. Flag unassigned sales and duplicate credits.'],
+   MRevenue:['Reconcile realized prices','Rebuild net sales by segment from list value less discounts, returns and rebates. Compare the total with the revenue schedule.'],
+   MCosts:['Separate COGS from cost to serve','Reconcile product costs to COGS and trace incremental service costs separately. Prevent an expense included in unit cost from appearing again.'],
+   MOperating:['Test the volume response','Compare unchanged-volume and supported volume-response cases under the same mix and capacity. Flag an unsupported elasticity instead of assuming one.']
+  },[
+   ['Ask','Define comparable sales units','Choose product, customer or segment grain, net price basis, volume, variable unit cost, directly attributable service costs and any agreed allocation basis. Identify price or capacity constraints.'],
+   ['Build','Calculate unit and segment margins','Compute realized price as net sales divided by units sold. Show gross profit as net sales less COGS, and contribution as net sales less variable costs including variable cost to serve. Show allocated fixed costs separately.'],
+   ['Build','Compare pricing alternatives','For each supported price option show expected volume, contribution per unit and total contribution. Divide baseline contribution by positive proposed unit contribution to find volume needed to preserve profit with fixed costs unchanged.'],
+   ['Validate','Reconcile the mix','Recompute overall margin from total profit divided by total net sales. Flag zero denominators, loss-making segments and infeasible volumes. Tie customer and segment totals back to the same population.']
+  ]);
+ add('MWorkforce','schedules','layers','Productivity ramp and capacity','Produtividade e capacidade',
+  'Paid and productive FTEs, fully loaded payroll, available output and unmet demand by team and period.',
+  'headcount capacity planning ramp hiring equipe produtividade vagas benefícios',{
+   MData:['Check the roster source','Match active positions, start and exit dates, pay bands and workload fractions to the authorized plan. Separate approved hires from open requisitions.'],
+   MStaff:['Reconcile pay and productive time','Tie paid FTE and salary, benefits and employer costs to payroll by team. Keep onboarding time paid even when productive output is lower.'],
+   MDrivers:['Test the ramp curve','Use the approved productivity profile by tenure. A later start must shift the ramp as well as payroll. Challenge utilization above its documented limit.'],
+   MTime:['Check effective dates','Test a mid-period hire, first full period and departure. Exclude pre-start and post-exit hours and apply the agreed working calendar.']
+  },[
+   ['Ask','Define demand and staffing units','Obtain role, location, hiring and exit dates, compensation, benefits, work calendar, expected demand and output per productive hour. Clarify vacancies, leave and ramp assumptions.'],
+   ['Build','Convert paid time to capacity','Calculate paid hours by cohort. Deduct unavailable hours once and apply tenure-based productivity and utilization to the remaining hours. Multiply productive hours by output per hour.'],
+   ['Validate','Size the capacity gap','Show capacity less demand, unused capacity, unmet units and incremental hires needed at the stated ramp. Check that fulfilled units cannot exceed demand or capacity. Flag zero productive hours before dividing.']
+  ]);
+ add('MAllocation','analysis','balance','Capital allocation decisions','Decisões de alocação de capital',
+  'A comparison of projects, selected portfolio, capital committed by period and remaining funding capacity.',
+  'ROI capital allocation CapEx launch expansion expansão lançamento investimento',{
+   MData:['Verify investment proposals','Trace the cost, timing, funding limits and approval status of each project to its proposal and owner. Flag conflicting versions.'],
+   MInvestment:['Remove shared costs once','Reconcile standalone incremental flows to the portfolio, separating shared capital, cannibalization and dependencies. Include each shared item once.'],
+   MProjectReturn:['Compare returns consistently','Match decision dates, currency and rate conventions. Recompute portfolio NPV from the supported cash flows. Do not average IRRs or add payback periods.']
+  },[
+   ['Ask','Define the decision set','Identify each CapEx, launch or expansion proposal, the no-investment alternative, time horizon, hurdle rate, capital limits by period and mutually exclusive choices.'],
+   ['Build','Compare investment options','Show initial and follow-on outlays, incremental cash flows, NPV, IRR, payback and ROI with the denominator and horizon stated. Display blocked, deferred and selected projects separately.'],
+   ['Validate','Test the funded set','Reconcile selected commitments and available capital by period. Exclude incompatible choices and flag dependencies or funding gaps. Compare alternatives on incremental value and risk under the stated constraints.']
+  ]);
+ add('MMapping','setup','data','Spreadsheet to EPM or BI mapping','Mapeamento de planilhas para EPM ou BI',
+  'A versioned source-to-target dictionary covering dimensions, measures, transformations and exceptions.',
+  'mapping implementation EPM BI spreadsheet migration integração mapeamento dimensões',{
+   MData:['Prove source coverage','Reconcile source row counts and signed amounts to mapped records plus exceptions. Detect duplicate business keys, invalid joins and dropped rows.'],
+   MInputs:['Separate configuration from balances','Trace reporting parameters, units and sign conventions to the source definitions. Keep editable assumptions distinct from imported facts.'],
+   MTime:['Map fiscal boundaries','Match source dates and time zones to destination fiscal periods. Test an item on each side of a close and a year boundary.']
+  },[
+   ['Ask','Define the migration boundary','Inventory authorized spreadsheets, owners, reports, source versions and the intended EPM or BI destination. Confirm business keys, record grain, calendar, access boundaries and acceptance criteria.'],
+   ['Build','Map fields and business logic','Map sheet, range, column and formula to target dimensions, accounts, measures and transformations. Specify currency, signs, aggregation rules, hierarchy rollups, allocation weights and treatment of missing values.'],
+   ['Validate','Prove mapping completeness','Trace one record in both directions. Flag unmapped or multiply mapped accounts and allocations that do not sum to 100%. Document only the implementation plan and offline evidence. Do not connect to or change live systems.']
+  ]);
+ add('MRefresh','schedules','clock','Data refresh controls','Controles de atualização de dados',
+  'A refresh plan with source versions, control totals, freshness checks, exception handling and recovery steps.',
+  'data refresh automation stale replay duplicate atualização carga automação',{
+   MData:['Reproduce the input batch','Identify the approved snapshot, filters, row count, control totals and cutoff. Trace late records separately from the original batch.'],
+   MMapping:['Validate the transformation version','Record which mapping was used for each batch. Reject an unknown schema or changed dimension key before downstream reporting.'],
+   MActuals:['Protect closed periods','Reconcile the latest approved close before refreshing open periods. Route corrections to locked periods for explicit approval.']
+  },[
+   ['Ask','Set the refresh contract','Document frequency, timezone, data owners, cutoff, expected latency, dependencies, failure notification and the last known good version. Specify required read permissions without collecting credentials.'],
+   ['Build','Define reproducible refresh steps','Specify extraction, staging, validation and publication order. Record batch ID, watermark, inserts, updates, rejects and amounts before and after each step. Keep prior approved results available.'],
+   ['Validate','Test a replay and an interruption','Specify or test on authorized offline copies a duplicate batch, late correction, partial failure and retry. A repeated load must not duplicate records. Mark stale results and withhold incomplete reports.']
+  ]);
+ add('MParallel','analysis','compare','Parallel run and reporting automation','Execução paralela e automação de relatórios',
+  'A legacy versus target report reconciliation, exception log and reporting handoff with approval and rollback criteria.',
+  'reporting automation parallel run cutover reconciliation EPM BI comparação conciliação relatórios',{
+   MData:['Identify independent comparison evidence','Use separately identifiable legacy and target reports for the same frozen input, version and cutoff. Mark the parallel run untested if either side is unavailable.'],
+   MMapping:['Trace a report difference','Drill a mismatched measure from totals through account, entity and transformation to the original range. Record the first point of divergence.'],
+   MRefresh:['Block stale publication','Require comparison results to identify the successful refresh batch. A failed or stale run must suppress distribution and retain the last approved report.']
+  },[
+   ['Ask','Agree the parallel run','Confirm reports, measures, test periods, owners, recipients, approved absolute and relative tolerances and sign-off criteria before comparing versions.'],
+   ['Build','Reconcile outputs in parallel','Line up the spreadsheet and target outputs on the same inputs. Show expected, observed, signed difference and relative difference by entity, account, period and KPI. Recompute ratios and isolate missing or zero bases.'],
+   ['Validate','Gate the reporting handoff','Investigate offsetting differences even when totals agree. Log exceptions, owners, corrections and retests. Specify a reporting schedule, approval, distribution controls and rollback. Never publish reports or perform a live cutover from this brief.']
+  ]);
+ const connect=(from,to,title,detail)=>{
+  modelingRows.find(r=>r.block.id===to).block.inputs.push(from);
+  fpaLinks.push([from,to,title,detail]);
+ };
+ connect('MCaseImpact','MSensitivity','Reproduce the base point','A one-driver grid at the selected base value must equal the corresponding case output. Keep all other drivers fixed and label the case used.');
+ connect('MPricing','MSensitivity','Check price and volume thresholds','Recompute the break-even point independently from unit contribution. Compare a supported volume on each side and flag unattainable demand.');
+ connect('MZeroBase','MBudget','Prevent spending duplication','When funding an approved package, replace its corresponding budget line or identify the incremental amount. Reconcile the package ID once across cost centers.');
+ connect('MWorkforce','MOperating','Limit activity to staffed capacity','Reconcile constrained volume to productive hours and output per hour. Keep lost demand separate from actual sales.');
+ for(const [id,title,detail] of [
+  ['MPlanCycle','Label the comparison period','Display the last closed month, fiscal year, locked budget and dated outlook. Reproduce a quarterly variance from the underlying months.'],
+  ['MCaseImpact','Verify scenario comparisons','Trace each result and delta to its own named case. The displayed base must match after restoring the selector.'],
+  ['MSpendPlan','Match the approved spending total','Tie funded, deferred and unallocated amounts to the decision register. Display approval status beside the requested amounts.'],
+  ['MAop','Verify fiscal-year targets','Tie the company, department and target-gap views to the same approved year and elimination basis.'],
+  ['MPricing','Check margin rankings','Tie the displayed customer ranking to the selected margin definition, volume, period and cost allocation basis.'],
+  ['MWorkforce','Check the staffing decision','Show paid and productive FTE separately. Tie the date and size of the first shortfall to the capacity schedule.'],
+  ['MAllocation','Expose the capital constraint','Match proposed and committed capital, unfunded proposals and remaining limits to the same selection and dates.'],
+  ['MParallel','Verify the report status','Match the batch identifier, data timestamp, unresolved differences and approval state to the evidence. Never show an untested comparison as passed.']
+ ])connect(id,'MDash',title,detail);
+}
+function registerFpaChecks(){
+ for(const [from,to,title,detail] of fpaLinks){
+  const source=from==='MData';
+  const key=(source?'DATAFP'+to.slice(1):'FP'+from.slice(1)+'TO'+to.slice(1)).toUpperCase();
+  const id=whenTogether(key,from+' '+to,title,detail);
+  if(source)checkIntroduced.set(id,4);
+ }
+ for(const row of [
+  ['FPACTUALIS','MActuals MIs','Tie the income statement to the approved close','Map each closed account to one signed P&L line per entity, period, currency and scale. Reconcile revenue, expenses and net income to approved actuals. Ask for missing mappings and keep unresolved differences open.'],
+  ['FPVERSIONS','MActuals MBudget MForecast MIs','Map the three versions to one income statement','Record the source range, account, target row, close date, version ID, fiscal period, currency, units and FX conversion. Use closed actuals through cutoff and the latest approved forecast only for open periods. Keep the approved budget and previous forecast as separate, immutable comparisons. Link the same operating drivers once. No overlapping months, missing keys or duplicated schedules.'],
+  ['FPSTATEMENTS','MActuals MBudget MForecast MIs MCf MBs','Reconcile the outlook across all three statements','For the same fiscal horizon, actuals less budget through close plus forecast less budget for open months must equal outlook less budget. Tie net income to indirect cash flow and retained earnings after dividends and adjustments. Tie closing cash to the balance sheet and next opening. Assets less liabilities and equity must be zero each period. Trace the first break without plugs.'],
+  ['FPFOREFCF','MForecast MFcf','Bridge the dated forecast to free cash flow','Map the approved forecast version, operating profit, operating cash taxes, noncash charges, cash CapEx and changes in operating working capital to the same periods, currency and units. Use the linked schedules once. Never use raw operating cash flow as free cash flow. Ask for unresolved inputs or mappings and leave the affected work open.'],
+  ['FPFOREDCF','MForecast MFcf MDiscount Bdcf','Discount the approved forecast on a consistent basis','For enterprise value use FCFF/WACC. Start with EBIT less operating cash taxes, add back D&A deducted in EBIT, then deduct cash CapEx and the increase in operating working capital. Reconcile other noncash items once. Exclude interest, debt flows and cash already realized at the valuation date. Align the first discount fraction, currency, inflation basis and last explicit period. Discount terminal value once. If an equity basis is explicitly required, reconcile FCFE separately and use cost of equity. Never mix the bases.'],
+  ['FPCLOSE','MActuals MBudget MForecast MPlanCycle','Rebuild a mixed quarter','Join closed actuals and only the open forecast months. Tie the total to the quarterly outlook, then compare with the full locked quarter. Keep actual-to-date variance separate.'],
+  ['FPCASES','MCaseImpact MScenario MSensitivity','Separate joint and isolated shocks','Compare a multi-driver case with each shock applied alone from the same base. Explain the interaction residual and restore all drivers.'],
+  ['FPZBB','MZeroBase MSpendPlan MBudget','Tie the approved package rollup','Reconcile the funded subset to the operating budget by ID, owner and month. Unfunded requests must never inflate operating expenses.'],
+  ['FPAOP','MSpendPlan MBudget MAop','Carry approvals into the group plan','Match each funded request to one department submission and verify eliminations before comparing to the company ceiling.'],
+  ['FPPRICE','MPricing MRevenue MCosts','Reconcile the price decision','At a common volume, tie the change in net sales less the change in variable costs to incremental contribution. Explain fixed-cost differences separately.'],
+  ['FPSTAFF','MStaff MWorkforce MCosts','Reconcile the cost of hiring','Test a delayed start. Trace paid cost to the correct expense line and productive capacity to the revised cohort. Do not expense the same role twice.'],
+  ['FPCAPITAL','MAllocation MInvestment MProjectReturn MSensitivity','Stress a constrained portfolio','Reprice the chosen projects at the supported downside assumptions. Flag a changed ranking or funding breach without silently changing the approved selection.'],
+  ['FPAUTO','MMapping MRefresh MParallel','Verify a report end to end','On a frozen offline batch trace a changed mapping through a repeated refresh and reconciliation. Require one corrected record, unchanged unaffected balances and approval before release.']
+ ])whenTogether(...row);
+}
+
 // Model Studio's reusable financial modules. Guide references use printed page numbers.
 // Links describe the build order. The workbook can present the same sections in another order.
 const modelPacks=[
  {id:'three',group:'fpa',title:modelText('Three-statement model','Modelo de três demonstrações'),description:modelText('Link the statements to project profitability, liquidity and solvency.','DRE, DFC e balanço patrimonial com verificações de consistência.'),keys:['MIs','MCf','MBs']},
- {id:'budget',group:'fpa',title:modelText('Budgeting','Orçamento'),description:modelText('Allocate annual or multi-year targets and spending by department.','Distribua metas anuais ou plurianuais e gastos por departamento.'),
+ {id:'budget',group:'legacy',title:modelText('Budgeting','Orçamento'),description:modelText('Allocate annual or multi-year targets and spending by department.','Distribua metas anuais ou plurianuais e gastos por departamento.'),
   keys:['MTime','MDrivers','MInputs','MRevenue','MStaff','MCosts','MDep','MBudget','MDash']},
- {id:'forecast',group:'fpa',title:modelText('Rolling forecast','Previsão contínua'),description:modelText('Roll actuals forward with new revenue, staffing and pipeline assumptions.','Atualize as projeções de receita, equipe e funil com os dados realizados.'),
+ {id:'forecast',group:'legacy',title:modelText('Rolling forecast','Previsão contínua'),description:modelText('Roll actuals forward with new revenue, staffing and pipeline assumptions.','Atualize as projeções de receita, equipe e funil com os dados realizados.'),
   keys:['MTime','MDrivers','MInputs','MActuals','MPipeline','MStaff','MRevenue','MCosts','MForecast','MRevision','MDash']},
- {id:'drivers',group:'fpa',title:modelText('Driver-based model','Modelo por direcionadores'),description:modelText('Trace price, churn, conversion and staffing through to financial outputs.','Relacione preço, cancelamentos, conversão e capacidade aos resultados financeiros.'),
+ {id:'drivers',group:'legacy',title:modelText('Driver-based model','Modelo por direcionadores'),description:modelText('Trace price, churn, conversion and staffing through to financial outputs.','Relacione preço, cancelamentos, conversão e capacidade aos resultados financeiros.'),
   keys:['MTime','MDrivers','MInputs','MPipeline','MStaff','MOperating','MRevenue','MCosts','MDash']},
- {id:'liquidity',group:'fpa',title:modelText('Cash flow & working capital','Fluxo de caixa e capital de giro'),description:modelText('Track collections, inventory, supplier payments and funding gaps.','Acompanhe recebimentos, estoques, pagamentos e necessidades de financiamento.'),
+ {id:'liquidity',group:'legacy',title:modelText('Cash flow & working capital','Fluxo de caixa e capital de giro'),description:modelText('Track collections, inventory, supplier payments and funding gaps.','Acompanhe recebimentos, estoques, pagamentos e necessidades de financiamento.'),
   keys:['MTime','MInputs','MActuals','MWC','MReceipts','MPayments','MCashPlan','MCapitalNeed','MDash']},
- {id:'scenarios',group:'fpa',title:modelText('Scenario & sensitivity','Cenários e sensibilidade'),description:modelText('Compare base, upside and downside cases and isolate individual assumptions.','Compare cenários base, otimista e pessimista e isole premissas individuais.'),
+ {id:'scenarioLegacy',group:'legacy',title:modelText('Scenario & sensitivity','Cenários e sensibilidade'),description:modelText('Compare base, upside and downside cases and isolate individual assumptions.','Compare cenários base, otimista e pessimista e isole premissas individuais.'),
   keys:['MTime','MInputs','MDrivers','MScenario','MSensitivity','MDash']},
- {id:'variance',group:'fpa',title:modelText('Variance analysis','Análise de desvios'),description:modelText('Explain actual performance against a locked budget or earlier forecast.','Explique desvios entre o realizado e o orçamento ou a previsão anterior.'),
+ {id:'variance',group:'legacy',title:modelText('Variance analysis','Análise de desvios'),description:modelText('Explain actual performance against a locked budget or earlier forecast.','Explique desvios entre o realizado e o orçamento ou a previsão anterior.'),
   keys:['MTime','MInputs','MActuals','MVariance','MDash']},
- {id:'capital',group:'fpa',title:modelText('Capital budgeting / DCF','Orçamento de capital / FCD'),description:modelText('Evaluate a project with payback, NPV, IRR and ROI.','Avalie projetos por payback, VPL, TIR e ROI.'),
+ {id:'capital',group:'legacy',title:modelText('Capital budgeting / DCF','Orçamento de capital / FCD'),description:modelText('Evaluate a project with payback, NPV, IRR and ROI.','Avalie projetos por payback, VPL, TIR e ROI.'),
   keys:['MTime','MInputs','MDrivers','MInvestment','MProjectReturn','MSensitivity','MDash']},
- {id:'trend',group:'fpa',title:modelText('Trend analysis','Análise de tendências'),description:modelText('Five ratio families, period averages and trend charts.','Cinco grupos de indicadores, médias e gráficos de tendência.'),keys:['MProfit','MUtil','MLeverage','MLiquidity','MGrowth','MTrend']},
+ {id:'trend',group:'legacy',title:modelText('Trend analysis','Análise de tendências'),description:modelText('Five ratio families, period averages and trend charts.','Cinco grupos de indicadores, médias e gráficos de tendência.'),keys:['MProfit','MUtil','MLeverage','MLiquidity','MGrowth','MTrend']},
+ ...fpaPacks,
  {id:'dcf',group:'val',title:modelText('DCF','FCD'),description:modelText('Link editable assumptions, supporting schedules and all three statements to free cash flow, discounted value, equity value and scenario comparisons.','Vincule premissas editáveis, quadros de apoio e as três demonstrações ao fluxo de caixa livre, ao valor presente, ao valor do patrimônio e à comparação de cenários.'),
   keys:['MCover','MTime','MDrivers','MData','MInputs','MRevenue','MCosts','MDep','MAssets','MDebt','MTax','MWC','MIs','MEquity','MCf','MBs','MFcf','MScenario','MDiscount','MTerminal','dcf','MValue','MSensitivity','MDash','MFormat']},
  {id:'lbo',group:'val',title:modelText('LBO','LBO'),description:modelText('Model buyout funding, debt repayment, exit and sponsor returns.','Modele uma aquisição alavancada, amortização, saída e retorno do investidor.'),
@@ -5777,7 +6032,7 @@ moduleRow('MWC','schedules','swap','Working capital','Operating balances and the
  ['Build','Translate movements into cash','An increase in an operating asset consumes cash and an increase in an operating liability releases cash. List each effect separately and sum them below. Keep financing and cash outside operating working capital.'],
  ['Validate','Tie opening and closing movements','Reconcile each change to consecutive balances after excluding noncash movements. If income tax payable is included, show it separately and count the cash effect once.']
 ]);
-moduleRow('MIs','statements','bars','Income Statement','Revenue through gross profit, operating profit, pretax income, tax and net income.','MRevenue MCosts MDep MDebt MTax','CFI pp. 69–71 · Intro Model 31–51','DRE demonstração de resultado profit loss P&L IS three statement 3-statement',[
+moduleRow('MIs','statements','bars','Income Statement','Revenue through gross profit, operating profit, pretax income, tax and net income.','MRevenue MCosts MDep MDebt MTax MActuals MBudget MForecast','CFI pp. 69–71 · Intro Model 31–51','DRE demonstração de resultado profit loss P&L IS three statement 3-statement',[
  ['Build','Link revenues and operating expenses','Link each reported line directly to its source. Subtract cost of sales from revenue for gross profit. Follow the reporting signs and deduct each applicable operating cost, including depreciation, once to reach EBIT. Keep complex calculations in their source schedules. If a source is outside scope, request its total and evidence.'],
  ['Build','Bridge EBIT to net income','Show interest and other nonoperating items separately, subtotal earnings before taxes and deduct the tax expense. If common dividends are shown, keep them below net income.'],
  ['Validate','Reconcile earnings by period','Tie the reported base period to its source. Check gross profit, EBIT, pretax profit and net income independently. Record unresolved differences by period.']
@@ -5797,7 +6052,7 @@ moduleRow('MBs','statements','balance','Balance Sheet','Assets, liabilities and 
  ['Build','Link liabilities and equity','Separate operating payables, taxes payable, interest-bearing debt and other obligations. Link contributed capital and retained earnings to their closing amounts. Show total liabilities, total equity and their combined total.'],
  ['Validate','Prove the balance sheet balances','For every historical and forecast period, compute total assets minus total liabilities minus equity. Require zero within stated precision. Flag the first break and trace its source. Never plug cash, debt or equity.']
 ]);
-moduleRow('MFcf','schedules','money','Free cash flow','A bridge from operating performance to cash available to the chosen capital providers.','MIs MTax MWC MAssets MDep','CFI p. 10, fig. 06','FCFF FCFE fluxo de caixa livre unlevered',[
+moduleRow('MFcf','schedules','money','Free cash flow','A bridge from operating performance to cash available to the chosen capital providers.','MIs MTax MWC MAssets MDep MForecast','CFI p. 10, fig. 06','FCFF FCFE fluxo de caixa livre unlevered',[
  ['Adapt','Choose the claim on cash','State whether the requested measure belongs to the firm or equity holders. Document the tax basis, financing treatment, units and timing of each flow.'],
  ['Build','Make reinvestment visible','For firm cash flow, begin with after-tax operating profit. Add noncash operating charges and deduct cash investment and the increase in operating working capital. For an equity measure, start with net income, adjust for noncash charges and reinvestment, and include net borrowing.'],
  ['Validate','Audit the cash bridge','Reconcile the source and sign of each adjustment. Identify financing, nonrecurring items and any tax payable already included elsewhere so no movement is counted twice.']
@@ -5855,6 +6110,7 @@ moduleRow('MFormat','setup','list','Workbook layout & review','A navigable, prin
 registerPlanningBlocks();
 registerTransactionBlocks();
 registerAnalysisBlocks();
+registerFpaBlocks();
 const modelIndex=new Map(modelingRows.map(row=>[row.block.id,row]));
 const modelRules=[];
 function whenTogether(key,ids,title,detail){
@@ -5911,6 +6167,7 @@ for(const id of registerInteractionChecks())checkIntroduced.set(id,3);
 const currentLibraryVersion=9;
 registerDataChecks();
 registerSourceLinks();
+registerFpaChecks();
 registerSourceContext();
 registerSetupChecks();
 registerSetupInteractions();
@@ -6014,7 +6271,7 @@ function modelLabel(p){
  const ids=new Set(p.stages.map(s=>s.id));
  const exact=exactModel(p.stages);
  if(exact)return exact.title;
- const matches=modelPacks.filter(pack=>pack.group!=='examples'&&pack.id!=='three'&&
+ const matches=modelPacks.filter(pack=>pack.group!=='examples'&&(pack.id!=='three'||p.owners?.presets.includes('three'))&&
   (pack.id==='dcf'?originalDcfStages:pack.keys).every(id=>ids.has(id)));
  const labels=matches.filter(pack=>!matches.some(other=>other!==pack&&pack.keys.every(key=>other.keys.includes(key)))).map(pack=>pack.title);
  if(labels.length)return labels.join(' + ');
@@ -6032,10 +6289,15 @@ function modelReference(){
 }
 function catalogBlocks(){
  const out=['## Financial modeling blocks','','Based on CFI, Financial Modeling Guidelines (Full Document). Page numbers refer to the supplied PDF. The glossary defines the schedule terms. The workbooks illustrate particular layouts.','','### Model presets',''];
- for(const group of ['fpa','val','examples']){
-  out.push('','#### '+(group==='examples'?modelText('Optional template files','Arquivos de modelo opcionais'):modeName(group)),'');
-  for(const p of modelPacks.filter(pack=>pack.group===group))out.push('- **'+p.title+'** — '+p.description,'  - '+p.keys.map(k=>modelIndex.get(k==='dcf'?'Bdcf':k).block.title).join(' · '));
- }
+ const section=(title,packs)=>{
+  out.push('','#### '+title,'');
+  for(const p of packs)out.push('- **'+p.title+'** — '+p.description,'  - '+p.keys.map(k=>modelIndex.get(k==='dcf'?'Bdcf':k).block.title).join(' · '));
+ };
+ const selected=ids=>ids.map(id=>modelPacks.find(pack=>pack.id===id));
+ section(modelText('FP&A · Core models','FP&A · Modelos principais'),selected(fpaSections.core));
+ section(modelText('Common FP&A projects','Projetos comuns de FP&A'),selected(fpaSections.projects));
+ section(modeName('val'),modelPacks.filter(pack=>pack.group==='val'));
+ section(modelText('Optional template files','Arquivos de modelo opcionais'),modelPacks.filter(pack=>pack.group==='examples'));
  for(const {block:s,ref} of modelingRows){
   out.push('','### '+s.id+' · '+s.title,'',s.output,'',ref,'');
   for(const t of s.tasks)out.push('- **'+t.id+'** '+t.title+' — '+t.detail);
@@ -6079,6 +6341,13 @@ function suggestModel(name,sheets){
  if(/trend analysis/.test(n)||['profitability','utilization','leverage','growth'].every(s=>tabs.includes(s)))return 'trend';
  const hint=[n,...tabs.map(s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' '))].join(' ');
  const specific=[
+  ['zbb',/\b(zbb|zero based budget(?:ing)?|obz|orcamento (?:de )?base zero)\b/],
+  ['aop',/\b(aop|annual operating plan|plano operacional anual)\b/],
+  ['pricing',/\b(pricing (?:and )?margin|margin optimization|otimizacao de precos)\b/],
+  ['capacity',/\b(headcount (?:and )?capacity|capacity planning|planejamento de equipe e capacidade)\b/],
+  ['allocation',/\b(capital allocation|alocacao de capital)\b/],
+  ['automation',/\b(fp a (?:tool implementation|automation)|automacao de fp a|epm implementation)\b/],
+  ['budgetForecast',/\b(budget(?:ing)? (?:and )?forecast(?:ing)?|orcamento e projecoes)\b/],
   ['credit',/\b(credit analysis|credit risk|analise de credito|debt service coverage)\b/],
   ['capital',/\b(capital budgeting|project dcf|orcamento de capital)\b/],
   ['drivers',/\b(driver based|modelo por direcionadores)\b/],
@@ -6129,6 +6398,58 @@ function blankProject(wf,name){
  const p=fresh(wf,name||'Untitled model');
  p.stages=[];p.blank=true;
  return p;
+}
+// Picker keys differ from stage IDs for quick blocks (notably dcf / Bdcf).
+const selectionPacks=new Map(modelPacks.filter(m=>['fpa','val'].includes(m.group)).map(m=>[m.id,m]));
+function selectionKey(id){
+ return modelIndex.get(id)?.key||(id.startsWith('B')&&Object.hasOwn(allTopics,id.slice(1))?id.slice(1):id);
+}
+function selectionOwners(p,owners=p.owners){
+ const keys=new Set(p.stages.map(s=>selectionKey(s.id)));
+ const presets=[...selectionPacks.keys()].filter(id=>owners?.presets.includes(id)&&selectionPacks.get(id).keys.some(k=>keys.has(k)));
+ // Old briefs have no record of the user's intent. Never infer a removable
+ // preset from a coincidental collection of blocks.
+ const manual=[...keys].filter(k=>owners?owners.manual.includes(k):true).sort();
+ return {presets,manual};
+}
+function keepEditedBlock(p,s){
+ if(!p.blank||!p.owners||!s)return;
+ const key=selectionKey(s.id);
+ if(!p.owners.manual.includes(key))p.owners.manual.push(key);
+}
+function readOwners(raw){
+ const value=JSON.parse(raw);
+ const valid=list=>Array.isArray(list)&&list.every(x=>typeof x==='string'&&/^[a-zA-Z][\w-]*$/.test(x))&&new Set(list).size===list.length;
+ if(!valid(value?.presets)||!valid(value.manual)||!value.presets.every(id=>selectionPacks.has(id)))throw Error(modelText('Invalid preset selection.','Seleção de modelos inválida.'));
+ return {presets:value.presets,manual:value.manual};
+}
+// Order validation only sees existing edges. Compare the actual diagram with
+// the catalog separately so a deliberate unlink is preserved and made visible.
+function disconnectedInputs(p){
+ if(!p.blank)return [];
+ const ids=new Set(p.stages.map(s=>s.id)),issues=[];
+ for(const s of p.stages){
+  for(const input of modelIndex.get(s.id)?.block.inputs||[]){
+   if(ids.has(input)&&!s.inputs.includes(input))issues.push({from:input,to:s.id});
+  }
+ }
+ // A partial preset can still depend on a removed block. A standalone
+ // statement or a custom scope never implicitly selects the rest of a pack.
+ const selected=id=>p.owners?.presets.includes(id);
+ function missing(from,to){
+  if(!ids.has(from)&&ids.has(to))issues.push({from,to,absent:true});
+ }
+ if(selected('three')||selected('dcf')){
+  missing('MIs','MCf');missing('MIs','MBs');missing('MCf','MBs');
+ }
+ if(selected('budgetForecast')){
+  missing('MActuals','MForecast');missing('MForecast','MIs');missing('MBudget','MIs');
+  missing('MForecast','MFcf');missing('MForecast','MPlanCycle');
+ }
+ if(selected('dcf')||ids.has('MForecast')){
+  missing('MFcf','Bdcf');missing('MDiscount','Bdcf');
+ }
+ return issues;
 }
 function blockLibrary(){
  const catalog=copy(modelingRows);
@@ -6186,6 +6507,7 @@ function selectionMatches(p,subset){
 function syncSelection(p){
  const ids=new Set(p.stages.map(s=>s.id));
  p.topics=blockTopics(p.stages);
+ if(p.owners)p.owners=selectionOwners(p);
  for(const s of p.stages)s.inputs=s.inputs.filter(id=>ids.has(id));
  if(p.layout){
   for(const key of Object.keys(p.layout))if(!ids.has(key)&&key!=='folder'&&!(key==='memo'&&p.context))delete p.layout[key];
@@ -6193,7 +6515,13 @@ function syncSelection(p){
  }
  applyRules(p);
 }
-function setBlocks(p,keys,maps=[]){
+function setBlocks(p,keys,maps=[],owners=null){
+ if(!owners){
+  owners=selectionOwners(p);
+  for(const id of maps)if(selectionPacks.has(id)&&!owners.presets.includes(id))owners.presets.push(id);
+  const covered=new Set(owners.presets.flatMap(id=>selectionPacks.get(id).keys));
+  for(const k of keys)if(!covered.has(k)&&!owners.manual.includes(k))owners.manual.push(k);
+ }
  const entries=blockLibrary(),catalog=new Map(entries.map(r=>[r.key,r.block]));
  const known=new Set(entries.map(r=>r.block.id));
  const requested=new Set(keys.map(k=>{
@@ -6225,7 +6553,7 @@ function setBlocks(p,keys,maps=[]){
    try{topological({stages:next.slice()})}catch{s.inputs.pop()}
   }
  }
- p.blank=true;p.stages=next;
+ p.blank=true;p.stages=next;p.owners=selectionOwners(p,owners);
  if(added.length)topological(p);
  syncSelection(p);
  return p;
@@ -6452,7 +6780,7 @@ function scopeBody(text){
   if(line==='## Project notes')break;
   if(note&&line.startsWith('    '))continue;
   note=line.startsWith('  - Note:');
-  if(note||!line.trim()||/^(?:<!-- Canvas |Project ID: |Export revision: )/.test(line))continue;
+  if(note||!line.trim()||/^(?:<!-- (?:Canvas|Selection) |Project ID: |Export revision: )/.test(line))continue;
   body.push(line.trimEnd().replace(/^- \[[ xX-]\] \*\*/,'- [ ] **'));
  }
  return body.join('\n');
@@ -6566,7 +6894,7 @@ function agentGuide(){
   ...analysisLines(),'',
   '### Workbook quality','',
   'For selected CFI blocks, work backward from requested outputs to inputs. Keep assumptions together, calculations in supporting schedules and direct links on the statements. In authorized Excel builds, give every independent assumption a visible, unlocked input. Link all dependent formulas to the active value. Test automatic recalculation one input at a time on a copy, record effects and confirm the restored baseline.','',
-  'Apply only selected checks. In FP&A, reconcile actuals and operating drivers against the frozen budget. In valuation, match cash flows to discount rates and check timing, terminal reinvestment, debt, cash, peers and assumptions implied by price. Illustrations and fictional valuations are never evidence.','',
+  'Apply only selected checks. In FP&A, follow the selected project’s calculation trail. Compare actuals with the frozen budget only when selected. Treat automation plans as offline specifications and never deploy them. In valuation, match cash flows to discount rates and check timing, terminal reinvestment, debt, cash, peers and assumptions implied by price. Illustrations and fictional valuations are never evidence.','',
   '### Progress and handoff','',
   deliveryCopy.account,deliveryCopy.record,
   '- Preserve the file marker, metadata comments, headings, field names, stage and task order, Project ID and Export revision. Keep user notes. Cite cells as Sheet!B6 or a range with its actual result.',
@@ -6770,6 +7098,17 @@ const calculationTrail={
  MPipeline:'Trace opportunities and win probabilities through bookings and recognition dates. Identify overlaps with realized activity.',
  MOperating:'Show operating activity, capacity constraints and unit economics. Reconcile resulting revenue and costs to totals.',
  MCapitalNeed:'Measure each period’s shortfall against required liquidity. Trace available facilities and any residual funding requirement.',
+ MPlanCycle:'Month and fiscal quarter → matched closed actuals and locked budget → signed variance and remaining forecast. Reconcile the fiscal outlook to the rolling view.',
+ MCaseImpact:'Trace each case from active drivers through volume, sales, costs and gross margin. Explain changes from base and isolate individual shocks.',
+ MZeroBase:'Trace each business need to quantity, price, frequency and full cost by decision package. Show priority, alternatives and approval.',
+ MSpendPlan:'Reconcile approved amounts by package to monthly allocations, deferred requests and remaining authority by owner.',
+ MAop:'Department submissions → common accounts → eliminations and adjustments → fiscal-year plan. Bridge the result to company targets.',
+ MPricing:'Gross price less concessions → net price and revenue → unit cost, gross profit and contribution. Reconcile margins by customer or segment.',
+ MWorkforce:'Dates and paid FTE → available hours → productivity ramp → effective output, unmet demand and hiring gap. Show payroll separately.',
+ MAllocation:'Show dated incremental cash flows, payback, IRR, NPV and ROI by proposal. Reconcile selected outlays to available capital by period.',
+ MMapping:'Trace each source range and business key through the approved transformation to a destination field. Show row counts, amounts and rejected records.',
+ MRefresh:'Record batch, cutoff and version. Show control totals before and after load, replay results, last good version and recovery steps.',
+ MParallel:'Reconcile the same frozen batch in both reports by account, period and KPI. Show variances, approved tolerances, exceptions and sign-off.',
  MVariance:'Bridge the frozen comparator to actuals with signed driver effects and an explicit unexplained residual.',
  MInvestment:'Show dated cash flows with and without the project. Reconcile incremental investment, operations, taxes and disposal proceeds.',
  MProjectReturn:'Link the same incremental cash flows and dates to NPV, IRR and payback. Show the ROI basis and flag ambiguous returns.',
@@ -6789,8 +7128,23 @@ const deliveryText=new Set([reviewerText.handoff,reviewerText.files,reviewerText
  '- Test the tax input on a disposable copy at 10% and 15% with all other assumptions fixed. These are test values only. For a positive unchanged taxable base with no offsets, the tax difference must equal 5% of that base. Reconcile exceptions, trace every affected output, then restore the authorized rate. Record the cell addresses, both results and restored baseline.',
  '- Follow the rate change through tax expense, net income, cash taxes, retained earnings and the balance sheet. Check the operating tax used in free cash flow separately. Trace the effect on discounted value and per-share value, including any linked cost-of-debt tax shield. Explain any result that stays unchanged.'
 ]);
+const connectionCopy={
+ blocked:'- **Action required.** Reconnect the inputs below or obtain an explicit decision on the replacement mapping. Keep affected checks open as BLOCKED, even if prior evidence exists. Do not report the dependent outputs as verified.',
+ map:'- **Mapping required before sign-off.** Document the source and target ranges, keys, close date, version, period, currency, scale and sign for each handoff. A canvas link is an instruction only. If a source or mapping is unavailable, ask the user and leave the affected results open as BLOCKED.',
+ noForecast:'- **Action required.** The rolling forecast is missing from the budget comparison. Restore it or confirm an external dated outlook and its mapping. Leave the comparison open until resolved.',
+ noFlow:'- **Action required.** The forecast valuation lacks a free cash flow bridge or discount rate. Require a documented FCFF/WACC mapping or an explicitly approved alternative. Never substitute operating cash flow. Keep the valuation open.'
+};
+function connectionLines(p){
+ if(!p.blank)return [];
+ const ids=new Set(p.stages.map(s=>s.id)),issues=disconnectedInputs(p),out=[];
+ if(issues.length)out.push(connectionCopy.blocked,...issues.map(x=>'- **Disconnected required input** · '+x.from+' → '+x.to));
+ if(ids.has('MPlanCycle')&&!ids.has('MForecast'))out.push(connectionCopy.noForecast);
+ if(ids.has('MForecast')&&ids.has('Bdcf')&&(!ids.has('MFcf')||!ids.has('MDiscount')))out.push(connectionCopy.noFlow);
+ if((ids.has('MIs')&&(ids.has('MForecast')||ids.has('MBudget')||ids.has('MActuals')))||(ids.has('MFcf')&&ids.has('MForecast')))out.push(connectionCopy.map);
+ return out;
+}
 function isDeliveryLine(line){
- return deliveryText.has(line)||/^\*\*Scope\*\* · \d+ blocks? · \d+ tasks? including \d+ triggered checks?$/.test(line);
+ return deliveryText.has(line)||Object.values(connectionCopy).includes(line)||/^- \*\*Disconnected required input\*\* · [A-Z]\w+ → [A-Z]\w+$/.test(line)||/^\*\*Scope\*\* · \d+ blocks? · \d+ tasks? including \d+ triggered checks?$/.test(line);
 }
 function blockedWorkbook(p){
  if(isUpdate(p))return !canTarget(p);
@@ -6802,7 +7156,7 @@ function deliveryLines(p,matches){
  if(!tasks.length)return [];
  const label=(n,word)=>n+' '+word+(n===1?'':'s');
  const count='**Scope** · '+label(ids.size,'block')+' · '+label(tasks.length,'task')+' including '+label(activeChecks(p,matches).length,'triggered check');
- const lines=[d.execution,'',count,'',d.account,d.record,'',...analysisLines(p),'',...finalReviewLines(),'',...reviewerHandoff(p)];
+ const lines=[d.execution,'',count,'',...connectionLines(p),d.account,d.record,'',...analysisLines(p),'',...finalReviewLines(),'',...reviewerHandoff(p)];
  const rows=p.stages.map(s=>trailRows.get(s.id)).filter(Boolean);
  if(!rows.length&&p.platform==='Undecided')return lines;
  const sheet=['Undecided','Excel','Google Sheets','Numbers'].includes(p.platform);
@@ -7644,6 +7998,7 @@ async function deleteProject(index){
 
 // The picker is a draft. Presets add their members to the same selection as individual blocks.
 let pickedMaps=new Set(),pickerEntries=[],picked=new Set(),pickerGroup='statements',proposed=null;
+let pickedOwners,ownerProject;
 const pickerTabs=['statements','schedules','setup','analysis','selected'];
 const pickerMore=['focus','val','fpa','extras'];
 const pickerLabels={
@@ -7651,79 +8006,128 @@ const pickerLabels={
   title:'Choose models & blocks',statements:'Statements',schedules:'Schedules',setup:'Setup & dashboard',analysis:'Analysis',selected:'Selected',
   focus:'Quick blocks',val:'Valuation',fpa:'FP&A',extras:'Other schedules',more:'More',section:'Block categories',
   search:'Search all blocks, models and checks',scope:'Selected scope',custom:'Custom block',cancel:'Cancel',apply:'Apply selection',
-  presets:'Models',previous:'Previous models',next:'Next models',done:'Selected',of:'of',block:'block',blocks:'blocks',task:'task',tasks:'tasks',
+  presets:'Models & projects',previous:'Previous models',next:'Next models',done:'Selected',of:'of',block:'block',blocks:'blocks',task:'task',tasks:'tasks',
+  core:'Core models',projects:'Common FP&A projects',fpaDcf:'Discounted Cash Flow (DCF) Model',
+  start:'FP&A model or project',blank:'Blank canvas',blankNote:'Select individual blocks or a preset on the canvas.',
   view:'View checks',ref:'Reference',empty:'No matching blocks.',none:'Select a block to see what your agent will receive.',
   deselect:'Deselect',manual:'Custom',checks:'Additional checks',noChecks:'Checks appear here when a combination matches.',
   tip:'Try Discounted cash flow and Peer multiples together.',remove:'Deselected blocks and their notes will leave this project. You can undo the change.',
   confirm:n=>'Remove '+n+' checks with progress or notes? They will also leave READ.md.',removeChecks:'Remove checks',
   shortcut:'Three-statement model',shortcutNote:'Review the income statement, cash flow statement and balance sheet.',
   first:'Choose your first block',intro:'will include only the blocks you select and the extra checks they trigger.',add:'Models & blocks',notes:'Project notes',
-  preview:'Preview READ.md',single:'Choose individual blocks or add a model.',unselect:'Click again to remove it.',packs:{trend:'Trend Analysis'}
+  preview:'Preview READ.md',single:'Choose individual blocks or add a model.',unselect:'Click again to remove it.'
  },
  pt:{
   title:'Escolher modelos e blocos',statements:'Demonstrações',schedules:'Quadros',setup:'Configuração e painel',analysis:'Análises',selected:'Seleção',
   focus:'Blocos rápidos',val:'Valuation',fpa:'FP&A',extras:'Outros quadros',more:'Mais',section:'Categorias de blocos',
   search:'Buscar blocos, modelos e verificações',scope:'Escopo selecionado',custom:'Bloco personalizado',cancel:'Cancelar',apply:'Aplicar seleção',
-  presets:'Modelos',previous:'Modelos anteriores',next:'Próximos modelos',done:'Selecionado',of:'de',block:'bloco',blocks:'blocos',task:'tarefa',tasks:'tarefas',
+  presets:'Modelos e projetos',previous:'Modelos anteriores',next:'Próximos modelos',done:'Selecionado',of:'de',block:'bloco',blocks:'blocos',task:'tarefa',tasks:'tarefas',
+  core:'Modelos principais',projects:'Projetos comuns de FP&A',fpaDcf:'Fluxo de caixa descontado (FCD)',
+  start:'Modelo ou projeto de FP&A',blank:'Tela em branco',blankNote:'Escolha blocos individuais ou um modelo na tela.',
   view:'Ver verificações',ref:'Referência',empty:'Nenhum bloco encontrado.',none:'Selecione um bloco para ver o que o agente receberá.',
   deselect:'Desmarcar',manual:'Personalizado',checks:'Verificações adicionais',noChecks:'As verificações aparecem aqui quando a combinação se aplica.',
   tip:'Experimente combinar fluxo de caixa descontado e múltiplos de empresas comparáveis.',remove:'Os blocos desmarcados e as anotações deles sairão do projeto. Você pode desfazer a alteração.',
   confirm:n=>'Remover '+n+' verificações com progresso ou anotações? Elas também sairão do READ.md.',removeChecks:'Remover verificações',
   shortcut:'Modelo de três demonstrações',shortcutNote:'Revise a DRE, o fluxo de caixa e o balanço patrimonial.',
   first:'Escolha o primeiro bloco',intro:'incluirá apenas os blocos que você selecionar e as verificações adicionais geradas pela seleção.',add:'Modelos e blocos',notes:'Notas do projeto',
-  preview:'Visualizar READ.md',single:'Escolha blocos individuais ou adicione um modelo.',unselect:'Clique novamente para remover.',
-  packs:{three:'Modelo de três demonstrações',trend:'Análise de tendências'}
+  preview:'Visualizar READ.md',single:'Escolha blocos individuais ou adicione um modelo.',unselect:'Clique novamente para remover.'
  }
 };
 const pickerText=()=>pickerLabels[document.documentElement.lang.split('-')[0]]||pickerLabels.en;
 const presetIcons={
- three:'layers',budget:'target',forecast:'trend',drivers:'sliders',liquidity:'clock',scenarios:'fork',variance:'compare',capital:'bars',
- dcf:'money',lbo:'balance',credit:'percent',trend:'trend',merger:'fork'
+ three:'layers',budgetForecast:'trend',scenarios:'fork',zbb:'sliders',
+ aop:'target',pricing:'percent',capacity:'clock',allocation:'bars',automation:'data',
+ dcf:'money',lbo:'balance',credit:'percent',merger:'fork'
 };
-const presetGroups=['fpa','val'];
+// Each section is one page on narrow screens. Both DCF buttons use the same pack.
+const pickerSections={fpa:fpaSections,val:{val:modelPacks.filter(p=>p.group==='val').map(p=>p.id)}};
+const presetGroups=Object.keys(pickerSections);
 const pickerPacks=modelPacks.filter(p=>presetGroups.includes(p.group));
-const packsFor=group=>pickerPacks.filter(p=>p.group===group);
-// Narrow windows page within a category. The desktop rail shows both groups.
-const modelsPerPage=4;
+const pickerPack=id=>pickerPacks.find(p=>p.id===id);
+const presetName=(id,group)=>id==='dcf'&&group==='fpa'?pickerText().fpaDcf:pickerPack(id).title;
+function fpaPresetField(value){
+ const t=pickerText();
+ const groups=Object.entries(fpaSections).map(([key,ids])=>
+  `<optgroup label="${esc(t[key])}">${options(ids.map(id=>[id,presetName(id,'fpa')]),value)}</optgroup>`
+ ).join('');
+ return `<label class="field" for="fpaPreset">${esc(t.start)}
+ <select id="fpaPreset" aria-describedby="fpaPresetNote">${options([['',t.blank]],value)}${groups}</select>
+ <small id="fpaPresetNote">${esc(pickerPack(value)?.description||t.blankNote)}</small></label>`;
+}
+function initPicked(p){
+ ownerProject=p;
+ pickedMaps=new Set();
+ pickedOwners=selectionOwners(p);
+ picked=new Set(p.stages.map(s=>selectionKey(s.id)));
+}
+function pickBlock(k,on){
+ if(on){
+  picked.add(k);
+  if(!pickedOwners.manual.includes(k))pickedOwners.manual.push(k);
+ }else{
+  picked.delete(k);
+  pickedOwners.manual=pickedOwners.manual.filter(x=>x!==k);
+  pickedOwners.presets=pickedOwners.presets.filter(id=>pickerPack(id).keys.some(key=>picked.has(key)));
+ }
+}
 function addPreset(id){
- const pack=pickerPacks.find(p=>p.id===id);
+ const pack=pickerPack(id);
  if(!pack)return;
+ if(!pickedOwners.presets.includes(id))pickedOwners.presets.push(id);
  if(modelMaps[id])pickedMaps.add(id);
  for(const key of pack.keys)picked.add(key);
  pickerGroup=id==='three'?'statements':'selected';
 }
-// A second tap on a fully selected model removes it. Blocks shared with another
-// fully selected model stay, unless one model contains the other.
+// Preserve user-supplied links, including custom blocks that depend on other
+// custom blocks. Catalog links between optional schedules exist only in scope.
+function keepOwnedBlocks(){
+ const keep=new Set([...pickedOwners.manual,...pickedOwners.presets.flatMap(id=>pickerPack(id).keys)]);
+ const stages=new Map(ownerProject.stages.map(s=>[selectionKey(s.id),s]));
+ for(const [key,s] of stages)if(!modelIndex.has(s.id)&&!pickerEntries.some(r=>r.key===key))keep.add(key);
+ for(const key of keep){
+  const s=stages.get(key);
+  if(!s||!picked.has(key))continue;
+  const defaults=modelIndex.get(s.id)?.block.inputs||[];
+  for(const input of s.inputs)if(!defaults.includes(input))keep.add(selectionKey(input));
+ }
+ picked=new Set([...picked].filter(k=>keep.has(k)));
+}
 function togglePreset(id){
- const pack=pickerPacks.find(p=>p.id===id);
+ const pack=pickerPack(id);
  if(!pack)return;
- if(!pack.keys.every(k=>picked.has(k))){addPreset(id);return}
- const own=new Set(pack.keys),nested=o=>o.keys.every(k=>own.has(k))||pack.keys.every(k=>o.keys.includes(k));
- const kept=new Set(pickerPacks.filter(o=>o.id!==id&&o.keys.every(k=>picked.has(k))&&!nested(o)).flatMap(o=>o.keys));
- for(const key of pack.keys)if(!kept.has(key))picked.delete(key);
+ if(!pickedOwners.presets.includes(id)||!pack.keys.every(k=>picked.has(k))){addPreset(id);return}
+ pickedOwners.presets=pickedOwners.presets.filter(x=>x!==id);
+ keepOwnedBlocks();
  pickedMaps.delete(id);
+ if(!picked.size)pickerGroup='statements';
 }
 function renderPresetGroup(group){
  const t=pickerText();
- const buttons=packsFor(group).map(pack=>{
-  const name=t.packs[pack.id]||pack.title;
-  return `<button class="pick-preset" type="button" data-pack="${esc(pack.id)}" title="${esc(pack.description)}" aria-label="${esc(name)}">
-   ${icon(presetIcons[pack.id]||'block')}
+ function button(id){
+  const name=presetName(id,group);
+  return `<button class="pick-preset" type="button" data-pack="${esc(id)}" aria-label="${esc(name)}">
+   ${icon(presetIcons[id]||'block')}
    <strong class="stretch">${esc(name)}</strong><small class="preset-status"></small>
    <span class="preset-mark"></span>
   </button>`;
- }).join('');
+ }
+ const sections=Object.entries(pickerSections[group]).map(([key,ids])=>`
+  <div class="preset-section" data-section="${key}">
+   ${key===group?'':'<h4 class="preset-subtitle">'+esc(t[key])+'</h4>'}
+   <div class="preset-grid">${ids.map(button).join('')}</div>
+  </div>`).join('');
  return `<section class="preset-group" data-collection="${group}" aria-label="${esc(t[group])}">
- <h3 class="preset-group-title">${esc(t[group])}</h3><div class="preset-grid">${buttons}</div></section>`;
+ <h3 class="preset-group-title">${esc(t[group])}</h3>${sections}</section>`;
 }
 function refreshPresets(){
  const t=pickerText();
  $('pickPresets').querySelectorAll('.pick-preset').forEach(button=>{
-  const {keys,description}=pickerPacks.find(p=>p.id===button.dataset.pack);
-  const n=keys.length,total=keys.filter(k=>picked.has(k)).length,complete=total===n;
+  const {keys,description}=pickerPack(button.dataset.pack);
+  const n=keys.length,total=keys.filter(k=>picked.has(k)).length;
+  const complete=total===n&&pickedOwners.presets.includes(button.dataset.pack),covered=total===n&&!complete;
   button.classList.toggle('complete',complete);
-  const note=(complete?t.done+' · ':total?total+' '+t.of+' ':'')+n+' '+(n===1?t.block:t.blocks);
-  button.querySelector('.preset-status').textContent=total&&!complete?total+'/'+n:n;
+  const note=covered?modelText('Blocks already included. Click to keep this preset independently.','Blocos já incluídos. Clique para manter este modelo de forma independente.'):(complete?t.done+' · ':total?total+' '+t.of+' ':'')+n+' '+(n===1?t.block:t.blocks);
+  button.querySelector('.preset-status').textContent=covered?modelText('Included','Incluído'):total&&!complete?total+'/'+n:n;
   button.querySelector('.preset-mark').innerHTML=icon(complete?'check':'plus');
   button.title=note+'. '+(complete?(t.unselect||'')+' ':'')+description;
   button.setAttribute('aria-pressed',String(complete));
@@ -7732,21 +8136,20 @@ function refreshPresets(){
 }
 function openPicker(packID=''){
  const t=pickerText();
- pickedMaps=new Set();pickerEntries=blockLibrary();
+ initPicked(P);pickerEntries=blockLibrary();
  for(const row of pickerEntries){
   const existing=stage(row.block.id);
   if(existing)row.block=existing;
  }
- picked=new Set(pickerEntries.filter(r=>stage(r.block.id)).map(r=>r.key));
  pickerGroup=pickerEntries.some(row=>row.group==='statements')?'statements':'focus';
  if(packID)addPreset(packID);
  const tabButton=key=>btn('blockGroup:'+key,t[key],'','sub');
  modal('blocks',t.title,P.name,
  `<div class="pick-layout">
  <div class="preset-panel" role="group" aria-label="${t.presets}">
- <div class="split preset-title"><strong>${t.presets} <small>${pickerPacks.length}</small></strong>
- <small class="preset-unit">${t.blocks}</small>
+ <div class="split preset-title">
  <div class="preset-groups">${presetGroups.map(g=>`<button type="button" data-model-group="${g}">${esc(t[g])}</button>`).join('')}</div>
+ <small class="preset-unit">${t.blocks}</small>
  <div class="preset-nav">
  <button type="button" id="prevModels" aria-label="${t.previous}">${icon('left')}</button>
  <small id="modelPage" role="status"></small>
@@ -7768,51 +8171,72 @@ function openPicker(packID=''){
  btn('customBlock',t.custom,'edit','light')+'<div class="stretch"></div>'+btn('close',t.cancel)+btn('applyBlocks',t.apply,'check','btn prime'),'picker');
  const brief=$('scopeLive').querySelector('.pick-brief');
  brief.open=window.matchMedia('(min-width: 1050px) and (min-height: 720px)').matches;
- const initial=pickerPacks.find(p=>p.id===packID)||exactModel(P.stages);
+ const initial=pickerPack(packID)||exactModel(P.stages);
  let group=presetGroups.includes(initial?.group)?initial.group:initial?.wf||P.wf||'fpa',page=0;
  const rail=$('pickPresets'),tabs=$('dialogbody').querySelectorAll('[data-model-group]');
+ const pageFor=(g,id)=>Object.values(pickerSections[g]).findIndex(ids=>ids.includes(id));
+ const activeRail=()=>rail.querySelector('[data-collection="'+group+'"]');
+ function revealModel(id){
+  if(rail.scrollHeight<=rail.clientHeight)return;
+  const section=activeRail(),button=id&&section.querySelector('[data-pack="'+id+'"]');
+  if(button)button.scrollIntoView({block:'nearest'});
+  else rail.scrollTop+=section.getBoundingClientRect().top-rail.getBoundingClientRect().top;
+ }
  function showModelPage(nextGroup,nextPage=0){
   group=nextGroup;page=nextPage;
-  const pages=Math.ceil(packsFor(group).length/modelsPerPage);
+  const pages=Object.keys(pickerSections[group]).length;
   for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.modelGroup===group));
   for(const section of rail.querySelectorAll('.preset-group')){
    section.classList.toggle('off-group',section.dataset.collection!==group);
-   section.querySelectorAll('[data-pack]').forEach((button,i)=>button.classList.toggle('off-page',Math.floor(i/modelsPerPage)!==page));
+   section.querySelectorAll('.preset-section').forEach((part,i)=>part.classList.toggle('off-page',i!==page));
   }
   $('modelPage').textContent=(page+1)+' / '+pages;
   $('prevModels').disabled=page===0;
   $('nextModels').disabled=page>=pages-1;
  }
- showModelPage(group,Math.floor(Math.max(0,packsFor(group).indexOf(initial))/modelsPerPage));
- for(const tab of tabs)tab.onclick=()=>showModelPage(tab.dataset.modelGroup);
+ showModelPage(group,Math.max(0,pageFor(group,initial?.id)));
+ for(const tab of tabs)tab.onclick=event=>{
+  showModelPage(tab.dataset.modelGroup);
+  revealModel();
+  if(!event.detail)activeRail().querySelector('[data-pack]').focus({preventScroll:true});
+ };
  $('prevModels').onclick=()=>showModelPage(group,page-1);
  $('nextModels').onclick=()=>showModelPage(group,page+1);
  $('findBlock').addEventListener('input',()=>{
   const q=searchable(val('findBlock'));
-  const match=pickerPacks.find(p=>searchable([p.id,p.title,t.packs[p.id]].join(' ')).includes(q));
+  const match=q&&pickerPacks.find(p=>searchable([p.id,p.title,presetName(p.id,'fpa')].join(' ')).includes(q));
   if(match){
-   showModelPage(match.group,Math.floor(packsFor(match.group).indexOf(match)/modelsPerPage));
-   if(rail.scrollHeight>rail.clientHeight)rail.querySelector('[data-pack="'+match.id+'"]').scrollIntoView({block:'nearest'});
+   const g=pageFor(group,match.id)!==-1?group:match.group;
+   showModelPage(g,pageFor(g,match.id));
+   revealModel(match.id);
   }
   listBlocks();
  });
- $('pickPresets').addEventListener('click',e=>{
+ function followPreset(button){
+  const g=button.closest('[data-collection]').dataset.collection;
+  showModelPage(g,pageFor(g,button.dataset.pack));
+ }
+ rail.addEventListener('focusin',e=>{
+  if(e.target.dataset.pack)followPreset(e.target);
+ });
+ rail.addEventListener('click',e=>{
   const button=e.target.closest('[data-pack]');
   if(!button)return;
+  followPreset(button);
   togglePreset(button.dataset.pack);
   $('findBlock').value='';listBlocks();previewSelection();
  });
  $('blockList').addEventListener('change',e=>{
   if(!e.target.dataset.block)return;
   const k=e.target.dataset.block;
-  if(e.target.checked)picked.add(k);else picked.delete(k);
+  pickBlock(k,e.target.checked);
   if(pickerGroup==='selected'&&!val('findBlock'))listBlocks();
   previewSelection();
  });
  $('dialogbody').addEventListener('click',e=>{
   if(!e.target.closest('#pickerMore'))$('pickerMore').open=false;
  });
- listBlocks();previewSelection();
+ listBlocks();previewSelection();revealModel(initial?.id);
 }
 function pickerChecks(row){
  const block=copy(row.block);
@@ -7838,7 +8262,7 @@ function listBlocks(){
  const rows=pickerEntries.filter(row=>{
   if(!q)return pickerGroup==='selected'?picked.has(row.key):row.group===pickerGroup;
   const s=row.block;
-  const packs=pickerPacks.filter(p=>p.keys.includes(row.key)).flatMap(p=>[p.id,p.title,t.packs[p.id]]);
+  const packs=pickerPacks.filter(p=>p.keys.includes(row.key)).flatMap(p=>[p.id,p.title,presetName(p.id,'fpa')]);
   const fields=[s.id,s.title,s.output,row.aliases,row.ref,...packs,...pickerChecks(row).flatMap(x=>[x.title,x.detail])];
   return searchable(fields.join(' ')).includes(q);
  });
@@ -7858,12 +8282,15 @@ function listBlocks(){
 }
 function previewSelection(){
  const t=pickerText();
- const p=setBlocks(copy(P),[...picked],pickedMaps);proposed=p;
+ const p=setBlocks(copy(P),[...picked],pickedMaps,pickedOwners);proposed=p;
  refreshPresets();
  const extra=activeChecks(p);
  const rows=p.stages.map(s=>{
   const entry=pickerEntries.find(e=>e.block.id===s.id);
-  return `<div class="picked-item"><span>${esc(s.title)}</span>${entry?ico('unpick:'+entry.key,'close',t.deselect+' '+s.title):'<small>'+t.manual+'</small>'}</div>`;
+  const shared=entry&&pickedOwners.presets.some(id=>pickerPack(id).keys.includes(entry.key));
+  const keep=shared&&pickedOwners.manual.includes(entry.key);
+  const pin=shared?btn('keepBlock:'+entry.key,keep?modelText('Kept','Mantido'):modelText('Keep','Manter'),'','light',keep?modelText('Keep only while a preset uses this block','Manter apenas enquanto um modelo usar este bloco'):modelText('Keep this block when removing presets','Manter este bloco ao remover modelos')):'';
+  return `<div class="picked-item"><span class="stretch">${esc(s.title)}</span>${pin}${entry?ico('unpick:'+entry.key,'close',t.deselect+' '+s.title):'<small>'+t.manual+'</small>'}</div>`;
  });
  const count=allTasks(p).length;
  const scope=$('scopeLive'),brief=scope.querySelector('.pick-brief'),preview=brief.querySelector('pre');
@@ -7873,7 +8300,7 @@ function previewSelection(){
  const position=preview.scrollTop;
  preview.textContent=rows.length?revisionText(p):'';
  preview.scrollTop=position;
- $('pickSummary').innerHTML=`${rows.length?`<div class="picked-list">${rows.join('')}</div>`:'<p class="hint">'+t.none+'</p>'}
+ $('pickSummary').innerHTML=`${connectionWarning(p)}${rows.length?`<div class="picked-list">${rows.join('')}</div>`:'<p class="hint">'+t.none+'</p>'}
  <div class="pick-rules"><strong>${t.checks}${extra.length?' · '+extra.length:''}</strong>
  ${extra.map(r=>`<p><small>${esc(r.reason)}</small>${esc(scopedTask(p,r).title)}</p>`).join('')||'<p class="hint">'+t.noChecks+'</p>'}</div>
  ${!count&&pickerGroup==='focus'?'<div class="pair-tip">'+t.tip+'</div>':''}
@@ -8064,21 +8491,29 @@ function emptyBlueprint(){
   </div>
  </section></div>`;
 }
+function connectionWarning(p,issues=disconnectedInputs(p),edit=false){
+ if(!issues.length)return '';
+ const {from,to,absent}=issues[0],label=id=>p.stages.find(s=>s.id===id)?.title||modelIndex.get(id).block.title;
+ const text=modelText('Disconnected required input','Entrada obrigatória desconectada')+' · '+label(from)+' → '+label(to);
+ const action=absent?btn('blocks',modelText('Choose blocks','Escolher blocos'),'','light'):btn('editStage:'+to,modelText('Edit inputs','Editar entradas'),'','light');
+ return `<div class="banner connection-warning" role="alert">${icon('fork')}<span class="stretch">${esc(text)}${issues.length>1?' +'+(issues.length-1):''}</span>${edit?action:''}</div>`;
+}
 function blueprint(){
  if(!P.stages.length)return emptyBlueprint();
- const errors=ordered(P),tasks=allTasks(P),layout=layoutFor(P);
+ const errors=ordered(P),tasks=allTasks(P),layout=layoutFor(P),gaps=disconnectedInputs(P);
  const unit=P.blank?'block':'stage',add=P.blank?'blocks':'addStage',addLabel=P.blank?'Add blocks':'Add stage';
  const count=(n,noun)=>n+' '+noun+(n===1?'':'s');
  const style=k=>'left:'+layout[k][0]+'px;top:'+layout[k][1]+'px';
  const cards=P.stages.map((s,i)=>{
   const n=stats(s.tasks),next=s.tasks.find(t=>t.status===' '||evidenceIssue(t)),flag=errors.some(x=>x.id===s.id);
   const progress=s.tasks.map(t=>'<i class="'+(t.status==='x'?'filled':t.status==='-'?'na':'')+'"></i>').join('');
-  const meta=flag?'Check order':n.total?n.done+' / '+n.total:s.tasks.length?'N/A':'Empty';
-  const label=next?scopedTask(P,next).title:s.tasks.length?(n.done?modelText('All tasks documented','Todas as tarefas documentadas'):'No applicable tasks'):'Add a task';
-  return `<section data-node="${s.id}" data-id="${s.id}" data-phase="${phase(s)}" class="module ${flag?'flag':''}" style="${style(s.id)}">
+  const disconnected=gaps.some(x=>x.to===s.id);
+  const meta=disconnected?modelText('Check inputs','Revisar entradas'):flag?'Check order':n.total?n.done+' / '+n.total:s.tasks.length?'N/A':'Empty';
+  const label=disconnected?modelText('Disconnected required input','Entrada obrigatória desconectada'):next?scopedTask(P,next).title:s.tasks.length?(n.done?modelText('All tasks documented','Todas as tarefas documentadas'):'No applicable tasks'):'Add a task';
+  return `<section data-node="${s.id}" data-id="${s.id}" data-phase="${phase(s)}" class="module ${flag||disconnected?'flag':''}" style="${style(s.id)}">
    <div class="split handle"><span class="module-logo">${icon(stageIcon(s))}</span><span class="sequence">${fNum(i+1)}</span>
    <span class="stretch"></span>${ico('trace:'+s.id,'fork','Inspect connections for '+s.title)}${ico('editStage:'+s.id,'edit','Edit '+s.title)}</div>
-   <button data-a="stage:${s.id}" class="module-body" title="${esc(s.title+' — '+s.output)}"><strong>${esc(nameOf(s))}</strong><span class="nexttask">${next?'<i></i>':icon(n.done?'check':'plus')}<span class="ellipsis">${esc(label)}</span></span></button>
+   <button data-a="stage:${s.id}" class="module-body" title="${esc(s.title+' — '+s.output)}"><strong>${esc(nameOf(s))}</strong><span class="nexttask">${next||disconnected?'<i></i>':icon(n.done?'check':'plus')}<span class="ellipsis">${esc(label)}</span></span></button>
    <div class="steps"><div class="segments">${progress}</div><small>${meta}</small></div>
    <button class="port" data-a="wire:${s.id}" title="Connect from ${esc(s.title)}" aria-label="Connect from ${esc(s.title)}">${icon('plus')}</button>
   </section>`;
@@ -8087,7 +8522,7 @@ function blueprint(){
  const issue=errors.length?`<div class="banner">${icon('fork')}<span class="stretch">${esc(errors[0].text)}${errors.length>1?' +'+(errors.length-1)+' more':''}</span>${btn('sort','Fix order','','light')}</div>`:'';
  return `<div class="workspace">
  ${title(P.name,modelLabel(P)+'  ·  '+count(P.stages.length,unit)+'  ·  '+count(tasks.length,'task')+'  ·  '+tasks.filter(t=>t.essential).length+' essential',btn('order',P.blank?'Block order':'Stage order','list')+btn(add,addLabel,'plus','btn prime'))}
- ${issue}
+ ${connectionWarning(P,gaps,true)}${issue}
  <div id="surface" tabindex="0" aria-label="Model canvas. Drag the background to pan, select a ${unit} for its tasks.">
  <div id="world"><svg id="cables" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>${layout.folder?folderCard(style('folder')):''}${cards}${memo}</div>
  <div id="wiretip" hidden></div>
@@ -8866,7 +9301,7 @@ function newProject(info={},sel=''){
  function choiceMode(k,label,ic,on){return btn('start:'+k,label,ic,'sub '+(on?'on':''))}
  const opts=['val','fpa'].map(k=>{
   const z=has&&k===wf?info.existing:fresh(k,'Blank');
-  return choice('choose:'+k,modeName(k),blank&&!has?(k==='val'?modelText('DCF, LBO and credit analysis','FCD, LBO e análise de crédito'):modelText('Three statements, budgeting, forecasts and project analysis','Demonstrações, orçamento, previsões e análise de projetos')):z.stages.length+' stages · '+allTasks(z).length+' tasks · '+allTasks(z).filter(t=>t.essential).length+' essential',wf===k)
+  return choice('choose:'+k,modeName(k),blank&&!has?(k==='val'?modelText('DCF, LBO and credit analysis','FCD, LBO e análise de crédito'):modelText('Core models and projects for planning, pricing, staffing and automation','Modelos e projetos de planejamento, preços, equipe e automação')):z.stages.length+' stages · '+allTasks(z).length+' tasks · '+allTasks(z).filter(t=>t.essential).length+' essential',wf===k)
  }).join('');
  const suggestions=(blank?[]:info.suggest||[]).map(i=>box('extra-'+i,REF.extras[i][0],info.chosen?info.chosen.includes(i):true)).join('');
  const supp=info.source?`<div class="mini"><strong>${esc(info.source)}</strong><p>${esc(info.why)}</p><small>${info.inventory.length} source items indexed</small>${suggestions?'<p>Suggested stages from file and tab names</p>'+suggestions:''}</div>`:'';
@@ -8874,11 +9309,16 @@ function newProject(info={},sel=''){
  const values=info.draft||{...defaults(),...base,calculations:'Planning only',destination:info.restore?base.destination||'':'',source:info.restore?base.source||'':info.source||'',modelFile:info.modelFile||'',inventory:info.inventory||[]};
  values.customRules=has?(base.customRules||[]):[];values.wf=wf;values.blank=blank;values.topics=(values.topics||[]).filter(key=>Object.hasOwn(topics[wf],key));
  sourceDraft=[...values.inventory];
- modal('new',info.template?'New project from template':'New project',info.template?info.existing.name:'Choose a workflow',startMode+supp+`<div class="pair">${info.template?'<strong>'+esc(modelLabel(info.existing))+' · '+info.existing.stages.length+' blocks</strong>':opts}</div><input type="hidden" id="wf"  value="${wf}">
+ modal('new',info.template?'New project from template':'New project',info.template?info.existing.name:'Choose a workflow',startMode+supp+`<div class="pair project-start">${info.template?'<strong>'+esc(modelLabel(info.existing))+' · '+info.existing.stages.length+' blocks</strong>':opts}</div><input type="hidden" id="wf"  value="${wf}">
+ ${blank&&!info.existing&&wf==='fpa'?fpaPresetField(info.fpaPreset):''}
  ${field('name','Project name',info.name||'',wf==='val'?'Company · Valuation':'Company · Operating plan')}
  ${info.template?'':has?box('keep','Carry over progress, evidence and project notes',info.keep??!!info.restore):info.existing?'<p class="hint">Switching workflows starts a fresh checklist.</p>':''}
  ${has?'<p class="hint">Review permissions for this copy. Calculations start in planning mode.</p>':''}
- ${blank&&!has?'<p class="hint">Choose the reference library. You can add individual blocks or a model from either group on the canvas.</p><details class="start-options"><summary>Model setup and sources</summary>'+setupFields(values)+'</details>':setupFields(values)}`,finish('create','Create project'),'wide');
+ ${blank&&!has?(wf==='fpa'?'':'<p class="hint">'+pickerText().blankNote+'</p>')+'<details class="start-options"><summary>Model setup and sources</summary>'+setupFields(values)+'</details>':setupFields(values)}`,finish('create','Create project'),'wide');
+ if($('fpaPreset'))$('fpaPreset').onchange=()=>{
+  newInfo.fpaPreset=val('fpaPreset');
+  $('fpaPresetNote').textContent=pickerPack(newInfo.fpaPreset)?.description||pickerText().blankNote;
+ };
  startReference(values.designReference,false);updateSourceView();$('name').focus({preventScroll:true})
 }
 function profile(draft=P){
@@ -8935,7 +9375,9 @@ function saveStage(){
  if(editing)changed[changed.findIndex(x=>x.id===editing)]=s;
  else changed.splice(P.stages.findIndex(x=>x.id===val('after'))+1,0,s);
  topological({stages:changed.slice()});
- checkpoint();P.stages=changed;if(P.blank)syncSelection(P);selected=s.id;if(!editing)camera=null;commit();stageView(s.id);
+ checkpoint();
+ if(editing&&(stage(editing).title!==s.title||stage(editing).output!==s.output))keepEditedBlock(P,s);
+ P.stages=changed;if(P.blank)syncSelection(P);selected=s.id;if(!editing)camera=null;commit();stageView(s.id);
 }
 function editTask(t,sid){
  if(t)t={...t,...scopedTask(P,t)};
@@ -8953,10 +9395,11 @@ function saveTask(){
  checkpoint();
  if(editing){
   const t=task(editing),parent=P.stages.find(a=>a.tasks.includes(t));
-  if(parent!==s){parent.tasks=parent.tasks.filter(x=>x!==t);s.tasks.push(t)}
+  if(parent!==s){keepEditedBlock(P,parent);parent.tasks=parent.tasks.filter(x=>x!==t);s.tasks.push(t)}
   const shown=scopedTask(P,t);
   Object.assign(t,{title:title===shown.title?t.title:title,detail:detail===shown.detail?t.detail:detail,kind,essential:star});
  }else addTask(s,title,detail,kind,star);
+ keepEditedBlock(P,s);
  commit();
  if(drawer||tab==='map'){stageView(s.id);if(!editing)$('dialogbody').scrollTop=$('dialogbody').scrollHeight}else{closeDialog();toast('Task saved')}
 }
@@ -9013,7 +9456,7 @@ function showBrief(){
  modal('brief','Agent brief','READ.md · '+modelLabel(P),
  `<div class="mini"><div class="path">${esc(path)}</div><p><strong>${briefControls(P)}</strong></p><p>${esc(instructionsFor(P)[1])}</p>
  ${briefEvidence(P)}${ordered(P).length?'<p>Check stage order before handoff.</p>':''}</div>
- ${reviewPanel(P)}
+ ${connectionWarning(P)}${reviewPanel(P)}
  <p class="hint">${linkedDirectory?'This artifact and your agent share this Markdown file. External progress changes appear when you return to the main view.':modelText('Send the downloaded brief to the agent. Compare the returned file here to update this project.','Envie o documento baixado ao agente. Compare aqui o arquivo devolvido para atualizar o projeto.')}</p>
  ${extra.length?'<details class="reasons"><summary>Why these extra checks appear</summary>'+rulePreview(P,extra)+'</details>':''}
  <div class="tools">${btn('copyPrompt','Copy agent prompt','copy')+btn('copyText','Copy Markdown','agent')+btn('catalog','WORKFLOWS.md','import')+btn('rules','AGENTS.md','import')}</div>
@@ -9117,7 +9560,10 @@ async function action(code){
    design.inventory=[...new Set([...q.inventory,...design.inventory])];
    if(newInfo.existing.source&&design.source===newInfo.source)design.source=newInfo.existing.source;
   }
-  Object.assign(q,design);if(q.blank)syncSelection(q);else{addSuggestions(q);applyRules(q)}
+  Object.assign(q,design);
+  const preset=pickerPack(val('fpaPreset'));
+  if(preset)setBlocks(q,preset.keys,[preset.id]);
+  else if(q.blank)syncSelection(q);else{addSuggestions(q);applyRules(q)}
   const prior=newInfo.existing;
   if(newInfo.restore&&prior?.projectId&&$('keep')?.checked&&prior.wf===q.wf){
    q.projectId=prior.projectId;q.revision=prior.revision;
@@ -9167,7 +9613,8 @@ async function action(code){
  case 'saveTask':saveTask();break;
  case 'removeTask':{
   if(!await askConfirm('Remove this task and its note from this project?','Remove task',true))break;
-  checkpoint();for(const st of P.stages)st.tasks=st.tasks.filter(t=>t.id!==editing);commit();if(drawer)stageView(drawer);else closeDialog();break
+  checkpoint();keepEditedBlock(P,P.stages.find(st=>st.tasks.some(t=>t.id===editing)));
+  for(const st of P.stages)st.tasks=st.tasks.filter(t=>t.id!==editing);commit();if(drawer)stageView(drawer);else closeDialog();break
  }
  case 'trace':selected=k||(stage(selected)?selected:P.stages.find(x=>x.inputs.length>1)?.id||P.stages[0].id);tab='trace';closeDialog();render();break;
  case 'sequence':tab='map';render();break;
@@ -9188,7 +9635,11 @@ async function action(code){
  case 'three':openPicker('three');break;
  case 'blocks':openPicker();break;
  case 'blockGroup':pickerGroup=k;$('findBlock').value='';listBlocks();previewSelection();break;
- case 'unpick':picked.delete(k);listBlocks();previewSelection();break;
+ case 'unpick':pickBlock(k,false);listBlocks();previewSelection();break;
+ case 'keepBlock':
+  if(pickedOwners.manual.includes(k))pickedOwners.manual=pickedOwners.manual.filter(key=>key!==k);
+  else pickBlock(k,true);
+  previewSelection();break;
  case 'applyBlocks':await applySelection();break;
  case 'customBlock':{
   if(popup==='blocks'&&proposed&&markdown(proposed)!==markdown(P)){
