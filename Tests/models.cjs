@@ -24,6 +24,10 @@ for(const id of Object.values(fpaSections).flat()){
 }
 assert.equal(presetProject('trend').wf,'fpa');
 assert.equal(presetProject('merger').wf,'val');
+for(const pack of modelPacks.filter(m=>m.keys.includes('MFormat'))){
+ const order=presetProject(pack.id).stages.map(s=>s.id),at=order.indexOf('MFormat');
+ assert(order.slice(0,at).every(id=>modelIndex.get(id).group==='setup')&&modelIndex.get(order[at+1]).group!=='setup',pack.id+' sets layout conventions after the other setup blocks');
+}
 assert.equal(library.length,count(library.map(x=>x.key)));
 assert.equal(library.length,count(library.map(x=>x.block.id)));
 for(const row of library)if(/\d/.test(row.ref||''))assert(/^[A-Z][a-z]+ [^·]*[a-z][^·]* · /.test(row.ref)&&!/^(CFI|Trend|Retailer|Small Retailer|Intro Model) /.test(row.ref),row.key+' reference names its principle before the locator');

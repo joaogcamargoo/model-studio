@@ -61,6 +61,11 @@ moduleRow('MInputs','setup','data','Inputs','Source-backed actuals, opening bala
  ['Build','Maintain one source per value','Expose every modeling assumption as an editable input. Keep reported history and calculated results separate. Link all dependent formulas to one active value per assumption, period and case. Use blue for typed values and black for formulas and links, respecting an existing workbook legend.'],
  ['Validate','Reconcile the starting point','Tie actuals and opening balances to the supplied evidence. Identify any reclassifications and currency conversions. Retain the original file and log every difference with its unit and period.']
 ]);
+moduleRow('MFormat','setup','list','Workbook layout & review','A navigable, printable model with consistent conventions and visible exceptions.','MTime','Plan the printed pages and keep formulas easy to trace · CFI pp. 16–37, 45–63, 75–95','layout formatting print page breaks labels navigation protection formatação',[
+ ['Adapt','Plan the printed pages','Prioritize selected results and assumptions. Stack related schedules in one sheet and align period columns. Set page breaks between modules, fit the width and check legibility at print size.'],
+ ['Build','Make formulas easy to trace','Keep precedents visible near the calculation. Group detail rows, freeze headers, use a consistent label hierarchy, show currency and scale, and distinguish typed values in blue from formulas in black. Use a consistent convention for negative values and zeroes.'],
+ ['Validate','Review the delivered workbook','Inspect horizontal formula consistency, unresolved errors, broken links and first and last periods. Confirm that grouping, navigation and any approved protection leave intended inputs accessible. Do not introduce macros without explicit authorization.']
+]);
 moduleRow('MRevenue','schedules','trend','Revenue','Revenue by period with a traceable bridge from the operating assumptions.','MDrivers MInputs MOperating','Revenue schedule from inputs to calculations to total · CFI pp. 10, 43–44, 69 · Intro Model 10, 35','receita vendas sales turnover preço volume',[
  ['Build','Choose the supported sales basis','Place demand, pricing or growth inputs above the calculation. For a growth projection use prior revenue × (1 + sales growth). For an operating build use units sold × net price by segment. Use one governing method.'],
  ['Build','Roll up the revenue schedule','Show intermediate price, volume, mix or growth effects where material. Sum the segments once, net of documented discounts and returns. Place the total at the foot of the schedule.'],
@@ -165,11 +170,6 @@ moduleRow('MDash','setup','bars','Dashboard','A decision page of linked results,
  ['Ask','Sketch the decision page first','Define the question, key measures, time horizon and comparison before building. Work back from each requested exhibit to its output, calculation and inputs. Request missing evidence without adding unselected modules.'],
  ['Build','Link the selected exhibits','Use direct references to final outputs. Show units, dates, the actual-to-forecast boundary and any active case. Keep detailed logic out of charts and make the decision page readable before the supporting detail.'],
  ['Validate','Check the presentation','Tie one plotted point per series to its source and check axis units, ranges, scenario labels, warnings and print area. Show gaps where the source is unavailable.']
-]);
-moduleRow('MFormat','setup','list','Workbook layout & review','A navigable, printable model with consistent conventions and visible exceptions.','MTime','Plan the printed pages and keep formulas easy to trace · CFI pp. 16–37, 45–63, 75–95','layout formatting print page breaks labels navigation protection formatação',[
- ['Adapt','Plan the printed pages','Prioritize selected results and assumptions. Stack related schedules in one sheet and align period columns. Set page breaks between modules, fit the width and check legibility at print size.'],
- ['Build','Make formulas easy to trace','Keep precedents visible near the calculation. Group detail rows, freeze headers, use a consistent label hierarchy, show currency and scale, and distinguish typed values in blue from formulas in black. Use a consistent convention for negative values and zeroes.'],
- ['Validate','Review the delivered workbook','Inspect horizontal formula consistency, unresolved errors, broken links and first and last periods. Confirm that grouping, navigation and any approved protection leave intended inputs accessible. Do not introduce macros without explicit authorization.']
 ]);
 registerPlanningBlocks();
 registerTransactionBlocks();

@@ -86,6 +86,7 @@ Agent calculations: Planning only
 | MDrivers | Operating rationale → historical benchmark → forecast assumption by period → affected line. Label proxies and disclose limitations. |
 | MData | Source, date, page or range, currency and scale → adjustment or reclassification → model cell and cross-check. |
 | MInputs | Visible source actuals and opening balances separate from editable assumptions. Link each repeated value to its owner. |
+| MFormat | Check reading order, consistent styles, navigation, input legend, aligned time periods and print areas at normal zoom. |
 | MRevenue | Show the operating drivers and calculation for each material segment. Bridge eliminations and reconciling items to consolidated revenue. |
 | MCosts | Calculate material cost categories from their drivers. Reconcile expense classification and noncash charges to reported totals before forecasting. |
 | MDep | Separate existing assets from additions by vintage. Show depreciable cost, in-service date, life, residual value and timed charge. Limit accumulated charges to depreciable cost. Use a sales ratio only with explicit approval. |
@@ -98,7 +99,6 @@ Agent calculations: Planning only
 | MCf | Net income → noncash items and operating balance movements → operating cash. Show investing and financing subtotals separately. Opening cash + net movement + FX = closing cash. |
 | MBs | Current and long-term assets, liabilities and equity with line detail. Assets − liabilities − equity must reconcile in each period without a balancing plug. |
 | MFcf | For firm cash flow, show EBIT − operating taxes = NOPAT. Add noncash operating charges, subtract cash capex and the increase in operating working capital, and show any other adjustments separately. For equity cash flow, show financing explicitly. |
-| MFormat | Check reading order, consistent styles, navigation, input legend, aligned time periods and print areas at normal zoom. |
 | MScenario | Case values → selected drivers → comparable outputs. Display the case in use and document the restoration test. |
 | MDiscount | Expose each sourced rate, risk premium, beta, borrowing spread, tax shield and market weight used. Calculate the applicable cost of capital and check weights and units. |
 | MTerminal | Show normalized next-period cash flow and sustainable reinvestment. For perpetuity growth, divide by discount rate less growth only when the spread is positive. Reconcile any alternative method. |
@@ -220,6 +220,58 @@ Output: Source-backed actuals, opening balances and other assumptions entered on
 - [ ] **R.CFIDATAINPUT** [Validate] Trace source values to model inputs
   - Trigger: Financial data sources + Inputs
   - Check: Reconcile the selected evidence to the input cells after sign, unit and currency conversions. Identify missing mappings and ensure every figure has one editable owner.
+  - Note:
+
+## MFormat · Workbook layout & review
+
+Inputs: MTime
+Output: A navigable, printable model with consistent conventions and visible exceptions.
+
+- [ ] **MFormat.1** ★ [Adapt] Plan the printed pages
+  - Check: Prioritize selected results and assumptions. Stack related schedules in one sheet and align period columns. Set page breaks between modules, fit the width and check legibility at print size.
+  - Note:
+
+- [ ] **MFormat.2** ★ [Build] Make formulas easy to trace
+  - Check: Keep precedents visible near the calculation. Group detail rows, freeze headers, use a consistent label hierarchy, show currency and scale, and distinguish typed values in blue from formulas in black. Use a consistent convention for negative values and zeroes.
+  - Note:
+
+- [ ] **MFormat.3** ★ [Validate] Review the delivered workbook
+  - Check: Inspect horizontal formula consistency, unresolved errors, broken links and first and last periods. Confirm that grouping, navigation and any approved protection leave intended inputs accessible. Do not introduce macros without explicit authorization.
+  - Note:
+
+- [ ] **R.CFIREVIEWDATE** [Validate] Inspect period alignment
+  - Trigger: Timeline & units + Workbook layout & review
+  - Check: Trace the first, cutoff and last date on the working and printed views. Ensure dates, units and forecast shading agree even across page breaks.
+  - Note:
+
+- [ ] **R.CFIREVIEWIN** [Validate] Check the input convention
+  - Trigger: Inputs + Workbook layout & review
+  - Check: Inspect a source value, linked value and formula against the workbook legend. Verify that editable cells are identifiable and that protected formulas remain intact.
+  - Note:
+
+- [ ] **R.CFIREVIEWCOVER** [Validate] Test navigation from the cover
+  - Trigger: Cover + Workbook layout & review
+  - Check: Follow each contents link to an existing section and back. Compare titles, version and page order with the printable workbook and flag obsolete links.
+  - Note:
+
+- [ ] **R.CFIREVIEWDASH** [Validate] Check the decision page in print
+  - Trigger: Dashboard + Workbook layout & review
+  - Check: Inspect the dashboard at the intended print scale. Confirm that key values, units, case labels, exceptions and chart legends remain legible without clipped columns.
+  - Note:
+
+- [ ] **R.CFIINPUTCASE** [Validate] Inspect an assumption through the workbook
+  - Trigger: Inputs + Drivers + Workbook layout & review
+  - Check: Follow one sourced assumption through its editable cell, case selector and active reference. Verify that the input convention identifies the true edit point and that linked outputs are protected consistently with the workbook policy.
+  - Note:
+
+- [ ] **R.CFIREVIEWPATH** [Validate] Verify the exception trail from the cover
+  - Trigger: Cover + Dashboard + Workbook layout & review
+  - Check: Follow a reported exception from the cover to the decision page and its evidence. Confirm that status, date and references agree in both workbook navigation and the printable review copy.
+  - Note:
+
+- [ ] **R.CFIDATAFORMAT** [Validate] Test the source references after handoff
+  - Trigger: Financial data sources + Workbook layout & review
+  - Check: Check that references still identify their intended locations in the delivered layout. Flag broken or redirected links and distinguish imported values from formulas. Keep access credentials outside the workbook.
   - Note:
 
 ## MRevenue · Revenue
@@ -869,58 +921,6 @@ Output: A bridge from operating performance to cash available to the chosen capi
 - [ ] **R.CFIDATAFREECASH** [Validate] Reconstruct a historical cash flow from primary totals
   - Trigger: Financial data sources + Income Statement + Income tax + Working capital + Assets & capital expenditure + Free cash flow
   - Check: Use reported operating profit, tax support, trade balances and cash investment records for one period. Reconcile the independent cash flow to the selected claim, documenting noncash items, timing and financing adjustments.
-  - Note:
-
-## MFormat · Workbook layout & review
-
-Inputs: MTime
-Output: A navigable, printable model with consistent conventions and visible exceptions.
-
-- [ ] **MFormat.1** ★ [Adapt] Plan the printed pages
-  - Check: Prioritize selected results and assumptions. Stack related schedules in one sheet and align period columns. Set page breaks between modules, fit the width and check legibility at print size.
-  - Note:
-
-- [ ] **MFormat.2** ★ [Build] Make formulas easy to trace
-  - Check: Keep precedents visible near the calculation. Group detail rows, freeze headers, use a consistent label hierarchy, show currency and scale, and distinguish typed values in blue from formulas in black. Use a consistent convention for negative values and zeroes.
-  - Note:
-
-- [ ] **MFormat.3** ★ [Validate] Review the delivered workbook
-  - Check: Inspect horizontal formula consistency, unresolved errors, broken links and first and last periods. Confirm that grouping, navigation and any approved protection leave intended inputs accessible. Do not introduce macros without explicit authorization.
-  - Note:
-
-- [ ] **R.CFIREVIEWDATE** [Validate] Inspect period alignment
-  - Trigger: Timeline & units + Workbook layout & review
-  - Check: Trace the first, cutoff and last date on the working and printed views. Ensure dates, units and forecast shading agree even across page breaks.
-  - Note:
-
-- [ ] **R.CFIREVIEWIN** [Validate] Check the input convention
-  - Trigger: Inputs + Workbook layout & review
-  - Check: Inspect a source value, linked value and formula against the workbook legend. Verify that editable cells are identifiable and that protected formulas remain intact.
-  - Note:
-
-- [ ] **R.CFIREVIEWCOVER** [Validate] Test navigation from the cover
-  - Trigger: Cover + Workbook layout & review
-  - Check: Follow each contents link to an existing section and back. Compare titles, version and page order with the printable workbook and flag obsolete links.
-  - Note:
-
-- [ ] **R.CFIREVIEWDASH** [Validate] Check the decision page in print
-  - Trigger: Dashboard + Workbook layout & review
-  - Check: Inspect the dashboard at the intended print scale. Confirm that key values, units, case labels, exceptions and chart legends remain legible without clipped columns.
-  - Note:
-
-- [ ] **R.CFIINPUTCASE** [Validate] Inspect an assumption through the workbook
-  - Trigger: Inputs + Drivers + Workbook layout & review
-  - Check: Follow one sourced assumption through its editable cell, case selector and active reference. Verify that the input convention identifies the true edit point and that linked outputs are protected consistently with the workbook policy.
-  - Note:
-
-- [ ] **R.CFIREVIEWPATH** [Validate] Verify the exception trail from the cover
-  - Trigger: Cover + Dashboard + Workbook layout & review
-  - Check: Follow a reported exception from the cover to the decision page and its evidence. Confirm that status, date and references agree in both workbook navigation and the printable review copy.
-  - Note:
-
-- [ ] **R.CFIDATAFORMAT** [Validate] Test the source references after handoff
-  - Trigger: Financial data sources + Workbook layout & review
-  - Check: Check that references still identify their intended locations in the delivered layout. Flag broken or redirected links and distinguish imported values from formulas. Keep access credentials outside the workbook.
   - Note:
 
 ## MScenario · Scenario cases
