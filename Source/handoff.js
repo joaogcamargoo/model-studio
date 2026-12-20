@@ -21,19 +21,54 @@ function scopeBody(text){
  }
  return body.join('\n');
 }
+// Each entry rewrites the current brief into the exact text that an earlier
+// version issued for the same settings. A version changes several lines at once,
+// so each entry applies all of that version's wording together.
+const issuedAs=text=>()=>text;
+const retiredReference=text=>text.replace(deliveryCopy.reference,issuedAs(previousReferenceInstruction));
+const earlierWordings=[
+ // v0.5.1 to v0.7.0: the CFI page reference, and the Maestro line from before the Model and effort field.
+ (p,text)=>flat(p.agentModel)?retiredReference(text):retiredReference(text).replace(maestroDelegation(p),issuedAs(retiredDelegation)),
+ // v0.5.0: the same reference and the gap instruction from before the reviewer note on gaps.
+ (p,text)=>retiredReference(text).replace(guideCopy.gaps,issuedAs(previousGapInstruction)).replace('\n> '+reviewerText.gaps,'')
+];
+// Progress autosaves share a revision with the issued brief. Keep its original
+// instructions in the backing record so the next return still has an exact
+// baseline after reload. Previews and new downloads use the current wording.
+function savedMarkdown(p,issued=''){
+ const text=markdown(p);
+ if(!p.projectId||!issued||!p.stages.length)return text;
+ if(![previousReferenceInstruction,previousGapInstruction,retiredDelegation].some(line=>issued.includes(line)))return text;
+ const header=issued.split('\n## Agent instructions',1)[0].split(/\r?\n/);
+ if(!header.includes('Project ID: '+p.projectId)||!header.includes('Export revision: '+p.revision))return text;
+ const scope=scopeBody(issued.replace(/^\uFEFF/,''));
+ // Keep the substitutions out of user fields, task notes and project notes.
+ const start=text.indexOf('\n## Agent instructions\n'),end=text.indexOf('\n## ',start+1);
+ for(const older of earlierWordings){
+  const candidate=text.slice(0,start)+older(p,text.slice(start,end))+text.slice(end);
+  if(scopeBody(candidate)===scope)return candidate;
+ }
+ return text;
+}
 // A previous version may have issued different wording for identical settings.
 // Only trust it when the saved original and the returned scope match exactly.
 function matchesSavedBrief(p,q,issued,returned,current){
  if(!issued||scopeBody(issued.replace(/^\uFEFF/,''))!==returned)return false;
- // v0.5.0 already included the reviewer handoff. Accept only its exact prior wording.
- if(issued.includes(reviewerText.handoff)){
-  const previous=current.replace(guideCopy.gaps,previousGapInstruction).replace('\n> '+reviewerText.gaps,'');
-  if(returned!==previous)return false;
- }
+ // v0.5.0 introduced the reviewer handoff. From then on, accept only the exact
+ // wording of a released version.
+ if(issued.includes(reviewerText.handoff)&&!earlierWordings.some(older=>returned===older(p,current)))return false;
  try{
   const original=parseMarkdown(issued.replace(/^\uFEFF/,''));
   return original.projectId===p.projectId&&original.revision===p.revision&&scopeBody(markdown(q))===current;
  }catch{return false}
+}
+// An agent cannot waive an integrity check that a reviewer never waives.
+// Its N/A reopens the check with the agent's note. The owner can then mark it N/A in the app.
+const integrityCheck=t=>t.essential&&essentialChecks.has(t.id);
+function returnIssue(from,to){
+ const issue=evidenceIssue(to);
+ if(issue)return issue;
+ return to.status==='-'&&from.status!=='-'&&integrityCheck(from)?modelText('★ check: N/A needs your approval','Verificação ★: N/A exige sua aprovação'):'';
 }
 function compareReturn(p,text,issued=''){
  const mismatch=reason=>({ok:false,reason});

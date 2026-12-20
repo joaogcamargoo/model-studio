@@ -1,7 +1,7 @@
 // Each picker entry resolves to one canonical preset, including the shared Valuation DCF.
 const fpaSections={
  core:['three','budgetForecast','dcf','scenarios','zbb'],
- projects:['aop','pricing','capacity','allocation','automation']
+ projects:['aop','pricing','capacity','allocation','automation','liquidity']
 };
 function fpaPack(id,en,pt,description,descricao,keys){
  return {id,group:'fpa',title:modelText(en,pt),description:modelText(description,descricao),keys:keys.split(' ')};

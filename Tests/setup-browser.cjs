@@ -144,6 +144,39 @@ async function run(){
   assert(dated.includes('  - Trigger: '+reason+'\n'));
   await dismiss('close');
   await download(dated);
+  // The receiving agent is optional. Its header lines and guide name follow the choice.
+  await click('profile','#top');
+  assert.deepEqual(await el('#agentChoices option').evaluateAll(list=>list.map(o=>o.value)),['Any agent','Claude Code','Codex','Gemini CLI','Cursor']);
+  assert.equal(await el('#agent').getAttribute('placeholder'),'Any agent');
+  await el('#agent').fill('Gemini CLI');
+  assert.deepEqual(await el('#modelChoices option').evaluateAll(list=>list.map(o=>o.value)),['Claude Opus 5.5, maximum effort']);
+  assert.equal(await el('#agentModel').getAttribute('list'),'modelChoices');
+  await el('#agentModel').fill('Largest model, high effort');
+  await saveAndReload('saveProfile');
+  await click('profile','#top');
+  assert.equal(await el('#agent').inputValue(),'Gemini CLI');
+  assert.equal(await el('#agentModel').inputValue(),'Largest model, high effort');
+  await dismiss('cancel');
+  await click('brief','#top');
+  const chosenAgent=await el('#raw').textContent();
+  assert(chosenAgent.includes('\nAgent: Gemini CLI\nModel and effort: Largest model, high effort\n'));
+  // A new agent choice changes the issued instructions, so only the revision differs as well.
+  const unrevised=md=>md.replace(/^Export revision: \d+$/m,'');
+  assert.equal(unrevised(chosenAgent.replace('Agent: Gemini CLI\nModel and effort: Largest model, high effort\n','')),unrevised(dated));
+  const [guide]=await Promise.all([page.waitForEvent('download'),click('rules')]);
+  assert.equal(guide.suggestedFilename(),'GEMINI.md');
+  assert.match(await el('#prompt').textContent(),/ and GEMINI\.md if available/);
+  await dismiss('close');
+  await download(chosenAgent);
+  await click('profile','#top');
+  await el('#agent').fill('Any agent');
+  await el('#agentModel').fill('');
+  await saveAndReload('saveProfile');
+  await click('brief','#top');
+  assert.equal(unrevised(await el('#raw').textContent()),unrevised(dated));
+  const [general]=await Promise.all([page.waitForEvent('download'),click('rules')]);
+  assert.equal(general.suggestedFilename(),'AGENTS.md');
+  await dismiss('close');
   assert.deepEqual(errors,[]);
   console.log('Passed setup triggers, independent Excel and Bottom-up conditions, template permission reset, reloads and READ.md downloads.');
  }finally{await browser.close()}

@@ -67,7 +67,7 @@ Agent calculations: Planning only
 - Show **Income Statement → Cash Flow Statement → Balance Sheet**, then the selected schedules. Link statements to schedule totals. Request source totals for missing dependencies. Each schedule starts with its sources and drivers, shows the working steps and ends with a clear subtotal and reconciliation.
 - Use a consistent grid and one readable typeface. Use navy or pale blue section bands, bold subtotal rules, indented detail and whitespace between sections. Hide gridlines. Use blue for typed inputs and black for formulas and links unless the approved reference uses a different legend. Label editable cells in words as well as color.
 - Mark currency and scale once per section, with exceptions on the line. Use consistent decimals, parentheses for negatives and dashes for confirmed zeroes. Give missing inputs a visible flag. Inspect the saved view and print preview for clipped labels, broken page breaks, unreadable charts and missing period headers.
-- Follow the CFI Financial Modeling Guidelines, pp. 9–15, 30–44, 58–71 and 81–87, and the glossary definitions of inputs, schedule sections and roll-forwards.
+- Apply these modeling principles: design from the requested outputs back to the inputs; build each schedule once, from inputs through calculations to totals, with one source per assumption; keep calculations in schedules and link the statements to them; present the decision first, with consistent labels, units and visible alerts. Readers with the CFI Financial Modeling Guidelines can compare pp. 9–15, 30–44, 58–71 and 81–87 and its glossary entries for inputs, schedule sections and roll-forwards.
 
 ### Editable assumptions and recalculation
 
@@ -86,6 +86,7 @@ Agent calculations: Planning only
 | MDrivers | Operating rationale → historical benchmark → forecast assumption by period → affected line. Label proxies and disclose limitations. |
 | MData | Source, date, page or range, currency and scale → adjustment or reclassification → model cell and cross-check. |
 | MInputs | Visible source actuals and opening balances separate from editable assumptions. Link each repeated value to its owner. |
+| MFormat | Check reading order, consistent styles, navigation, input legend, aligned time periods and print areas at normal zoom. |
 | MRevenue | Show the operating drivers and calculation for each material segment. Bridge eliminations and reconciling items to consolidated revenue. |
 | MCosts | Calculate material cost categories from their drivers. Reconcile expense classification and noncash charges to reported totals before forecasting. |
 | MDep | Separate existing assets from additions by vintage. Show depreciable cost, in-service date, life, residual value and timed charge. Limit accumulated charges to depreciable cost. Use a sales ratio only with explicit approval. |
@@ -98,7 +99,6 @@ Agent calculations: Planning only
 | MCf | Net income → noncash items and operating balance movements → operating cash. Show investing and financing subtotals separately. Opening cash + net movement + FX = closing cash. |
 | MBs | Current and long-term assets, liabilities and equity with line detail. Assets − liabilities − equity must reconcile in each period without a balancing plug. |
 | MFcf | For firm cash flow, show EBIT − operating taxes = NOPAT. Add noncash operating charges, subtract cash capex and the increase in operating working capital, and show any other adjustments separately. For equity cash flow, show financing explicitly. |
-| MFormat | Check reading order, consistent styles, navigation, input legend, aligned time periods and print areas at normal zoom. |
 | MScenario | Case values → selected drivers → comparable outputs. Display the case in use and document the restoration test. |
 | MDiscount | Expose each sourced rate, risk premium, beta, borrowing spread, tax shield and market weight used. Calculate the applicable cost of capital and check weights and units. |
 | MTerminal | Show normalized next-period cash flow and sustainable reinvestment. For perpetuity growth, divide by discount rate less growth only when the spread is positive. Reconcile any alternative method. |
@@ -168,7 +168,7 @@ Output: Material, uncertain assumptions with a visible active case.
   - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.
   - Note:
 
-- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions
+- [ ] **R.CFIPERIOD** ★ [Validate] Align actuals and assumptions
   - Trigger: Timeline & units + Drivers
   - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.
   - Note:
@@ -220,6 +220,58 @@ Output: Source-backed actuals, opening balances and other assumptions entered on
 - [ ] **R.CFIDATAINPUT** [Validate] Trace source values to model inputs
   - Trigger: Financial data sources + Inputs
   - Check: Reconcile the selected evidence to the input cells after sign, unit and currency conversions. Identify missing mappings and ensure every figure has one editable owner.
+  - Note:
+
+## MFormat · Workbook layout & review
+
+Inputs: MTime
+Output: A navigable, printable model with consistent conventions and visible exceptions.
+
+- [ ] **MFormat.1** ★ [Adapt] Plan the printed pages
+  - Check: Prioritize selected results and assumptions. Stack related schedules in one sheet and align period columns. Set page breaks between modules, fit the width and check legibility at print size.
+  - Note:
+
+- [ ] **MFormat.2** ★ [Build] Make formulas easy to trace
+  - Check: Keep precedents visible near the calculation. Group detail rows, freeze headers, use a consistent label hierarchy, show currency and scale, and distinguish typed values in blue from formulas in black. Use a consistent convention for negative values and zeroes.
+  - Note:
+
+- [ ] **MFormat.3** ★ [Validate] Review the delivered workbook
+  - Check: Inspect horizontal formula consistency, unresolved errors, broken links and first and last periods. Confirm that grouping, navigation and any approved protection leave intended inputs accessible. Do not introduce macros without explicit authorization.
+  - Note:
+
+- [ ] **R.CFIREVIEWDATE** [Validate] Inspect period alignment
+  - Trigger: Timeline & units + Workbook layout & review
+  - Check: Trace the first, cutoff and last date on the working and printed views. Ensure dates, units and forecast shading agree even across page breaks.
+  - Note:
+
+- [ ] **R.CFIREVIEWIN** [Validate] Check the input convention
+  - Trigger: Inputs + Workbook layout & review
+  - Check: Inspect a source value, linked value and formula against the workbook legend. Verify that editable cells are identifiable and that protected formulas remain intact.
+  - Note:
+
+- [ ] **R.CFIREVIEWCOVER** [Validate] Test navigation from the cover
+  - Trigger: Cover + Workbook layout & review
+  - Check: Follow each contents link to an existing section and back. Compare titles, version and page order with the printable workbook and flag obsolete links.
+  - Note:
+
+- [ ] **R.CFIREVIEWDASH** [Validate] Check the decision page in print
+  - Trigger: Dashboard + Workbook layout & review
+  - Check: Inspect the dashboard at the intended print scale. Confirm that key values, units, case labels, exceptions and chart legends remain legible without clipped columns.
+  - Note:
+
+- [ ] **R.CFIINPUTCASE** [Validate] Inspect an assumption through the workbook
+  - Trigger: Inputs + Drivers + Workbook layout & review
+  - Check: Follow one sourced assumption through its editable cell, case selector and active reference. Verify that the input convention identifies the true edit point and that linked outputs are protected consistently with the workbook policy.
+  - Note:
+
+- [ ] **R.CFIREVIEWPATH** [Validate] Verify the exception trail from the cover
+  - Trigger: Cover + Dashboard + Workbook layout & review
+  - Check: Follow a reported exception from the cover to the decision page and its evidence. Confirm that status, date and references agree in both workbook navigation and the printable review copy.
+  - Note:
+
+- [ ] **R.CFIDATAFORMAT** [Validate] Test the source references after handoff
+  - Trigger: Financial data sources + Workbook layout & review
+  - Check: Check that references still identify their intended locations in the delivered layout. Flag broken or redirected links and distinguish imported values from formulas. Keep access credentials outside the workbook.
   - Note:
 
 ## MRevenue · Revenue
@@ -538,12 +590,12 @@ Output: Revenue through gross profit, operating profit, pretax income, tax and n
   - Check: Link the scheduled charge once to operating profit.
   - Note:
 
-- [ ] **R.CFITAXEXP** [Validate] Check the tax expense link
+- [ ] **R.CFITAXEXP** ★ [Validate] Check the tax expense link
   - Trigger: Income tax + Income Statement
   - Check: Use pretax earnings before the tax deduction. Link the resulting expense once. Reconcile any effective rate difference to the approved tax assumptions.
   - Note:
 
-- [ ] **R.CFIINT** [Validate] Trace interest into earnings
+- [ ] **R.CFIINT** ★ [Validate] Trace interest into earnings
   - Trigger: Debt & interest + Income Statement
   - Check: Tie the signed interest expense to the debt calculation and show any interest income separately.
   - Note:
@@ -719,12 +771,12 @@ Output: Assets, liabilities and equity, with an independent balance check for ev
   - Check: Opening retained earnings plus net income less declared dividends plus documented direct adjustments must equal closing retained earnings. Trace any residual.
   - Note:
 
-- [ ] **R.CFICASH** [Validate] Tie closing cash to the balance sheet
+- [ ] **R.CFICASH** ★ [Validate] Tie closing cash to the balance sheet
   - Trigger: Cash Flow Statement + Balance Sheet
   - Check: Link closing cash and equivalents to the same-date balance sheet and the next period’s opening cash. Require both differences to be zero on the same cash perimeter.
   - Note:
 
-- [ ] **R.CFILINK** [Validate] Prove the integrated three-statement model
+- [ ] **R.CFILINK** ★ [Validate] Prove the integrated three-statement model
   - Trigger: Income Statement + Cash Flow Statement + Balance Sheet
   - Check: Design from the requested outputs back to inputs. For a new build stack Income Statement → Cash Flow Statement → Balance Sheet in aligned period columns. Preserve existing sheet order in a template. Trace one cash sale through net income, operating cash and retained earnings. Identify the timing and any tax or cost effects. Trace changes in projected profitability to liquidity and solvency. Require all three reconciliations and the accounting equation to hold in every period. Report the first failing period, source cells and residual. Restore the base case after authorized testing. CFI pp. 69–71, fig. 59.
   - Note:
@@ -739,7 +791,7 @@ Output: Assets, liabilities and equity, with an independent balance check for ev
   - Check: Match each closing receivable, inventory and payable to the balance sheet.
   - Note:
 
-- [ ] **R.CFILIABILITY** [Validate] Tie outstanding principal
+- [ ] **R.CFILIABILITY** ★ [Validate] Tie outstanding principal
   - Trigger: Debt & interest + Balance Sheet
   - Check: Match the closing amount per instrument to current and long-term balances once.
   - Note:
@@ -821,7 +873,7 @@ Output: A bridge from operating performance to cash available to the chosen capi
   - Check: Bridge modeled cash taxes to the amount deducted. Exclude financing tax benefits from unlevered cash flow and check that tax timing adjustments enter only once.
   - Note:
 
-- [ ] **R.CFIFCFWC** [Validate] Check the working capital sign
+- [ ] **R.CFIFCFWC** ★ [Validate] Check the working capital sign
   - Trigger: Working capital + Free cash flow
   - Check: Reconcile the cash adjustment to the negative change in operating working capital after noncash movements. An increase uses cash. Exclude cash itself, financing balances and any tax movement already reflected in cash taxes.
   - Note:
@@ -869,58 +921,6 @@ Output: A bridge from operating performance to cash available to the chosen capi
 - [ ] **R.CFIDATAFREECASH** [Validate] Reconstruct a historical cash flow from primary totals
   - Trigger: Financial data sources + Income Statement + Income tax + Working capital + Assets & capital expenditure + Free cash flow
   - Check: Use reported operating profit, tax support, trade balances and cash investment records for one period. Reconcile the independent cash flow to the selected claim, documenting noncash items, timing and financing adjustments.
-  - Note:
-
-## MFormat · Workbook layout & review
-
-Inputs: MTime
-Output: A navigable, printable model with consistent conventions and visible exceptions.
-
-- [ ] **MFormat.1** ★ [Adapt] Plan the printed pages
-  - Check: Prioritize selected results and assumptions. Stack related schedules in one sheet and align period columns. Set page breaks between modules, fit the width and check legibility at print size.
-  - Note:
-
-- [ ] **MFormat.2** ★ [Build] Make formulas easy to trace
-  - Check: Keep precedents visible near the calculation. Group detail rows, freeze headers, use a consistent label hierarchy, show currency and scale, and distinguish typed values in blue from formulas in black. Use a consistent convention for negative values and zeroes.
-  - Note:
-
-- [ ] **MFormat.3** ★ [Validate] Review the delivered workbook
-  - Check: Inspect horizontal formula consistency, unresolved errors, broken links and first and last periods. Confirm that grouping, navigation and any approved protection leave intended inputs accessible. Do not introduce macros without explicit authorization.
-  - Note:
-
-- [ ] **R.CFIREVIEWDATE** [Validate] Inspect period alignment
-  - Trigger: Timeline & units + Workbook layout & review
-  - Check: Trace the first, cutoff and last date on the working and printed views. Ensure dates, units and forecast shading agree even across page breaks.
-  - Note:
-
-- [ ] **R.CFIREVIEWIN** [Validate] Check the input convention
-  - Trigger: Inputs + Workbook layout & review
-  - Check: Inspect a source value, linked value and formula against the workbook legend. Verify that editable cells are identifiable and that protected formulas remain intact.
-  - Note:
-
-- [ ] **R.CFIREVIEWCOVER** [Validate] Test navigation from the cover
-  - Trigger: Cover + Workbook layout & review
-  - Check: Follow each contents link to an existing section and back. Compare titles, version and page order with the printable workbook and flag obsolete links.
-  - Note:
-
-- [ ] **R.CFIREVIEWDASH** [Validate] Check the decision page in print
-  - Trigger: Dashboard + Workbook layout & review
-  - Check: Inspect the dashboard at the intended print scale. Confirm that key values, units, case labels, exceptions and chart legends remain legible without clipped columns.
-  - Note:
-
-- [ ] **R.CFIINPUTCASE** [Validate] Inspect an assumption through the workbook
-  - Trigger: Inputs + Drivers + Workbook layout & review
-  - Check: Follow one sourced assumption through its editable cell, case selector and active reference. Verify that the input convention identifies the true edit point and that linked outputs are protected consistently with the workbook policy.
-  - Note:
-
-- [ ] **R.CFIREVIEWPATH** [Validate] Verify the exception trail from the cover
-  - Trigger: Cover + Dashboard + Workbook layout & review
-  - Check: Follow a reported exception from the cover to the decision page and its evidence. Confirm that status, date and references agree in both workbook navigation and the printable review copy.
-  - Note:
-
-- [ ] **R.CFIDATAFORMAT** [Validate] Test the source references after handoff
-  - Trigger: Financial data sources + Workbook layout & review
-  - Check: Check that references still identify their intended locations in the delivered layout. Flag broken or redirected links and distinguish imported values from formulas. Keep access credentials outside the workbook.
   - Note:
 
 ## MScenario · Scenario cases
@@ -1022,7 +1022,7 @@ Output: A continuing value at the end of the explicit forecast and a rationale f
   - Check: Require the discount rate to exceed growth for a perpetuity. Check the valuation date, sustainable margins, reinvestment and implied multiple. Ensure the first continuing flow is absent from the explicit period.
   - Note:
 
-- [ ] **R.CFITERMRATE** [Validate] Check the continuing discount rate
+- [ ] **R.CFITERMRATE** ★ [Validate] Check the continuing discount rate
   - Trigger: Discount rate + Terminal value
   - Check: For perpetual growth, require a sustainable growth rate below the matching discount rate and consistent inflation assumptions. For a multiple, compare any implied growth with the rate on the same basis.
   - Note:
@@ -1123,7 +1123,7 @@ Output: Equity value and value per diluted share where relevant.
   - Check: Match all adjustments to the valuation date. Reconcile diluted shares and any option effects on a consistent basis. Show the per-share result only for a supported share count and currency.
   - Note:
 
-- [ ] **R.CFICLAIM** [Validate] Reconcile the valuation bridge
+- [ ] **R.CFICLAIM** ★ [Validate] Reconcile the valuation bridge
   - Trigger: DCF valuation + Enterprise to equity value
   - Check: Tie the sum of discounted explicit and continuing flows to the starting value of the bridge. Check that financing claims enter once.
   - Note:
@@ -1268,7 +1268,7 @@ Output: A decision page of linked results, active assumptions and exceptions.
   - Check: Print the cover and decision page before other selected detail. Confirm that the dates, units and status of outstanding checks agree.
   - Note:
 
-- [ ] **R.CFICASEVIEW** [Validate] Tie all exhibits to the selected case
+- [ ] **R.CFICASEVIEW** ★ [Validate] Tie all exhibits to the selected case
   - Trigger: Scenario cases + Dashboard
   - Check: Switch cases and confirm labels, assumptions and reported outputs change together. Verify the displayed baseline after restoring the original selection.
   - Note:

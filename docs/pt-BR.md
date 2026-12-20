@@ -56,7 +56,7 @@ Ao combinar orçamento e projeções com as demonstrações, o realizado até o 
 Em **New project → Blank canvas → FP&A**, abra **FP&A model or project** ou mantenha a tela em branco. Para combinar opções em um projeto aberto, use **Models & blocks → FP&A**. Em telas pequenas, use as setas para alternar entre os dois grupos.
 
 - **Modelos principais** incluem três demonstrações, orçamento e projeções, fluxo de caixa descontado (DCF), análise de cenários e sensibilidade e orçamento base zero.
-- **Projetos** incluem plano operacional anual, preços e margens, equipe e capacidade, alocação de capital e ROI e automação de FP&A.
+- **Projetos** incluem plano operacional anual, preços e margens, equipe e capacidade, alocação de capital e ROI, automação de FP&A e fluxo de caixa e capital de giro.
 
 O DCF usa os mesmos blocos em FP&A e Valuation. O projeto de automação descreve o mapeamento, os controles de atualização e a conciliação em paralelo. O HTML não conecta sistemas nem publica relatórios. Projetos antigos preservam as seleções e o progresso. Os [modelos anteriores](models.md#earlier-fpa-templates) continuam disponíveis para importação.
 
@@ -77,6 +77,12 @@ Os atalhos de **DCF**, **LBO**, **Credit analysis** e **M&A** continuam em **Sta
 
 **Compare READ.md** aceita o arquivo `READ - For Reviewer.md` devolvido pelo agente. **Check workbook** compara valores salvos no Excel. Esses controles não iniciam outro agente nem aprovam a revisão.
 
+### Como continuar a revisão
+
+Guarde o documento original. Depois de aplicar o progresso, você pode comparar novas entregas da mesma revisão, mesmo após reabrir o projeto. Um novo download usa as instruções atuais. Se alterar os requisitos, envie a nova revisão ao agente.
+
+Em um projeto vinculado, uma verificação de integridade com estrela continua aberta quando o agente propõe N/A. Leia a anotação em **Checklist** e selecione **N/A** se concordar. O Model Studio guarda localmente os IDs aprovados para aquele projeto e revisão. Ao trocar de navegador ou apagar os dados locais, talvez seja necessário aprovar de novo. A leitura de uma atualização não altera o arquivo vinculado.
+
 ## Como revisar um DCF
 
 O [DCF padrão](../Examples/DCF/READ.md) reúne 25 blocos e 231 tarefas, incluindo 162 verificações. O roteiro liga as três demonstrações aos cálculos de imobilizado, depreciação, dívida, juros, patrimônio líquido, impostos e fluxo de caixa livre. As fontes e configurações podem alterar a contagem.
@@ -85,7 +91,7 @@ O [DCF padrão](../Examples/DCF/READ.md) reúne 25 blocos e 231 tarefas, incluin
 2. Para autorizar a construção da planilha, escolha **Excel** e **Calculate and build**. O Model Studio gera as instruções. Peça ao agente a planilha com as fórmulas e o `READ.md` atualizado.
 3. Cada premissa deve ser editável em uma célula visível e desbloqueada na aba **Inputs**. Confira a unidade, o período, a fonte e o valor padrão. Quando houver ajuste manual, indique como aplicá-lo e restaurar o padrão. Ao alterar a premissa, o Excel deve recalcular automaticamente as fórmulas dependentes em **Model** e os resultados em **Outputs**.
 4. Em uma cópia, o agente deve testar uma premissa por vez até verificar todas. Para cada teste, registre o endereço da célula, os valores original e testado, as fórmulas afetadas e os resultados antes e depois da alteração. Explique resultados inesperados. Restaure o valor original e confira os resultados e o histórico antes do próximo teste.
-5. Abra **Agent brief → Compare READ.md** e selecione o documento devolvido. Confira as alterações antes de aplicar os status e as anotações. O app bloqueia a mesclagem se o ID do projeto, a revisão ou os requisitos forem diferentes.
+5. Abra **Agent brief → Compare READ.md** e selecione o documento devolvido. Confira as alterações antes de aplicar os status e as anotações. O app bloqueia a mesclagem se o ID do projeto, a revisão ou os requisitos forem diferentes. Um documento exportado por uma versão anterior, desde a 0.5.0, ainda pode ser mesclado. O agente não pode marcar uma verificação de integridade ★ como N/A: ao aplicar a entrega, ela é reaberta com a anotação do agente. Se você concordar, marque N/A você mesmo.
 6. Em **Check workbook**, selecione o arquivo `.xlsx` ou `.xlsm`. Cite intervalos como `'Cash Flow'!C8:D8`. Para conferir um valor exato, use `Inputs!C5 = 15%`. O app lê os valores salvos localmente. Confira o método e recalcule as fórmulas no Excel antes de confirmar cada tarefa. As confirmações valem para a sessão e o arquivo atuais.
 
 ## Dados, referências e cópias de segurança

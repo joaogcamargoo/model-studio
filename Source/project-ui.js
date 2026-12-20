@@ -137,7 +137,7 @@ document.addEventListener('input',e=>{
 // Project rows keep destructive actions independent of the open button.
 function projectRow(record,i){
  try{
-  const x=parseMarkdown(record.text),s=stats(allTasks(x)),active=record.id===id;
+  const x=reviewLinkedChecks(parseMarkdown(record.text),record.id),s=stats(allTasks(x)),active=record.id===id;
   const status=modelLabel(x)+' · '+s.done+'/'+s.total+modelText(' complete',' concluídas')+' · '+record.id;
   return '<div class="project-row">'+choice('open:'+i,x.name,status,active)+
    (active?'':ico('referenceProject:'+i,'link',modelText('Use as design reference','Usar como referência de design')+' · '+x.name))+
@@ -172,7 +172,7 @@ async function deleteProject(index){
   const active=record.id===id;
   if(active&&record.text!==last)throw Error(modelText('The open project has changed. Reload it before deleting.','O projeto aberto mudou. Recarregue antes de excluir.'));
   await api('delete',{record});
-  try{removeLocal(localRuleKey(record.id));removeLocal('ms-legacy-id:'+localRuleKey(record.id))}catch{}
+  try{removeLocal(localRuleKey(record.id));removeLocal('ms-legacy-id:'+localRuleKey(record.id));removeLocal(approvalKey(record.id))}catch{}
   records=records.filter(r=>r.id!==record.id);
   if(active){
    clearTimeout(timer);resetFilter();tab='map';

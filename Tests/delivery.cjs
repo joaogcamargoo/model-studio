@@ -35,6 +35,9 @@ for(const str of ['Test every assumption','retained earnings','case selector','C
 assert(!/Execution and evidence|Private scope|Working papers|Design sample|On a test copy, change every assumption/.test(packDesign(p,'Portable')));
 const oldCheck='- On a disposable copy, change one editable driver, recalculate and record the input address, old and new values, affected formulas and before/after outputs.';
 assert(markdown(parseMarkdown(full.replace(/^\- On a test copy, change every assumption.*$/m,oldCheck)))===full,'Refresh retired instructions without losing evidence');
+const oldReference='- Follow the CFI Financial Modeling Guidelines, pp. 9–15, 30–44, 58–71 and 81–87, and the glossary definitions of inputs, schedule sections and roll-forwards.';
+assert(/^- Apply these modeling principles: .* pp\. 9–15, 30–44, 58–71 and 81–87 /m.test(full),'Name the principles before the page locator');
+assert(markdown(parseMarkdown(full.replace(/^- Apply these modeling principles: .*$/m,oldReference)))===full,'Import a brief with the page-only reference line');
 const legacy=full.replace(/### Execution and evidence[\s\S]*?(?=## Source inventory)/,'').replace(/^  - Note:$/gm,'  - Note: ');
 assert(markdown(parseMarkdown(legacy))===full,'Keep evidence and inventory when upgrading existing READ.md');
 assert.throws(()=>parseMarkdown(full.replace('### Calculation trail','### Unrecognized direction')),/not recognized/);

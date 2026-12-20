@@ -60,7 +60,7 @@ Agent calculations: Planning only
 - Planning only. Specify the section locations, formulas, editable cells and acceptance tests below as a plan. Leave calculations and their verification open. Do not populate, change or test a workbook.
 - Use a consistent grid and one readable typeface. Use navy or pale blue section bands, bold subtotal rules, indented detail and whitespace between sections. Hide gridlines. Use blue for typed inputs and black for formulas and links unless the approved reference uses a different legend. Label editable cells in words as well as color.
 - Mark currency and scale once per section, with exceptions on the line. Use consistent decimals, parentheses for negatives and dashes for confirmed zeroes. Give missing inputs a visible flag. Inspect the saved view and print preview for clipped labels, broken page breaks, unreadable charts and missing period headers.
-- Follow the CFI Financial Modeling Guidelines, pp. 9–15, 30–44, 58–71 and 81–87, and the glossary definitions of inputs, schedule sections and roll-forwards.
+- Apply these modeling principles: design from the requested outputs back to the inputs; build each schedule once, from inputs through calculations to totals, with one source per assumption; keep calculations in schedules and link the statements to them; present the decision first, with consistent labels, units and visible alerts. Readers with the CFI Financial Modeling Guidelines can compare pp. 9–15, 30–44, 58–71 and 81–87 and its glossary entries for inputs, schedule sections and roll-forwards.
 
 ### Editable assumptions and recalculation
 
@@ -118,7 +118,7 @@ Output: Material, uncertain assumptions with a visible active case.
   - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.
   - Note:
 
-- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions
+- [ ] **R.CFIPERIOD** ★ [Validate] Align actuals and assumptions
   - Trigger: Timeline & units + Drivers
   - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.
   - Note:
@@ -320,7 +320,7 @@ Output: Combined closing balances and earnings attributable to common shareholde
   - Check: Align currency, periods and consolidation dates. Add buyer and target lines and reconcile eliminations before applying transaction adjustments. Verify that each entity enters once.
   - Note:
 
-- [ ] **R.CFIPPAOPEN** [Validate] Independently balance the combined opening position
+- [ ] **R.CFIPPAOPEN** ★ [Validate] Independently balance the combined opening position
   - Trigger: Standalone companies + Purchase price allocation + Sources & uses + Pro forma combination
   - Check: Start with separate buyer and target balances. Remove the target equity being acquired, apply the fair value adjustments, goodwill, financing and cash entries, then reconcile opening assets less liabilities and equity to zero. Isolate any unexplained plug.
   - Note:

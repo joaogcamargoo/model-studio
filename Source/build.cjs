@@ -13,7 +13,7 @@ const js=files.map(name=>read(name+'.js')).join('\n');
 const css=['style0','style1','style2','style3','picker','sources','projects','folder','review'].map(name=>read(name+'.css')).join('\n');
 function engine(){
  const engineScript=core.map(name=>read(name+'.js')).join('\n')+'\n'+read('templates.js').split('function templateItems')[0];
- return new Function(engineScript+'\nreturn {modelPacks,fpaSections,valuationApproaches,valuationIssues,presetProject,modelIndex,modelRules,checkRules,blockLibrary,blankProject,setBlocks,markdown,parseMarkdown,packDesign,unpackDesign,allTasks,copy,ordered,applyRules,matchesFor,validateRules,catalog,suggestModel,fresh,topological,branch,syncSelection,scopedTask,unscopedTask,scopeDirections,compareReturn,scopeBody,evidenceIssue,agentGuide,agentPrompt,maestroPlan}')();
+ return new Function(engineScript+'\nreturn {modelPacks,fpaSections,valuationApproaches,valuationIssues,presetProject,modelIndex,modelRules,checkRules,blockLibrary,blankProject,setBlocks,markdown,savedMarkdown,parseMarkdown,packDesign,unpackDesign,allTasks,copy,ordered,applyRules,matchesFor,validateRules,catalog,suggestModel,fresh,topological,branch,syncSelection,scopedTask,unscopedTask,scopeDirections,compareReturn,returnIssue,scopeBody,evidenceIssue,agentGuide,agentPrompt,maestroPlan}')();
 }
 module.exports=engine;
 if(require.main===module){

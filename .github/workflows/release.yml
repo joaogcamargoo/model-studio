@@ -1,0 +1,63 @@
+name: Release
+
+# Runs when a tag vX.Y.Z appears: pushed from git, or created by publishing a
+# release on GitHub. Run it by hand from that tag to repeat a failed attempt.
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check the tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      - name: Check generated files are up to date
+        run: |
+          git diff --exit-code --stat -- ModelStudio.html 'Design reference checks.html' Examples Templates
+          test -z "$(git ls-files --others --exclude-standard -- Examples Templates)"
+      - name: Write the release notes from the changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          {
+            echo "[Download ModelStudio.html]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/ModelStudio.html) and open it in a desktop browser. Model Studio runs offline."
+            awk -v v="$version" '/^## /{found=($2==v)} found&&!/^## /' CHANGELOG.md
+          } > "$RUNNER_TEMP/notes.md"
+          grep -q '^### ' "$RUNNER_TEMP/notes.md"
+      - name: Publish the release with ModelStudio.html
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Model Studio $GITHUB_REF_NAME"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            # A release published by hand keeps what its author wrote.
+            name="$(gh release view "$GITHUB_REF_NAME" --json name --jq .name)"
+            body="$(gh release view "$GITHUB_REF_NAME" --json body --jq .body)"
+            if [ -z "$name" ] || [ "$name" = "$GITHUB_REF_NAME" ]; then
+              gh release edit "$GITHUB_REF_NAME" --title "$title"
+            fi
+            if [ -z "$body" ]; then
+              gh release edit "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+            fi
+            gh release upload "$GITHUB_REF_NAME" ModelStudio.html --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" ModelStudio.html --verify-tag --title "$title" --notes-file "$RUNNER_TEMP/notes.md"
+          fi

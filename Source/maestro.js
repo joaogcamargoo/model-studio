@@ -7,7 +7,6 @@ const maestroEnabled=p=>p.maestro===true&&p.calculations==='Calculate and build'
 
 const maestroRules=[
  '- You are the Maestro. Confirm the authorized output, access, sources, platform and calculation tools before dispatch. Agree on one code environment, layout, date axis, units, currency, case, version and editable assumption map. Keep sources read-only. Review code before running it in a working copy.',
- '- Verify that the session supports delegation. Pin and verify the required model and effort for each domain specialist before it starts. Where the workspace requires Claude Opus 5.5 at maximum effort, enforce both. Never silently substitute a model or lower effort.',
  '- If specialists are unavailable or their settings cannot be verified, explain the affected work and ask permission to continue as a single agent. Wait for an explicit yes. Otherwise keep it paused. Preserve current verified results and report who actually did each block. Queue ready work when capacity is temporarily full.',
  '- Assign one specialist per distinct selected block, even across presets. Only independent, ready blocks may run in parallel. Start a dependent specialist only after EVERY prerequisite specialist finishes and you verify its required outputs, even for a cell address. Never treat a checkmark, saved value or planned step as proof.',
  '- Send the block section with its task IDs, relevant trigger conditions, approved settings, shared assumptions, evidence and verified input ranges and values. Keep common instructions stable. Include all checks involving that block, wherever filed. Request missing evidence. Do not add unselected schedules.',
@@ -17,6 +16,17 @@ const maestroRules=[
  '- On failure, send the owning specialist the first failing period, cells, formula, expected and observed results. Allow two correction attempts for the same error, resuming that specialist when possible. The original failure is not an attempt. Reintegrate and retest each repair. After two failed corrections, repair it yourself and retest. If still unresolved, ask the user and keep the affected work open.',
  '- Ask immediately when a financial assumption, conflicting evidence or change of method needs judgment. Preserve the original failure, each correction and retest under the same task ID. Keep one checklist with the issued scope, IDs and order. Never mark unverified work complete. Preserve the independent review handoff.'
 ];
+// Name no vendor or model. Print the user's choice from the header, if any.
+const maestroDelegation=p=>{
+ const named=flat(p.agentModel).replace(/[.\s]+$/,'');
+ return '- Verify that the session supports delegation. '+(named?'Before each domain specialist starts, pin and verify the model and effort named in the header: '+named+'.':'No model or effort is named. Before each domain specialist starts, pin and verify this session’s own model and effort, and record them.')+' Never silently substitute a model or lower effort.';
+};
+// Briefs issued before the Model and effort field carried this exact line.
+const retiredDelegation='- Verify that the session supports delegation. Pin and verify the required model and effort for each domain specialist before it starts. Where the workspace requires Claude Opus 5.5 at maximum effort, enforce both. Never silently substitute a model or lower effort.';
+function maestroIssued(p,matches,waterfall){
+ const current=maestroLines(p,matches).filter(Boolean),issued=waterfall.join('\n');
+ return issued===current.join('\n')||!flat(p.agentModel)&&issued===current.map(l=>l===maestroDelegation(p)?retiredDelegation:l).join('\n');
+}
 
 // A removed input can disappear from both the canvas and the stage. Recover
 // requirements from a selected preset without adding any blocks or owners.
@@ -105,5 +115,5 @@ function maestroLines(p,matches){
   for(const r of rows)if(r.inputs.length)lines.push('  '+r.inputs.map(id=>nodes.get(id)).join(' & ')+' --> '+nodes.get(r.id));
   lines.push('```');
  }
- return [...lines,'',...maestroRules,maestroEnd];
+ return [...lines,'',maestroRules[0],maestroDelegation(p),...maestroRules.slice(1),maestroEnd];
 }

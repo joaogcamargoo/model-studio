@@ -16,7 +16,7 @@ const packs=Object.fromEntries(modelPacks.map(p=>[p.id,p.keys]));
 const exampleFiles={intro:'Intro to 3-Statement Modeling',cash:'CFI Figure 06 - Cash flow and DCF',retail:'Small Retailer Financial Analysis'};
 const examples=Object.keys(exampleFiles);
 const groups={
- fpa:['three','budgetForecast','dcf','scenarios','zbb','aop','pricing','capacity','allocation','automation'],
+ fpa:['three','budgetForecast','dcf','scenarios','zbb','aop','pricing','capacity','allocation','automation','liquidity'],
  val:['income','market','assetBased','deals','dcf','lbo','credit','merger']
 };
 const visible=[...new Set([...groups.fpa,...groups.val])];
