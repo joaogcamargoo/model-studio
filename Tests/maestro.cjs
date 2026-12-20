@@ -62,7 +62,7 @@ assert.match(md,/even for a cell address/);
 assert.match(md,/two correction attempts/);
 assert.match(md,/After two failed corrections, repair it yourself/);
 assert.match(md,/Wait for an explicit yes/);
-assert.match(md,/maximum effort/);
+assert.match(md,/No model or effort is named\. Before each domain specialist starts, pin and verify this session’s own model and effort/);
 assert.match(md,/invalidate affected results/);
 assert.match(e.agentGuide(),/only when the issued READ.md specifies Agent mode: Maestro/);
 assert(!e.compareReturn(three,md.replace('Agent mode: Maestro','Agent mode: Agent'),md).ok);

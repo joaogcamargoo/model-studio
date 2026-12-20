@@ -1,6 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {modelIndex,modelRules,blankProject,blockLibrary,setBlocks,copy,markdown,parseMarkdown,packDesign,unpackDesign,validateRules}=require('../Source/build.cjs')();
+// Curated checks are written with ★ (see essentialChecks in Source/rules.js).
+const essential=new Set([...require('node:fs').readFileSync(require('node:path').join(__dirname,'../Source/rules.js'),'utf8').match(/const essentialChecks=new Set\(\[([^\]]*)\]\)/)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]));
 
 const signature=ids=>[...ids].sort().join(' ');
 const pairs=new Set(modelRules.map(r=>signature(r.blocks)));
@@ -32,7 +34,7 @@ function verifyExport(p,ids,marked=null,custom=[]){
   const reason=rule.blocks.map(id=>modelIndex.get(id).block.title).join(' + ');
   const done=marked===rule.id;
   const text=[
-   '- ['+(done?'x':' ')+'] **'+rule.id+'** [Validate] '+rule.title,
+   '- ['+(done?'x':' ')+'] **'+rule.id+'** '+(essential.has(rule.id)?'★ ':'')+'[Validate] '+rule.title,
    '  - Trigger: '+reason,
    '  - Check: '+rule.detail,
    '  - Note:'+(done?' proof-'+rule.id+'-end':'')

@@ -6,8 +6,8 @@ const count=xs=>new Set(xs).size;
 const stageFor=new Map(library.map(row=>[row.key,row.block.id]));
 const packIds=modelPacks.map(p=>p.id);
 const groups={
- fpa:['three','budgetForecast','scenarios','zbb','aop','pricing','capacity','allocation','automation'],
- legacy:['budget','forecast','drivers','liquidity','scenarioLegacy','variance','capital','trend'],
+ fpa:['three','liquidity','budgetForecast','scenarios','zbb','aop','pricing','capacity','allocation','automation'],
+ legacy:['budget','forecast','drivers','scenarioLegacy','variance','capital','trend'],
  val:['income','market','assetBased','deals','dcf','lbo','credit','merger'],
  examples:['intro','cash','retail']
 };
@@ -17,15 +17,20 @@ for(const [group,ids] of Object.entries(groups)){
  assert.deepEqual(modelPacks.filter(p=>p.group===group).map(p=>p.id),ids,'Ordered '+group+' group');
 }
 assert.deepEqual(fpaSections.core,['three','budgetForecast','dcf','scenarios','zbb']);
-assert.deepEqual(fpaSections.projects,['aop','pricing','capacity','allocation','automation']);
+assert.deepEqual(fpaSections.projects,['aop','pricing','capacity','allocation','automation','liquidity']);
 for(const id of Object.values(fpaSections).flat()){
  const pack=modelPacks.find(candidate=>candidate.id===id);
  assert.equal(suggestModel(pack.title+'.xlsx',[]),id,'Workbook recognition for '+id);
 }
 assert.equal(presetProject('trend').wf,'fpa');
 assert.equal(presetProject('merger').wf,'val');
+for(const pack of modelPacks.filter(m=>m.keys.includes('MFormat'))){
+ const order=presetProject(pack.id).stages.map(s=>s.id),at=order.indexOf('MFormat');
+ assert(order.slice(0,at).every(id=>modelIndex.get(id).group==='setup')&&modelIndex.get(order[at+1]).group!=='setup',pack.id+' sets layout conventions after the other setup blocks');
+}
 assert.equal(library.length,count(library.map(x=>x.key)));
 assert.equal(library.length,count(library.map(x=>x.block.id)));
+for(const row of library)if(/\d/.test(row.ref||''))assert(/^[A-Z][a-z]+ [^·]*[a-z][^·]* · /.test(row.ref)&&!/^(CFI|Trend|Retailer|Small Retailer|Intro Model) /.test(row.ref),row.key+' reference names its principle before the locator');
 assert.equal(count(modelRules.map(r=>r.id)),modelRules.length);
 let runs=0;
 function verifySelection(p,expectedKeys){

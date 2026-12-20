@@ -19,7 +19,7 @@ Save the HTML file and open it in a desktop browser. It works offline without a 
 
 ## What you can do
 
-- Start with a blank canvas, one of ten FP&A models and projects, or one of four [valuation approaches](docs/models.md#valuation). Choose the methods to include and optionally compare their ranges in a football field chart. Both catalogs share the same DCF.
+- Start with a blank canvas, one of eleven FP&A models and projects, or one of four [valuation approaches](docs/models.md#valuation). Choose the methods to include and optionally compare their ranges in a football field chart. Both catalogs share the same DCF.
 - Specify the starting workbook, target platform, period axis, forecast method and build sequence.
 - [Assign one specialist per block](docs/how-to-use.md#coordinate-specialists-with-maestro) in a compatible agent session. Preview the order in **Agent brief → Maestro waterfall**.
 - Identify source documents and datasets, or use a separate project as a design reference.
@@ -35,6 +35,7 @@ Model Studio writes the plan. A person or a separately authorized agent carries 
 | [Examples](Examples) | Inspect generated `READ.md` briefs before starting. |
 | [Templates](Templates) | Import a reusable model design in JSON format. |
 | [Design reference checks.html](Design%20reference%20checks.html) | Download and open this separate, searchable catalog to explore design-reference rules. |
+| [CHANGELOG.md](CHANGELOG.md) | See what changed in each release. |
 | [Source](Source) and [Tests](Tests) | Build the app or test a proposed change. |
 
 ## Privacy and backups

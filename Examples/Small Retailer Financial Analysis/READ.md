@@ -60,7 +60,7 @@ Agent calculations: Planning only
 - Show **Income Statement → Cash Flow Statement → Balance Sheet**, then the selected schedules. Link statements to schedule totals. Request source totals for missing dependencies. Each schedule starts with its sources and drivers, shows the working steps and ends with a clear subtotal and reconciliation.
 - Use a consistent grid and one readable typeface. Use navy or pale blue section bands, bold subtotal rules, indented detail and whitespace between sections. Hide gridlines. Use blue for typed inputs and black for formulas and links unless the approved reference uses a different legend. Label editable cells in words as well as color.
 - Mark currency and scale once per section, with exceptions on the line. Use consistent decimals, parentheses for negatives and dashes for confirmed zeroes. Give missing inputs a visible flag. Inspect the saved view and print preview for clipped labels, broken page breaks, unreadable charts and missing period headers.
-- Follow the CFI Financial Modeling Guidelines, pp. 9–15, 30–44, 58–71 and 81–87, and the glossary definitions of inputs, schedule sections and roll-forwards.
+- Apply these modeling principles: design from the requested outputs back to the inputs; build each schedule once, from inputs through calculations to totals, with one source per assumption; keep calculations in schedules and link the statements to them; present the decision first, with consistent labels, units and visible alerts. Readers with the CFI Financial Modeling Guidelines can compare pp. 9–15, 30–44, 58–71 and 81–87 and its glossary entries for inputs, schedule sections and roll-forwards.
 
 ### Editable assumptions and recalculation
 
@@ -175,12 +175,12 @@ Output: Assets, liabilities and equity, with an independent balance check for ev
   - Check: Opening retained earnings plus net income less declared dividends plus documented direct adjustments must equal closing retained earnings. Trace any residual. Reconcile the movement on Financial Statements row 100 with net income on row 30 and supported distributions.
   - Note:
 
-- [ ] **R.CFICASH** [Validate] Tie closing cash to the balance sheet
+- [ ] **R.CFICASH** ★ [Validate] Tie closing cash to the balance sheet
   - Trigger: Cash Flow Statement + Balance Sheet
   - Check: Link closing cash and equivalents to the same-date balance sheet and the next period’s opening cash. Require both differences to be zero on the same cash perimeter. Tie Financial Statements row 76 to row 65.
   - Note:
 
-- [ ] **R.CFILINK** [Validate] Prove the integrated three-statement model
+- [ ] **R.CFILINK** ★ [Validate] Prove the integrated three-statement model
   - Trigger: Income Statement + Cash Flow Statement + Balance Sheet
   - Check: Design from the requested outputs back to inputs. For a new build stack Income Statement → Cash Flow Statement → Balance Sheet in aligned period columns. Preserve existing sheet order in a template. Trace one cash sale through net income, operating cash and retained earnings. Identify the timing and any tax or cost effects. Trace changes in projected profitability to liquidity and solvency. Require all three reconciliations and the accounting equation to hold in every period. Report the first failing period, source cells and residual. Restore the base case after authorized testing. CFI pp. 69–71, fig. 59.
   - Note:

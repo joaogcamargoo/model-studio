@@ -45,6 +45,8 @@ Open **Model setup**. These choices change the instructions in the brief. They c
 | Forecast method | Bottom-up | Start with operating drivers such as units and price. Top-down starts with market totals. |
 | Build sequence | Top to bottom | Put the summary before supporting schedules. Bottom to top starts with the detail. |
 | Agent calculations | Planning only | Describe the work and leave numerical checks open. |
+| Agent | Codex | Optional. Names the agent you plan to use. Leave it empty or choose **Any agent** to keep the brief general. |
+| Model and effort | Largest model, high effort | Optional. Maestro asks the receiving session to pin and verify this for each specialist. The field suggests Claude Opus 5.5, maximum effort; type anything else. |
 
 **Verify only** asks a reviewer to recalculate checks and report differences. **Calculate and build** allows a separately authorized agent to populate supported results. These options are instructions in a text file. You control access and permissions in the tool doing the work.
 
@@ -60,9 +62,9 @@ To request changes to an existing workbook, choose **Update existing model**, id
 
 1. In **Model setup**, choose **Agent calculations → Calculate and build**. Turn on **One specialist per block** and save.
 2. Open **Agent brief → Maestro waterfall**. Each step shows the earliest a specialist could start. A block on **Hold** needs a missing input or a resolved dependency. Check the connection warning and the block's inputs.
-3. Download `READ.md` and use **Copy agent prompt**. Give both to one authorized session that supports delegation, code execution and workbook recalculation. The optional `AGENTS.md` contains general guidance. Opening the HTML or saving a project never starts an agent.
+3. Download `READ.md` and use **Copy agent prompt**. Give both to one authorized session that supports delegation, code execution and workbook recalculation. The optional `AGENTS.md` contains general guidance. With **Agent → Claude Code** it downloads as `CLAUDE.md`, and with **Gemini CLI** as `GEMINI.md`. Opening the HTML or saving a project never starts an agent.
 
-The receiving session acts as Maestro. It verifies specialist settings, launches independent work in parallel as capacity permits and assigns shared blocks once. For example, the Income Statement specialist must finish and the Maestro must verify net income before the Cash Flow specialist starts, even if that specialist needs only the cell address. The Balance Sheet specialist waits for both.
+The receiving session acts as Maestro. It verifies specialist settings, launches independent work in parallel as capacity permits and assigns shared blocks once. Before each specialist starts, it pins and verifies the **Model and effort** from Model setup. If you leave that empty, it uses its own model and effort and records them. It never silently switches to another model or lowers the effort. For example, the Income Statement specialist must finish and the Maestro must verify net income before the Cash Flow specialist starts, even if that specialist needs only the cell address. The Balance Sheet specialist waits for both.
 
 Each specialist returns code and evidence. Only the Maestro integrates the workbook and updates the checklist. It tests each correction and all affected results. After two failed specialist corrections, it attempts a repair itself. It asks for help if the issue persists or if a financial decision is needed. If specialist execution is unavailable, it must obtain your permission before working alone.
 
@@ -106,13 +108,19 @@ To add a second method later, open **Add blocks → Methods** and select it. Cho
 
 **Compare READ.md** accepts `READ - For Reviewer.md` as the builder’s returned checklist. **Check workbook** compares saved Excel values locally. Neither control runs a second agent or approves its findings.
 
+### Continue a review across updates
+
+Keep the original brief. After you apply progress, you can compare further updates from the same issued revision, even after reopening the project. A fresh download uses current instructions. When you change the requirements, send the agent the new revision.
+
+For a linked project, a proposed N/A on a starred integrity check stays open. Read the note in **Checklist** and choose **N/A** only if you approve. Model Studio keeps approved check IDs locally for that project and revision. A different browser or cleared storage may require approval again. Reading a linked update leaves the file untouched.
+
 ## Review a DCF workbook and its evidence
 
 For a new company valuation, choose **Models & blocks → Valuation → DCF**. To [expand an older DCF](models.md#corporate-dcf), click the partial preset in **Add blocks**. Review the selection and apply it. In **Model setup**, choose **Excel** and **Calculate and build** if the agent may create the workbook. Model Studio generates the instructions. Give the agent the brief, source files and any approved design reference.
 
 1. Ask for the saved workbook and the updated `READ.md`. Every assumption must be editable in a visible, unlocked cell on **Inputs**. Check its units, period, source and default value. Where an override applies, show how to enter it and restore the default. Changing an input must automatically recalculate the dependent formulas on **Model** and results on **Outputs**. Approved templates may use different tab names.
 2. The agent must test each assumption individually on a copy. For each test, record the cell address, original and trial values, affected formulas and results before and after the change. Explain any unexpected result. Restore the original value and confirm the baseline and historical figures before the next test.
-3. In **Agent brief → Compare READ.md**, choose the returned brief. Review changed tasks before applying their status and notes. A different project ID, an older revision, or edited requirements prevent a merge. You can still import an older untracked brief as a separate project.
+3. In **Agent brief → Compare READ.md**, choose the returned brief. Review changed tasks before applying their status and notes. A different project ID, an older revision, or edited requirements prevent a merge. You can still import an older untracked brief as a separate project. A brief exported by an earlier version since 0.5.0 still merges. An agent cannot mark a ★ integrity check N/A: applying the return reopens it with the agent's note. If you agree, mark it N/A yourself.
 4. Choose **Check workbook** and select the saved `.xlsx` or `.xlsm`. Cite ranges as `'Cash Flow'!C8:D8`. Use `Inputs!C5 = 15%` to compare an exact value. The app checks saved cells locally and flags missing references, blanks, errors and conflicting values. Use Excel to recalculate formulas and verify the method. Your confirmations apply to the current session and file. Reopen tasks with unresolved evidence.
 
 ## Suggest a missing check

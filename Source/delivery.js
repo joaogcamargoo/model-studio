@@ -31,7 +31,7 @@ const deliveryCopy={
  source:'- Establish the reporting perimeter, fiscal year, disclosure dates and information cutoff. Label later disclosures used retrospectively. Distinguish reported values, guidance and analyst assumptions. For public filings, reconcile to published statements and notes. Do not claim transaction, aging or ledger tests without those records. Record the published alternative separately and keep missing internal evidence open.',
  proof:'- Show a check by period for each material tie. State the tolerance and first failing period. Separate missing evidence, failed tests and verified results. A blank or unrun check must never read as a pass. Inspect the first, middle and final forecast formulas and trace one headline result back to source inputs.',
  reopen:'- Restore original assumptions after each test. Confirm history stayed fixed. Recalculate, save and reopen the deliverable. Verify that the baseline returns and that there are no formula errors or unintended circular references. Give the reviewer a short guide to the input cells, limits, affected outputs and reset procedure.',
- reference:'- Follow the CFI Financial Modeling Guidelines, pp. 9–15, 30–44, 58–71 and 81–87, and the glossary definitions of inputs, schedule sections and roll-forwards.',
+ reference:'- Apply these modeling principles: design from the requested outputs back to the inputs; build each schedule once, from inputs through calculations to totals, with one source per assumption; keep calculations in schedules and link the statements to them; present the decision first, with consistent labels, units and visible alerts. Readers with the CFI Financial Modeling Guidelines can compare pp. 9–15, 30–44, 58–71 and 81–87 and its glossary entries for inputs, schedule sections and roll-forwards.',
  map:'### Calculation trail',
  table:'| Block | What the reviewer must be able to trace |',
  rule:'| --- | --- |'
@@ -116,6 +116,7 @@ const calculationTrail={
 };
 const trailRows=new Map(Object.entries(calculationTrail).map(([id,text])=>[id,'| '+id+' | '+text+' |']));
 // Recognize retired instructions on import without changing user notes.
+const previousReferenceInstruction='- Follow the CFI Financial Modeling Guidelines, pp. 9–15, 30–44, 58–71 and 81–87, and the glossary definitions of inputs, schedule sections and roll-forwards.';
 const previousGapInstruction='- Record missing evidence and continue unaffected work within permission. Ask about a missing input only if no defensible calculation is possible or a prescribed method would have to change. Always respect access and approval requirements.';
 const deliveryText=new Set([...Object.values(valuationMessages).map(valuationLine),reviewerText.handoff,reviewerText.files,reviewerText.packet,reviewerText.copy,...Object.values(reviewerText).map(line=>'> '+line),
  ...Object.values(deliveryCopy),...Object.values(guideCopy),...trailRows.values(),previousGapInstruction,
@@ -125,6 +126,7 @@ const deliveryText=new Set([...Object.values(valuationMessages).map(valuationLin
  '- Test the tax input on a disposable copy at 10% and 15% with all other assumptions fixed. These are test values only. For a positive unchanged taxable base with no offsets, the tax difference must equal 5% of that base. Reconcile exceptions, trace every affected output, then restore the authorized rate. Record the cell addresses, both results and restored baseline.',
  '- Follow the rate change through tax expense, net income, cash taxes, retained earnings and the balance sheet. Check the operating tax used in free cash flow separately. Trace the effect on discounted value and per-share value, including any linked cost-of-debt tax shield. Explain any result that stays unchanged.'
 ]);
+deliveryText.add(previousReferenceInstruction);
 const connectionCopy={
  blocked:'- **Action required.** Reconnect the inputs below or obtain an explicit decision on the replacement mapping. Keep affected checks open as BLOCKED, even if prior evidence exists. Do not report the dependent outputs as verified.',
  map:'- **Mapping required before sign-off.** Document the source and target ranges, keys, close date, version, period, currency, scale and sign for each handoff. A canvas link is an instruction only. If a source or mapping is unavailable, ask the user and leave the affected results open as BLOCKED.',

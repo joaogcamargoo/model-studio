@@ -59,13 +59,20 @@ assert(!agentPrompt(blankProject('fpa'),'READ.md').includes(ask));
 assert(!packDesign(p,'Reusable').includes(ask));
 // Return progress against a saved v0.5.0 brief without trusting modified instructions.
 const previous='- Record missing evidence and continue unaffected work within permission. Ask about a missing input only if no defensible calculation is possible or a prescribed method would have to change. Always respect access and approval requirements.';
-const issued=md.replace(gap,previous).replace('> '+gap+'\n','');
+// That release also carried the CFI page reference line, which a later release reworded.
+const oldReference='- Follow the CFI Financial Modeling Guidelines, pp. 9–15, 30–44, 58–71 and 81–87, and the glossary definitions of inputs, schedule sections and roll-forwards.';
+const newReference=md.split('\n').find(l=>l.startsWith('- Apply these modeling principles'));
+assert(newReference);
+const issued=md.replace(gap,previous).replace('> '+gap+'\n','').replace(newReference,()=>oldReference);
 assert.equal(markdown(parseMarkdown(issued)),md);
 const updated=issued.replace('Private evidence 7319','Evidence updated');
 assert.equal(compareReturn(p,updated,issued).changes.length,1);
 assert(!compareReturn(p,updated,md).ok);
 assert(!compareReturn(p,updated.replace(previous,'- Guess when unsure.'),issued).ok);
 assert(!compareReturn(p,md.replace('> '+gap,''),md).ok);
+// The 0.5.0 gap wording beside the newer reference line was never issued.
+const mixed=md.replace(gap,previous).replace('> '+gap+'\n','');
+assert(!compareReturn(p,mixed.replace('Private evidence 7319','Evidence updated'),mixed).ok);
 const internal=reviewInstructions(fixture({platform:'Excel',evidenceScope:'Internal records'}));
 assert(internal.includes('final Excel workbook')&&internal.includes('authorized internal records')&&!internal.includes('public disclosure boundary'));
 const pub=reviewInstructions(fixture({evidenceScope:'Public disclosures'}));

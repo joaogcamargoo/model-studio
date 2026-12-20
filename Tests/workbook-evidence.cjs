@@ -109,9 +109,16 @@ const parts={
   const returned=raw.replace(/^- \[ \] \*\*[^\n]+\n(?:  - Trigger:[^\n]*\n)?  - Check:[^\n]*\n  - Note:$/gm,
    block=>j<notes.length?block.replace('- [ ]','- [x]')+' '+notes[j++]:block);
   assert.equal(j,notes.length);
-  await el('#returnedBrief').setInputFiles({name:'READ.md',mimeType:'text/markdown',buffer:Buffer.from(returned)});
+  // An agent cannot mark a ★ integrity check N/A.
+  const waived=returned.replace(/^- \[ \] (\*\*R\.CFILINK\*\*[^\n]*\n(?:  - Trigger:[^\n]*\n)?  - Check:[^\n]*\n  - Note:)$/m,'- [-] $1 Deferred until a later date.');
+  assert.notEqual(waived,returned);
+  await el('#returnedBrief').setInputFiles({name:'READ.md',mimeType:'text/markdown',buffer:Buffer.from(waived)});
+  await el('#returnReview').getByText('★ check: N/A needs your approval').waitFor({state:'attached'});
+  assert.match(await el('#returnReview .review-error:visible').first().textContent(),/^2 tasks will reopen .*N\/A on a ★ check\.$/);
   await el('[data-a="applyReturn"]').click();
-  assert.equal((await el('#raw').textContent()).match(/^- \[x\]/gm).length,6,'Missing note reopens');
+  const applied=await el('#raw').textContent();
+  assert.equal(applied.match(/^- \[x\]/gm).length,6,'Missing note reopens');
+  assert.match(applied,/^- \[ \] \*\*R\.CFILINK\*\*[^\n]*\n(?:  - Trigger:[^\n]*\n)?  - Check:[^\n]*\n  - Note: Deferred until a later date\.$/m,'N/A on a ★ check reopens with its note');
   await el('#reviewWorkbookFile').setInputFiles({name:'Trial.xlsx',mimeType:'application/octet-stream',buffer:zip(parts)});
   await el('.review-file').waitFor();
   assert.equal(await el('.review-group.supported li').count(),1);

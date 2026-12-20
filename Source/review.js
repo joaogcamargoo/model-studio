@@ -1,6 +1,31 @@
 // Identity is separate from the folder name and browser record key.
 const newProjectId=()=>globalThis.crypto?.randomUUID?.()||unique()+'-'+unique();
 let currentVersion=null,reviewBook=null,reviewSignoffs=new Map(),pendingReturn=null;
+// A shared file can be edited while the app is closed. Only local decisions
+// count as approval. Keep IDs, never the linked workbook or evidence notes.
+const approvalKey=key=>'ms-approved-na:'+localRuleKey(key);
+const pendingExclusions=new Map();
+function reviewLinkedChecks(p,key,pending){
+ if(!linkedDirectory||!key)return p;
+ let saved;
+ try{saved=JSON.parse(local(approvalKey(key))||'null')}catch{}
+ const approved=saved&&saved.projectId===p.projectId&&saved.revision===p.revision&&Array.isArray(saved.ids)?saved.ids:[];
+ for(const t of allTasks(p)){
+  if(t.status!=='-'||!integrityCheck(t)||approved.includes(t.id))continue;
+  const issue=returnIssue({...t,status:' '},t);
+  if(issue){t.status=' ';pending?.set(t.id,issue)}
+ }
+ return p;
+}
+function rememberApprovals(p,key){
+ if(!linkedDirectory||!key)return;
+ const ids=allTasks(p).filter(t=>t.status==='-'&&integrityCheck(t)).map(t=>t.id);
+ const slot=approvalKey(key);
+ if(ids.length){
+  const value=JSON.stringify({projectId:p.projectId,revision:p.revision,ids});
+  if(local(slot)!==value&&local(slot,value)!==value)toast(modelText('Approval could not be saved locally. Review this exclusion when reconnecting.','Não foi possível salvar a aprovação localmente. Confira a exclusão ao reconectar.'));
+ }else if(local(slot))removeLocal(slot);
+}
 function clearReview(){
  reviewBook=null;reviewSignoffs.clear();pendingReturn=null;
 }
@@ -11,6 +36,10 @@ function beginVersion(p,key){
   p.projectId=(key&&local(slot))||newProjectId();p.revision=1;
   if(key)local(slot,p.projectId);
  }
+ pendingExclusions.clear();
+ reviewLinkedChecks(p,key,pendingExclusions);
+ // Forget approvals as soon as the linked task is reopened or removed.
+ rememberApprovals(p,key);
  currentVersion={id:p.projectId,revision:p.revision,body:scopeBody(markdown(p)),context:p.context};
  clearReview();
 }
@@ -27,7 +56,9 @@ function revisionText(p,commitVersion=false){
  return text.replace(/^Export revision: \d+$/m,'Export revision: '+next);
 }
 function reviewPanel(p){
+ const pending=allTasks(p).filter(t=>t.status===' '&&pendingExclusions.has(t.id)).map(t=>t.id);
  return '<section class="review-panel"><div class="review-top"><strong>'+modelText('Return review','Revisão da entrega')+'</strong><span>'+modelText('Revision ','Revisão ')+p.revision+'</span></div>'+
+  (pending.length?'<p class="review-error">'+modelText('Linked N/A requests remain open. Review the notes in Checklist.','Os pedidos de N/A da pasta vinculada continuam em aberto. Confira as notas na lista de tarefas.')+' '+esc(pending.join(', '))+'</p>':'')+
   '<p class="review-id">'+modelText('Project ID','ID do projeto')+' · '+esc(p.projectId)+'</p>'+
   '<div class="review-tools">'+btn('reviewReturn',modelText('Compare READ.md','Comparar READ.md'),'import')+
   btn('reviewWorkbook',modelText('Check workbook','Conferir planilha'),'verify')+'</div>'+
@@ -45,21 +76,22 @@ function returnPanel(text){
  }
  const updates=result.changes;
  pendingReturn=result;
- const invalid=updates.filter(c=>evidenceIssue(c.to));
+ const invalid=updates.filter(c=>returnIssue(c.from,c.to));
  const detail=updates.map(({from,to})=>'<li><strong>'+esc(to.id)+'</strong> <span class="mono">['+from.status+'] → ['+to.status+']</span> '+esc(scopedTask(P,from).title)+
-  (from.note?'<del>'+esc(from.note)+'</del>':'')+'<p>'+esc(to.note)+'</p><span class="review-error">'+esc(evidenceIssue(to))+'</span></li>').join('');
+  (from.note?'<del>'+esc(from.note)+'</del>':'')+'<p>'+esc(to.note)+'</p><span class="review-error">'+esc(returnIssue(from,to))+'</span></li>').join('');
  root.innerHTML='<strong>'+modelText('Matches this project and revision','Projeto e revisão conferem')+'</strong>'+
   (updates.length?'<details><summary>'+updates.length+modelText(' task changes',' alterações de tarefas')+'</summary><ul>'+detail+'</ul></details>':'<p>'+modelText('No progress changes.','Nenhuma alteração no progresso.')+'</p>')+
   (result.context?'<details><summary>'+modelText('Returned project notes · preview only','Notas do projeto devolvido · apenas visualização')+'</summary><p>'+esc(result.context)+'</p></details>':'')+
-  (invalid.length?'<p class="review-error">'+invalid.length+modelText(' tasks will reopen for missing evidence or unresolved exceptions.',' tarefas serão reabertas por falta de evidência ou exceções pendentes.')+'</p>':'')+
+  (invalid.length?'<p class="review-error">'+invalid.length+modelText(' tasks will reopen for missing evidence, unresolved exceptions or N/A on a ★ check.',' tarefas serão reabertas por falta de evidência, exceções pendentes ou N/A em uma verificação ★.')+'</p>':'')+
   (updates.length?'<p>'+modelText('Apply the listed statuses and notes only. This replaces local progress for those tasks.','Aplicar apenas os status e as anotações listados. Isso substitui o progresso local dessas tarefas.')+'</p>'+btn('applyReturn',modelText('Apply progress','Aplicar progresso'),'','btn prime'):'');
 }
 function applyReturn(){
  if(!pendingReturn?.ok||!pendingReturn.changes.length)return;
  checkpoint();
  for(const {from,to} of pendingReturn.changes){
+  const reopen=returnIssue(from,to);
   from.note=to.note;
-  from.status=evidenceIssue(to)?' ':to.status;
+  from.status=reopen?' ':to.status;
   reviewSignoffs.delete(from.id);
  }
  pendingReturn=null;
@@ -112,7 +144,7 @@ function changeProgress(t,status){
   toast(issue+' · '+t.id);
   return;
  }
- checkpoint();t.status=status;reviewSignoffs.delete(t.id);schedule();redraw();
+ checkpoint();t.status=status;pendingExclusions.delete(t.id);reviewSignoffs.delete(t.id);schedule();redraw();
 }
 async function loadReviewFile(input){
  const file=input.files[0];input.value='';

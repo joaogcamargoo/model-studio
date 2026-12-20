@@ -2,7 +2,7 @@
 // Temporary Chromium storage and an in-memory Projects folder. No user files are opened.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url');
-const {blankProject,setBlocks,markdown,parseMarkdown}=require('../Source/build.cjs')();
+const {blankProject,setBlocks,markdown,parseMarkdown,presetProject,allTasks}=require('../Source/build.cjs')();
 const url=pathToFileURL(path.join(__dirname,'../ModelStudio.html')).href;
 const prefix='ms-workbook-1:',lastKey='studio-last-v1';
 function record(id,block,mtime){
@@ -21,7 +21,7 @@ function installFolder(records){
  window.testDisk={files,operations};
  const missing=()=>new DOMException('File missing','NotFoundError');
  function reject(path){operations.push({unexpected:path});throw Error('Unexpected access to '+path)}
- const folders=records.map(({id,text,mtime})=>{
+ const folders=records.map(({id,text,mtime,writable})=>{
   files[id+'/READ.md']=text;
   files[id+'/Inputs.xlsx']='Workbook '+id;
   files[id+'/sources/READ.md']='Source notes '+id;
@@ -35,7 +35,11 @@ function installFolder(records){
       if(!Object.hasOwn(files,path))throw missing();
       return new File([files[path]],name,{lastModified:mtime*1000});
      },
-     async createWritable(){return reject(path)}
+     async createWritable(){
+      if(!writable)return reject(path);
+      let next='';
+      return {async write(chunk){next+=chunk},async close(){files[path]=next;operations.push({write:path})},async abort(){}};
+     }
     };
    },
    async removeEntry(name,options){
@@ -57,6 +61,51 @@ function installFolder(records){
   },
   async removeEntry(name){return reject(name)}
  });
+}
+
+async function linkedApproval(page){
+ const model=Object.assign(presetProject('three'),{projectId:'linked-approval',revision:1});
+ const issued=markdown(model),note='Deferred until a later date.';
+ const task=(p,id)=>allTasks(p).find(t=>t.id===id);
+ Object.assign(task(model,'R.CFILINK'),{status:'-',note});
+ Object.assign(task(model,'MIs.1'),{status:'x',note:'Model!B6 = 500. Expected and observed 500.'});
+ const returned=markdown(model),disk=()=>page.evaluate(()=>window.testDisk);
+ const saved=()=>page.locator('#sync').filter({hasText:'Saved to disk'}).waitFor();
+ async function relink(text){
+  await page.reload();
+  await page.evaluate(installFolder,[{id:'plan',text,mtime:1,writable:true}]);
+  await page.locator('#sidebar [data-a="linkWorkspace"]').click();
+  await page.locator('#overlay [data-a="openDir"]').click();
+  await saved();
+  await page.locator('#top [data-a="tab:tasks"]').click();
+ }
+ const waiver=page.locator('#page [data-a="skip:R.CFILINK"]');
+ async function pending(){
+  await page.locator('#page [data-check="MIs.1"]:checked').waitFor();
+  assert.equal(await waiver.textContent(),'N/A','Agent cannot waive a starred check');
+  assert.equal(await page.locator('#page [data-note="R.CFILINK"]').inputValue(),note);
+  await saved();
+  const {files,operations}=await disk();
+  assert.deepEqual(operations,[],'Reading a return must not rewrite the linked file');
+  assert.equal(files['plan/READ.md'],returned);
+ }
+ await relink(issued);
+ await page.evaluate(text=>{
+  window.testDisk.files['plan/READ.md']=text;
+  window.dispatchEvent(new Event('focus'));
+ },returned);
+ await pending();
+ await relink(returned);await pending();
+ // The owner can confirm the exclusion locally, even though the file already has N/A.
+ await waiver.click();await saved();
+ const approved=await disk();
+ assert.equal(task(parseMarkdown(approved.files['plan/READ.md']),'R.CFILINK').status,'-');
+ await relink(approved.files['plan/READ.md']);
+ assert.equal(await waiver.textContent(),'N/A · restore','Owner decision survives relinking');
+ await relink(returned.replace('Export revision: 1','Export revision: 2'));
+ assert.equal(await waiver.textContent(),'N/A','A new revision requires its own approval');
+ await relink(returned.replace('linked-approval','different-project'));
+ assert.equal(await waiver.textContent(),'N/A','A new project in the same folder cannot inherit approval');
 }
 
 async function run(){
@@ -123,13 +172,17 @@ async function run(){
   await respond(true);
   await el('#problem').filter({hasText:'changed'}).waitFor();
   assert.deepEqual(await stored(),{current:alpha.id,records:[alpha,revised,gamma]});
-  await page.reload();await active(alpha);
+  await page.reload();
+  assert.deepEqual(await stored(),{current:alpha.id,records:[alpha,revised,gamma]},'Reload must not restore the fixtures');
+  await active(alpha);
   await projects.click();await listed(fixtures);
   await remove(revised);await listed([alpha,gamma]);await active(alpha);
   assert.deepEqual(await stored(),{current:alpha.id,records:[alpha,gamma]});
   await remove(alpha);await listed([gamma]);await active(gamma);
   assert.deepEqual(await stored(),{current:gamma.id,records:[gamma]});
-  await page.reload();await active(gamma);
+  await page.reload();
+  assert.deepEqual(await stored(),{current:gamma.id,records:[gamma]},'Reload must not restore the fixtures');
+  await active(gamma);
   await projects.click();await listed([gamma]);
   await remove(gamma);
   const blank=await stored();
@@ -162,8 +215,9 @@ async function run(){
   expected.operations.push({path:'alpha/READ.md',recursive:false});
   assert.deepEqual(await disk(),expected,'Only the selected READ.md may be removed');
   assert.deepEqual((await stored()).records,blank.records,'Linked deletion changed browser projects');
+  await linkedApproval(page);
   assert.deepEqual(errors,[]);
-  console.log('Project deletion passed for browser storage and linked folders, including conflicts, active project and blank replacement.');
+  console.log('Project deletion, linked progress sync and owner approval for starred checks passed.');
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

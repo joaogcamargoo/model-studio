@@ -50,6 +50,14 @@ If you already have a compatible Chromium executable, set `CHROME_PATH` to its f
 
 GitHub Actions runs the full suite on pull requests and checks that rebuilding leaves the generated files unchanged. If a build changes these files locally, review the results and include the intended updates in your pull request.
 
+## Publish a release
+
+1. Set the new version in `package.json` (`npm version X.Y.Z --no-git-tag-version`) and move the **Unreleased** entries in [CHANGELOG.md](CHANGELOG.md) under a heading for that version.
+2. Merge the change to `main`.
+3. On GitHub, open **Releases**, choose **Draft a new release**, type the new tag `vX.Y.Z`, and publish. The title and notes can stay empty. Pushing the tag from git works too.
+
+The release workflow then runs the full suite, attaches `ModelStudio.html`, and fills an empty title and empty notes from the changelog. The download links in the guides always point to the latest release, so a release without that file breaks them: if the workflow fails, fix the cause and run it again from the tag in the **Actions** tab.
+
 ## Where to change a rule
 
 | Area | Starting point |
