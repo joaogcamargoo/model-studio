@@ -35,6 +35,7 @@ Model Studio writes the plan. A person or a separately authorized agent carries 
 | [Examples](Examples) | Inspect generated `READ.md` briefs before starting. |
 | [Templates](Templates) | Import a reusable model design in JSON format. |
 | [Design reference checks.html](Design%20reference%20checks.html) | Download and open this separate, searchable catalog to explore design-reference rules. |
+| [CHANGELOG.md](CHANGELOG.md) | See what changed in each release. |
 | [Source](Source) and [Tests](Tests) | Build the app or test a proposed change. |
 
 ## Privacy and backups
