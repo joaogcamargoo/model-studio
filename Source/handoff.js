@@ -25,10 +25,11 @@ function scopeBody(text){
 // Only trust it when the saved original and the returned scope match exactly.
 function matchesSavedBrief(p,q,issued,returned,current){
  if(!issued||scopeBody(issued.replace(/^\uFEFF/,''))!==returned)return false;
- // v0.5.0 already included the reviewer handoff. Accept only its exact prior wording.
+ // v0.5.0 already included the reviewer handoff. Accept only its exact prior wording,
+ // or the Maestro delegation line issued before the Model and effort field.
  if(issued.includes(reviewerText.handoff)){
   const previous=current.replace(guideCopy.gaps,previousGapInstruction).replace('\n> '+reviewerText.gaps,'');
-  if(returned!==previous)return false;
+  if(returned!==previous&&(flat(p.agentModel)||returned!==current.replace(maestroDelegation(p),retiredDelegation)))return false;
  }
  try{
   const original=parseMarkdown(issued.replace(/^\uFEFF/,''));

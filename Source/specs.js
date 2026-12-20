@@ -90,7 +90,7 @@ function refreshForm(added){
   const next={...newInfo,chosen:(newInfo.suggest||[]).filter(i=>$('extra-'+i)?.checked),draft,name:draft.name||added.proposedName,keep:!!$('keep')?.checked};
   newProject(next,val('wf'));
  }else if(popup==='profile'){
-  for(const k of ['date','currency','decision','owner','context'])draft[k]=val(k);
+  for(const k of ['date','currency','decision','owner','context','agent','agentModel'])draft[k]=val(k);
   profile({...P,...draft});
  }
  const details=$('workspace')?.closest('details');

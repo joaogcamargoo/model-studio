@@ -73,8 +73,10 @@ function agentGuide(){
  ].join('\n');
 }
 
+// Agents that read their own file name get the same guide under that name.
+const guideFile=p=>({'claude code':'CLAUDE.md','gemini cli':'GEMINI.md'})[flat(p?.agent).toLowerCase()]||'AGENTS.md';
 function agentPrompt(p,path){
- const start='Read '+path+' and AGENTS.md if available. ';
+ const start='Read '+path+' and '+guideFile(p)+' if available. ';
  if(!allTasks(p).length)return start+'No tasks are assigned. Leave the project and files unchanged.';
  const permission=guideMode(p);
  if(maestroEnabled(p)&&permission==='estimate'){

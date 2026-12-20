@@ -45,6 +45,8 @@ Open **Model setup**. These choices change the instructions in the brief. They c
 | Forecast method | Bottom-up | Start with operating drivers such as units and price. Top-down starts with market totals. |
 | Build sequence | Top to bottom | Put the summary before supporting schedules. Bottom to top starts with the detail. |
 | Agent calculations | Planning only | Describe the work and leave numerical checks open. |
+| Agent | Codex | Optional. Names the agent you plan to use. Leave it empty or choose **Any agent** to keep the brief general. |
+| Model and effort | Largest model, high effort | Optional. Maestro asks the receiving session to pin and verify this for each specialist. |
 
 **Verify only** asks a reviewer to recalculate checks and report differences. **Calculate and build** allows a separately authorized agent to populate supported results. These options are instructions in a text file. You control access and permissions in the tool doing the work.
 
@@ -60,9 +62,9 @@ To request changes to an existing workbook, choose **Update existing model**, id
 
 1. In **Model setup**, choose **Agent calculations → Calculate and build**. Turn on **One specialist per block** and save.
 2. Open **Agent brief → Maestro waterfall**. Each step shows the earliest a specialist could start. A block on **Hold** needs a missing input or a resolved dependency. Check the connection warning and the block's inputs.
-3. Download `READ.md` and use **Copy agent prompt**. Give both to one authorized session that supports delegation, code execution and workbook recalculation. The optional `AGENTS.md` contains general guidance. Opening the HTML or saving a project never starts an agent.
+3. Download `READ.md` and use **Copy agent prompt**. Give both to one authorized session that supports delegation, code execution and workbook recalculation. The optional `AGENTS.md` contains general guidance. With **Agent → Claude Code** it downloads as `CLAUDE.md`, and with **Gemini CLI** as `GEMINI.md`. Opening the HTML or saving a project never starts an agent.
 
-The receiving session acts as Maestro. It verifies specialist settings, launches independent work in parallel as capacity permits and assigns shared blocks once. For example, the Income Statement specialist must finish and the Maestro must verify net income before the Cash Flow specialist starts, even if that specialist needs only the cell address. The Balance Sheet specialist waits for both.
+The receiving session acts as Maestro. It verifies specialist settings, launches independent work in parallel as capacity permits and assigns shared blocks once. Before each specialist starts, it pins and verifies the **Model and effort** from Model setup. If you leave that empty, it uses its own model and effort and records them. It never silently switches to another model or lowers the effort. For example, the Income Statement specialist must finish and the Maestro must verify net income before the Cash Flow specialist starts, even if that specialist needs only the cell address. The Balance Sheet specialist waits for both.
 
 Each specialist returns code and evidence. Only the Maestro integrates the workbook and updates the checklist. It tests each correction and all affected results. After two failed specialist corrections, it attempts a repair itself. It asks for help if the issue persists or if a financial decision is needed. If specialist execution is unavailable, it must obtain your permission before working alone.
 

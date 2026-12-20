@@ -174,6 +174,8 @@ function reference(){
 
 const val=k=>$(k)?.value?.trim()||'';
 function field(k,title,value='',ph='',long=false){return `<label class="field">${esc(title)}${long?`<textarea id="${k}" rows="4" placeholder="${esc(ph)}">${esc(value)}</textarea>`:`<input id="${k}" type="text" placeholder="${esc(ph)}" value="${esc(value)}">`}</label>`}
+const agentChoices=['Any agent','Claude Code','Codex','Gemini CLI','Cursor'];
+function agentField(value=''){return `<label class="field">Agent<input id="agent" type="text" list="agentChoices" placeholder="Any agent" value="${esc(value)}"></label><datalist id="agentChoices">${agentChoices.map(x=>'<option value="'+esc(x)+'"></option>').join('')}</datalist>`}
 const choice=(a,h,sub,on=false)=>`<button class="choice ${on?'on':''}" data-a="${esc(a)}"><strong>${esc(h)}</strong><small>${esc(sub)}</small></button>`;
 const box=(k,label,checked=false)=>`<label class="check"><input type="checkbox" id="${k}" ${checked?'checked':''}>${esc(label)}</label>`;
 let focusReturn;
@@ -261,7 +263,7 @@ function newProject(info={},sel=''){
 }
 function profile(draft=P){
  draft={...draft,wf:P.wf};sourceDraft=[...draft.inventory];
- modal('profile','Model setup',modelLabel(P),field('name','Project name',draft.name)+setupFields(draft,true)+`<hr class="sepline"><div class="pair">${field('date','As of',draft.date,'YYYY-MM-DD')+field('currency','Currency & units',draft.currency,'BRL thousands')}</div>`+
+ modal('profile','Model setup',modelLabel(P),field('name','Project name',draft.name)+setupFields(draft,true)+`<hr class="sepline"><div class="pair">${field('date','As of',draft.date,'YYYY-MM-DD')+field('currency','Currency & units',draft.currency,'BRL thousands')}</div><div class="pair">${agentField(draft.agent)+field('agentModel','Model and effort',draft.agentModel,'Largest model, high effort')}</div>`+
  field('decision','Decision and threshold',draft.decision,'What would change your recommendation?')+field('owner','Owner',draft.owner)+field('context','Project notes for people and agents',draft.context,'Constraints, assumptions, open questions and evidence',true),finish('saveProfile'),'wide');
  startReference(draft.designReference,true);updateSourceView();
 }
@@ -427,7 +429,7 @@ function showBrief(){
  ${connectionWarning(P)}${maestroPreview(P)}${reviewPanel(P)}
  <p class="hint">${linkedDirectory?'This artifact and your agent share this Markdown file. External progress changes appear when you return to the main view.':modelText('Send the downloaded brief to the agent. Compare the returned file here to update this project.','Envie o documento baixado ao agente. Compare aqui o arquivo devolvido para atualizar o projeto.')}</p>
  ${extra.length?'<details class="reasons"><summary>Why these extra checks appear</summary>'+rulePreview(P,extra)+'</details>':''}
- <div class="tools">${btn('copyPrompt','Copy agent prompt','copy')+btn('copyText','Copy Markdown','agent')+btn('catalog','WORKFLOWS.md','import')+btn('rules','AGENTS.md','import')}</div>
+ <div class="tools">${btn('copyPrompt','Copy agent prompt','copy')+btn('copyText','Copy Markdown','agent')+btn('catalog','WORKFLOWS.md','import')+btn('rules',guideFile(P),'import')}</div>
  <p id="prompt" hidden>${esc(prompt)}</p><pre id="raw">${esc(text)}</pre>`,
  btn('close','Close')+btn('download','Download READ.md','import','btn prime'),'wide');
  displayEvidence();
@@ -522,7 +524,7 @@ async function action(code){
  case 'unlinkDir':await switchStorage(null);break;
  case 'copyDir':case 'openDir':await switchStorage(pendingFolder,a==='copyDir');break;
  case 'catalog':await downloadText('WORKFLOWS.md',catalog());break;
- case 'rules':await downloadText('AGENTS.md',AGENT_RULES);break;
+ case 'rules':await downloadText(guideFile(P),AGENT_RULES);break;
  case 'create':{
   if(!val('name'))throw new Error('Give the project a name.');
   const q=fromPick(newInfo,flat(val('name')),val('wf'),!!$('keep')?.checked);
@@ -563,7 +565,7 @@ async function action(code){
   if(!val('name'))throw new Error('Give your project a name.');
   const reference=normalizeReference(readReference()),before=ruleSignature(P);
   checkpoint();P.designReference=reference;P.maestro=readMaestro();
-  P.name=flat(val('name'));for(const key of Object.keys(fields))if(!Object.hasOwn(dataHeaders,key))P[key]=flat(val(key));Object.assign(P,readSources());P.inventory=[...sourceDraft];
+  P.name=flat(val('name'));for(const key of Object.keys(fields))if(!Object.hasOwn(dataHeaders,key))P[key]=flat(val(key));if(/^any agent$/i.test(P.agent))P.agent='';Object.assign(P,readSources());P.inventory=[...sourceDraft];
   if(P.layout&&!hasFolder(P)){delete P.layout.folder;if(!Object.keys(P.layout).length)delete P.layout}
   P.topics=selectedTopics();P.customRules=copy(draftRules);P.context=val('context');updateSetupChecks(P,before);commit();closeDialog();break
  }
