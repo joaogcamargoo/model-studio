@@ -26,6 +26,7 @@ assert.equal(presetProject('trend').wf,'fpa');
 assert.equal(presetProject('merger').wf,'val');
 assert.equal(library.length,count(library.map(x=>x.key)));
 assert.equal(library.length,count(library.map(x=>x.block.id)));
+for(const row of library)if(/\d/.test(row.ref||''))assert(/^[A-Z][a-z]+ [^·]*[a-z][^·]* · /.test(row.ref)&&!/^(CFI|Trend|Retailer|Small Retailer|Intro Model) /.test(row.ref),row.key+' reference names its principle before the locator');
 assert.equal(count(modelRules.map(r=>r.id)),modelRules.length);
 let runs=0;
 function verifySelection(p,expectedKeys){

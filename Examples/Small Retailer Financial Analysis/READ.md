@@ -60,7 +60,7 @@ Agent calculations: Planning only
 - Show **Income Statement → Cash Flow Statement → Balance Sheet**, then the selected schedules. Link statements to schedule totals. Request source totals for missing dependencies. Each schedule starts with its sources and drivers, shows the working steps and ends with a clear subtotal and reconciliation.
 - Use a consistent grid and one readable typeface. Use navy or pale blue section bands, bold subtotal rules, indented detail and whitespace between sections. Hide gridlines. Use blue for typed inputs and black for formulas and links unless the approved reference uses a different legend. Label editable cells in words as well as color.
 - Mark currency and scale once per section, with exceptions on the line. Use consistent decimals, parentheses for negatives and dashes for confirmed zeroes. Give missing inputs a visible flag. Inspect the saved view and print preview for clipped labels, broken page breaks, unreadable charts and missing period headers.
-- Follow the CFI Financial Modeling Guidelines, pp. 9–15, 30–44, 58–71 and 81–87, and the glossary definitions of inputs, schedule sections and roll-forwards.
+- Apply these modeling principles: design from the requested outputs back to the inputs; build each schedule once, from inputs through calculations to totals, with one source per assumption; keep calculations in schedules and link the statements to them; present the decision first, with consistent labels, units and visible alerts. Readers with the CFI Financial Modeling Guidelines can compare pp. 9–15, 30–44, 58–71 and 81–87 and its glossary entries for inputs, schedule sections and roll-forwards.
 
 ### Editable assumptions and recalculation
 
