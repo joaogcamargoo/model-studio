@@ -5,16 +5,16 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
 const {presetProject,markdown,parseMarkdown,applyRules,allTasks,ordered}=require('../Source/build.cjs')();
 const url=pathToFileURL(path.resolve(__dirname,'../ModelStudio.html')).href;
 const core=['three','budgetForecast','dcf','scenarios','zbb'];
-const projects=['aop','pricing','capacity','allocation','automation'];
+const projects=['aop','pricing','capacity','allocation','automation','liquidity'];
 const required={
  three:['MIs','MCf','MBs'],budgetForecast:['MActuals','MBudget','MVariance','MForecast','MPlanCycle'],
  dcf:['MFcf','MDiscount','MTerminal','Bdcf','MValue'],scenarios:['MScenario','MCaseImpact','MSensitivity'],
  zbb:['MZeroBase','MSpendPlan'],aop:['MBudget','MAop'],pricing:['MRevenue','MCosts','MPricing'],capacity:['MStaff','MWorkforce'],
- allocation:['MInvestment','MProjectReturn','MAllocation'],automation:['MMapping','MRefresh','MParallel']
+ allocation:['MInvestment','MProjectReturn','MAllocation'],automation:['MMapping','MRefresh','MParallel'],liquidity:['MReceipts','MPayments','MCashPlan']
 };
 const validation={
  three:'LINK',budgetForecast:'FPCLOSE',dcf:'DCFREPORT',scenarios:'FPCASES',zbb:'FPZEROBASETOSPENDPLAN',
- aop:'FPBUDGETTOAOP',pricing:'FPPRICE',capacity:'FPSTAFFTOWORKFORCE',allocation:'FPCAPITAL',automation:'FPAUTO'
+ aop:'FPBUDGETTOAOP',pricing:'FPPRICE',capacity:'FPSTAFFTOWORKFORCE',allocation:'FPCAPITAL',automation:'FPAUTO',liquidity:'CASHLOW'
 };
 const ids=p=>p.stages.map(s=>s.id).sort();
 const setup={calculations:'Calculate and build',platform:'Excel',outputAction:'Create new model'};
@@ -144,7 +144,7 @@ async function run(){
   const retained=allTasks(expanded).find(t=>t.id==='MScenario.1');
   assert.equal(retained.status,'x');assert.equal(retained.note,note);
   assert.deepEqual(errors,[]);
-  console.log('Passed both FP&A entry points, ten build brief downloads, shared selections, DCF parity and legacy scenario import.');
+  console.log('Passed both FP&A entry points, eleven build brief downloads, shared selections, DCF parity and legacy scenario import.');
  }finally{await browser.close()}
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

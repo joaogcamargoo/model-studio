@@ -42,7 +42,7 @@ const pickerLabels={
 const pickerText=()=>pickerLabels[document.documentElement.lang.split('-')[0]]||pickerLabels.en;
 const presetIcons={
  three:'layers',budgetForecast:'trend',scenarios:'fork',zbb:'sliders',
- aop:'target',pricing:'percent',capacity:'clock',allocation:'bars',automation:'data',
+ aop:'target',pricing:'percent',capacity:'clock',allocation:'bars',automation:'data',liquidity:'money',
  income:'money',market:'compare',assetBased:'layers',deals:'fork',
  dcf:'money',lbo:'balance',credit:'percent',merger:'fork'
 };

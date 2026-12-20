@@ -1,6 +1,7 @@
 # Cash flow and working capital
 
 <!-- Model Studio 1 -->
+<!-- Selection {"presets":["liquidity"],"manual":[]} -->
 <!-- Selected blocks -->
 <!-- Library fpa v3 -->
 Model: Cash flow & working capital

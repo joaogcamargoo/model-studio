@@ -8,7 +8,7 @@ const modelPacks=[
   keys:['MTime','MDrivers','MInputs','MActuals','MPipeline','MStaff','MRevenue','MCosts','MForecast','MRevision','MDash']},
  {id:'drivers',group:'legacy',title:modelText('Driver-based model','Modelo por direcionadores'),description:modelText('Trace price, churn, conversion and staffing through to financial outputs.','Relacione preço, cancelamentos, conversão e capacidade aos resultados financeiros.'),
   keys:['MTime','MDrivers','MInputs','MPipeline','MStaff','MOperating','MRevenue','MCosts','MDash']},
- {id:'liquidity',group:'legacy',title:modelText('Cash flow & working capital','Fluxo de caixa e capital de giro'),description:modelText('Track collections, inventory, supplier payments and funding gaps.','Acompanhe recebimentos, estoques, pagamentos e necessidades de financiamento.'),
+ {id:'liquidity',group:'fpa',title:modelText('Cash flow & working capital','Fluxo de caixa e capital de giro'),description:modelText('Track collections, inventory, supplier payments and funding gaps.','Acompanhe recebimentos, estoques, pagamentos e necessidades de financiamento.'),
   keys:['MTime','MInputs','MActuals','MWC','MReceipts','MPayments','MCashPlan','MCapitalNeed','MDash']},
  {id:'scenarioLegacy',group:'legacy',title:modelText('Scenario & sensitivity','Cenários e sensibilidade'),description:modelText('Compare base, upside and downside cases and isolate individual assumptions.','Compare cenários base, otimista e pessimista e isole premissas individuais.'),
   keys:['MTime','MInputs','MDrivers','MScenario','MSensitivity','MDash']},

@@ -6,8 +6,8 @@ const count=xs=>new Set(xs).size;
 const stageFor=new Map(library.map(row=>[row.key,row.block.id]));
 const packIds=modelPacks.map(p=>p.id);
 const groups={
- fpa:['three','budgetForecast','scenarios','zbb','aop','pricing','capacity','allocation','automation'],
- legacy:['budget','forecast','drivers','liquidity','scenarioLegacy','variance','capital','trend'],
+ fpa:['three','liquidity','budgetForecast','scenarios','zbb','aop','pricing','capacity','allocation','automation'],
+ legacy:['budget','forecast','drivers','scenarioLegacy','variance','capital','trend'],
  val:['income','market','assetBased','deals','dcf','lbo','credit','merger'],
  examples:['intro','cash','retail']
 };
@@ -17,7 +17,7 @@ for(const [group,ids] of Object.entries(groups)){
  assert.deepEqual(modelPacks.filter(p=>p.group===group).map(p=>p.id),ids,'Ordered '+group+' group');
 }
 assert.deepEqual(fpaSections.core,['three','budgetForecast','dcf','scenarios','zbb']);
-assert.deepEqual(fpaSections.projects,['aop','pricing','capacity','allocation','automation']);
+assert.deepEqual(fpaSections.projects,['aop','pricing','capacity','allocation','automation','liquidity']);
 for(const id of Object.values(fpaSections).flat()){
  const pack=modelPacks.find(candidate=>candidate.id===id);
  assert.equal(suggestModel(pack.title+'.xlsx',[]),id,'Workbook recognition for '+id);

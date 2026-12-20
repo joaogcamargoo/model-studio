@@ -56,7 +56,7 @@ Ao combinar orçamento e projeções com as demonstrações, o realizado até o 
 Em **New project → Blank canvas → FP&A**, abra **FP&A model or project** ou mantenha a tela em branco. Para combinar opções em um projeto aberto, use **Models & blocks → FP&A**. Em telas pequenas, use as setas para alternar entre os dois grupos.
 
 - **Modelos principais** incluem três demonstrações, orçamento e projeções, fluxo de caixa descontado (DCF), análise de cenários e sensibilidade e orçamento base zero.
-- **Projetos** incluem plano operacional anual, preços e margens, equipe e capacidade, alocação de capital e ROI e automação de FP&A.
+- **Projetos** incluem plano operacional anual, preços e margens, equipe e capacidade, alocação de capital e ROI, automação de FP&A e fluxo de caixa e capital de giro.
 
 O DCF usa os mesmos blocos em FP&A e Valuation. O projeto de automação descreve o mapeamento, os controles de atualização e a conciliação em paralelo. O HTML não conecta sistemas nem publica relatórios. Projetos antigos preservam as seleções e o progresso. Os [modelos anteriores](models.md#earlier-fpa-templates) continuam disponíveis para importação.
 

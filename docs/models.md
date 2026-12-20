@@ -29,8 +29,9 @@ Choose **New project → Blank canvas → FP&A** and use **FP&A model or project
 | Headcount & Capacity Planning | Connect hiring dates, pay and benefits to the productivity ramp, demand and available capacity. | 7 | 17 | [READ.md](../Examples/Headcount%20%26%20Capacity%20Planning/READ.md) · [Template](../Templates/Headcount%20%26%20Capacity%20Planning.modelstudio.json) |
 | Capital Allocation & ROI Analysis | Compare CapEx, launch or expansion proposals using incremental cash flows, payback, IRR and available capital. | 9 | 30 | [READ.md](../Examples/Capital%20Allocation%20%26%20ROI%20Analysis/READ.md) · [Template](../Templates/Capital%20Allocation%20%26%20ROI%20Analysis.modelstudio.json) |
 | FP&A Tool Implementation & Automation | Map spreadsheets to EPM or BI, specify refresh controls and reconcile a parallel reporting run before cutover. | 8 | 20 | [READ.md](../Examples/FP%26A%20Tool%20Implementation%20%26%20Automation/READ.md) · [Template](../Templates/FP%26A%20Tool%20Implementation%20%26%20Automation.modelstudio.json) |
+| Cash flow & working capital | Track collections, inventory, supplier payments and funding gaps. | 9 | 23 | [READ.md](../Examples/Cash%20flow%20and%20working%20capital/READ.md) · [Template](../Templates/Cash%20flow%20and%20working%20capital.modelstudio.json) |
 
-DCF uses the same blocks in FP&A and Valuation. For a project or portfolio decision, choose **Capital Allocation & ROI Analysis**. The automation project specifies mapping, refresh tests and a parallel reporting run using offline evidence. It does not connect to vendors, deploy workflows or distribute reports.
+DCF uses the same blocks in FP&A and Valuation. For a project or portfolio decision, choose **Capital Allocation & ROI Analysis**. For a short-term or 13-week cash forecast, choose **Cash flow & working capital**. The automation project specifies mapping, refresh tests and a parallel reporting run using offline evidence. It does not connect to vendors, deploy workflows or distribute reports.
 
 ### Combining forecasts, statements and valuation
 
@@ -95,7 +96,6 @@ Saved projects keep their blocks, notes and progress. Use the following files to
 | Budgeting | Allocate annual or multi-year targets and spending by department. | 9 | 25 | [READ.md](../Examples/Budgeting/READ.md) · [Template](../Templates/Budgeting.modelstudio.json) |
 | Rolling forecast | Roll actuals forward with new revenue, staffing and pipeline assumptions. | 11 | 33 | [READ.md](../Examples/Rolling%20forecast/READ.md) · [Template](../Templates/Rolling%20forecast.modelstudio.json) |
 | Driver-based model | Trace price, churn, conversion and staffing through to financial outputs. | 9 | 26 | [READ.md](../Examples/Driver-based%20model/READ.md) · [Template](../Templates/Driver-based%20model.modelstudio.json) |
-| Cash flow & working capital | Track collections, inventory, supplier payments and funding gaps. | 9 | 23 | [READ.md](../Examples/Cash%20flow%20and%20working%20capital/READ.md) · [Template](../Templates/Cash%20flow%20and%20working%20capital.modelstudio.json) |
 | Scenario & sensitivity | Compare base, upside and downside cases and isolate individual assumptions. | 6 | 14 | [READ.md](../Examples/Scenario%20%26%20sensitivity/READ.md) · [Template](../Templates/Scenario%20%26%20sensitivity.modelstudio.json) |
 | Variance analysis | Explain actual performance against a locked budget or earlier forecast. | 5 | 7 | [READ.md](../Examples/Variance%20analysis/READ.md) · [Template](../Templates/Variance%20analysis.modelstudio.json) |
 | Capital budgeting / DCF | Evaluate a project with payback, NPV, IRR and ROI. | 7 | 16 | [READ.md](../Examples/Capital%20budgeting%20and%20DCF/READ.md) · [Template](../Templates/Capital%20budgeting%20and%20DCF.modelstudio.json) |
