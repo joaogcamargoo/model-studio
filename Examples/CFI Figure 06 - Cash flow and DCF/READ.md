@@ -389,7 +389,7 @@ Output: Revenue through gross profit, operating profit, pretax income, tax and n
   - Check: Link the scheduled charge once to operating profit.
   - Note:
 
-- [ ] **R.CFITAXEXP** [Validate] Check the tax expense link
+- [ ] **R.CFITAXEXP** ★ [Validate] Check the tax expense link
   - Trigger: Income tax + Income Statement
   - Check: Use pretax earnings before the tax deduction. Link the resulting expense once. Reconcile any effective rate difference to the approved tax assumptions.
   - Note:
@@ -431,7 +431,7 @@ Output: A bridge from operating performance to cash available to the chosen capi
   - Check: Bridge modeled cash taxes to the amount deducted. Exclude financing tax benefits from unlevered cash flow and check that tax timing adjustments enter only once.
   - Note:
 
-- [ ] **R.CFIFCFWC** [Validate] Check the working capital sign
+- [ ] **R.CFIFCFWC** ★ [Validate] Check the working capital sign
   - Trigger: Working capital + Free cash flow
   - Check: Reconcile the cash adjustment to the negative change in operating working capital after noncash movements. An increase uses cash. Exclude cash itself, financing balances and any tax movement already reflected in cash taxes.
   - Note:

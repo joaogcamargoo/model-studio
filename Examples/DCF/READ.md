@@ -168,7 +168,7 @@ Output: Material, uncertain assumptions with a visible active case.
   - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.
   - Note:
 
-- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions
+- [ ] **R.CFIPERIOD** ★ [Validate] Align actuals and assumptions
   - Trigger: Timeline & units + Drivers
   - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.
   - Note:
@@ -538,12 +538,12 @@ Output: Revenue through gross profit, operating profit, pretax income, tax and n
   - Check: Link the scheduled charge once to operating profit.
   - Note:
 
-- [ ] **R.CFITAXEXP** [Validate] Check the tax expense link
+- [ ] **R.CFITAXEXP** ★ [Validate] Check the tax expense link
   - Trigger: Income tax + Income Statement
   - Check: Use pretax earnings before the tax deduction. Link the resulting expense once. Reconcile any effective rate difference to the approved tax assumptions.
   - Note:
 
-- [ ] **R.CFIINT** [Validate] Trace interest into earnings
+- [ ] **R.CFIINT** ★ [Validate] Trace interest into earnings
   - Trigger: Debt & interest + Income Statement
   - Check: Tie the signed interest expense to the debt calculation and show any interest income separately.
   - Note:
@@ -719,12 +719,12 @@ Output: Assets, liabilities and equity, with an independent balance check for ev
   - Check: Opening retained earnings plus net income less declared dividends plus documented direct adjustments must equal closing retained earnings. Trace any residual.
   - Note:
 
-- [ ] **R.CFICASH** [Validate] Tie closing cash to the balance sheet
+- [ ] **R.CFICASH** ★ [Validate] Tie closing cash to the balance sheet
   - Trigger: Cash Flow Statement + Balance Sheet
   - Check: Link closing cash and equivalents to the same-date balance sheet and the next period’s opening cash. Require both differences to be zero on the same cash perimeter.
   - Note:
 
-- [ ] **R.CFILINK** [Validate] Prove the integrated three-statement model
+- [ ] **R.CFILINK** ★ [Validate] Prove the integrated three-statement model
   - Trigger: Income Statement + Cash Flow Statement + Balance Sheet
   - Check: Design from the requested outputs back to inputs. For a new build stack Income Statement → Cash Flow Statement → Balance Sheet in aligned period columns. Preserve existing sheet order in a template. Trace one cash sale through net income, operating cash and retained earnings. Identify the timing and any tax or cost effects. Trace changes in projected profitability to liquidity and solvency. Require all three reconciliations and the accounting equation to hold in every period. Report the first failing period, source cells and residual. Restore the base case after authorized testing. CFI pp. 69–71, fig. 59.
   - Note:
@@ -739,7 +739,7 @@ Output: Assets, liabilities and equity, with an independent balance check for ev
   - Check: Match each closing receivable, inventory and payable to the balance sheet.
   - Note:
 
-- [ ] **R.CFILIABILITY** [Validate] Tie outstanding principal
+- [ ] **R.CFILIABILITY** ★ [Validate] Tie outstanding principal
   - Trigger: Debt & interest + Balance Sheet
   - Check: Match the closing amount per instrument to current and long-term balances once.
   - Note:
@@ -821,7 +821,7 @@ Output: A bridge from operating performance to cash available to the chosen capi
   - Check: Bridge modeled cash taxes to the amount deducted. Exclude financing tax benefits from unlevered cash flow and check that tax timing adjustments enter only once.
   - Note:
 
-- [ ] **R.CFIFCFWC** [Validate] Check the working capital sign
+- [ ] **R.CFIFCFWC** ★ [Validate] Check the working capital sign
   - Trigger: Working capital + Free cash flow
   - Check: Reconcile the cash adjustment to the negative change in operating working capital after noncash movements. An increase uses cash. Exclude cash itself, financing balances and any tax movement already reflected in cash taxes.
   - Note:
@@ -1022,7 +1022,7 @@ Output: A continuing value at the end of the explicit forecast and a rationale f
   - Check: Require the discount rate to exceed growth for a perpetuity. Check the valuation date, sustainable margins, reinvestment and implied multiple. Ensure the first continuing flow is absent from the explicit period.
   - Note:
 
-- [ ] **R.CFITERMRATE** [Validate] Check the continuing discount rate
+- [ ] **R.CFITERMRATE** ★ [Validate] Check the continuing discount rate
   - Trigger: Discount rate + Terminal value
   - Check: For perpetual growth, require a sustainable growth rate below the matching discount rate and consistent inflation assumptions. For a multiple, compare any implied growth with the rate on the same basis.
   - Note:
@@ -1123,7 +1123,7 @@ Output: Equity value and value per diluted share where relevant.
   - Check: Match all adjustments to the valuation date. Reconcile diluted shares and any option effects on a consistent basis. Show the per-share result only for a supported share count and currency.
   - Note:
 
-- [ ] **R.CFICLAIM** [Validate] Reconcile the valuation bridge
+- [ ] **R.CFICLAIM** ★ [Validate] Reconcile the valuation bridge
   - Trigger: DCF valuation + Enterprise to equity value
   - Check: Tie the sum of discounted explicit and continuing flows to the starting value of the bridge. Check that financing claims enter once.
   - Note:
@@ -1268,7 +1268,7 @@ Output: A decision page of linked results, active assumptions and exceptions.
   - Check: Print the cover and decision page before other selected detail. Confirm that the dates, units and status of outstanding checks agree.
   - Note:
 
-- [ ] **R.CFICASEVIEW** [Validate] Tie all exhibits to the selected case
+- [ ] **R.CFICASEVIEW** ★ [Validate] Tie all exhibits to the selected case
   - Trigger: Scenario cases + Dashboard
   - Check: Switch cases and confirm labels, assumptions and reported outputs change together. Verify the displayed baseline after restoring the original selection.
   - Note:

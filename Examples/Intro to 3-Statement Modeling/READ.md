@@ -150,7 +150,7 @@ Output: Material, uncertain assumptions with a visible active case.
   - Check: Intro · Map Model!10:17 and 20:27 to the original assumptions. Identify the method actually used before adopting any alternative shown at the right.
   - Note:
 
-- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions
+- [ ] **R.CFIPERIOD** ★ [Validate] Align actuals and assumptions
   - Trigger: Timeline & units + Drivers
   - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.
   - Note:
@@ -490,12 +490,12 @@ Output: Revenue through gross profit, operating profit, pretax income, tax and n
   - Check: Link the scheduled charge once to operating profit. Link Model row 42 to the expense on row 152.
   - Note:
 
-- [ ] **R.CFITAXEXP** [Validate] Check the tax expense link
+- [ ] **R.CFITAXEXP** ★ [Validate] Check the tax expense link
   - Trigger: Income tax + Income Statement
   - Check: Use pretax earnings before the tax deduction. Link the resulting expense once. Reconcile any effective rate difference to the approved tax assumptions. Trace pretax income on Model row 46 to the charge on row 48.
   - Note:
 
-- [ ] **R.CFIINT** [Validate] Trace interest into earnings
+- [ ] **R.CFIINT** ★ [Validate] Trace interest into earnings
   - Trigger: Debt & interest + Income Statement
   - Check: Tie the signed interest expense to the debt calculation and show any interest income separately. Trace Model row 45 to total interest on row 169.
   - Note:
@@ -658,12 +658,12 @@ Output: Assets, liabilities and equity, with an independent balance check for ev
   - Check: Opening retained earnings plus net income less declared dividends plus documented direct adjustments must equal closing retained earnings. Trace any residual. Bridge prior Model row 79 to current row 79 using net income on 49 and signed dividends on 51.
   - Note:
 
-- [ ] **R.CFICASH** [Validate] Tie closing cash to the balance sheet
+- [ ] **R.CFICASH** ★ [Validate] Tie closing cash to the balance sheet
   - Trigger: Cash Flow Statement + Balance Sheet
   - Check: Link closing cash and equivalents to the same-date balance sheet and the next period’s opening cash. Require both differences to be zero on the same cash perimeter. Tie Model row 60 to row 114.
   - Note:
 
-- [ ] **R.CFILINK** [Validate] Prove the integrated three-statement model
+- [ ] **R.CFILINK** ★ [Validate] Prove the integrated three-statement model
   - Trigger: Income Statement + Cash Flow Statement + Balance Sheet
   - Check: Design from the requested outputs back to inputs. For a new build stack Income Statement → Cash Flow Statement → Balance Sheet in aligned period columns. Preserve existing sheet order in a template. Trace one cash sale through net income, operating cash and retained earnings. Identify the timing and any tax or cost effects. Trace changes in projected profitability to liquidity and solvency. Require all three reconciliations and the accounting equation to hold in every period. Report the first failing period, source cells and residual. Restore the base case after authorized testing. CFI pp. 69–71, fig. 59.
   - Note:
@@ -678,7 +678,7 @@ Output: Assets, liabilities and equity, with an independent balance check for ev
   - Check: Match each closing receivable, inventory and payable to the balance sheet. Tie Model rows 61, 62, 70 and 71 to rows 133–136 in order.
   - Note:
 
-- [ ] **R.CFILIABILITY** [Validate] Tie outstanding principal
+- [ ] **R.CFILIABILITY** ★ [Validate] Tie outstanding principal
   - Trigger: Debt & interest + Balance Sheet
   - Check: Match the closing amount per instrument to current and long-term balances once. Tie Model row 74 to row 164.
   - Note:

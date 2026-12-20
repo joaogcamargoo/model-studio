@@ -118,7 +118,7 @@ Output: Material, uncertain assumptions with a visible active case.
   - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.
   - Note:
 
-- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions
+- [ ] **R.CFIPERIOD** ★ [Validate] Align actuals and assumptions
   - Trigger: Timeline & units + Drivers
   - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.
   - Note:
@@ -381,7 +381,7 @@ Output: A decision page of linked results, active assumptions and exceptions.
   - Check: Tie one plotted point per series to its source and check axis units, ranges, scenario labels, warnings and print area. Show gaps where the source is unavailable.
   - Note:
 
-- [ ] **R.CFICASEVIEW** [Validate] Tie all exhibits to the selected case
+- [ ] **R.CFICASEVIEW** ★ [Validate] Tie all exhibits to the selected case
   - Trigger: Scenario cases + Dashboard
   - Check: Switch cases and confirm labels, assumptions and reported outputs change together. Verify the displayed baseline after restoring the original selection.
   - Note:

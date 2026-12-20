@@ -126,7 +126,7 @@ Output: Material, uncertain assumptions with a visible active case.
   - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.
   - Note:
 
-- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions
+- [ ] **R.CFIPERIOD** ★ [Validate] Align actuals and assumptions
   - Trigger: Timeline & units + Drivers
   - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.
   - Note:
@@ -313,7 +313,7 @@ Output: Debt balances, net borrowing and interest by instrument.
   - Check: Trace a rate change to the first applicable reset date and eligible principal. Verify floors, caps and fixed-rate exceptions against the stated terms.
   - Note:
 
-- [ ] **R.CFIBUYOUTFUNDS** [Validate] Prove opening leverage at closing
+- [ ] **R.CFIBUYOUTFUNDS** ★ [Validate] Prove opening leverage at closing
   - Trigger: Entry valuation + Sources & uses + Debt & interest
   - Check: Bridge entry enterprise value to equity consideration and the cash needed at close. Match refinancing uses, debt retained and net proceeds to opening principal. Flag a target obligation classified as both repaid and carried forward.
   - Note:
@@ -444,12 +444,12 @@ Output: Revenue through gross profit, operating profit, pretax income, tax and n
   - Check: Link the scheduled charge once to operating profit.
   - Note:
 
-- [ ] **R.CFITAXEXP** [Validate] Check the tax expense link
+- [ ] **R.CFITAXEXP** ★ [Validate] Check the tax expense link
   - Trigger: Income tax + Income Statement
   - Check: Use pretax earnings before the tax deduction. Link the resulting expense once. Reconcile any effective rate difference to the approved tax assumptions.
   - Note:
 
-- [ ] **R.CFIINT** [Validate] Trace interest into earnings
+- [ ] **R.CFIINT** ★ [Validate] Trace interest into earnings
   - Trigger: Debt & interest + Income Statement
   - Check: Tie the signed interest expense to the debt calculation and show any interest income separately.
   - Note:
@@ -540,7 +540,7 @@ Output: A priority waterfall for required payments, excess cash, debt reduction 
   - Check: Track liquidity, leverage, coverage and covenant headroom using contractual definitions. Identify the first breach under a specified downside. Document any interest circularity and verify that the baseline can be restored.
   - Note:
 
-- [ ] **R.CFIREPAY** [Validate] Apply the cash sweep once
+- [ ] **R.CFIREPAY** ★ [Validate] Apply the cash sweep once
   - Trigger: Debt & interest + Debt repayment & cash sweep
   - Check: Tie draws, mandatory principal and optional payments to the debt roll-forward. Recompute interest with the stated timing. Prevent negative debt or a simultaneous draw and sweep on the same facility.
   - Note:

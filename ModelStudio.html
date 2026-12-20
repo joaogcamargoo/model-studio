@@ -3941,8 +3941,15 @@ function matchesFor(p){
   target:rule.to.length===1?rule.to[0]:rule.to.find(id=>id.startsWith(p.wf==='val'?'V':'F'))
  })).concat(setup);
 }
+// The only checks created with ★: integrity tests a reviewer never waives, one per point.
+// Statements and balances: three-statement proof, closing cash to the balance sheet (it also
+// stands alone when only those two statements are selected), merger opening balance, opening cash to bank.
+// Consistency: period and units, working capital sign. Schedules: debt, sweep, interest, tax.
+// Valuation: equity bridge, entry funding bridge, terminal growth below the rate, case switch.
+// A reopened brief keeps the stars written in its file.
+const essentialChecks=new Set(['R.CFILINK','R.CFICASH','R.CFIPPAOPEN','R.CFICASHCUT','R.CFIPERIOD','R.CFIFCFWC','R.CFILIABILITY','R.CFIREPAY','R.CFIINT','R.CFITAXEXP','R.CFICLAIM','R.CFIBUYOUTFUNDS','R.CFITERMRATE','R.CFICASEVIEW']);
 function newCheckTask(rule){
- return {id:rule.id,kind:'Validate',essential:false,status:' ',note:'',title:rule.title,detail:rule.detail};
+ return {id:rule.id,kind:'Validate',essential:essentialChecks.has(rule.id),status:' ',note:'',title:rule.title,detail:rule.detail};
 }
 function applyRules(p){
  const matches=matchesFor(p),previous=new Map();

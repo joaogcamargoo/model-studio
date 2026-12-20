@@ -118,7 +118,7 @@ Output: Material, uncertain assumptions with a visible active case.
   - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.
   - Note:
 
-- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions
+- [ ] **R.CFIPERIOD** ★ [Validate] Align actuals and assumptions
   - Trigger: Timeline & units + Drivers
   - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.
   - Note:
@@ -320,7 +320,7 @@ Output: Combined closing balances and earnings attributable to common shareholde
   - Check: Align currency, periods and consolidation dates. Add buyer and target lines and reconcile eliminations before applying transaction adjustments. Verify that each entity enters once.
   - Note:
 
-- [ ] **R.CFIPPAOPEN** [Validate] Independently balance the combined opening position
+- [ ] **R.CFIPPAOPEN** ★ [Validate] Independently balance the combined opening position
   - Trigger: Standalone companies + Purchase price allocation + Sources & uses + Pro forma combination
   - Check: Start with separate buyer and target balances. Remove the target equity being acquired, apply the fair value adjustments, goodwill, financing and cash entries, then reconcile opening assets less liabilities and equity to zero. Isolate any unexplained plug.
   - Note:

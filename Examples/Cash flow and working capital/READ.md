@@ -243,7 +243,7 @@ Output: Opening cash, net movement, closing liquidity and the first funding shor
   - Check: Tie each opening to the previous closing. Report the first breach date, peak deficit and remaining available facility. Keep unsupported funding needs visible.
   - Note:
 
-- [ ] **R.CFICASHCUT** [Validate] Agree opening cash to the bank cutoff
+- [ ] **R.CFICASHCUT** ★ [Validate] Agree opening cash to the bank cutoff
   - Trigger: Actuals & cutoff + Short-term cash forecast
   - Check: Reconcile bank and book differences and exclude restricted funds. Avoid counting cleared receipts or payments in the first forecast interval.
   - Note:

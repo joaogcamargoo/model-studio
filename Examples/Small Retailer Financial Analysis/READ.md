@@ -175,12 +175,12 @@ Output: Assets, liabilities and equity, with an independent balance check for ev
   - Check: Opening retained earnings plus net income less declared dividends plus documented direct adjustments must equal closing retained earnings. Trace any residual. Reconcile the movement on Financial Statements row 100 with net income on row 30 and supported distributions.
   - Note:
 
-- [ ] **R.CFICASH** [Validate] Tie closing cash to the balance sheet
+- [ ] **R.CFICASH** ★ [Validate] Tie closing cash to the balance sheet
   - Trigger: Cash Flow Statement + Balance Sheet
   - Check: Link closing cash and equivalents to the same-date balance sheet and the next period’s opening cash. Require both differences to be zero on the same cash perimeter. Tie Financial Statements row 76 to row 65.
   - Note:
 
-- [ ] **R.CFILINK** [Validate] Prove the integrated three-statement model
+- [ ] **R.CFILINK** ★ [Validate] Prove the integrated three-statement model
   - Trigger: Income Statement + Cash Flow Statement + Balance Sheet
   - Check: Design from the requested outputs back to inputs. For a new build stack Income Statement → Cash Flow Statement → Balance Sheet in aligned period columns. Preserve existing sheet order in a template. Trace one cash sale through net income, operating cash and retained earnings. Identify the timing and any tax or cost effects. Trace changes in projected profitability to liquidity and solvency. Require all three reconciliations and the accounting equation to hold in every period. Report the first failing period, source cells and residual. Restore the base case after authorized testing. CFI pp. 69–71, fig. 59.
   - Note:

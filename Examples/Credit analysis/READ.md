@@ -125,7 +125,7 @@ Output: Material, uncertain assumptions with a visible active case.
   - Check: For each independent assumption, identify its editable input, expected effect and dependent outputs. When authorized to build, change each input individually in a copy. Verify automatic recalculation, log the results and restore the baseline before the next test.
   - Note:
 
-- [ ] **R.CFIPERIOD** [Validate] Align actuals and assumptions
+- [ ] **R.CFIPERIOD** ★ [Validate] Align actuals and assumptions
   - Trigger: Timeline & units + Drivers
   - Check: Use historical values to calibrate assumptions. Check days per period and formulas at the forecast boundary. Preserve the source units.
   - Note:
@@ -196,7 +196,7 @@ Output: Revenue through gross profit, operating profit, pretax income, tax and n
   - Check: Tie the reported base period to its source. Check gross profit, EBIT, pretax profit and net income independently. Record unresolved differences by period.
   - Note:
 
-- [ ] **R.CFIINT** [Validate] Trace interest into earnings
+- [ ] **R.CFIINT** ★ [Validate] Trace interest into earnings
   - Trigger: Debt & interest + Income Statement
   - Check: Tie the signed interest expense to the debt calculation and show any interest income separately.
   - Note:
@@ -255,17 +255,17 @@ Output: Assets, liabilities and equity, with an independent balance check for ev
   - Check: Opening retained earnings plus net income less declared dividends plus documented direct adjustments must equal closing retained earnings. Trace any residual.
   - Note:
 
-- [ ] **R.CFICASH** [Validate] Tie closing cash to the balance sheet
+- [ ] **R.CFICASH** ★ [Validate] Tie closing cash to the balance sheet
   - Trigger: Cash Flow Statement + Balance Sheet
   - Check: Link closing cash and equivalents to the same-date balance sheet and the next period’s opening cash. Require both differences to be zero on the same cash perimeter.
   - Note:
 
-- [ ] **R.CFILINK** [Validate] Prove the integrated three-statement model
+- [ ] **R.CFILINK** ★ [Validate] Prove the integrated three-statement model
   - Trigger: Income Statement + Cash Flow Statement + Balance Sheet
   - Check: Design from the requested outputs back to inputs. For a new build stack Income Statement → Cash Flow Statement → Balance Sheet in aligned period columns. Preserve existing sheet order in a template. Trace one cash sale through net income, operating cash and retained earnings. Identify the timing and any tax or cost effects. Trace changes in projected profitability to liquidity and solvency. Require all three reconciliations and the accounting equation to hold in every period. Report the first failing period, source cells and residual. Restore the base case after authorized testing. CFI pp. 69–71, fig. 59.
   - Note:
 
-- [ ] **R.CFILIABILITY** [Validate] Tie outstanding principal
+- [ ] **R.CFILIABILITY** ★ [Validate] Tie outstanding principal
   - Trigger: Debt & interest + Balance Sheet
   - Check: Match the closing amount per instrument to current and long-term balances once.
   - Note:
@@ -581,7 +581,7 @@ Output: A decision page of linked results, active assumptions and exceptions.
   - Check: Tie borrower, facility, maturity, weakest coverage, headroom and downside gap to the selected case and flag missing evidence.
   - Note:
 
-- [ ] **R.CFICASEVIEW** [Validate] Tie all exhibits to the selected case
+- [ ] **R.CFICASEVIEW** ★ [Validate] Tie all exhibits to the selected case
   - Trigger: Scenario cases + Dashboard
   - Check: Switch cases and confirm labels, assumptions and reported outputs change together. Verify the displayed baseline after restoring the original selection.
   - Note:
