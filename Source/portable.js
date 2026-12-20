@@ -276,7 +276,7 @@ async function receiveFiles(collection,folder,attach=false){
  if(folder||!info.existing)info.restore=false;
  if(!info.existing){
   const hint=[name,...info.inventory].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  info.suggest=[/capacidade|ocupacao|pricing|precos|capacity|pilates/,/assinatur|mensalidad|recurr|churn|cohort|\bmrr\b/,/cap table|funding|raise|captacao/,/expans|filial|new site/,/lease|aluguel|ifrs ?16/].flatMap((rx,i)=>rx.test(hint)?[i]:[]);
+  info.suggest=[/capacidade|ocupacao|pricing|precos|capacity/,/assinatur|mensalidad|recurr|churn|cohort|\bmrr\b/,/cap table|funding|raise|captacao/,/expans|filial|new site/,/lease|aluguel|ifrs ?16/].flatMap((rx,i)=>rx.test(hint)?[i]:[]);
  }
  newProject(info);
 }
